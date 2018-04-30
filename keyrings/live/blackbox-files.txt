@@ -1,1 +1,2 @@
+stackTest/src/stackTest/resources/application-credentials.yml
 webservice/src/main/resources/application-credentials.yml

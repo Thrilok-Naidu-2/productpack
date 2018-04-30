@@ -1,0 +1,67 @@
+package com.marksandspencer.pack.controller;
+
+import com.marksandspencer.pack.domain.ProductPack;
+import com.marksandspencer.pack.factory.ProductPackFactory;
+import com.marksandspencer.pack.service.ProductPackService;
+import com.marksandspencer.pack.service.impl.ProductPackServiceImpl;
+import io.restassured.module.mockmvc.RestAssuredMockMvc;
+import org.junit.Before;
+import org.junit.Test;
+import org.springframework.test.web.servlet.MockMvcBuilder;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+
+import java.util.List;
+
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
+import static org.apache.http.HttpStatus.SC_OK;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
+
+public class ProductPackControllerTest {
+
+    private static final String PRODUCT_ID = "1235";
+
+    private static final String PACK_SERVICE_PATH = "/api/packs/";
+
+    private static final String PATH = PACK_SERVICE_PATH + "v1/details";
+
+    private static final String PARAMETER_PRODUCT_ID = "productId";
+
+    private static final String CONTRACT_RAML_PATH = "contract/raml";
+
+    private static final String CONTRACT_RAML_RESPONSES_PATH = CONTRACT_RAML_PATH + "/responses";
+
+    private static final String PRODUCT_PACKS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-product-packs-200.schema.json";
+
+    private final List<ProductPack> defaultProductPack = ProductPackFactory.getProductPacksList();
+
+    private final ProductPackService productPackService = mock(ProductPackServiceImpl.class);
+
+    @Before
+    public void setup() {
+        final MockMvcBuilder mockMvcBuilder = MockMvcBuilders.standaloneSetup(new ProductPackController(productPackService));
+        RestAssuredMockMvc.standaloneSetup(mockMvcBuilder);
+    }
+
+
+    @Test
+    public void shouldGetProductPacksByProductId() {
+        when(productPackService.getPacksByProductId(PRODUCT_ID)).thenReturn(defaultProductPack);
+
+        given()
+                .accept(APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_PRODUCT_ID, PRODUCT_ID)
+        .when()
+                .get(PATH)
+        .then()
+                .statusCode(SC_OK)
+                .body(matchesJsonSchemaInClasspath(PRODUCT_PACKS_200_SCHEMA_JSON));
+
+        verify(productPackService, times(1)).getPacksByProductId(PRODUCT_ID);
+    }
+
+}

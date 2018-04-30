@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "type": "object",
+  "properties": {
+    "colourCode": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "strokeNumber": {
+            "type": "string"
+          },
+          "colourCode": {
+            "type": "array",
+            "items": {
+              "$ref": "../responses/grouped-product-ids.schema.json"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "type": "object",
+  "properties": {
+    "colourCode": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "strokeNumber": {
+            "type": "string",
+            "description": "A stroke number groups a set of generic products, without considering the colour of the generic product. Mapping I0016/ArticleHeader/Article/Stroke",
+            "maxLength": 5
+          },
+          "colourCode": {
+            "type": "array",
+            "items": {
+              "$ref": "../responses/grouped-product-ids.schema.json"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

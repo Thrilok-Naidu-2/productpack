@@ -1,0 +1,9 @@
+// All gradle modules
+include 'extractor'
+include 'dataextract'
+include 'stackTest'
+include 'webservice'
+// until we have fixed up gradle cache commenting these as it is taking too long to download dependencies for all projects
+//include 'soapui'
+//include 'jmeter'
+rootProject.name = "productpack-service"

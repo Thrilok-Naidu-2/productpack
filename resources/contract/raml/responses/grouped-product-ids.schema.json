@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "type": "object",
+  "properties": {
+    "productIds": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. In MnS a product ID can only have have one TradeItemFormat (i.e. EA, KG) Mapping I0016/ArticleHeader/Article/ArticleNo",
+        "maxLength": 18
+      }
+    }
+  },
+  "patternProperties": {
+    "^((?!productIds).)*$": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "minProperties": 2,
+  "maxProperties": 2
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "properties": {
+    "product": {
+      "type": "object",
+      "properties": {
+        "productId": {
+          "$ref": "../responses/product.schema.json#/definitions/product/definitions/productId"
+        },
+        "productDescriptions": {
+          "$ref": "../responses/product.schema.json#/definitions/product/definitions/productDescriptions"
+        },
+        "productType": {
+          "$ref": "../responses/product.schema.json#/definitions/product/definitions/productType"
+        },
+        "barcodes": {
+          "$ref": "../responses/product.schema.json#/definitions/product/definitions/barcodes"
+        },
+        "strokeNumber": {
+          "$ref": "../responses/product.schema.json#/definitions/product/definitions/strokeNumber"
+        },
+        "colourCode": {
+          "$ref": "../responses/product.schema.json#/definitions/product/definitions/colourCode"
+        }
+      },
+      "required": [
+        "productId",
+        "barcodes"
+      ]
+    }
+  }
+}

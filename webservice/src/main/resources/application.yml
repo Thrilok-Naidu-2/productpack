@@ -1,0 +1,95 @@
+productpack:
+  apiKey: DummyKey
+  endpoint: http://localhost
+security:
+  azureConn: false
+  ignored: /metrics
+spring.profiles.include: 'credentials'
+spring:
+  data:
+    mongodb:
+      protocol: https
+      host: localhost
+      port: 27017
+      database: regDB
+      documentDb: false
+      packCollectionName: ProductPack
+      maxConnectionIdleTimeInMs: 1740000
+# Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
+  autoconfigure:
+    exclude: com.marksandspencer.logging.LoggingAutoConfiguration
+  aop:
+    # We want output names of classes rather than the name of the proxy class
+    proxy-target-class: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+logging:
+  level.root: ERROR
+logging.level.com.marksandspencer: INFO
+eventhub:
+  sasKeyName: mfs
+  storageAccountName: centralservices
+  nameSpaceName: pot-eventhub
+  eventHubName: central-pot-eventhub
+paging:
+  postHierarchyLevel8Values:
+    size:
+      max: 100
+---
+spring:
+  profiles: acceptanceTest
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: regDB
+      packCollectionName: ProductPack
+      maxConnectionIdleTimeInMs: 1740000
+
+---
+spring:
+  profiles: stage
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: stage-es-0001
+      authentication-database: admin
+      packCollectionName: ProductPack_2
+
+security:
+  azureConn: true
+
+---
+spring:
+  profiles: dev
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: dev-es-0001
+      authentication-database: admin
+      packCollectionName: ProductPack
+
+security:
+  azureConn: true
+
+---
+spring:
+  profiles: prod
+  data:
+    mongodb:
+      host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: prod-es-0001
+      authentication-database: admin
+      packCollectionName: ProductPack
+
+security:
+  azureConn: true
+
+---

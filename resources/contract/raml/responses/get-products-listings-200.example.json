@@ -1,0 +1,51 @@
+{
+  "products": {
+    "listing": [
+      {
+        "productId": "000000000010008565",
+        "productDescriptions": [
+          {
+            "textDescType": "LONG",
+            "textDesc": "6078Q  O/LET FLOCK A0, 16",
+            "textLanguage": "EN"
+          },
+          {
+            "textDescType": "TILL",
+            "textDesc": "O/LET FLOCK",
+            "textLanguage": "EN"
+          }
+        ],
+        "productType": "Fashion",
+        "barcodes": {
+          "UPC": "12351234",
+          "EAN8": "12345678",
+          "EAN13": "1234512345123",
+          "SHORTCODE": "1234512345123"
+        },
+        "strokeNumber": "1137",
+        "colourCode": "Y0"
+      },
+      {
+        "productId": "000000000010109125",
+        "productDescriptions": [
+          {
+            "textDescType": "LONG",
+            "textDesc": "6078Q  O/LET FLOCK A0, 16",
+            "textLanguage": "EN"
+          },
+          {
+            "textDescType": "TILL",
+            "textDesc": "O/LET FLOCK",
+            "textLanguage": "EN"
+          }
+        ],
+        "productType": "Fashion",
+        "barcodes": {
+          "UPC": "12351234"
+        },
+        "strokeNumber": "1138",
+        "colourCode": "Y1"
+      }
+    ]
+  }
+}

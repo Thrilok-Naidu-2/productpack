@@ -1,0 +1,409 @@
+{
+  "products": [
+    {
+      "productId": "000000000010008565",
+      "productDescriptions" : [
+        {
+          "textDescType" : "LONG",
+          "textDesc" : "6078Q  O/LET FLOCK A0, 16",
+          "textLanguage" : "EN"
+        },
+        {
+          "textDescType" : "TILL",
+          "textDesc" : "O/LET FLOCK",
+          "textLanguage" : "EN"
+        }
+      ],
+      "baseTradeItemFormat" : "EA",
+      "productCategory": "SingleArticle",
+      "parentProductId": "000000000010008563",
+      "merchandiseCat": "A11020210",
+      "barcodes": {
+        "UPC" : "12351234",
+        "EAN8" : "12345678",
+        "EAN13" : "1234512345123",
+        "SHORTCODE" : "12345"
+      },
+      "assortmentListType" : "Outlet",
+      "status": "05",
+      "productType": "Fashion",
+      "lastUpdatedSource": "2011-02-17T00:00:00.000Z",
+      "strokeNumber": "2104",
+      "barcodeIndicator": true,
+      "hierarchyLevel8": "G8-T0114V",
+      "colourCode": "Y0",
+      "colourDesc": "Red",
+      "consumerInformation": {
+        "alcoholPercentage": 0.0,
+        "numberOfServings": 2
+      },
+      "size": {
+        "primarySizeDesc" : "primary",
+        "primarySizePosition" : 0,
+        "secondarySizePosition" : 1,
+        "secondarySizeDesc" : "secondary"
+      },
+      "legacySize": {
+        "primarySizeRange": "R2",
+        "primarySizeIndex": 1,
+        "secondarySizeRange": "S2",
+        "secondarySizeIndex": 0
+      },
+      "colours": [
+        {
+          "chart": "MandS",
+          "code": "Y0",
+          "descriptions": [
+            {
+              "description": "BLACK",
+              "language": "EN"
+            }
+          ]
+        }
+      ],
+      "ecomExclusive" : false,
+      "season": {
+        "season" : "Summer",
+        "year" : "2017"
+      },
+
+      "productLife": {
+        "totalShelfLife" : "10",
+        "periodIndicator" : "Day"
+      },
+      "demandPlanning": [
+        {
+          "country": "GB",
+          "status": "Active",
+          "activationDate": "2016-11-14",
+          "salesProfile": "2590",
+          "salesProfileDesc": "MEALS"
+        },
+        {
+          "country": "IE",
+          "status": "Active",
+          "activationDate": "2016-11-14",
+          "salesProfile": "2517",
+          "salesProfileDesc": "STANDARD TRADE"
+        },
+        {
+          "country": "FR",
+          "status": "Active",
+          "activationDate": "2016-11-14",
+          "salesProfile": "239",
+          "salesProfileDesc": "HORTICULTURE"
+        },
+        {
+          "country": "NL",
+          "status": "Active",
+          "activationDate": "2016-11-14",
+          "salesProfile": "2520",
+          "salesProfileDesc": "TO GO"
+        },
+        {
+          "country": "BE",
+          "status": "Active",
+          "activationDate": "2016-11-14",
+          "salesProfile": "2519",
+          "salesProfileDesc": "WINES & DRINKS"
+        }
+      ],
+      "version": [
+        {
+          "version": 1,
+          "depth": "360.00",
+          "height": "220.00",
+          "width": "640.00",
+          "unitsOfDimension": "mm",
+          "volume": "73728000.00",
+          "unitsOfVolume": "MMQ",
+          "grossWeight": "0.00",
+          "unitNetWeight": 55,
+          "drainedWeight": 33,
+          "unitsOfWeight": "KGM",
+          "barcodes": {
+            "shortCode" : ["1234512345123"],
+            "EAN13" : ["1234512345123"],
+            "EAN8" : ["12345678"],
+            "UPC" : ["12351234"]
+          },
+          "comparativePricing": {
+            "value": 0.00,
+            "unitsOfComparison": "ml"
+          }
+        },
+        {
+          "version": 2,
+          "depth": "460.00",
+          "height": "320.00",
+          "width": "740.00",
+          "unitsOfDimension": "mm",
+          "volume": "83728000.00",
+          "unitsOfVolume": "MMQ",
+          "grossWeight": "0.00",
+          "unitNetWeight": 65,
+          "drainedWeight": 43,
+          "unitsOfWeight": "KGM",
+          "barcodes": {
+            "shortCode" : ["1234512345123"],
+            "EAN13" : ["1234512345123"],
+            "EAN8" : ["12345678"],
+            "UPC" : ["12351234"]
+          },
+          "comparativePricing": {
+            "value": 0.00,
+            "unitsOfComparison": "ml"
+          }
+        }
+      ],
+      "productRestrictions" : {
+        "ageRestriction" : [
+          {
+            "country" : "BE",
+            "value" : 1
+          },
+          {
+            "country" : "GB",
+            "value" : 2
+          },
+          {
+            "country" : "IE",
+            "value" : 0
+          },
+          {
+            "country" : "FR",
+            "value" : 0
+          }
+        ]
+      },
+      "tax" : [
+        {
+          "country" : "IE",
+          "outputTax" : [
+            {
+              "outputTaxType":1,
+              "category" : "MWST",
+              "classification" : "1"
+            },
+            {
+              "outputTaxType":2,
+              "category" : "MWST",
+              "classification" : "1"
+            }
+          ],
+          "splitTaxRate" : []
+        },
+
+        {
+          "country" : "GB",
+          "outputTax" : [
+            {
+              "outputTaxType":1,
+              "category" : "MWST",
+              "classification" : "1"
+            },
+            {
+              "outputTaxType":2,
+              "category" : "MWST",
+              "classification" : "1"
+            }
+          ],
+          "splitTaxRate" : []
+        },
+
+        {
+          "country" : "BE",
+          "outputTax" : [
+            {
+              "outputTaxType":1,
+              "category" : "MWST",
+              "classification" : "1"
+            },
+            {
+              "outputTaxType":2,
+              "category" : "MWST",
+              "classification" : "1"
+            }
+          ],
+          "splitTaxRate" : [],
+          "inputTaxIndicator" : "1"
+        },
+
+        {
+          "country" : "FR",
+          "outputTax" : [
+            {
+              "outputTaxType":1,
+              "category" : "JTX1",
+              "classification" : "1"
+            },
+            {
+              "outputTaxType":2,
+              "category" : "JTX2",
+              "classification" : "1"
+            },
+            {
+              "outputTaxType":3,
+              "category" : "JTX3",
+              "classification" : "1"
+            },
+            {
+              "outputTaxType":4,
+              "category" : "JTX4",
+              "classification" : "1"
+            }
+          ],
+          "splitTaxRate" : []
+        }
+      ]
+    },
+    {
+      "productId": "000000000010009125",
+      "productDescriptions" : [
+        {
+          "textDescType" : "LONG",
+          "textDesc" : "6078Q  O/LET FLOCK A0, 16",
+          "textLanguage" : "EN"
+        },
+        {
+          "textDescType" : "TILL",
+          "textDesc" : "O/LET FLOCK",
+          "textLanguage" : "EN"
+        }
+      ],
+      "productCategory": "SingleArticle",
+      "parentProductId": "000000000010009120",
+      "merchandiseCat": "A22020910",
+      "barcodes": {
+        "UPC" : "12351234",
+        "EAN13" : null
+      },
+      "assortmentListType" : "Outlet",
+      "status": "05",
+      "productType": "Fashion",
+      "lastUpdatedSource": "2011-02-17T00:00:00.000Z",
+      "strokeNumber": "10784",
+      "barcodeIndicator": false,
+      "hierarchyLevel8": "G8-T0114V",
+      "colourCode": "Y0",
+      "consumerInformation": {
+        "alcoholPercentage": 0.0,
+        "numberOfServings": 2
+      },
+      "size": {
+        "primarySizeDesc" : "primary",
+        "primarySizePosition" : 0,
+        "secondarySizePosition" : 1,
+        "secondarySizeDesc" : "secondary"
+      },
+      "legacySize": {
+        "primarySizeRange": "R2",
+        "primarySizeIndex": 1,
+        "secondarySizeRange": "S2",
+        "secondarySizeIndex": 2
+      },
+      "colours": [
+        {
+          "chart": "MandS",
+          "code": "Y0",
+          "descriptions": [
+            {
+              "description": "BLACK",
+              "language": "EN"
+            }
+          ]
+        }
+      ],
+      "ecomExclusive" : false,
+      "season": {
+        "season" : "Summer",
+        "year" : "2017"
+      },
+      "baseTradeItemFormat" : "EA",
+      "productLife": {
+        "totalShelfLife" : "0",
+        "periodIndicator" : "Month"
+      },
+      "productRestrictions" : {
+        "ageRestriction" : [
+          {
+            "country" : "BE",
+            "value" : 1
+          },
+          {
+            "country" : "GB",
+            "value" : 2
+          },
+          {
+            "country" : "IE",
+            "value" : 0
+          },
+          {
+            "country" : "FR",
+            "value" : 0
+          }
+        ]
+      },
+      "demandPlanning": [
+        {
+          "country": "GB",
+          "status": "Active",
+          "activationDate": "2016-11-14",
+          "salesProfile": "2590",
+          "salesProfileDesc": "MEALS"
+        },
+        {
+          "country": "IE",
+          "status": "Active",
+          "activationDate": "2016-11-14",
+          "salesProfile": "2517",
+          "salesProfileDesc": "STANDARD TRADE"
+        },
+        {
+          "country": "FR",
+          "status": "Active",
+          "activationDate": "2016-11-14",
+          "salesProfile": "239",
+          "salesProfileDesc": "HORTICULTURE"
+        },
+        {
+          "country": "NL",
+          "status": "Active",
+          "activationDate": "2016-11-14",
+          "salesProfile": "2520",
+          "salesProfileDesc": "TO GO"
+        },
+        {
+          "country": "BE",
+          "status": "Active",
+          "activationDate": "2016-11-14",
+          "salesProfile": "2519",
+          "salesProfileDesc": "WINES & DRINKS"
+        }
+      ],
+      "tax" : [
+        {
+          "country" : "IE",
+          "outputTax" : [
+            {
+              "outputTaxType":1,
+              "category" : "MWST",
+              "classification" : "1"
+            },
+            {
+              "outputTaxType":2,
+              "category" : "MWST",
+              "classification" : "1"
+            }
+          ],
+          "splitTaxRate" : []
+        }
+      ],
+      "storeDisplaySales": {
+        "displayMethod": "DisplayPack",
+        "couponAccepted": true,
+        "serviceWarranty": true
+      }
+    }
+  ]
+}

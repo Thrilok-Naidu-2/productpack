@@ -1,0 +1,207 @@
+package com.marksandspencer.pack;
+
+import com.marksandspencer.pack.configuration.ProductConfig;
+import com.marksandspencer.pack.configuration.UserConfig;
+import com.marksandspencer.pack.domain.ProductPack;
+import com.marksandspencer.pack.factory.ProductPackFactory;
+import com.marksandspencer.pack.repository.ProductPackRepository;
+import com.netflix.hystrix.Hystrix;
+import io.restassured.RestAssured;
+import io.restassured.config.RestAssuredConfig;
+import io.restassured.config.SSLConfig;
+import io.restassured.http.ContentType;
+import io.restassured.response.ValidatableResponse;
+import org.junit.After;
+import org.junit.AfterClass;
+import org.junit.Before;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.context.embedded.LocalServerPort;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.context.junit4.SpringRunner;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import static io.restassured.RestAssured.basic;
+import static io.restassured.RestAssured.given;
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+import static org.apache.http.HttpStatus.SC_OK;
+import static org.hamcrest.Matchers.is;
+import static org.junit.Assert.assertThat;
+import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
+
+@RunWith(SpringRunner.class)
+@SpringBootTest(webEnvironment = RANDOM_PORT)
+@TestPropertySource(properties = {"security.basic.enabled = false"})
+@ActiveProfiles("acceptanceTest")
+public class ProductPackAcceptanceTest {
+
+    private static final String PRODUCT_ID = "1234";
+
+    private static final String PRODUCT_ID_2 = "15423";
+
+    private static final String PATH = "/api/packs/";
+
+    private static final String PRODUCT_PACKS_PATH = "v1/details";
+
+    private static final String PARAMETER_PRODUCT_ID = "productId";
+
+    private static final String CONTRACT_RAML_PATH = "contract/raml";
+
+    private static final String CONTRACT_RAML_RESPONSES_PATH = CONTRACT_RAML_PATH + "/responses";
+
+    private static final String PRODUCT_PACKS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-product-packs-200.schema.json";
+
+    private final RestAssuredConfig validationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
+
+    private List<ProductPack> newlyCreatedProductPacks;
+
+    private Map<String, Object> parameters = new HashMap<>();
+
+    private static final String PACK_ID_PATH = "packs[0].packID";
+
+    private static final String PACK_VERSION_PATH = "packs[0].packVersion[0].version";
+
+    private static final String TRADE_ITEM_FORMAT_PATH = "packs[0].tradeItemFormat";
+
+    private static final String PRODUCT_ID_PATH = "packs[0].productId";
+
+    private static final String QUANTITY_UNITS_PATH = "packs[0].quantityUnits";
+
+    private static final String LIST_SIZE = "packs.size()";
+
+
+    @Autowired
+    private ProductPackRepository productPackRepository;
+
+    @Autowired
+    private ProductConfig productConfig;
+
+    @Autowired
+    private UserConfig userConfig;
+
+    @LocalServerPort
+    private int port;
+
+    /**
+     * Pre-test method to prepare the database for the tests.
+     */
+    @Before
+    public void setup() {
+        final UserConfig.User user = userConfig.getUser();
+        RestAssured.authentication = basic(user.getName(), user.getPassword());
+
+        buildTestSetUp();
+    }
+
+
+    @After
+    public void tearDown() {
+        if (newlyCreatedProductPacks != null && newlyCreatedProductPacks.size() > 0) {
+            productPackRepository.delete(newlyCreatedProductPacks);
+        }
+    }
+
+    @AfterClass
+    public static void tearDownAfterClass() {
+        Hystrix.reset();
+    }
+
+
+    @Test
+    public void shouldGetPacksByProductId() {
+
+        withParameter(PARAMETER_PRODUCT_ID, PRODUCT_ID);
+
+        final ValidatableResponse response = getPacksAndAssertSuccess(parameters);
+        assertResponseContainsProductPack(response);
+
+    }
+
+    @Test
+    public void shouldGetEmptyArrayNoPackPresentForProductId() {
+
+        withParameter(PARAMETER_PRODUCT_ID, PRODUCT_ID_2);
+
+        final ValidatableResponse response = shouldNotGetPacksAndAssertSuccess(parameters);
+    }
+
+    private void withParameter(final String parameterName, final Object value) {
+
+        parameters.put(parameterName, value);
+    }
+
+    private ValidatableResponse getPacksAndAssertSuccess(final Map<String, ?> parametersMap) {
+        return
+               given()
+                       .config(validationConfig)
+                       .contentType(ContentType.JSON)
+                       .queryParams(parametersMap)
+               .when()
+                       .get(getDetailsPath())
+               .then()
+                       .statusCode(SC_OK)
+                       .body(matchesJsonSchemaInClasspath(PRODUCT_PACKS_200_SCHEMA_JSON));
+
+    }
+
+    private void assertResponseContainsProductPack(final ValidatableResponse response) {
+
+        response.body(PACK_ID_PATH, is(newlyCreatedProductPacks.get(0).getPackID()));
+        response.body(PRODUCT_ID_PATH, is(newlyCreatedProductPacks.get(0).getProductId()));
+        response.body(PACK_VERSION_PATH, is(newlyCreatedProductPacks.get(0).getPackVersion().get(0).getVersion()));
+        response.body(TRADE_ITEM_FORMAT_PATH, is(newlyCreatedProductPacks.get(0).getTradeItemFormat().value()));
+        response.body(QUANTITY_UNITS_PATH, is(newlyCreatedProductPacks.get(0).getQuantityUnits()));
+
+    }
+
+    private ValidatableResponse shouldNotGetPacksAndAssertSuccess(final Map<String, ?> parametersMap) {
+        return
+               given()
+                       .config(validationConfig)
+                       .contentType(ContentType.JSON)
+                       .queryParams(parametersMap)
+               .when()
+                       .get(getDetailsPath())
+               .then()
+                       .statusCode(SC_OK)
+                       .body(matchesJsonSchemaInClasspath((PRODUCT_PACKS_200_SCHEMA_JSON)))
+                       .body(LIST_SIZE, is(0));
+    }
+
+    private void buildTestSetUp() {
+
+        final int initialData = (int) productPackRepository.count();
+        assertThat(initialData, is(0));
+
+        createAndAddProductPack();
+
+        final int newCount = (int) productPackRepository.count();
+        assertThat(newCount, is(initialData + 1));
+    }
+
+
+    private void createAndAddProductPack() {
+
+        final ProductPack productPack = createProductPack();
+        newlyCreatedProductPacks = new ArrayList<>();
+        newlyCreatedProductPacks.add(productPack);
+        productPackRepository.save(productPack);
+
+    }
+
+    private ProductPack createProductPack() {
+        return ProductPackFactory.getProductPack();
+    }
+
+    private String getDetailsPath() {
+        return productConfig.getEndpoint() + ":" + port + PATH + PRODUCT_PACKS_PATH;
+    }
+
+}

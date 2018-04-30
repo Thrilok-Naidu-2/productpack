@@ -1,0 +1,36 @@
+{
+  "packs": [
+    {
+      "packID": "111111111100011111DIS",
+      "productId": "111111111100011111",
+      "tradeItemFormat": "DisplayPack",
+      "quantityUnits": 1,
+      "packVersion": [
+        {
+          "version": 0,
+          "depth": "0.000",
+          "height": "0.000",
+          "width": "0.000",
+          "unitsOfDimension": "MMT",
+          "grossWeight": "0.000"
+        }
+      ]
+    },
+    {
+      "packID": "111111111100011111I01",
+      "productId": "111111111100011111",
+      "tradeItemFormat": "InnerPack",
+      "quantityUnits": 1,
+      "packVersion": [
+        {
+          "version": 0,
+          "depth": "360.000",
+          "height": "320.000",
+          "width": "640.000",
+          "unitsOfDimension": "MMT",
+          "grossWeight": "0.000"
+        }
+      ]
+    }
+  ]
+}

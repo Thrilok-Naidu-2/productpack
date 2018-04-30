@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/draft-06/schema#",
+  "type": "object",
+  "anyOf": [
+    {
+      "$ref": "../responses/get-products-listings-paging-200.schema.json#"
+    },
+    {
+      "$ref": "../responses/group-200.schema.json#"
+    }
+  ]
+}

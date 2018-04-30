@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "hierarchyLevel8": {
+      "type": "array",
+      "minItems": 1
+    }
+  },
+  "required": [
+    "hierarchyLevel8"
+  ]
+}

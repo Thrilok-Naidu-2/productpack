@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "productId": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100
+    }
+  },
+  "required": [
+    "productId"
+  ]
+}

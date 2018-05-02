@@ -148,35 +148,35 @@
           }
         }
       }
-    },
-    "properties": {
-      "productpack": {
-        "type": "object",
-        "properties": {
-          "packID": {
-            "$ref": "#/definitions/productpack/definitions/packID"
-          },
-          "productId": {
-            "$ref": "#/definitions/productpack/definitions/productId"
-          },
-          "tradeItemFormat": {
-            "$ref": "#/definitions/productpack/definitions/tradeItemFormat"
-          },
-          "quantityUnits": {
-            "$ref": "#/definitions/productpack/definitions/quantityUnits"
-          },
-          "packVersion": {
-            "$ref": "#/definitions/productpack/definitions/packVersion"
-          }
+    }
+  },
+  "properties": {
+    "productpack": {
+      "type": "object",
+      "properties": {
+        "packID": {
+          "$ref": "#/definitions/productpack/definitions/packID"
         },
-        "required": [
-          "packID",
-          "productId",
-          "tradeItemFormat",
-          "quantityUnits",
-          "packVersion"
-        ]
-      }
+        "productId": {
+          "$ref": "#/definitions/productpack/definitions/productId"
+        },
+        "tradeItemFormat": {
+          "$ref": "#/definitions/productpack/definitions/tradeItemFormat"
+        },
+        "quantityUnits": {
+          "$ref": "#/definitions/productpack/definitions/quantityUnits"
+        },
+        "packVersion": {
+          "$ref": "#/definitions/productpack/definitions/packVersion"
+        }
+      },
+      "required": [
+        "packID",
+        "productId",
+        "tradeItemFormat",
+        "quantityUnits",
+        "packVersion"
+      ]
     }
   }
 }

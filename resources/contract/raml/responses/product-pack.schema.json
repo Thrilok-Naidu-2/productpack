@@ -42,7 +42,7 @@
           "type": "object",
           "properties": {
             "version": {
-              "$ref": "#/definitions/productpack/definitions/versionId"
+              "$ref": "#/definitions/productpack/definitions/version"
             },
             "depth": {
               "$ref": "#/definitions/productpack/definitions/depth"
@@ -133,7 +133,9 @@
           "description": "Ideally STIG but any barcode on the packaging used to identify the product trade pack",
           "type": "object",
           "properties": {
-            "$ref": "#/definitions/productpack/definitions/gTIN"
+            "gTIN": {
+              "$ref": "#/definitions/productpack/definitions/gTIN"
+            }
           }
         },
         "gTIN": {

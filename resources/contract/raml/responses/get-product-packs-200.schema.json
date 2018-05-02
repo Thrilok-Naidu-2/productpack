@@ -5,11 +5,11 @@
     "packs": {
       "type": "array",
       "items": {
-        "$ref": "../responses/product-pack.schema.json#/properties"
+        "$ref": "../responses/product-pack.schema.json#/properties/productpack"
       }
-    }},
+    }
+  },
   "required": [
     "packs"
   ]
-
 }

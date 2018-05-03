@@ -20,8 +20,9 @@ securitySchemes:
       This API supports Basic Authentication (API Keys) using the [trusted sub-system pattern](https://confluence.platform.mnscorp.net/display/SER/Authorisation+and+Authentication+Patterns)
     type: Basic Authentication
 securedBy: [basic]
-schemas:
+types:
   common-error-response-json: !include common/common-error-response.schema.json
+  product-pack: !include responses/product-pack.schema.json#/properties/productpack
 documentation:
   - title: Overview
     content: |
@@ -44,12 +45,11 @@ resourceTypes:
 traits: !include common/common-traits.yaml
 /details:
   description: |
-    Returns the complete product definition based barcodes.
-    This is a search API.
+    Returns the complete packs definition by product Id.
   type: general-types
   get:
     displayName: GET_product_packs
-    description: Get a product from searching barcodes. This may be one of multiple matches.
+    description: Get a list of packs from searching by productId.
     securedBy: basic
     queryParameters:
       productId:

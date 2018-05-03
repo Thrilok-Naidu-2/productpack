@@ -20,6 +20,6 @@ COPY /resources/contract/raml/ /data/raml
 
 RUN api-console build /data/raml/api.raml
 
-EXPOSE 9000
+EXPOSE 8081
 
 ENTRYPOINT ["api-console", "serve", "build/"]

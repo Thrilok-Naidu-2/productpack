@@ -20,15 +20,15 @@ securitySchemes:
       This API supports Basic Authentication (API Keys) using the [trusted sub-system pattern](https://confluence.platform.mnscorp.net/display/SER/Authorisation+and+Authentication+Patterns)
     type: Basic Authentication
 securedBy: [basic]
-schemas: 
+schemas:
   common-error-response-json: !include common/common-error-response.schema.json
 documentation:
   - title: Overview
     content: |
       The ProductPack Service Domain contains the definition of all endpoints (operation and events) that are part of the ProductPack Service Domain.
-      
+
       Each Resource (Operation / Event) described here provides:
-      - a list of the request URL, 
+      - a list of the request URL,
       - what data is required in the request,
       - what additional queries are present.
 
@@ -37,14 +37,14 @@ documentation:
       - Article Category one of 00, 02, 10
       - Article Number exists and is composed of digits only
       - Article has an EAN in its UoM (valid barcode)
-      
+
       The schema and examples for the request and response contracts are also defined. Further information about the data entities within a request can be found in the [Glossary] (https://mnscorp.sharepoint.com/sites/Glossary/Lists/Enterprise%20Data%20Glossary/Glossary.aspx)
-resourceTypes: 
+resourceTypes:
   general-types: !include common/header-resourcetypes-trait.yaml
 traits: !include common/common-traits.yaml
 /details:
   description: |
-    Returns the complete product definition based barcodes. 
+    Returns the complete product definition based barcodes.
     This is a search API.
   type: general-types
   get:
@@ -63,7 +63,7 @@ traits: !include common/common-traits.yaml
       200:
         body:
           application/json:
-            schema: !include responses/get-product-packs-200.schema.json
+            type: !include responses/get-product-packs-200.schema.json
             example: !include responses/get-product-packs-200.example.json
 /dataextract:
   displayName: Extract_all_product_pack
@@ -78,15 +78,15 @@ traits: !include common/common-traits.yaml
       201:
         body:
           application/json:
-            schema: !include responses/get-dataextract-completed-response.schema.json
+            type: !include responses/get-dataextract-completed-response.schema.json
             example: !include responses/get-dataextract-completed-response.example.json
       202:
         body:
           application/json:
-            schema: !include responses/get-dataextract-inprogress-response.schema.json
+            type: !include responses/get-dataextract-inprogress-response.schema.json
             example: !include responses/get-dataextract-inprogress-response.example.json
       101:
         body:
           application/json:
-            schema: !include responses/product-packs-extract.schema.json
+            type: !include responses/product-packs-extract.schema.json
             example: !include responses/product-packs-extract.example.json

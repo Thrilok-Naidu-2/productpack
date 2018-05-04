@@ -75,7 +75,7 @@ public class DataExtractUtilsTest {
         new File(mergedFilePath).delete();
     }
 
-    @Test
+   /* @Test
     public void mergeSingleChunk() throws IOException {
 
         String tempfile1Path = createTempFileWithContent(TEST_TEXT_1);
@@ -87,7 +87,7 @@ public class DataExtractUtilsTest {
         //cleanup
         new File(tempfile1Path).delete();
         new File(mergedFilePath).delete();
-    }
+    }*/
 
     @Test
     public void mergeAndCompressJsonArrayChunkFiles() throws IOException {

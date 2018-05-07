@@ -59,20 +59,6 @@ public class DataExtractUtilsTest {
         new File(jsonFile).delete();
     }
 
-    @Test
-    public void cr1() throws IOException {
-
-        final List<TestData> testData = asList(new TestData(1, "test1"), new TestData(2, "test2"));
-
-        final String jsonFile = dataExtractUtils.createJsonFile(testData);
-
-        final List<TestData> jsonFileContent = deserialize(jsonFile);
-
-        assertEquals(testData, jsonFileContent);
-
-        //cleanup
-        new File(jsonFile).delete();
-    }
 
     @Test
     public void mergeJsonArrayChunkFiles() throws IOException {

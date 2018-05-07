@@ -64,4 +64,20 @@ public class ProductPackControllerTest {
         verify(productPackService, times(1)).getPacksByProductId(PRODUCT_ID);
     }
 
+    @Test
+    public void should1() {
+        when(productPackService.getPacksByProductId(PRODUCT_ID)).thenReturn(defaultProductPack);
+
+        given()
+                .accept(APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_PRODUCT_ID, PRODUCT_ID)
+                .when()
+                .get(PATH)
+                .then()
+                .statusCode(SC_OK)
+                .body(matchesJsonSchemaInClasspath(PRODUCT_PACKS_200_SCHEMA_JSON));
+
+        verify(productPackService, times(1)).getPacksByProductId(PRODUCT_ID);
+    }
+
 }

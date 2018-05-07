@@ -1,0 +1,11 @@
+<component name="libraryTable">
+  <library name="Gradle: org.apache.qpid:proton-j:0.22.0">
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.apache.qpid/proton-j/0.22.0/2ac4b7592b4a7caf61984f5ee67b5611a11bc69e/proton-j-0.22.0.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.apache.qpid/proton-j/0.22.0/7b3e03c30a552084c4652a893fe2e13e600d0346/proton-j-0.22.0-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

@@ -1,0 +1,11 @@
+<component name="libraryTable">
+  <library name="Gradle: org.xmlunit:xmlunit-legacy:2.1.1">
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.xmlunit/xmlunit-legacy/2.1.1/e4d45154e0cef8334ccb7f3e0b8ebaf2596eb477/xmlunit-legacy-2.1.1.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.xmlunit/xmlunit-legacy/2.1.1/7ec13d5d8517e6ca2dcb0f36d45171448bab3006/xmlunit-legacy-2.1.1-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

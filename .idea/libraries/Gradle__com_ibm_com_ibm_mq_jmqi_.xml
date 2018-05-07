@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="Gradle: com.ibm:com.ibm.mq.jmqi:">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/stackTest/gradle/dependencies/mq/com.ibm.mq.jmqi.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

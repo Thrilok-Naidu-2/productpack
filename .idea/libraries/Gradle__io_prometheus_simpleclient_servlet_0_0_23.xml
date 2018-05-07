@@ -1,0 +1,11 @@
+<component name="libraryTable">
+  <library name="Gradle: io.prometheus:simpleclient_servlet:0.0.23">
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/io.prometheus/simpleclient_servlet/0.0.23/cea7cb29cbb01552a21f2a9464434347bfbdbc7f/simpleclient_servlet-0.0.23.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/io.prometheus/simpleclient_servlet/0.0.23/b06b92496c3620bb00fa0c18d3cdf4013f091dec/simpleclient_servlet-0.0.23-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

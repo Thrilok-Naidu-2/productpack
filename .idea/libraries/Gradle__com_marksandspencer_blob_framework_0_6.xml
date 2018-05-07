@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="Gradle: com.marksandspencer:blob-framework:0.6">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/gradle/dependencies/blob-framework-0.6.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

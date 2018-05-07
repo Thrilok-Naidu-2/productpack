@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <bytecodeTargetLevel>
+      <module name="dataextract_acceptanceTest" target="1.8" />
+      <module name="dataextract_integrationTest" target="1.8" />
+      <module name="dataextract_main" target="1.8" />
+      <module name="dataextract_test" target="1.8" />
+      <module name="extractor_acceptanceTest" target="1.8" />
+      <module name="extractor_integrationTest" target="1.8" />
+      <module name="extractor_main" target="1.8" />
+      <module name="extractor_test" target="1.8" />
+      <module name="productpack-service_acceptanceTest" target="1.8" />
+      <module name="productpack-service_integrationTest" target="1.8" />
+      <module name="productpack-service_main" target="1.8" />
+      <module name="productpack-service_test" target="1.8" />
+      <module name="stackTest_main" target="1.8" />
+      <module name="stackTest_stackTest" target="1.8" />
+      <module name="stackTest_test" target="1.8" />
+      <module name="webservice_acceptanceTest" target="1.8" />
+      <module name="webservice_integrationTest" target="1.8" />
+      <module name="webservice_main" target="1.8" />
+      <module name="webservice_test" target="1.8" />
+    </bytecodeTargetLevel>
+  </component>
+</project>

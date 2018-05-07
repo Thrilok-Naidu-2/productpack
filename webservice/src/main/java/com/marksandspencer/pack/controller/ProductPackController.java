@@ -27,7 +27,7 @@ public class ProductPackController {
      * @param productId is a pack identifier.
      */
 
-    @RequestMapping(value = "v1/details/", method = RequestMethod.GET, produces = "application/json")
+    @RequestMapping(value = "/v1/details", method = RequestMethod.GET, produces = "application/json")
     public ResponseEntity<ProductPacksList> getPacksByProductId(@RequestParam(value = "productId") final String productId) {
 
         return new ResponseEntity(new ProductPacksList(productPackService.getPacksByProductId(productId)), HttpStatus.OK);

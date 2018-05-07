@@ -1,0 +1,11 @@
+<component name="libraryTable">
+  <library name="Gradle: org.javers:javers-core:3.1.0">
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.javers/javers-core/3.1.0/dc6e46f59194f18d35f3865bbbadf95b3678da5c/javers-core-3.1.0.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.javers/javers-core/3.1.0/8a2cc1b3d985beb5446aba593e2d72ab80f6954/javers-core-3.1.0-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

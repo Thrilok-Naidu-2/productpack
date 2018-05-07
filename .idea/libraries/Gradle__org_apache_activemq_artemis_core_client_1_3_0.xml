@@ -1,0 +1,11 @@
+<component name="libraryTable">
+  <library name="Gradle: org.apache.activemq:artemis-core-client:1.3.0">
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.apache.activemq/artemis-core-client/1.3.0/fb53acb9e9a0a7c11bb1ce3d9d95cbee633772c0/artemis-core-client-1.3.0.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.apache.activemq/artemis-core-client/1.3.0/925d9625ab8812e242797e1df6a9adb02d1505c6/artemis-core-client-1.3.0-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

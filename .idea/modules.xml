@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/dataextract/dataextract.iml" filepath="$PROJECT_DIR$/.idea/modules/dataextract/dataextract.iml" group="dataextract" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/dataextract/dataextract_acceptanceTest.iml" filepath="$PROJECT_DIR$/.idea/modules/dataextract/dataextract_acceptanceTest.iml" group="dataextract" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/dataextract/dataextract_integrationTest.iml" filepath="$PROJECT_DIR$/.idea/modules/dataextract/dataextract_integrationTest.iml" group="dataextract" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/dataextract/dataextract_main.iml" filepath="$PROJECT_DIR$/.idea/modules/dataextract/dataextract_main.iml" group="dataextract" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/dataextract/dataextract_test.iml" filepath="$PROJECT_DIR$/.idea/modules/dataextract/dataextract_test.iml" group="dataextract" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/extractor/extractor.iml" filepath="$PROJECT_DIR$/.idea/modules/extractor/extractor.iml" group="extractor" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/extractor/extractor_acceptanceTest.iml" filepath="$PROJECT_DIR$/.idea/modules/extractor/extractor_acceptanceTest.iml" group="extractor" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/extractor/extractor_integrationTest.iml" filepath="$PROJECT_DIR$/.idea/modules/extractor/extractor_integrationTest.iml" group="extractor" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/extractor/extractor_main.iml" filepath="$PROJECT_DIR$/.idea/modules/extractor/extractor_main.iml" group="extractor" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/extractor/extractor_test.iml" filepath="$PROJECT_DIR$/.idea/modules/extractor/extractor_test.iml" group="extractor" />
+      <module fileurl="file://$PROJECT_DIR$/productpack-service.iml" filepath="$PROJECT_DIR$/productpack-service.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/productpack-service_acceptanceTest.iml" filepath="$PROJECT_DIR$/.idea/modules/productpack-service_acceptanceTest.iml" group="productpack-service" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/productpack-service_integrationTest.iml" filepath="$PROJECT_DIR$/.idea/modules/productpack-service_integrationTest.iml" group="productpack-service" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/productpack-service_main.iml" filepath="$PROJECT_DIR$/.idea/modules/productpack-service_main.iml" group="productpack-service" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/productpack-service_test.iml" filepath="$PROJECT_DIR$/.idea/modules/productpack-service_test.iml" group="productpack-service" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/stackTest/stackTest.iml" filepath="$PROJECT_DIR$/.idea/modules/stackTest/stackTest.iml" group="stackTest" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/stackTest/stackTest_main.iml" filepath="$PROJECT_DIR$/.idea/modules/stackTest/stackTest_main.iml" group="stackTest" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/stackTest/stackTest_stackTest.iml" filepath="$PROJECT_DIR$/.idea/modules/stackTest/stackTest_stackTest.iml" group="stackTest" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/stackTest/stackTest_test.iml" filepath="$PROJECT_DIR$/.idea/modules/stackTest/stackTest_test.iml" group="stackTest" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/webservice/webservice.iml" filepath="$PROJECT_DIR$/.idea/modules/webservice/webservice.iml" group="webservice" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/webservice/webservice_acceptanceTest.iml" filepath="$PROJECT_DIR$/.idea/modules/webservice/webservice_acceptanceTest.iml" group="webservice" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/webservice/webservice_integrationTest.iml" filepath="$PROJECT_DIR$/.idea/modules/webservice/webservice_integrationTest.iml" group="webservice" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/webservice/webservice_main.iml" filepath="$PROJECT_DIR$/.idea/modules/webservice/webservice_main.iml" group="webservice" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/webservice/webservice_test.iml" filepath="$PROJECT_DIR$/.idea/modules/webservice/webservice_test.iml" group="webservice" />
+    </modules>
+  </component>
+</project>

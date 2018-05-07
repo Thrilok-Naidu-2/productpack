@@ -1,0 +1,11 @@
+<component name="libraryTable">
+  <library name="Gradle: com.marksandspencer:mands-springboot-logging:1.0.0">
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.marksandspencer/mands-springboot-logging/1.0.0/595274f670d0766b556da5b376f33aaae82b655c/mands-springboot-logging-1.0.0.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.marksandspencer/mands-springboot-logging/1.0.0/128dc661d7a74df06035b561f74a19b382d6474/mands-springboot-logging-1.0.0-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

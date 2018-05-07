@@ -1,0 +1,11 @@
+<component name="libraryTable">
+  <library name="Gradle: org.apache.activemq:artemis-selector:1.3.0">
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.apache.activemq/artemis-selector/1.3.0/7b899bc9e654d981addd76d0ea157a1f22468ca4/artemis-selector-1.3.0.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/org.apache.activemq/artemis-selector/1.3.0/893a921df18a44aa9c4aa023587b0ce3e8ea01a8/artemis-selector-1.3.0-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

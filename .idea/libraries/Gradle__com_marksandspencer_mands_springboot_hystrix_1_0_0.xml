@@ -1,0 +1,11 @@
+<component name="libraryTable">
+  <library name="Gradle: com.marksandspencer:mands-springboot-hystrix:1.0.0">
+    <CLASSES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.marksandspencer/mands-springboot-hystrix/1.0.0/94822a767654891c4bb4b2112e36ee5e1ca7eea0/mands-springboot-hystrix-1.0.0.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$USER_HOME$/.gradle/caches/modules-2/files-2.1/com.marksandspencer/mands-springboot-hystrix/1.0.0/75aab7010b6baabc99834e59e44b4081219d2dd1/mands-springboot-hystrix-1.0.0-sources.jar!/" />
+    </SOURCES>
+  </library>
+</component>

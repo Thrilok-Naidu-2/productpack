@@ -41,5 +41,12 @@ public class ProductPackUpdateHandlerTest {
 
 		verify(productPackRepository, times(1)).save(PRODUCT_PACK_UPDATED);
 	}
+	
+	@Test
+	public void testHandlerIfProductIsUpdatedInDb1() throws Exception {
+		productPackUpdateHandler.saveProductPack(PRODUCT_PACK_UPDATED, PRODUCTPACK);
+
+		verify(productPackRepository, times(1)).save(PRODUCT_PACK_UPDATED);
+	}
 
 }

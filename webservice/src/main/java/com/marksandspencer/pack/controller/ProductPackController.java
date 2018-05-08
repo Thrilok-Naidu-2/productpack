@@ -32,4 +32,5 @@ public class ProductPackController {
 
         return new ResponseEntity(new ProductPacksList(productPackService.getPacksByProductId(productId)), HttpStatus.OK);
     }
+
 }

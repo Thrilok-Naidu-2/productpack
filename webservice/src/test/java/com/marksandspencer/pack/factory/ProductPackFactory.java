@@ -45,10 +45,10 @@ public class ProductPackFactory {
 
         final ProductPack list_two = new ProductPack();
 
-        list_one.setPackID("000000000060110794DIS");
-        list_one.setProductId("1235");
-        list_one.setTradeItemFormat(TradeItemFormat.DISPLAY_PACK);
-        list_one.setQuantityUnits(1);
+        list_two.setPackID("000000000060110794DIS");
+        list_two.setProductId("1235");
+        list_two.setTradeItemFormat(TradeItemFormat.DISPLAY_PACK);
+        list_two.setQuantityUnits(1);
         final List<ProductPack.PackVersion> packVersionListTwo = new ArrayList<>();
         final ProductPack.PackVersion packVersionTwo = new ProductPack.PackVersion();
         packVersionTwo.setVersion(1);
@@ -68,7 +68,7 @@ public class ProductPackFactory {
         barcodesTwo.setgTIN(gTINListTwo);
         packVersionTwo.setBarCodes(barcodesTwo);
         packVersionListTwo.add(packVersionTwo);
-        list_one.setPackVersion(packVersionListTwo);
+        list_two.setPackVersion(packVersionListTwo);
 
         productPacks.add(list_one);
         productPacks.add(list_two);

@@ -30,6 +30,7 @@ public class ProductPackController {
     @RequestMapping(value = "/v1/details", method = RequestMethod.GET, produces = "application/json")
     public ResponseEntity<ProductPacksList> getPacksByProductId(@RequestParam(value = "productId") final String productId) {
 
+        System.out.println("Inside controller");
         return new ResponseEntity(new ProductPacksList(productPackService.getPacksByProductId(productId)), HttpStatus.OK);
     }
 

@@ -53,22 +53,11 @@ public class ApplicationConfig {
 	@Value("${mq.port}")
 	private int mqPort;
 
-	@NotNull
-	private String endpoint;
-
 	@NotBlank
 	private String apiKey;
 
 	@NotNull
 	private String packendpoint;
-
-	public void setEndpoint(final String endpoint) {
-		this.endpoint = endpoint;
-	}
-
-	public URI getEndpoint() {
-		return URI.create(endpoint);
-	}
 
 	public void setApiKey(final String key) {
 		this.apiKey = key;

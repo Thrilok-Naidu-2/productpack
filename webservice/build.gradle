@@ -1,4 +1,7 @@
 //Product-Pack-Service-gradle
+plugins {
+    id "org.sonarqube" version "2.6.2"
+}
 
 mainClassName = "com.marksandspencer.pack.WebserviceApplication"
 

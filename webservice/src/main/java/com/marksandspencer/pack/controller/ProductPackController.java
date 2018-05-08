@@ -33,9 +33,4 @@ public class ProductPackController {
         return new ResponseEntity(new ProductPacksList(productPackService.getPacksByProductId(productId)), HttpStatus.OK);
     }
 
-    @RequestMapping(value = "/v1/details", method = RequestMethod.GET, produces = "application/json")
-    public ResponseEntity<ProductPacksList> getPacksByProductId1(@RequestParam(value = "productId") final String productId) {
-
-        return new ResponseEntity(new ProductPacksList(productPackService.getPacksByProductId(productId)), HttpStatus.OK);
-    }
 }

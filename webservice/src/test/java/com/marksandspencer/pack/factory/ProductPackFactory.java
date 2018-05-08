@@ -35,8 +35,8 @@ public class ProductPackFactory {
         packVersionOne.setUnitsOfVolume("MMQ");
         final ProductPack.Barcodes barcodesOne = new ProductPack.Barcodes();
         final List<String> gTINListOne = new ArrayList<>();
-        gTINListOne.add("123");
-        gTINListOne.add("456");
+        gTINListOne.add("12312312312312");
+        gTINListOne.add("45645645645645");
         barcodesOne.setgTIN(gTINListOne);
         packVersionOne.setBarCodes(barcodesOne);
         packVersionListOne.add(packVersionOne);
@@ -63,8 +63,8 @@ public class ProductPackFactory {
         packVersionTwo.setUnitsOfVolume("MMQ");
         final ProductPack.Barcodes barcodesTwo = new ProductPack.Barcodes();
         final List<String> gTINListTwo = new ArrayList<>();
-        gTINListTwo.add("123");
-        gTINListTwo.add("456");
+        gTINListTwo.add("12312312312312");
+        gTINListTwo.add("45645645645645");
         barcodesTwo.setgTIN(gTINListTwo);
         packVersionTwo.setBarCodes(barcodesTwo);
         packVersionListTwo.add(packVersionTwo);
@@ -97,7 +97,7 @@ public class ProductPackFactory {
         final ProductPack productPack = new ProductPack();
 
         productPack.setProductId(productId);
-        productPack.setPackID("123");
+        productPack.setPackID("123123123123123123");
         productPack.setTradeItemFormat(TradeItemFormat.INNER_PACK);
         productPack.setQuantityUnits(1);
         final List<ProductPack.PackVersion> packVersion = new ArrayList<>();
@@ -114,8 +114,8 @@ public class ProductPackFactory {
         packVersions.setUnitsOfVolume("MMQ");
         final ProductPack.Barcodes barcodes = new ProductPack.Barcodes();
         final List<String> gTINList = new ArrayList<>();
-        gTINList.add("123");
-        gTINList.add("456");
+        gTINList.add("12312312312312");
+        gTINList.add("45645645645645");
         barcodes.setgTIN(gTINList);
         packVersions.setBarCodes(barcodes);
         packVersion.add(packVersions);

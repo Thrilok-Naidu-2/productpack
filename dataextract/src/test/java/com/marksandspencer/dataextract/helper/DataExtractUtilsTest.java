@@ -59,6 +59,7 @@ public class DataExtractUtilsTest {
         new File(jsonFile).delete();
     }
 
+
     @Test
     public void mergeJsonArrayChunkFiles() throws IOException {
 

@@ -1,0 +1,157 @@
+product:
+  apiKey: DummyKey
+  endpoint: http://localhost
+security:
+  azureConn: false
+  ignored: /metrics
+spring.profiles.include: 'credentials'
+spring:
+  data:
+    mongodb:
+      host: localhost
+      port: 27017
+      database: regDB
+      collectionName: ProductPack
+      maxConnectionIdleTimeInMs: 1740000
+# Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
+  autoconfigure:
+    exclude: com.marksandspencer.logging.LoggingAutoConfiguration
+  aop:
+    # We want output names of classes rather than the name of the proxy class
+    proxy-target-class: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+logging:
+  level.root: ERROR
+logging.level.com.marksandspencer: INFO
+
+processing:
+  productPackExtract:
+    type: CHUNKED
+    extractInterval:  16
+    estimatedTimeToCreateInSec: 10
+    chunkSize: 10000
+    queryThreadNo: 2
+    maxAttempts: 3
+    waitBetweenAttemptsMs: 3000
+    deleteTempFiles: true
+    testMode:
+      enabled: false
+      #The following parameters take effect only if testMode is enabled
+      firstChunkNo: 0
+      maxNumOfChunks: 4
+storage:
+  blob:
+    account:
+      defaultEndPointProtocol: https
+      accountName: devdataextractblob
+      endPointSuffix: core.windows.net
+    resourceContext:
+      productPackExtract:
+        storageAccessPolicyName: productPackExtractSasPolicy
+        containerName:  productpackextracts
+        blobName: productpack.json
+        blobNameZipped: productpack.json.gz
+
+---
+spring:
+  profiles: test
+  data:
+    mongodb:
+      port: 27027
+
+---
+spring:
+  profiles: acceptancetest
+  data:
+    mongodb:
+      port: 27027
+
+processing:
+  productPackExtract:
+    chunkSize: 3
+    estimatedTimeToCreateInSec: 5
+
+storage:
+  blob:
+    resourceContext:
+      productPackExtract:
+        containerName: acceptancetest-productpackextracts
+
+---
+spring:
+  profiles: stage
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: stage-es-0001
+      authentication-database: admin
+      collectionName: ProductPack_2
+
+processing:
+  productPackExtract:
+    estimatedTimeToCreateInSec: 1200
+
+storage:
+  blob:
+    resourceContext:
+     productPackExtract:
+        containerName: stage-productpackextracts
+
+security:
+  azureConn: true
+
+---
+spring:
+  profiles: dev
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: dev-es-0001
+      authentication-database: admin
+      collectionName: ProductPack
+
+processing:
+  productPackExtract:
+    estimatedTimeToCreateInSec: 7200
+
+storage:
+  blob:
+    resourceContext:
+      productPackExtract:
+        containerName: dev-productpackextracts
+
+security:
+  azureConn: true
+
+---
+spring:
+  profiles: prod
+  data:
+    mongodb:
+      host: prod-es-azure-eun-0001-shard-00-00-ycaky.azure.mongodb.net
+      port: 27017
+      username: botman
+      database: prod-es-0001
+      authentication-database: admin
+      collectionName: ProductPack
+
+processing:
+  productPackExtract:
+    estimatedTimeToCreateInSec: 21600
+
+storage:
+  blob:
+    resourceContext:
+      productPackExtract:
+        containerName: prod-productpackextracts
+
+security:
+  azureConn: true
+
+---

@@ -1,6 +1,6 @@
 package com.marksandspencer.pack;
 
-import com.marksandspencer.pack.configuration.ProductConfig;
+import com.marksandspencer.pack.configuration.ProductPackConfig;
 import com.marksandspencer.pack.configuration.UserConfig;
 import com.marksandspencer.pack.domain.ProductPack;
 import com.marksandspencer.pack.factory.ProductPackFactory;
@@ -81,7 +81,7 @@ public class ProductPackAcceptanceTest {
     private ProductPackRepository productPackRepository;
 
     @Autowired
-    private ProductConfig productConfig;
+    private ProductPackConfig productPackConfig;
 
     @Autowired
     private UserConfig userConfig;
@@ -201,7 +201,7 @@ public class ProductPackAcceptanceTest {
     }
 
     private String getDetailsPath() {
-        return productConfig.getEndpoint() + ":" + port + PATH + PRODUCT_PACKS_PATH;
+        return productPackConfig.getEndpoint() + ":" + port + PATH + PRODUCT_PACKS_PATH;
     }
 
 }

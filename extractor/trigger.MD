@@ -2,3 +2,4 @@
 * Retriggering extractor-packs-test-PRS
 * Retriggering unit-tests for pipeline testing
 * Triggering pipeline after Ingress change
+* Retriggering pipeline after cleanup

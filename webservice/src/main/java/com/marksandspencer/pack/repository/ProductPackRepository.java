@@ -10,4 +10,6 @@ import java.util.List;
 public interface ProductPackRepository extends MongoRepository<ProductPack, String> {
 
     List<ProductPack> findProductPacksByProductId(String productId);
+
+    ProductPack findProductPackByPackID(String packID);
 }

@@ -3,11 +3,12 @@
 FROM alpine
 MAINTAINER Steven Gonsalvez "steven.gonsalvez@mnscorp.net"
 
+RUN apk add --update bash && rm -rf /var/cache/apk/*
 #
 # install Node & Git
 #
 RUN apk add --update nodejs nodejs-npm git \
-		&& rm -rf /var/cache/apk/*
+        && rm -rf /var/cache/apk/*
 
 
 # Install
@@ -20,6 +21,7 @@ COPY /resources/contract/raml/ /data/raml
 
 RUN api-console build /data/raml/api.raml
 
-EXPOSE 8081
+EXPOSE 8000
 
-ENTRYPOINT ["api-console", "serve", "build/"]
+#RUN api-console serve build/
+ENTRYPOINT ["api-console", "serve", "-H", "0.0.0.0", "-p", "8080", "build"]

@@ -24,4 +24,4 @@ RUN api-console build /data/raml/api.raml
 EXPOSE 8000
 
 #RUN api-console serve build/
-ENTRYPOINT ["api-console", "serve", "-H", "0.0.0.0", "-p", "8080", "build"]
+ENTRYPOINT ["api-console", "serve", "-H", "0.0.0.0", "-p", "8081", "build"]

@@ -65,6 +65,30 @@ traits: !include common/common-traits.yaml
           application/json:
             type: !include responses/get-product-packs-200.schema.json
             example: !include responses/get-product-packs-200.example.json
+
+/id/{packId}:
+  description: |
+    Return a Product Pack by packId
+  type: general-types
+  get:
+    displayName: GET_product_pack
+    description: Get a pack by querying its pack id
+    securedBy: basic
+    pathParameters:
+      packId:
+        displayName: pack id parameter
+        description: Id of the pack being searched
+        type: string
+        required: true
+        example: "000000022470538001DIS"
+    is: [with-common-error-responses-json]
+    responses:
+      200:
+        body:
+          application/json:
+            type: !include responses/get-product-pack-200.schema.json
+            example: !include responses/get-product-pack-200.example.json
+
 /dataextract:
   displayName: Extract_all_product_pack
   description: Extracting all product pack

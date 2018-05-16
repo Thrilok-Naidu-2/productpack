@@ -26,7 +26,7 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 	}
 
 	@ExceptionHandler(NoPackFoundException.class)
-	public ResponseEntity<MessageResponse> noProductFoundExceptionHandler(final NoPackFoundException ex) {
+	public ResponseEntity<MessageResponse> noPackFoundExceptionHandler(final NoPackFoundException ex) {
 		String errorRef = logError(ex);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), HttpStatus.NOT_FOUND);
 	}

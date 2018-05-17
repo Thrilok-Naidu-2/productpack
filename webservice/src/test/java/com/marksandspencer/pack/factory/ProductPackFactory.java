@@ -10,6 +10,8 @@ public class ProductPackFactory {
 
     private static final String DEFAULT_PRODUCT_ID = "1234";
 
+    public static final String PACK_ID = "123123123123123123";
+
 
     public static List<ProductPack> getProductPacksList() {
 
@@ -97,7 +99,7 @@ public class ProductPackFactory {
         final ProductPack productPack = new ProductPack();
 
         productPack.setProductId(productId);
-        productPack.setPackID("123123123123123123");
+        productPack.setPackID(PACK_ID);
         productPack.setTradeItemFormat(TradeItemFormat.INNER_PACK);
         productPack.setQuantityUnits(1);
         final List<ProductPack.PackVersion> packVersion = new ArrayList<>();

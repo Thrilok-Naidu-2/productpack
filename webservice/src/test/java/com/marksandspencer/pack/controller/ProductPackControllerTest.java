@@ -4,9 +4,11 @@ import com.marksandspencer.pack.domain.ProductPack;
 import com.marksandspencer.pack.factory.ProductPackFactory;
 import com.marksandspencer.pack.service.ProductPackService;
 import com.marksandspencer.pack.service.impl.ProductPackServiceImpl;
+import com.mongodb.MongoException;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import org.junit.Before;
 import org.junit.Test;
+import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.test.web.servlet.MockMvcBuilder;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
@@ -15,6 +17,7 @@ import java.util.List;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
 import static org.apache.http.HttpStatus.SC_OK;
+import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -43,7 +46,8 @@ public class ProductPackControllerTest {
 
     @Before
     public void setup() {
-        final MockMvcBuilder mockMvcBuilder = MockMvcBuilders.standaloneSetup(new ProductPackController(productPackService));
+        final MockMvcBuilder mockMvcBuilder = MockMvcBuilders.standaloneSetup(new ProductPackController(productPackService))
+                .setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());
         RestAssuredMockMvc.standaloneSetup(mockMvcBuilder);
     }
 
@@ -65,4 +69,16 @@ public class ProductPackControllerTest {
     }
 
 
+    @Test
+    public void shouldGet500ErrorWithCustomMessageOnGenericError() {
+        when(productPackService.getPackByPackID("error_pack_id")).thenThrow(new MongoException("test for database exception"));
+
+        given()
+                .accept(APPLICATION_JSON_VALUE)
+                .when()
+                .get("/api/packs/v1/id/{packId}", "error_pack_id")
+                .then()
+                .statusCode(SC_INTERNAL_SERVER_ERROR)
+                .body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
+    }
 }

@@ -1,21 +1,26 @@
 package com.marksandspencer.pack;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.marksandspencer.pack.configuration.ProductPackConfig;
 import com.marksandspencer.pack.configuration.UserConfig;
 import com.marksandspencer.pack.domain.ProductPack;
 import com.marksandspencer.pack.factory.ProductPackFactory;
 import com.marksandspencer.pack.repository.ProductPackRepository;
+import com.marksandspencer.utils.files.FileUtils;
 import com.netflix.hystrix.Hystrix;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
+import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 import org.junit.After;
 import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
+import org.skyscreamer.jsonassert.JSONAssert;
+import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -31,6 +36,7 @@ import java.util.Map;
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+import static javax.servlet.http.HttpServletResponse.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.hamcrest.Matchers.is;
 import static org.junit.Assert.assertThat;
@@ -48,7 +54,9 @@ public class ProductPackAcceptanceTest {
 
     private static final String PATH = "/api/packs/";
 
-    private static final String PRODUCT_PACKS_PATH = "v1/details";
+    private static final String PRODUCT_PACKS_DETAILS_PATH = "v1/details";
+
+    private static final String PRODUCT_PACK_PATH = "v1/id/{packId}";
 
     private static final String PARAMETER_PRODUCT_ID = "productId";
 
@@ -132,6 +140,43 @@ public class ProductPackAcceptanceTest {
         final ValidatableResponse response = shouldNotGetPacksAndAssertSuccess(parameters);
     }
 
+    @Test
+    public void shouldReturnExpectedPackForValidPackId() {
+
+        final JsonNode expectedPackResponse = FileUtils.getJsonFromFile("contract/raml/responses/get-product-pack-200.example.json");
+
+        Response actualPackResponse = given()
+                .contentType(ContentType.JSON)
+                .when()
+                .get(getProductPackPath(), ProductPackFactory.PACK_ID)
+                .then().extract().response();
+
+        JSONAssert.assertEquals(actualPackResponse.getBody().asString(), expectedPackResponse.toString(), JSONCompareMode.LENIENT);
+    }
+
+    @Test
+    public void shouldReturnPackSchemaForValidPackId() {
+
+        given()
+                .contentType(ContentType.JSON)
+                .when()
+                .get(getProductPackPath(), ProductPackFactory.PACK_ID)
+                .then()
+                .statusCode(SC_OK)
+                .body(matchesJsonSchemaInClasspath("contract/raml/responses/get-product-pack-200.schema.json"));
+    }
+
+    @Test
+    public void shouldReturnErrorForInvalidPackId() {
+
+        given()
+                .contentType(ContentType.JSON)
+                .when()
+                .get(getProductPackPath(), "invalid_pack_id")
+                .then()
+                .statusCode(SC_NOT_FOUND);
+    }
+
     private void withParameter(final String parameterName, final Object value) {
 
         parameters.put(parameterName, value);
@@ -201,7 +246,10 @@ public class ProductPackAcceptanceTest {
     }
 
     private String getDetailsPath() {
-        return productPackConfig.getEndpoint() + ":" + port + PATH + PRODUCT_PACKS_PATH;
+        return productPackConfig.getEndpoint() + ":" + port + PATH + PRODUCT_PACKS_DETAILS_PATH;
     }
 
+    private String getProductPackPath() {
+        return productPackConfig.getEndpoint() + ":" + port + PATH + PRODUCT_PACK_PATH;
+    }
 }

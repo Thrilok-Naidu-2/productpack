@@ -18,9 +18,9 @@ for (const folder in schemas) {
         deref(schemas[folder][filename], {"baseFolder": base + folder}, function (err, fullSchema) {
                 // the folders have been precreated, the fs only has permission to create lowest level file, not overlying folders.
                 // For local testing uncomment out this line. Will create expanded json into own folder.
-                // return fs.writeFile("./expanded-raml/" + folder + "/" + filename, JSON.stringify(fullSchema), function (err) {
+                // return fs.writeFile("./expanded-raml/" + folder + "/" + filename, JSON.stringify(fullSchema, null, '\t'), function (err) {
                 // For production use this line. Will overwrite the current schemas.
-                return fs.writeFile("./" + base + folder + "/" + filename, JSON.stringify(fullSchema), function (err) {
+                return fs.writeFile("./" + base + folder + "/" + filename, JSON.stringify(fullSchema, null, '\t'), function (err) {
                     if (err) {
                         return console.log(err);
                     }

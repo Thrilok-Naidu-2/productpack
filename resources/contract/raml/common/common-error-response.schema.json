@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-04/schema#",
-  "title": "Common Error Reponse in JSON",
+  "title": "Common Error Response in JSON",
   "type": "object",
   "properties": {
     "message": {

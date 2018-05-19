@@ -1,4 +1,8 @@
 # Created by .ignore support plugin (hsz.mobi)
+*.idea
+*.iml
+
+
 /keyrings/live/pubring.gpg~
 /keyrings/live/pubring.kbx~
 /keyrings/live/secring.gpg
@@ -7,7 +11,13 @@
 /extractor/src/main/resources/application-credentials.yml
 /dataextract/src/main/resources/application-credentials.yml
 /stackTest/src/stackTest/resources/productservice_keystore.jks
-*/build
-*/out
-*/node_modules
-*/bower_components
+**/build
+**/out
+**/node_modules
+**/bower_components
+**/.gradle
+**/target
+**/classes
+/api-console/expanded-raml/*/*.json
+npm-debug.log
+/gradle.properties

@@ -20,3 +20,4 @@
 **/classes
 /api-console/expanded-raml/*/*.json
 npm-debug.log
+/gradle.properties

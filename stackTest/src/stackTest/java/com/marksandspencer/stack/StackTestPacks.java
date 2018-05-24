@@ -24,6 +24,7 @@ import org.springframework.jms.core.JmsTemplate;
 import org.springframework.test.context.junit4.SpringRunner;
 import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
+import org.json.JSONException;
 
 import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.transform.TransformerException;
@@ -31,7 +32,9 @@ import java.io.IOException;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 
-import static com.marksandspencer.stack.helper.FileUtils.*;
+import static com.marksandspencer.stack.helper.FileUtils.getJsonFromFile;
+import static com.marksandspencer.stack.helper.FileUtils.getDocumentFromFile;
+import static com.marksandspencer.stack.helper.FileUtils.serialize;
 import static com.marksandspencer.stack.helper.JsonUtil.getJsonFromHttpResponse;
 import static org.junit.Assert.assertTrue;
 
@@ -99,7 +102,7 @@ public class StackTestPacks {
         assertExpectedPackNotInDatabase();
 
         sendToMQ();
-        pollRequests(PACK_PATH_ID + "?"+ FIELD_ID +"=" + expectedProductId);
+        pollRequests(PACK_PATH_ID + "?" + FIELD_ID +  "=" + expectedProductId);
 
         assertResponseAsExpected();
     }
@@ -109,9 +112,10 @@ public class StackTestPacks {
         expectedProductId = getProductId();
     }
 
-    private void expectPackFromFile(final String fileName){
+    private void expectPackFromFile(final String fileName) {
         expectFromFile(fileName);
     }
+
     private void useXmlFromFile(final String fileName) throws ParserConfigurationException, SAXException, IOException {
         document = getDocumentFromFile(fileName);
     }
@@ -150,7 +154,7 @@ public class StackTestPacks {
     }
 
 
-    private void assertResponseAsExpected() throws IOException {
+    private void assertResponseAsExpected() throws IOException, JSONException {
         assertResponseStatusIsSuccess();
         assertResponseFieldsAsExpected();
     }
@@ -159,7 +163,7 @@ public class StackTestPacks {
         assertTrue(isResponseStatusSuccess());
     }
 
-    private void assertResponseFieldsAsExpected() throws IOException {
+    private void assertResponseFieldsAsExpected() throws IOException, JSONException {
         final JsonNode json = getJsonFromHttpResponse(response);
         //  No extra attributes, and non-strict array ordering
         JSONAssert.assertEquals(expected.toString(), json.toString(), JSONCompareMode.NON_EXTENSIBLE);

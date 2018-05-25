@@ -46,7 +46,7 @@ private String lookupEnvVar(String envVarKey) {
 
 // When these plugins are used we have set them as consistent versions
 plugins {
-    id "com.marksandspencer.spring-boot" version "1.0"
+    id "org.springframework.boot" version "1.5.12.RELEASE"
     id "com.marksandspencer.acceptance-test" version "1.0.2"
     id "com.marksandspencer.integration-test" version "1.0.1"
     id "java"
@@ -54,7 +54,7 @@ plugins {
     id "com.bmuschko.docker-java-application" version "3.0.11"
 }
 
-
+def springBootVersion = '1.5.12.RELEASE'
 
 subprojects {
     // same for all subprojects
@@ -80,11 +80,17 @@ configure(subprojects.findAll {it.name in ["extractor","dataextract","webservice
     apply plugin: "application"
     apply plugin: "java"
     apply plugin: 'checkstyle'
-    apply plugin: "com.marksandspencer.spring-boot"
+    apply plugin: "io.spring.dependency-management"
 
     // all java apps
     sourceCompatibility = 1.8
-    generateGitProperties.enabled = false
+
+    dependencies {
+        compile "org.springframework.boot:spring-boot-starter:${springBootVersion}"
+        compile "org.springframework.boot:spring-boot-starter-security:${springBootVersion}"
+        compile "org.springframework.boot:spring-boot-starter-web:${springBootVersion}"
+        compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
+    }
 
     // all java apps
     checkstyle {
@@ -130,6 +136,8 @@ configure(subprojects.findAll {it.name in ["extractor","dataextract","webservice
         // these are across all the java apps since concourse will call the tests even if there are none in the project
         apply plugin: "com.marksandspencer.integration-test"
         apply plugin: "com.marksandspencer.acceptance-test"
+        apply plugin: "io.spring.dependency-management"
+        apply plugin: "org.springframework.boot"
 
         // not stack
         dependencies {
@@ -139,6 +147,12 @@ configure(subprojects.findAll {it.name in ["extractor","dataextract","webservice
             compile "io.prometheus:simpleclient_pushgateway:0.0.23"
             compile "io.prometheus:simpleclient_spring_boot:0.0.23"
             compile "org.codehaus.janino:janino:3.0.7"
+
+            compile "ch.qos.logback:logback-core:1.1.11"
+            compile "ch.qos.logback:logback-access:1.2.3"
+            compile "net.logstash.logback:logstash-logback-encoder:4.8"
+
+            testCompile "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
         }
 
         // not stack

@@ -6,9 +6,7 @@ import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.ProductPackRepository;
 import com.marksandspencer.utils.files.FileUtils;
-import com.netflix.hystrix.Hystrix;
 import org.junit.After;
-import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.ClassRule;
 import org.junit.Test;
@@ -96,11 +94,6 @@ public class MessageProcessingAcceptanceTest {
 			productPackRepository.delete(id);
 		}
 	}
-
-    @AfterClass
-    public static void tearDownAfterClass() {
-        Hystrix.reset();
-    }
 
     @Test
     public void shouldAddProductPackFromKafkaMessage() throws InterruptedException {

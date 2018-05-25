@@ -7,15 +7,14 @@ import com.marksandspencer.pack.domain.ProductPack;
 import com.marksandspencer.pack.factory.ProductPackFactory;
 import com.marksandspencer.pack.repository.ProductPackRepository;
 import com.marksandspencer.utils.files.FileUtils;
-import com.netflix.hystrix.Hystrix;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
+import org.json.JSONException;
 import org.junit.After;
-import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -116,12 +115,6 @@ public class ProductPackAcceptanceTest {
         }
     }
 
-    @AfterClass
-    public static void tearDownAfterClass() {
-        Hystrix.reset();
-    }
-
-
     @Test
     public void shouldGetPacksByProductId() {
 
@@ -141,7 +134,7 @@ public class ProductPackAcceptanceTest {
     }
 
     @Test
-    public void shouldReturnExpectedPackForValidPackId() {
+    public void shouldReturnExpectedPackForValidPackId() throws JSONException {
 
         final JsonNode expectedPackResponse = FileUtils.getJsonFromFile("contract/raml/responses/get-product-pack-200.example.json");
 

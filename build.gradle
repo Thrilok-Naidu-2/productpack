@@ -86,7 +86,6 @@ configure(subprojects.findAll {it.name in ["extractor","dataextract","webservice
     sourceCompatibility = 1.8
 
     dependencies {
-        compile "org.springframework.boot:spring-boot-actuator:${springBootVersion}"
         compile "org.springframework.boot:spring-boot-starter:${springBootVersion}"
         compile "org.springframework.boot:spring-boot-starter-security:${springBootVersion}"
         compile "org.springframework.boot:spring-boot-starter-web:${springBootVersion}"

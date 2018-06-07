@@ -81,6 +81,7 @@ configure(subprojects.findAll {it.name in ["extractor","dataextract","webservice
     apply plugin: "java"
     apply plugin: 'checkstyle'
     apply plugin: "io.spring.dependency-management"
+    apply plugin: "org.springframework.boot"
 
     // all java apps
     sourceCompatibility = 1.8
@@ -136,8 +137,6 @@ configure(subprojects.findAll {it.name in ["extractor","dataextract","webservice
         // these are across all the java apps since concourse will call the tests even if there are none in the project
         apply plugin: "com.marksandspencer.integration-test"
         apply plugin: "com.marksandspencer.acceptance-test"
-        apply plugin: "io.spring.dependency-management"
-        apply plugin: "org.springframework.boot"
 
         // not stack
         dependencies {

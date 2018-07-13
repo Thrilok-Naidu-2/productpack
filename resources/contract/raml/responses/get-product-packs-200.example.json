@@ -14,7 +14,10 @@
           "unitsOfDimension": "MMT",
           "grossWeight": "116.000",
           "unitsOfWeight": "GRM",
-          "volume": "10.816"
+          "volume": "10.816",
+          "netWeight" : "2.0",
+          "unitsOfVolume":"MMQ",
+          "barcodes":{"gTIN":["12312312312312","45645645645645"]}
         }
       ]
     },
@@ -32,7 +35,10 @@
           "unitsOfDimension": "MMT",
           "grossWeight": "0.000",
           "unitsOfWeight": "KGM",
-          "volume": "0.087"
+          "volume": "0.087",
+          "netWeight" : "2.0",
+          "unitsOfVolume":"MMQ",
+          "barcodes":{"gTIN":["12312312312312","45645645645645"]}
         }
       ]
     },
@@ -50,7 +56,10 @@
           "unitsOfDimension": "MMT",
           "grossWeight": "2470.000",
           "unitsOfWeight": "GRM",
-          "volume": "87.120"
+          "volume": "87.120",
+          "netWeight" : "2.0",
+          "unitsOfVolume":"MMQ",
+          "barcodes":{"gTIN":["12312312312312","45645645645645"]}
         }
       ]
     },
@@ -68,7 +77,10 @@
           "unitsOfDimension": "MMT",
           "grossWeight": "116.000",
           "unitsOfWeight": "GRM",
-          "volume": "10.816"
+          "volume": "10.816",
+          "netWeight" : "2.0",
+          "unitsOfVolume":"MMQ",
+          "barcodes":{"gTIN":["12312312312312","45645645645645"]}
         }
       ]
     }

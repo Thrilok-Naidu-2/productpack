@@ -7,6 +7,7 @@ import com.marksandspencer.pack.domain.ProductPack;
 import com.marksandspencer.pack.factory.ProductPackFactory;
 import com.marksandspencer.pack.repository.ProductPackRepository;
 import com.marksandspencer.utils.files.FileUtils;
+import com.marksandspencer.utils.raml.RamlValidator;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
@@ -39,6 +40,7 @@ import static javax.servlet.http.HttpServletResponse.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.hamcrest.Matchers.is;
 import static org.junit.Assert.assertThat;
+import static org.junit.Assert.assertTrue;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @RunWith(SpringRunner.class)
@@ -83,6 +85,10 @@ public class ProductPackAcceptanceTest {
 
     private static final String LIST_SIZE = "packs.size()";
 
+    private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
+
+    private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
+
 
     @Autowired
     private ProductPackRepository productPackRepository;
@@ -113,6 +119,13 @@ public class ProductPackAcceptanceTest {
         if (newlyCreatedProductPacks != null && newlyCreatedProductPacks.size() > 0) {
             productPackRepository.delete(newlyCreatedProductPacks);
         }
+    }
+
+    @Test
+    public void shouldValidateRamlForApiConsole() {
+        final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
+        validationResults.forEach(validationResult -> System.out.println(validationResult));
+        assertTrue(validationResults.isEmpty());
     }
 
     @Test

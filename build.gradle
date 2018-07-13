@@ -194,7 +194,7 @@ configure(subprojects.findAll {it.name in ["extractor","dataextract","webservice
         }
 }
 
-configure(subprojects.findAll {it.name in ["webservice","dataextract"]}) {
+    configure(subprojects.findAll {it.name in ["webservice","dataextract"]}) {
     apply plugin: "com.moowork.node"
 
     dependencies {
@@ -220,12 +220,12 @@ configure(subprojects.findAll {it.name in ["webservice","dataextract"]}) {
         }
     }
 
-  /*  node {
+    node {
         version = '8.1.4'
         npmVersion = '5.0.3'
         download = true
         // distBaseUrl = Custom artifactory location here for node/npm.
-    } */
+    }
 
     task derefSchema(type: NodeTask) {
         script = file('deref.js')

@@ -21,3 +21,10 @@
 /api-console/expanded-raml/*/*.json
 npm-debug.log
 /gradle.properties
+/dataextract/deref.js
+/dataextract/package-lock.json
+/dataextract/package.json
+/webservice/deref.js
+/webservice/package-lock.json
+/webservice/package.json
+/resources/contract/raml-deref

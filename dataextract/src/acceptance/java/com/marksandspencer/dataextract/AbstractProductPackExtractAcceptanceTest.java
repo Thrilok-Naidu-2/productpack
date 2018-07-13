@@ -10,6 +10,7 @@ import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.ProductPackRepository;
 import com.marksandspencer.dataextract.testutils.ProductPackFactory;
+import com.marksandspencer.utils.raml.RamlValidator;
 import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.parsing.Parser;
@@ -91,6 +92,10 @@ public abstract class AbstractProductPackExtractAcceptanceTest {
 
     protected static final String PRODUCT_ID_BASE = TEST_ID_BASE + "002";
 
+    private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
+
+    private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
+
 
     @LocalServerPort
     protected int port;
@@ -129,6 +134,13 @@ public abstract class AbstractProductPackExtractAcceptanceTest {
     @After
     public void teardown() {
         clearUpTestFixure();
+    }
+
+    @Test
+    public void shouldValidateRamlForApiConsole() {
+        final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
+        validationResults.forEach(validationResult -> System.out.println(validationResult));
+        assertTrue(validationResults.isEmpty());
     }
 
     @Test

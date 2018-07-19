@@ -2,18 +2,23 @@ package com.marksandspencer.dataextract.controller;
 
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.exception.ApplicationNameHeaderMissing;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.ResponseStatus;
 
 import java.util.UUID;
 
 public abstract class AbstractExtractController {
 
     public static final String ERROR_MESSAGE_HEAD = "Internal Server Error. Reference: ";
+
+    public static final String APPLICATION_NAME_MISSING = "Sorry, your request is missing the 'Application-Name' header.";
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -36,6 +41,19 @@ public abstract class AbstractExtractController {
         HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);
 
         return new ResponseEntity<>(response, statusCode);
+    }
+
+    @ExceptionHandler({ ApplicationNameHeaderMissing.class})
+    @ResponseStatus(value = HttpStatus.BAD_REQUEST)
+    @ResponseBody
+    public ResponseEntity<DataExtractResponse> handleApplicationHeaderMissing(ApplicationNameHeaderMissing exception) {
+        UUID uuid = UUID.randomUUID();
+
+        logger.error(APPLICATION_NAME_MISSING + uuid, exception);
+
+        DataExtractResponse dataExtractResponse = responseBuilder.createErrorResponse(APPLICATION_NAME_MISSING);
+
+        return new ResponseEntity<>(dataExtractResponse, HttpStatus.BAD_REQUEST);
     }
 
     @ExceptionHandler(Throwable.class)

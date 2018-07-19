@@ -38,4 +38,9 @@ public class ParserUtilsTest {
         assertTrue(ParserUtils.articleShouldBeSaved(I0016MessageCreator.createBareMinimumArticle("909008098090")));
     }
 
+    @Test
+    public void testArticleShouldBeDeletedByCreationStatus() {
+        assertTrue(ParserUtils.articleShouldBeDeleted(
+                I0016MessageCreator.createBareMinimumArticleForDelete("111111220000000898")));
+    }
 }

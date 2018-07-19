@@ -108,4 +108,28 @@ public class I0016MessageCreator {
         foodsTrayWeightList.add(foodsTrayWeight2);
         return foodsTrayWeightList;
     }
+
+    public static I0016Message.Article createBareMinimumArticleForDelete(String articleNo) {
+        final I0016Message.Article article = new I0016Message.Article();
+        article.setArticleCategory("02");
+        article.setCreationStatus("08");
+        article.setArticleNo(articleNo);
+        article.setAssortmentListType("A");
+        article.setFoodsTrayWeight(createFoodTrayWeight());
+        article.setBaseUoM(DIS);
+        article.setPoUoM(DIS);
+        article.setUomList(createUomList());
+        article.setCreatedOn(CREATED_ON);
+        return article;
+    }
+
+    public static List<I0016Message.Uom> createUomList() {
+        final List<I0016Message.Uom> uomList = new ArrayList<>();
+        final I0016Message.Uom uom = new I0016Message.Uom();
+        final I0016Message.Ean ean = new I0016Message.Ean();
+        ean.setIntlArticleNo("12345678");
+        uom.setEan(Arrays.asList(ean));
+        uomList.add(uom);
+        return uomList;
+    }
 }

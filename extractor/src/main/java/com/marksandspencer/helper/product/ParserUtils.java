@@ -47,6 +47,26 @@ public class ParserUtils {
                 && articleWithValidArticleNoShouldBeSaved(article);
     }
 
+    public static boolean articleShouldBeDeleted(final I0016Message.Article article) {
+        return articleShouldBeDeletedByCreationStatus(article) || articleShouldBeDeletedByInternationalArticleNumber(article);
+    }
+
+    private static boolean articleShouldBeDeletedByCreationStatus(final I0016Message.Article article) {
+        return ProductPackConstants.STATUS_CODES_NOT_AVAILABLE.contains(article.getCreationStatus());
+    }
+
+    private static boolean articleShouldBeDeletedByInternationalArticleNumber(final I0016Message.Article article) {
+        final List<I0016Message.Uom> uomList = article.getUomList();
+        return uomList == null || uomList.isEmpty() || (uomList != null && uomList.stream().anyMatch(ParserUtils::uomShouldBeDeletedByInternationalArticleNumber));
+    }
+
+    private static boolean uomShouldBeDeletedByInternationalArticleNumber(final I0016Message.Uom uom) {
+        final List<I0016Message.Ean> eanList = uom.getEan();
+        return eanList == null || eanList.isEmpty() || (eanList != null && eanList.stream().anyMatch(ean -> ean.getIntlArticleNo() != null
+                && ProductPackConstants.UPC_BARCODE_INTL_ARTICLE_LIST.contains(ean.getIntlArticleNo())));
+
+    }
+
     private static boolean articleWithValidArticleNoShouldBeSaved(final I0016Message.Article article) {
         return article.getArticleNo() != null && article.getArticleNo().matches("\\d+");
     }

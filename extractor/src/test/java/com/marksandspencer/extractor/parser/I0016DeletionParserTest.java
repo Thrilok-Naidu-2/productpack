@@ -19,7 +19,7 @@ public class I0016DeletionParserTest {
 
 	private static ProductPack EXPECTED_PRODUCT_PACK = ProductPackFactory.getDefaultProductPack();
 
-	private static String CREATION_STATUS_NOT_TO_SAVE = "01";
+	private static String CREATION_STATUS_NOT_TO_SAVE = "08";
 
 	private static String CREATION_STATUS_TO_SAVE = "05";
 
@@ -62,14 +62,34 @@ public class I0016DeletionParserTest {
 	}
 
 	@Test
-	public void shouldParseForDeletionExistingProductWithoutIntlArticleNo() {
+	public void shouldParseForDeletionExistingProductWithoutEan() {
 		mockExistingProductPack(EXPECTED_PRODUCT_PACK);
 
-		setMessageIntlArticleNo(null);
+		emptyMessageEanList();
 
 		parseMessage();
 
 		assertResponseContainsOnlyExpectedProduct();
+	}
+
+	@Test
+	public void shouldParseForDeletionExistingProductWithMatchingEan() {
+		mockExistingProductPack(EXPECTED_PRODUCT_PACK);
+
+		setMessageEanList();
+
+		parseMessage();
+
+		assertResponseContainsOnlyExpectedProduct();
+	}
+
+	@Test
+	public void shouldNotParseForDeletionValidExistingProduct() {
+		mockExistingProductPack(EXPECTED_PRODUCT_PACK);
+
+		parseMessage();
+
+		assertResponseIsEmpty();
 	}
 
 	private I0016Message createBareMinimumI0016Message() {
@@ -117,9 +137,29 @@ public class I0016DeletionParserTest {
 		article.setUomList(Collections.emptyList());
 	}
 
-	private void setMessageIntlArticleNo(final String intlArticleNo) {
+	private void emptyMessageEanList() {
 		final I0016Message.Article article = getArticleFromMessage();
-		article.getUomList().get(0).getEan().get(0).setIntlArticleNo(intlArticleNo);
+		final List<I0016Message.Uom> uomList = new ArrayList<>();
+		final I0016Message.Uom uom = new I0016Message.Uom();
+		uom.setEan(Collections.emptyList());
+		uomList.add(uom);
+		article.setUomList(uomList);
+	}
+
+	private void setMessageEanList() {
+		final I0016Message.Article article = getArticleFromMessage();
+		final List<I0016Message.Uom> uomList = new ArrayList<>();
+		final I0016Message.Uom uom = new I0016Message.Uom();
+		final I0016Message.Ean ean = new I0016Message.Ean();
+		ean.setIntlArticleNo("Z1");
+		uom.setEan(Arrays.asList(ean));
+		uomList.add(uom);
+		article.setUomList(uomList);
+	}
+
+	private void setMessageUomList() {
+		final I0016Message.Article article = getArticleFromMessage();
+		article.setUomList(Collections.emptyList());
 	}
 
 	private I0016Message.Article getArticleFromMessage() {

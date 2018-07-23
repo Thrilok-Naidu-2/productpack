@@ -15,9 +15,9 @@ public class ProductPackConstants {
 
     public static final List<String> STATUS_CODES_AVAILABLE = new ArrayList<>(Arrays.asList("03", "04", "05", "06", "07"));
 
-    public static final List<String> STATUS_CODES_NOT_AVAILABLE = new ArrayList<>(Arrays.asList("08"));
+    public static final List<String> STATUS_CODES_DELETE = new ArrayList<>(Collections.singletonList("08"));
 
-    public static final List<String> UPC_BARCODE_INTL_ARTICLE_LIST = new ArrayList<>(Arrays.asList("Z1", "Z2", "Z9", "ZA"));
+    public static final List<String> UPC_BARCODE_INTL_ARTICLE_NOCAT_LIST = new ArrayList<>(Arrays.asList("Z1", "Z2", "Z9", "ZA"));
 
     static {
 

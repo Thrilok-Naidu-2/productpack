@@ -199,12 +199,22 @@ public class I0016Message {
         @XStreamAlias("IntlArticleNo")
         private String intlArticleNo;
 
+        @XStreamAlias("IntlArticleNoCat")
+        private String intlArticleNoCat;
+
         public String getIntlArticleNo() {
-            return intlArticleNo;
-        }
+            return intlArticleNo; }
 
         public void setIntlArticleNo(final String intlArticleNo) {
             this.intlArticleNo = intlArticleNo;
+        }
+
+        public String getIntlArticleNoCat() {
+            return intlArticleNoCat;
+        }
+
+        public void setIntlArticleNoCat(final String intlArticleNoCat) {
+            this.intlArticleNoCat = intlArticleNoCat;
         }
 
     }

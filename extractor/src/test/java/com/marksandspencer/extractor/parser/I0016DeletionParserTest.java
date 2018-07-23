@@ -73,7 +73,7 @@ public class I0016DeletionParserTest {
 	@Test
 	public void shouldParseForDeletionExistingProductWithOutArticleNo() {
 
-		setArticleNoNull();
+		setEanIntlArticleNoNull();
 
 		parseMessage();
 
@@ -145,7 +145,7 @@ public class I0016DeletionParserTest {
 		article.getUomList().get(0).setEan(Collections.emptyList());
 	}
 
-	private void setArticleNoNull() {
+	private void setEanIntlArticleNoNull() {
 		final I0016Message.Article article = getArticleFromMessage();
 		article.getUomList().get(0).getEan().get(0).setIntlArticleNo(null);
 	}

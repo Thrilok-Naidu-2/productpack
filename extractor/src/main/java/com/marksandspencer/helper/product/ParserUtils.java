@@ -4,6 +4,8 @@ import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductPackConstants;
 import org.apache.commons.lang3.StringUtils;
 
+import static org.apache.commons.lang3.StringUtils.isNotBlank;
+
 import java.util.Collections;
 import java.util.List;
 
@@ -45,6 +47,24 @@ public class ParserUtils {
     public static boolean articleShouldBeSaved(final I0016Message.Article article) {
         return articleShouldBeSavedByCreationStatus(article) && articleShouldBeSavedByInternationalArticleNumber(article)
                 && articleWithValidArticleNoShouldBeSaved(article);
+    }
+
+    public static boolean articleShouldBeDeleted(final I0016Message.Article article) {
+        return articleShouldBeDeletedByCreationStatus(article) || !articleHasUpcBarcode(article);
+    }
+
+    private static boolean articleShouldBeDeletedByCreationStatus(final I0016Message.Article article) {
+        return ProductPackConstants.STATUS_CODES_DELETE.contains(article.getCreationStatus());
+    }
+
+    private static boolean articleHasUpcBarcode(final I0016Message.Article article) {
+        final List<I0016Message.Uom> uomList = article.getUomList();
+        return uomList != null && uomList.stream().anyMatch(ParserUtils::uomHasUpcBarcode);
+    }
+
+    private static boolean uomHasUpcBarcode(final I0016Message.Uom uom) {
+        final List<I0016Message.Ean> eanList = uom.getEan();
+        return eanList != null && eanList.stream().anyMatch(ean -> isNotBlank(ean.getIntlArticleNo()) && ProductPackConstants.UPC_BARCODE_INTL_ARTICLE_NOCAT_LIST.contains(ean.getIntlArticleNoCat()));
     }
 
     private static boolean articleWithValidArticleNoShouldBeSaved(final I0016Message.Article article) {

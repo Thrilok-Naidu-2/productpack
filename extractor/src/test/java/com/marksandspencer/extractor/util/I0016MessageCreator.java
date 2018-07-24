@@ -108,4 +108,44 @@ public class I0016MessageCreator {
         foodsTrayWeightList.add(foodsTrayWeight2);
         return foodsTrayWeightList;
     }
+
+    public static I0016Message.Article createBareMinimumArticleForDeletionByStatus(String creationStatus) {
+        final I0016Message.Article article = new I0016Message.Article();
+        article.setArticleCategory("02");
+        article.setCreationStatus(creationStatus);
+        article.setArticleNo("123456789");
+        article.setAssortmentListType("A");
+        article.setFoodsTrayWeight(createFoodTrayWeight());
+        article.setBaseUoM(DIS);
+        article.setPoUoM(DIS);
+        article.setUomList(setUomList());
+        article.setCreatedOn(CREATED_ON);
+        return article;
+    }
+
+    public static I0016Message.Article createBareMinimumArticleForDeletionByUPC(List<I0016Message.Uom> uomList) {
+        final I0016Message.Article article = new I0016Message.Article();
+        article.setArticleCategory("02");
+        article.setCreationStatus("05");
+        article.setArticleNo("123456789");
+        article.setAssortmentListType("A");
+        article.setFoodsTrayWeight(createFoodTrayWeight());
+        article.setBaseUoM(DIS);
+        article.setPoUoM(DIS);
+        article.setUomList(uomList);
+        article.setCreatedOn(CREATED_ON);
+        return article;
+    }
+
+    public static List<I0016Message.Uom> setUomList() {
+        final List<I0016Message.Uom> uomList = new ArrayList<>();
+        final I0016Message.Uom uom = new I0016Message.Uom();
+        final I0016Message.Ean ean = new I0016Message.Ean();
+        ean.setIntlArticleNo("12345678");
+        ean.setIntlArticleNoCat("ZA");
+        uom.setEan(Arrays.asList(ean));
+        uomList.add(uom);
+        return uomList;
+    }
+
 }

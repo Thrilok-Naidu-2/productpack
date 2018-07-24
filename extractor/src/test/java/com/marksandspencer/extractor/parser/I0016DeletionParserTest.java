@@ -19,7 +19,7 @@ public class I0016DeletionParserTest {
 
 	private static ProductPack EXPECTED_PRODUCT_PACK = ProductPackFactory.getDefaultProductPack();
 
-	private static String CREATION_STATUS_NOT_TO_SAVE = "01";
+	private static String CREATION_STATUS_TO_DELETE = "08";
 
 	private static String CREATION_STATUS_TO_SAVE = "05";
 
@@ -40,10 +40,10 @@ public class I0016DeletionParserTest {
 	}
 
 	@Test
-	public void shouldParseForDeletionExistingProductWithCreationStatusNotToSave() {
+	public void shouldParseForDeletionExistingProductWithCreationStatusToDelete() {
 		mockExistingProductPack(EXPECTED_PRODUCT_PACK);
 
-		setMessageCreationStatus(CREATION_STATUS_NOT_TO_SAVE);
+		setMessageCreationStatus(CREATION_STATUS_TO_DELETE);
 
 		parseMessage();
 
@@ -51,10 +51,9 @@ public class I0016DeletionParserTest {
 	}
 
 	@Test
-	public void shouldParseForDeletionExistingProductWithoutUom() {
-		mockExistingProductPack(EXPECTED_PRODUCT_PACK);
+	public void shouldParseForDeletionExistingProductWithEmptyUPC() {
 
-		emptyMessageUomList();
+		setUPCEmpty();
 
 		parseMessage();
 
@@ -62,14 +61,37 @@ public class I0016DeletionParserTest {
 	}
 
 	@Test
-	public void shouldParseForDeletionExistingProductWithoutIntlArticleNo() {
-		mockExistingProductPack(EXPECTED_PRODUCT_PACK);
+	public void shouldParseForDeletionExistingProductWithEmptyEAN() {
 
-		setMessageIntlArticleNo(null);
+		setEANEmpty();
 
 		parseMessage();
 
 		assertResponseContainsOnlyExpectedProduct();
+	}
+
+	@Test
+	public void shouldParseForDeletionExistingProductWithOutArticleNo() {
+
+		setEanIntlArticleNoNull();
+
+		parseMessage();
+
+		assertResponseContainsOnlyExpectedProduct();
+	}
+
+	@Test
+	public void shouldParseForDeletionExistingProductWithInvalidArticleNoCat() {
+
+		setInvalidInt1ArticleNoCat();
+
+		parseMessage();
+
+		assertResponseContainsOnlyExpectedProduct();
+	}
+
+	private void parseMessage() {
+		deletionIds = i0016DeletionParser.parse(message);
 	}
 
 	private I0016Message createBareMinimumI0016Message() {
@@ -97,14 +119,15 @@ public class I0016DeletionParserTest {
 		final List<I0016Message.Uom> uomList = new ArrayList<>();
 		final I0016Message.Uom uom = new I0016Message.Uom();
 		final I0016Message.Ean ean = new I0016Message.Ean();
-		ean.setIntlArticleNo("12345678");
+		ean.setIntlArticleNo("123456");
+		ean.setIntlArticleNoCat("ZA");
 		uom.setEan(Arrays.asList(ean));
 		uomList.add(uom);
 		return uomList;
 	}
 
-	private void parseMessage() {
-		deletionIds = i0016DeletionParser.parse(message);
+	private I0016Message.Article getArticleFromMessage() {
+		return message.getPayload().getArticleHeader().getArticle().get(0);
 	}
 
 	private void setMessageCreationStatus(final String creationStatus) {
@@ -112,18 +135,24 @@ public class I0016DeletionParserTest {
 		article.setCreationStatus(creationStatus);
 	}
 
-	private void emptyMessageUomList() {
+	private void setUPCEmpty() {
 		final I0016Message.Article article = getArticleFromMessage();
 		article.setUomList(Collections.emptyList());
 	}
 
-	private void setMessageIntlArticleNo(final String intlArticleNo) {
+	private void setEANEmpty() {
 		final I0016Message.Article article = getArticleFromMessage();
-		article.getUomList().get(0).getEan().get(0).setIntlArticleNo(intlArticleNo);
+		article.getUomList().get(0).setEan(Collections.emptyList());
 	}
 
-	private I0016Message.Article getArticleFromMessage() {
-		return message.getPayload().getArticleHeader().getArticle().get(0);
+	private void setEanIntlArticleNoNull() {
+		final I0016Message.Article article = getArticleFromMessage();
+		article.getUomList().get(0).getEan().get(0).setIntlArticleNo(null);
+	}
+
+	private void setInvalidInt1ArticleNoCat() {
+		final I0016Message.Article article = getArticleFromMessage();
+		article.getUomList().get(0).getEan().get(0).setIntlArticleNoCat("IIII");
 	}
 
 	private void mockExistingProductPack(final ProductPack productPack) {

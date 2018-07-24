@@ -51,6 +51,8 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_PRODUCT_08_STATUS = "sample-product-08-status.xml";
 
+    private static final String FILE_NAME_PRODUCT_DELETE_UPC = "sample-product-delete-upc.xml";
+
     @Value("${kafka.topic}")
     private String topic;
 
@@ -85,15 +87,15 @@ public class MessageProcessingAcceptanceTest {
         template = new KafkaTemplate<>(pf);
     }
 
-	@After
-	public void tearDown() {
-		final Set<String> ids = getUniqueProductIdsFromMessages();
+    @After
+    public void tearDown() {
+        final Set<String> ids = getUniqueProductIdsFromMessages();
 
-		for (String id : ids) {
-			//System.out.println("id to be deleted is :" + id);
-			productPackRepository.delete(id);
-		}
-	}
+        for (String id : ids) {
+            //System.out.println("id to be deleted is :" + id);
+            productPackRepository.delete(id);
+        }
+    }
 
     @Test
     public void shouldAddProductPackFromKafkaMessage() throws InterruptedException {
@@ -115,9 +117,19 @@ public class MessageProcessingAcceptanceTest {
     }
 
     @Test
-    public void shouldDeleteProductPackWhenDeletingProduct() throws InterruptedException {
+    public void shouldDeleteProductPackWhenStatusIsDeleted() throws InterruptedException {
         addMessageFromFile(FILE_NAME_PRODUCT);
         addMessageFromFile(FILE_NAME_PRODUCT_08_STATUS);
+
+        processMessagesIntoProductPacks();
+
+        assertNumberOfRepositoryDeletionsForPack(1);
+    }
+
+    @Test
+    public void shouldDeleteProductPackWhenUpcIsRemoved() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_PRODUCT);
+        addMessageFromFile(FILE_NAME_PRODUCT_DELETE_UPC);
 
         processMessagesIntoProductPacks();
 

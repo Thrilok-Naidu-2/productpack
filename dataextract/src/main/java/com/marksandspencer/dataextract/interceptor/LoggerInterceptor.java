@@ -1,6 +1,5 @@
 package com.marksandspencer.dataextract.interceptor;
 
-import com.marksandspencer.dataextract.exception.ApplicationNameHeaderMissing;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
@@ -21,7 +20,8 @@ public class LoggerInterceptor implements HandlerInterceptor {
         String header = request.getHeader("Application-Name");
         if (header == null) {
             logger.error("Application-Name header is missing in request " + request.getHeaderNames() + " URI " + request.getRequestURI());
-            throw new ApplicationNameHeaderMissing("Application Name is missing in Request Header");
+            //Not enabling the below error message as of now. Details in Jira - MFS-1000
+            //throw new ApplicationNameHeaderMissing("Application Name is missing in Request Header");
         }
         return true;
     }

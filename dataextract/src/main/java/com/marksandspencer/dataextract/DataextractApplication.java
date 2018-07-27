@@ -28,8 +28,8 @@ public class DataextractApplication {
 
     @Bean
     @Autowired
-    public MappedInterceptor getMappedInterceptor(LoggerInterceptor myLoggerInterceptor) {
-        return new MappedInterceptor(new String[]{"/"}, myLoggerInterceptor);
+    public MappedInterceptor getMappedInterceptor(LoggerInterceptor loggerInterceptor) {
+        return new MappedInterceptor(new String[]{"/api/**/*"}, loggerInterceptor);
     }
 
     @ControllerAdvice

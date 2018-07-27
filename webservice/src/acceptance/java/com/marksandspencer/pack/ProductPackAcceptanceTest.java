@@ -89,6 +89,10 @@ public class ProductPackAcceptanceTest {
 
     private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
 
+    private static final String APPLICATION_NAME = "Application-Name";
+
+    private static final String TEST_HEADER = "Test";
+
 
     @Autowired
     private ProductPackRepository productPackRepository;
@@ -109,7 +113,6 @@ public class ProductPackAcceptanceTest {
     public void setup() {
         final UserConfig.User user = userConfig.getUser();
         RestAssured.authentication = basic(user.getName(), user.getPassword());
-
         buildTestSetUp();
     }
 
@@ -152,6 +155,7 @@ public class ProductPackAcceptanceTest {
         final JsonNode expectedPackResponse = FileUtils.getJsonFromFile("contract/raml/responses/get-product-pack-200.example.json");
 
         Response actualPackResponse = given()
+                .header(APPLICATION_NAME, TEST_HEADER)
                 .contentType(ContentType.JSON)
                 .when()
                 .get(getProductPackPath(), ProductPackFactory.PACK_ID)
@@ -164,6 +168,7 @@ public class ProductPackAcceptanceTest {
     public void shouldReturnPackSchemaForValidPackId() {
 
         given()
+                .header(APPLICATION_NAME, TEST_HEADER)
                 .contentType(ContentType.JSON)
                 .when()
                 .get(getProductPackPath(), ProductPackFactory.PACK_ID)
@@ -176,6 +181,7 @@ public class ProductPackAcceptanceTest {
     public void shouldReturnErrorForInvalidPackId() {
 
         given()
+                .header(APPLICATION_NAME, TEST_HEADER)
                 .contentType(ContentType.JSON)
                 .when()
                 .get(getProductPackPath(), "invalid_pack_id")
@@ -190,15 +196,16 @@ public class ProductPackAcceptanceTest {
 
     private ValidatableResponse getPacksAndAssertSuccess(final Map<String, ?> parametersMap) {
         return
-               given()
-                       .config(validationConfig)
-                       .contentType(ContentType.JSON)
-                       .queryParams(parametersMap)
-               .when()
-                       .get(getDetailsPath())
-               .then()
-                       .statusCode(SC_OK)
-                       .body(matchesJsonSchemaInClasspath(PRODUCT_PACKS_200_SCHEMA_JSON));
+                given()
+                        .config(validationConfig)
+                        .contentType(ContentType.JSON)
+                        .header(APPLICATION_NAME, TEST_HEADER)
+                        .queryParams(parametersMap)
+                        .when()
+                        .get(getDetailsPath())
+                        .then()
+                        .statusCode(SC_OK)
+                        .body(matchesJsonSchemaInClasspath(PRODUCT_PACKS_200_SCHEMA_JSON));
 
     }
 
@@ -214,16 +221,17 @@ public class ProductPackAcceptanceTest {
 
     private ValidatableResponse shouldNotGetPacksAndAssertSuccess(final Map<String, ?> parametersMap) {
         return
-               given()
-                       .config(validationConfig)
-                       .contentType(ContentType.JSON)
-                       .queryParams(parametersMap)
-               .when()
-                       .get(getDetailsPath())
-               .then()
-                       .statusCode(SC_OK)
-                       .body(matchesJsonSchemaInClasspath((PRODUCT_PACKS_200_SCHEMA_JSON)))
-                       .body(LIST_SIZE, is(0));
+                given()
+                        .config(validationConfig)
+                        .contentType(ContentType.JSON)
+                        .header(APPLICATION_NAME, TEST_HEADER)
+                        .queryParams(parametersMap)
+                        .when()
+                        .get(getDetailsPath())
+                        .then()
+                        .statusCode(SC_OK)
+                        .body(matchesJsonSchemaInClasspath((PRODUCT_PACKS_200_SCHEMA_JSON)))
+                        .body(LIST_SIZE, is(0));
     }
 
     private void buildTestSetUp() {

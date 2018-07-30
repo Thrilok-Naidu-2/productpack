@@ -124,7 +124,7 @@ kafka:
   bootstrap-server: prod-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
-  group: prod_packsextractor_02
+  group: prod_packsextractor_03
   concurrency: 2
   handler:
     baseProductUrl: productpack-service.prod.services.mnscorp.net

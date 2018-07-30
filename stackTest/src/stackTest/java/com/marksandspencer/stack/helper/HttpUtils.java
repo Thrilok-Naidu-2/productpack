@@ -33,6 +33,7 @@ public class HttpUtils {
 
     private HttpUriRequest buildRequest(final String url) throws AuthenticationException {
         final HttpUriRequest request = new HttpGet(url);
+        request.addHeader("Application-Name", "StackTest");
         request.addHeader(new BasicScheme().authenticate(getCredentials(), request, new BasicHttpContext()));
         return request;
     }

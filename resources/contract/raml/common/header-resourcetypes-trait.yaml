@@ -1,6 +1,9 @@
     usage: This resourceType should be used for any collection of items
     get?:
       headers:
+        Application-Name:
+          description: This Application-Name header is required for every request.
+          example: "MTP-ORCA"
         Accept?:
           description: |
              This will specify the format of the response that the client wants as the response to the invocation. The supported types now are json, xml, csv.

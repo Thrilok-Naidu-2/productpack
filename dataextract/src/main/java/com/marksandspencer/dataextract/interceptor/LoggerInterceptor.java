@@ -22,6 +22,9 @@ public class LoggerInterceptor implements HandlerInterceptor {
             logger.error("Application-Name header is missing in request " + request.getHeaderNames() + " URI " + request.getRequestURI());
             //Not enabling the below error message as of now. Details in Jira - MFS-1000
             //throw new ApplicationNameHeaderMissing("Application Name is missing in Request Header");
+        } else {
+            logger.info("Application-Name is {} from request header for the URI {}",
+                    header, request.getRequestURI());
         }
         return true;
     }

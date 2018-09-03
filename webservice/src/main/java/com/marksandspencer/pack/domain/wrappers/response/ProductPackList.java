@@ -1,6 +1,10 @@
 package com.marksandspencer.pack.domain.wrappers.response;
 
-import com.fasterxml.jackson.annotation.*;
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.annotation.JsonRootName;
+import com.fasterxml.jackson.annotation.JsonTypeName;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.marksandspencer.pack.domain.ProductPack;
 import org.springframework.data.domain.PageImpl;
 

@@ -59,6 +59,8 @@ public class ProductPackAcceptanceTest {
 
     private static final String PRODUCT_PACK_PATH = "v1/id/{packId}";
 
+    private static final String PRODUCT_PACK_LISTING_PATH = "v1/listing";
+
     private static final String PARAMETER_PRODUCT_ID = "productId";
 
     private static final String CONTRACT_RAML_PATH = "contract/raml";
@@ -92,6 +94,19 @@ public class ProductPackAcceptanceTest {
     private static final String APPLICATION_NAME = "Application-Name";
 
     private static final String TEST_HEADER = "Test";
+
+    private static final String PARAMETER_PAGE_NO = "page";
+
+    private static final String PARAMETER_PAGE_SIZE = "size";
+
+    private static final int PAGE_NO = 0;
+
+    private static final int PAGE_SIZE = 2;
+
+    private static final String UPDATED_FROM_ISO_DATE = "2018-01-01";
+
+    private static final String UPDATED_TO_ISO_DATE = "2018-01-02";
+
 
 
     @Autowired
@@ -192,12 +207,40 @@ public class ProductPackAcceptanceTest {
     @Test
     public void shouldReturnListingWithNoParameter() {
 
+        given()
+                .config(validationConfig)
+                .contentType(ContentType.JSON)
+                .header(APPLICATION_NAME, TEST_HEADER)
+                .queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+                .queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
+        .when()
+                .get(getProductPackListingPath())
+        .then()
+                .statusCode(SC_OK)
+                .body(matchesJsonSchemaInClasspath("contract/raml/responses/get-product-packs-listings-paging-200.schema.json"));
+
     }
 
     @Test
-    public void shouldReturnListingWithParameter() {
+    public void shouldReturnListingWithAllParameter() {
+
+        given()
+                .config(validationConfig)
+                .contentType(ContentType.JSON)
+                .header(APPLICATION_NAME, TEST_HEADER)
+                .queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+                .queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
+                .queryParams("updatedFromDate", UPDATED_FROM_ISO_DATE)
+                .queryParams("updatedToDate", UPDATED_TO_ISO_DATE)
+                .when()
+                .get(getProductPackListingPath())
+                .then()
+                .statusCode(SC_OK)
+                .body(matchesJsonSchemaInClasspath("contract/raml/responses/get-product-packs-listings-paging-200.schema.json"));
+
 
     }
+
     private void withParameter(final String parameterName, final Object value) {
 
         parameters.put(parameterName, value);
@@ -274,5 +317,9 @@ public class ProductPackAcceptanceTest {
 
     private String getProductPackPath() {
         return productPackConfig.getEndpoint() + ":" + port + PATH + PRODUCT_PACK_PATH;
+    }
+
+    private String getProductPackListingPath() {
+        return productPackConfig.getEndpoint() + ":" + port + PATH + PRODUCT_PACK_LISTING_PATH;
     }
 }

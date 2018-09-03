@@ -2,6 +2,7 @@ package com.marksandspencer.pack.controller;
 
 import com.marksandspencer.pack.domain.response.MessageResponse;
 import com.marksandspencer.pack.exception.NoPackFoundException;
+import com.marksandspencer.pack.exception.ValidationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -29,6 +30,12 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 	public ResponseEntity<MessageResponse> noPackFoundExceptionHandler(final NoPackFoundException ex) {
 		String errorRef = logError(ex);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage() + COLON + errorRef), HttpStatus.NOT_FOUND);
+	}
+
+	@ExceptionHandler(value = { ValidationException.class })
+	protected ResponseEntity<MessageResponse> handleSchemaValidationExceptions(ValidationException ex) {
+		String errorRef = logError(ex);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage()  + COLON + errorRef), HttpStatus.BAD_REQUEST);
 	}
 
 	private String logError(Exception ex) {

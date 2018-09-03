@@ -8,6 +8,8 @@ import com.mongodb.MongoException;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
 import org.junit.Before;
 import org.junit.Test;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.test.web.servlet.MockMvcBuilder;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
@@ -18,6 +20,7 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
+import static org.mockito.Matchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -32,15 +35,29 @@ public class ProductPackControllerTest {
 
     private static final String PATH = PACK_SERVICE_PATH + "v1/details";
 
+    private static final String LISTING_PATH = PACK_SERVICE_PATH + "/v1/listing";
+
     private static final String PARAMETER_PRODUCT_ID = "productId";
 
     private static final String CONTRACT_RAML_PATH = "contract/raml";
 
     private static final String CONTRACT_RAML_RESPONSES_PATH = CONTRACT_RAML_PATH + "/responses";
 
+    private static final String PARAMETER_PAGE_NO = "page";
+
+    private static final String PARAMETER_PAGE_SIZE = "size";
+
+    private static final int PAGE_NO = 0;
+
+    private static final int PAGE_SIZE = 2;
+
     private static final String PRODUCT_PACKS_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-product-packs-200.schema.json";
 
+    private static final String PRODUCT_PACK_LISTING_200_SCHEMA_JSON = CONTRACT_RAML_RESPONSES_PATH + "/get-product-packs-listings-paging-200.schema.json";
+
     private final List<ProductPack> defaultProductPack = ProductPackFactory.getProductPacksList();
+
+    private final PageImpl<ProductPack> defaultProductList = ProductPackFactory.getProductPackList();
 
     private final ProductPackService productPackService = mock(ProductPackServiceImpl.class);
 
@@ -80,5 +97,22 @@ public class ProductPackControllerTest {
                 .then()
                 .statusCode(SC_INTERNAL_SERVER_ERROR)
                 .body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
+    }
+
+    @Test
+    public void shouldGetProductPackListingForJson() throws Exception {
+        when(productPackService.getProductPacksListing(any(Pageable.class), any(String.class), any(String.class))).thenReturn(defaultProductList);
+
+        given()
+                .accept(APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+                .queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
+                .when()
+                .get(LISTING_PATH)
+                .then()
+                .statusCode(SC_OK)
+                .body(matchesJsonSchemaInClasspath(PRODUCT_PACK_LISTING_200_SCHEMA_JSON));
+
+        verify(productPackService, times(1)).getProductPacksListing(any(Pageable.class), any(String.class), any(String.class));
     }
 }

@@ -189,6 +189,15 @@ public class ProductPackAcceptanceTest {
                 .statusCode(SC_NOT_FOUND);
     }
 
+    @Test
+    public void shouldReturnListingWithNoParameter() {
+
+    }
+
+    @Test
+    public void shouldReturnListingWithParameter() {
+
+    }
     private void withParameter(final String parameterName, final Object value) {
 
         parameters.put(parameterName, value);

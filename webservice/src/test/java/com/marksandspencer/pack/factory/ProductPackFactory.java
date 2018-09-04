@@ -4,7 +4,6 @@ import com.marksandspencer.pack.domain.ProductPack;
 import com.marksandspencer.pack.domain.enums.TradeItemFormat;
 import org.springframework.data.domain.PageImpl;
 
-import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,10 +13,6 @@ public class ProductPackFactory {
 
     public static final String PACK_ID = "123123123123123123";
 
-
-    private static Instant getFormattedTimestamp() {
-        return Instant.now();
-    }
 
     public static List<ProductPack> getProductPacksList() {
 
@@ -128,7 +123,6 @@ public class ProductPackFactory {
         packVersions.setBarCodes(barcodes);
         packVersion.add(packVersions);
         productPack.setPackVersion(packVersion);
-        productPack.setLastUpdatedSource(getFormattedTimestamp());
 
         return productPack;
     }

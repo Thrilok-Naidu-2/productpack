@@ -115,4 +115,21 @@ public class ProductPackControllerTest {
 
         verify(productPackService, times(1)).getProductPacksListing(any(Pageable.class), any(String.class), any(String.class));
     }
+
+    @Test
+    public void shouldGetGenericInternalServerErrorFromCustomExceptionHandler() {
+        String errorMessage = "test error message that should be hidden from client but logged";
+        when(productPackService.getProductPacksListing(any(Pageable.class), any(String.class), any(String.class))).thenThrow(new MongoException(errorMessage));
+
+
+        given()
+                .accept(APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_PAGE_NO, PAGE_NO)
+                .queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
+        .when()
+                .get(LISTING_PATH )
+                .then()
+                .statusCode(SC_INTERNAL_SERVER_ERROR)
+                .body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));
+    }
 }

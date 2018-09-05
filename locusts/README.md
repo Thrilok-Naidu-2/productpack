@@ -8,4 +8,4 @@ Here you can enter the number of users and swarm rate.  The results are displaye
 
 Run as a service: 
 Set the variables through the terminal by `export WEB_USER=<username>; export WEB_PASSWORD=<password>`.
-`locust -f locusts/locustfile.py --host https://product-service.dev.platform.mnscorp.net`
+`locust -f locusts/locustfile.py --host https://productpack-service.dev.platform.mnscorp.net`

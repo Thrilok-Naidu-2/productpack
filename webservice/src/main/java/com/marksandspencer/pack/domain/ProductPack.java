@@ -1,5 +1,6 @@
 package com.marksandspencer.pack.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.marksandspencer.pack.domain.enums.TradeItemFormat;
@@ -9,9 +10,11 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 
+import java.time.Instant;
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
+@JsonIgnoreProperties(value = {"lastUpdatedSource"})
 @Document(collection = "#{applicationConfig.getPackCollectionName()}")
 public class ProductPack {
 
@@ -31,6 +34,8 @@ public class ProductPack {
     @JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<PackVersion> packVersion;
+
+    private Instant lastUpdatedSource;
 
     public String getPackID() {
         return packID;
@@ -70,6 +75,14 @@ public class ProductPack {
 
     public void setPackVersion(final List<PackVersion> packVersion) {
         this.packVersion = packVersion;
+    }
+
+    public Instant getLastUpdatedSource() {
+        return lastUpdatedSource;
+    }
+
+    public void setLastUpdatedSource(final Instant lastUpdatedSource) {
+        this.lastUpdatedSource = lastUpdatedSource;
     }
 
     @Override

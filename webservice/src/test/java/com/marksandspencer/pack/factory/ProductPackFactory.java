@@ -2,6 +2,7 @@ package com.marksandspencer.pack.factory;
 
 import com.marksandspencer.pack.domain.ProductPack;
 import com.marksandspencer.pack.domain.enums.TradeItemFormat;
+import org.springframework.data.domain.PageImpl;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -124,5 +125,15 @@ public class ProductPackFactory {
         productPack.setPackVersion(packVersion);
 
         return productPack;
+    }
+
+    public static PageImpl<ProductPack> getProductPackList() {
+
+        List<ProductPack> productPackListings = getProductPacksList();
+
+        final PageImpl<ProductPack> pageProductPackListings;
+        pageProductPackListings = new PageImpl<>(productPackListings);
+
+        return pageProductPackListings;
     }
 }

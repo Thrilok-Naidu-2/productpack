@@ -2,6 +2,8 @@ package com.marksandspencer.pack.service;
 
 
 import com.marksandspencer.pack.domain.ProductPack;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 import java.util.List;
 
@@ -10,4 +12,7 @@ public interface ProductPackService {
     List<ProductPack> getPacksByProductId(final String productId);
 
     ProductPack getPackByPackID(String packId);
+
+    Page<ProductPack> getProductPacksListing(final Pageable pageable, final String updatedFromDate, String updatedToDate);
+
 }

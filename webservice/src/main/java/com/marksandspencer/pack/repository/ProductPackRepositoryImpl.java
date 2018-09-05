@@ -1,0 +1,47 @@
+package com.marksandspencer.pack.repository;
+
+
+import com.marksandspencer.pack.domain.ProductPack;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.query.Criteria;
+import org.springframework.data.mongodb.core.query.Query;
+
+import java.sql.Date;
+import java.time.Instant;
+import java.util.List;
+import java.util.Optional;
+
+public class ProductPackRepositoryImpl implements ProductPackSearchRepository {
+
+    private static final String FIELD_LAST_UPDATE_SOURCE = "lastUpdatedSource";
+
+    private final MongoTemplate mongoTemplate;
+
+    @Autowired
+    public ProductPackRepositoryImpl(final MongoTemplate mongoTemplate) {
+        this.mongoTemplate = mongoTemplate;
+    }
+
+    @Override
+    public Page<ProductPack> listProductPackByLastUpdatedSource(Optional<Instant> updatedFrom, final Optional<Instant> updatedTo, final Pageable pageable) {
+        Criteria criteria = new Criteria();
+        if (updatedFrom.isPresent() && updatedTo.isPresent()) {
+            criteria = criteria.where(FIELD_LAST_UPDATE_SOURCE).gte(Date.from(updatedFrom.get())).lte(Date.from(updatedTo.get()));
+        } else if (updatedFrom.isPresent()) {
+            criteria = criteria.and(FIELD_LAST_UPDATE_SOURCE).gte(Date.from(updatedFrom.get()));
+        } else if (updatedTo.isPresent()) {
+            criteria = criteria.and(FIELD_LAST_UPDATE_SOURCE).lte(Date.from(updatedTo.get()));
+        }
+
+        Query query = new Query().addCriteria(criteria).with(pageable);
+
+        long total = mongoTemplate.count(query, ProductPack.class);
+        List<ProductPack> productPacks = mongoTemplate.find(query, ProductPack.class);
+        return new PageImpl<>(productPacks, pageable, total);
+    }
+
+}

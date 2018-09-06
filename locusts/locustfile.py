@@ -29,7 +29,7 @@ class WebTests(TaskSet):
     def product_pack_details_id(self):
         lib.get_http_request(self.client, url="/api/packs/v1/id/" + random.choice(packIds), name="/api/packs/v1/id/[id]")
 
-    @task(12)
+    @task(4)
     def product_by_barcode(self):
         lib.get_http_request(self.client, url="/api/packs/v1/details", params={"productId": random.choice(productIds)}, name="/api/products/v1/details?productId=[productId]")
 

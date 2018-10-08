@@ -1,0 +1,30 @@
+//Product-Pack-Service-gradle
+plugins {
+    id "org.sonarqube" version "2.6.2"
+}
+
+mainClassName = "com.marksandspencer.pack.WebServiceMetaApplication"
+
+jar {
+    baseName = 'productpack-service-webservice-meta'
+    version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
+    manifest {
+        attributes 'Implementation-Title': 'ProductPack-Service-Webservice-Meta',
+                'Implementation-Version': version
+    }
+}
+
+dependencies {
+    compile "com.github.fge:json-schema-validator:2.2.6"
+    compile "io.springfox:springfox-swagger2:2.5.0"
+    compile "io.springfox:springfox-swagger-ui:2.5.0"
+    compile "org.apache.tomcat.embed:tomcat-embed-core"
+    compile "org.apache.httpcomponents:httpclient:4.5.2"
+    compile "com.marksandspencer:common-utils:1.0.28"
+    compile "org.codehaus.janino:janino:3.0.7"
+
+    testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
+    testCompile "io.rest-assured:rest-assured:3.0.3"
+    integrationTestCompile "com.github.tomakehurst:wiremock:2.3.1"
+}
+

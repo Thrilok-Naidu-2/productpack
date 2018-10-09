@@ -10,11 +10,11 @@
                 <levelValue>[ignore]</levelValue>
                 <thread>[ignore]</thread>
             </fieldNames>
-            <customFields>{"app": "productpack-service"}</customFields>
+            <customFields>{"app": "productpack-service-webservice-meta"}</customFields>
         </encoder>
     </appender>
     <!-- This logger is set as TRACE so that the CustomizableTraceInterceptor is invoked. -->
-    <logger name="productpack-service-webservice-aop" additivity="false" level="TRACE">
+    <logger name="productpack-service-webservice-meta-aop" additivity="false" level="TRACE">
         <appender-ref ref="logstashConsoleAppender"/>
     </logger>
     <root level="INFO">

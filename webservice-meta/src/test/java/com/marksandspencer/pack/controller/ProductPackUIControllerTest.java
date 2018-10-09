@@ -31,9 +31,9 @@ public class ProductPackUIControllerTest {
 
         given()
                 .accept(APPLICATION_JSON_VALUE)
-                .when()
+        .when()
                 .get(META_SERVICE_GETTABDATA_PATH)
-                .then()
+        .then()
                 .statusCode(SC_OK)
                 .assertThat(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON));
     }

@@ -24,7 +24,9 @@ dependencies {
     compile "org.codehaus.janino:janino:3.0.7"
 
     testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
-    testCompile "io.rest-assured:rest-assured:3.0.3"
+    testCompile "io.rest-assured:spring-mock-mvc:3.0.2"
+
+    acceptanceTestCompile "io.rest-assured:rest-assured:3.0.2"
     integrationTestCompile "com.github.tomakehurst:wiremock:2.3.1"
 }
 

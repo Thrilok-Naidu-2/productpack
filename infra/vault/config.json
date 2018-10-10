@@ -3,7 +3,8 @@
     "webservice/src/main/resources/application-credentials":"productpack-service-webservice-credentials",
     "dataextract/src/main/resources/application-credentials":"productpack-service-dataextract-credentials",
     "extractor/src/main/resources/application-credentials":"productpack-service-extractor-credentials",
-    "stackTest/src/stackTest/resources/application-credentials":"productpack-service-stackTest-credentials"
+    "stackTest/src/stackTest/resources/application-credentials":"productpack-service-stackTest-credentials",
+    "webservice-meta/src/main/resources/application-credentials":"productpack-service-webservice-meta-credentials"
   },
   "keys" : {
 

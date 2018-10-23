@@ -23,7 +23,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @RunWith(SpringRunner.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
-@ActiveProfiles("acceptanceTest")
+@ActiveProfiles("test")
 public class ProductPackUIAcceptanceTest {
 
     @Value("${test.user.name}")

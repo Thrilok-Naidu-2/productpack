@@ -39,6 +39,9 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
 	private int maxConnectionIdleTimeInMs;
 
+	@Value("${security.azureConn:false}")
+	boolean azureConn;
+
 	@Bean
 	public EventHubService eventHubService(@Value("${eventhub.sasKey}") final String sasKey,
 	                                       @Value("${eventhub.sasKeyName}") final String sasKeyName,
@@ -50,11 +53,7 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Bean
 	@Profile("!acceptanceTest")
 	public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
-		if (securityConfig.getAzureConn()) {
-			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(true).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
-		} else {
-			return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(false).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
-		}
+		return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(azureConn).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
 	}
 
 	@Bean
@@ -66,11 +65,7 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 	@Bean
 	@Profile("acceptanceTest")
 	public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
-		if (securityConfig.getAzureConn()) {
-			return MongoClientOptions.builder().sslEnabled(true).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
-		} else {
-			return MongoClientOptions.builder().sslEnabled(false).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
-		}
+		return MongoClientOptions.builder().sslEnabled(azureConn).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
 	}
 
 	public String getCollectionName() {

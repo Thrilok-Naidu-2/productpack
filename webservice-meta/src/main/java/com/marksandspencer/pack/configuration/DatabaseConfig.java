@@ -1,18 +1,12 @@
 package com.marksandspencer.pack.configuration;
 
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.data.web.config.EnableSpringDataWebSupport;
-import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 
 import javax.annotation.PostConstruct;
 import javax.validation.constraints.NotNull;
 
-@EnableSpringDataWebSupport
-@EnableWebMvc
 @Configuration("DatabaseConfig")
-@ConfigurationProperties(prefix = "spring.data.mongodb")
 public class DatabaseConfig {
 
     @Value("${spring.data.mongodb.host}")

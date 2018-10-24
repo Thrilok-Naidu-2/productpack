@@ -11,19 +11,14 @@ import org.springframework.data.mongodb.repository.config.EnableMongoRepositorie
 @EnableMongoRepositories(basePackages = "com.marksandspencer.stack.repository")
 public class MongoConfig {
 
-    /*@Bean
-    public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
-        return MongoClientOptions.builder().sslEnabled(true).build();
-    }*/
-
     @Bean
-    public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
+    public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig) {
         return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(true));
     }
 
     @Bean
-    public MongoClient mongoClient(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
-        return new MongoClient(mongoClientURI(databaseConfig, securityConfig));
+    public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
+        return new MongoClient(mongoClientURI(databaseConfig));
     }
 
 }

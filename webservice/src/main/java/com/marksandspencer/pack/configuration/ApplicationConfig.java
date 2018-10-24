@@ -83,7 +83,7 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
     @Bean
     @Profile("!acceptanceTest")
     public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig) {
-       return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(azureConn).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
+        return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(azureConn).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
     }
 
     @Bean

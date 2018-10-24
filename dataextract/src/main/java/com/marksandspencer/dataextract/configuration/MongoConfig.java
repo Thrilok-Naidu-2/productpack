@@ -33,7 +33,7 @@ public class MongoConfig {
     @Bean
     @Profile("acceptancetest")
     public MongoClientOptions mongoClientOptions() {
-       return MongoClientOptions.builder().sslEnabled(azureConn).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
+        return MongoClientOptions.builder().sslEnabled(azureConn).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
     }
 
 }

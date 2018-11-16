@@ -24,7 +24,7 @@ spring:
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: INFO
-
+logging.level.productpack-service-dataextract-aop: off
 processing:
   productPackExtract:
     type: CHUNKED

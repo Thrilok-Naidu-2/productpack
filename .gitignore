@@ -2,16 +2,11 @@
 *.idea
 *.iml
 
-
-/keyrings/live/pubring.gpg~
-/keyrings/live/pubring.kbx~
-/keyrings/live/secring.gpg
 /webservice/src/main/resources/application-credentials.yml
 /webservice-meta/src/main/resources/application-credentials.yml
 /stackTest/src/stackTest/resources/application-credentials.yml
 /extractor/src/main/resources/application-credentials.yml
 /dataextract/src/main/resources/application-credentials.yml
-/stackTest/src/stackTest/resources/productservice_keystore.jks
 **/build
 **/out
 **/node_modules
@@ -21,7 +16,6 @@
 **/classes
 /api-console/expanded-raml/*/*.json
 npm-debug.log
-/gradle.properties
 /dataextract/deref.js
 /dataextract/package-lock.json
 /dataextract/package.json

@@ -4,3 +4,4 @@
 * Triggering pipeline after Ingress change
 * Retriggering pipeline after cleanup
 * Retriggering build
+* Triggering pipeline for dev

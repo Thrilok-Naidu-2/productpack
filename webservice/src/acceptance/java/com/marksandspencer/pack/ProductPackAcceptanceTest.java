@@ -37,7 +37,7 @@ import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static javax.servlet.http.HttpServletResponse.SC_NOT_FOUND;
-import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
+import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.hamcrest.Matchers.is;
 import static org.junit.Assert.assertThat;
@@ -104,7 +104,7 @@ public class ProductPackAcceptanceTest {
 
     private static final String PRODUCT_PACK_FILTERED_BY_TRADE_ITEM_FORMAT = "contract/raml/responses/get-product-pack-filtered-by-tradeItemFormat-200.example.json";
 
-    private static final String PRODUCT_PACK_PRODUCT_ID_EXAMPLE = "contract/raml/requests/requests-product-pack.example.json";
+    private static final String PRODUCT_PACK_PRODUCT_ID_EXAMPLE = "contract/raml/requests/requests-product-pack-acceptance.example.json";
 
     private static final String EXPECTED_PRODUCT_PACK_FOR_REQUEST_WITHOUT_TRADE_ITEM_FORMAT = "contract/raml/responses/get-product-Packs-For-Product-Ids-without-tradeItemFormat-200.example.json";
 
@@ -205,7 +205,7 @@ public class ProductPackAcceptanceTest {
     }
 
     @Test
-    public void shouldReturn500ForInValidTradeItemFormat() {
+    public void shouldReturnBadRequestForInValidTradeItemFormat() {
 
         given()
                 .config(validationConfig)
@@ -215,7 +215,7 @@ public class ProductPackAcceptanceTest {
                 .body(FileUtils.getJsonFromFile(PRODUCT_PACK_PRODUCT_ID_EXAMPLE))
                 .when()
                 .post(getPostProductPackPath())
-                .then().statusCode(SC_INTERNAL_SERVER_ERROR).extract().response();
+                .then().statusCode(SC_BAD_REQUEST).extract().response();
     }
 
     @Test

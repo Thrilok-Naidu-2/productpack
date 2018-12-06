@@ -105,7 +105,7 @@ public class ProductPackControllerTest {
 
 	@Test
 	public void shouldGetProductPacksByProductIdFilteredByTradeItemFormat() {
-		when(productPackService.getPacksByProductIds(ProductPackFactory.getProductPackIdsList(), TradeItemFormat.INNER_PACK)).thenReturn(defaultProductPack);
+		when(productPackService.getPacksByProductIdsInAndTradeItemFormat(ProductPackFactory.getProductPackIdsList(), TradeItemFormat.INNER_PACK)).thenReturn(defaultProductPack);
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
@@ -120,13 +120,13 @@ public class ProductPackControllerTest {
 
 				.body(matchesJsonSchemaInClasspath(PRODUCT_PACKS_FILTER_TRADE_ITEM_FORMAT_SCHEMA_JSON));
 
-		verify(productPackService, times(1)).getPacksByProductIds(ProductPackFactory.getProductPackIdsList(), TradeItemFormat.INNER_PACK);
+		verify(productPackService, times(1)).getPacksByProductIdsInAndTradeItemFormat(ProductPackFactory.getProductPackIdsList(), TradeItemFormat.INNER_PACK);
 	}
 
 
 	@Test
 	public void shouldGetCustomErrorMessageForProductIdsWithWrongTradeItemFormat() {
-		when(productPackService.getPacksByProductIds(ProductPackFactory.getProductPackIdsList(), TradeItemFormat.OUTER_PACK)).thenThrow(new NoPackFoundException("No productPack found with id(s) matching tradeItemFormat" + ProductPackFactory.getProductPackIdsList().get(0)));
+		when(productPackService.getPacksByProductIdsInAndTradeItemFormat(ProductPackFactory.getProductPackIdsList(), TradeItemFormat.OUTER_PACK)).thenThrow(new NoPackFoundException("No productPack found with id(s) matching tradeItemFormat" + ProductPackFactory.getProductPackIdsList().get(0)));
 
 		given()
 				.accept(MediaType.APPLICATION_JSON_VALUE)
@@ -137,7 +137,7 @@ public class ProductPackControllerTest {
 				.post(PACK_FILTER_PATH)
 				.then()
 				.statusCode(SC_NOT_FOUND);
-		verify(productPackService, times(1)).getPacksByProductIds(ProductPackFactory.getProductPackIdsList(), TradeItemFormat.OUTER_PACK);
+		verify(productPackService, times(1)).getPacksByProductIdsInAndTradeItemFormat(ProductPackFactory.getProductPackIdsList(), TradeItemFormat.OUTER_PACK);
 
 	}
 

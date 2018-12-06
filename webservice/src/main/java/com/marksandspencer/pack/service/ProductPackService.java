@@ -12,7 +12,7 @@ public interface ProductPackService {
 
     List<ProductPack> getPacksByProductId(final String productId);
 
-    List<ProductPack> getPacksByProductIds(final List<String> productId, TradeItemFormat tradeItemFormat);
+    List<ProductPack> getPacksByProductIdsInAndTradeItemFormat(final List<String> productId, final TradeItemFormat tradeItemFormat);
 
     List<ProductPack> getPacksByProductIdsWithoutTradeItemFormat(final List<String> productId);
 

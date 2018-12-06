@@ -139,7 +139,7 @@ public class ProductPackFactory {
 
     public static List<String> getProductPackIdsList() {
         List<String> productPackList = new ArrayList<>();
-        productPackList.add("1234");
+        productPackList.add("000000020052873001");
         return productPackList;
     }
 

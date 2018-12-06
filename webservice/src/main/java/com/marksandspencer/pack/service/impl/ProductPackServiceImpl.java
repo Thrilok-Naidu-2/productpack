@@ -29,10 +29,10 @@ public class ProductPackServiceImpl implements ProductPackService {
     }
 
     @Override
-    public List<ProductPack> getPacksByProductIds(final List<String> productIds, final TradeItemFormat tradeItemFormat) {
-        final List<ProductPack> productPacks = productPackRepository.findProductPacksByProductIdInAndTradeItemFormat(productIds, tradeItemFormat);
+    public List<ProductPack> getPacksByProductIdsInAndTradeItemFormat(final List<String> productId, final TradeItemFormat tradeItemFormat) {
+        final List<ProductPack> productPacks = productPackRepository.findProductPacksByProductIdInAndTradeItemFormat(productId, tradeItemFormat);
         if (CollectionUtils.isEmpty(productPacks)) {
-            throw new NoPackFoundException("No productPack found with id(s) matching tradeItemFormat " + productIds);
+            throw new NoPackFoundException("No productPack found with id(s) matching tradeItemFormat " + productId);
         }
         return productPacks;
     }
@@ -41,7 +41,8 @@ public class ProductPackServiceImpl implements ProductPackService {
     public List<ProductPack> getPacksByProductIdsWithoutTradeItemFormat(final List<String> productId) {
         List<ProductPack> productPacks = new ArrayList<>();
         for (String id : productId) {
-            productPacks = productPackRepository.findProductPacksByProductId(id);
+            ProductPack productPack = productPackRepository.findProductPackByProductId(id);
+            productPacks.add(productPack);
         }
         return productPacks;
     }

@@ -5,6 +5,7 @@ import com.marksandspencer.pack.logging.LoggingFilter;
 import com.marksandspencer.pack.repository.ProductPackRepository;
 import com.marksandspencer.pack.service.ProductPackService;
 import com.marksandspencer.pack.service.impl.ProductPackServiceImpl;
+import com.marksandspencer.pack.validation.ValidationService;
 import com.mongodb.MongoClient;
 import com.mongodb.MongoClientOptions;
 import com.mongodb.MongoClientURI;
@@ -118,8 +119,8 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
     }
 
     @Bean
-    public ProductPackService productPackService(final ProductPackRepository repo) {
-        return new ProductPackServiceImpl(repo);
+    public ProductPackService productPackService(final ProductPackRepository repo, final ValidationService validationService) {
+        return new ProductPackServiceImpl(repo, validationService );
     }
 
     @Bean

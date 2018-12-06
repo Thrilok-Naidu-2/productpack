@@ -9,7 +9,6 @@ import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
-import java.util.EnumSet;
 
 @Service
 public class ProductPackValidationService implements ValidationService {
@@ -27,12 +26,9 @@ public class ProductPackValidationService implements ValidationService {
 
 	@Override
 	public void validateTradeItemFormat(final String tradeItemFormat) {
-		EnumSet<TradeItemFormat> validate = EnumSet.of(TradeItemFormat.INNER_PACK, TradeItemFormat.OUTER_PACK, TradeItemFormat.DISPLAY_PACK, TradeItemFormat.NOT_DEFINED);
-		boolean valid;
 		try {
-			valid = !validate.contains(TradeItemFormat.fromValue(tradeItemFormat));
-		} catch (Exception e) {
-			valid = false;
+			TradeItemFormat.fromValue(tradeItemFormat);
+		} catch (IllegalArgumentException e) {
 			throw new ValidationException("Entered tradeItemFormat is Invalid");
 		}
 	}

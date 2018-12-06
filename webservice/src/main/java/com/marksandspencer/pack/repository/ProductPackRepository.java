@@ -16,6 +16,6 @@ public interface ProductPackRepository extends MongoRepository<ProductPack, Stri
 
     ProductPack findProductPackByPackID(String packID);
 
-    ProductPack findProductPackByProductId(String productId);
+    List<ProductPack> findProductPackByProductIdIn(List<String> productId);
 
 }

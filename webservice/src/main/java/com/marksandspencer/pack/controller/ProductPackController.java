@@ -1,14 +1,13 @@
 package com.marksandspencer.pack.controller;
 
 
-import com.marksandspencer.pack.validation.ValidationService;
 import com.marksandspencer.pack.domain.ProductPack;
-import com.marksandspencer.pack.domain.enums.TradeItemFormat;
 import com.marksandspencer.pack.domain.wrappers.request.ProductPackIdsWrapper;
 import com.marksandspencer.pack.domain.wrappers.response.ProductPackList;
 import com.marksandspencer.pack.domain.wrappers.response.ProductPackLists;
 import com.marksandspencer.pack.domain.wrappers.response.ProductPacksList;
 import com.marksandspencer.pack.service.ProductPackService;
+import com.marksandspencer.pack.validation.ValidationService;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import org.springframework.data.domain.PageImpl;
@@ -90,14 +89,8 @@ public class ProductPackController {
 	}
 
 	@PostMapping("/v1/ids")
-	public ResponseEntity<ProductPackLists> getGivenProductIds(@Valid @RequestBody final ProductPackIdsWrapper productPackIdsWrapper, final @RequestParam(required = false, value = "tradeItemFormat") String tradeItemFormat) {
+	public ResponseEntity<ProductPackLists> getPacksByProductIds(@Valid @RequestBody final ProductPackIdsWrapper productPackIdsWrapper, final @RequestParam(required = false, value = "tradeItemFormat") String tradeItemFormat) {
 		productPackServiceValidation.validateJsonRequest(productPackIdsWrapper, REQUEST_VALIDATION_SCHEMA);
-		if (tradeItemFormat != null) {
-			productPackServiceValidation.validateTradeItemFormat(tradeItemFormat);
-			return new ResponseEntity<>(new ProductPackLists(productPackService.getPacksByProductIdsInAndTradeItemFormat(productPackIdsWrapper.getProductPackIds(), TradeItemFormat.fromValue(tradeItemFormat))), HttpStatus.OK);
-		} else {
-			return new ResponseEntity<>(new ProductPackLists(productPackService.getPacksByProductIdsWithoutTradeItemFormat(productPackIdsWrapper.getProductPackIds())), HttpStatus.OK);
-		}
-
+			return new ResponseEntity<>(new ProductPackLists(productPackService.getPacksByProductIds(productPackIdsWrapper.getProductPackIds(), tradeItemFormat)), HttpStatus.OK);
 	}
 }

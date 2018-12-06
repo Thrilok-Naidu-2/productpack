@@ -2,6 +2,7 @@ package com.marksandspencer.pack.service;
 
 
 import com.marksandspencer.pack.domain.ProductPack;
+import com.marksandspencer.pack.domain.enums.TradeItemFormat;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -10,6 +11,10 @@ import java.util.List;
 public interface ProductPackService {
 
     List<ProductPack> getPacksByProductId(final String productId);
+
+    List<ProductPack> getPacksByProductIds(final List<String> productId, TradeItemFormat tradeItemFormat);
+
+    List<ProductPack> getPacksByProductIdsWithoutTradeItemFormat(final List<String> productId);
 
     ProductPack getPackByPackID(String packId);
 

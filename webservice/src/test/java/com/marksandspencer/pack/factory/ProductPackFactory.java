@@ -9,7 +9,7 @@ import java.util.List;
 
 public class ProductPackFactory {
 
-    private static final String DEFAULT_PRODUCT_ID = "1234";
+    public static final String DEFAULT_PRODUCT_ID = "1234";
 
     public static final String PACK_ID = "123123123123123123";
 
@@ -136,4 +136,11 @@ public class ProductPackFactory {
 
         return pageProductPackListings;
     }
+
+    public static List<String> getProductPackIdsList() {
+        List<String> productPackList = new ArrayList<>();
+        productPackList.add("1234");
+        return productPackList;
+    }
+
 }

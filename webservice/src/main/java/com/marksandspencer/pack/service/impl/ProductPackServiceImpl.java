@@ -2,6 +2,7 @@ package com.marksandspencer.pack.service.impl;
 
 
 import com.marksandspencer.pack.domain.ProductPack;
+import com.marksandspencer.pack.domain.enums.TradeItemFormat;
 import com.marksandspencer.pack.exception.NoPackFoundException;
 import com.marksandspencer.pack.helper.DateTimeExtractUtils;
 import com.marksandspencer.pack.repository.ProductPackRepository;
@@ -9,8 +10,10 @@ import com.marksandspencer.pack.service.ProductPackService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -23,6 +26,24 @@ public class ProductPackServiceImpl implements ProductPackService {
 
     public ProductPackServiceImpl(ProductPackRepository productPackRepository) {
         this.productPackRepository = productPackRepository;
+    }
+
+    @Override
+    public List<ProductPack> getPacksByProductIds(final List<String> productIds, final TradeItemFormat tradeItemFormat) {
+        final List<ProductPack> productPacks = productPackRepository.findProductPacksByProductIdInAndTradeItemFormat(productIds, tradeItemFormat);
+        if (CollectionUtils.isEmpty(productPacks)) {
+            throw new NoPackFoundException("No productPack found with id(s) matching tradeItemFormat " + productIds);
+        }
+        return productPacks;
+    }
+
+    @Override
+    public List<ProductPack> getPacksByProductIdsWithoutTradeItemFormat(final List<String> productId) {
+        List<ProductPack> productPacks = new ArrayList<>();
+        for (String id : productId) {
+            productPacks = productPackRepository.findProductPacksByProductId(id);
+        }
+        return productPacks;
     }
 
     @Override

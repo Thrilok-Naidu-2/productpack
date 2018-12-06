@@ -6,6 +6,7 @@ import com.marksandspencer.pack.factory.ProductPackFactory;
 import com.marksandspencer.pack.helper.DateTimeExtractUtils;
 import com.marksandspencer.pack.repository.ProductPackRepository;
 import com.marksandspencer.pack.service.impl.ProductPackServiceImpl;
+import com.marksandspencer.pack.validation.ValidationService;
 import org.junit.Before;
 import org.junit.Rule;
 import org.junit.Test;
@@ -61,12 +62,15 @@ public class ProductPackServiceTest {
     @Mock
     private ProductPackRepository productPackRepository = mock(ProductPackRepository.class);
 
+    @Mock
+    private ValidationService productPackValidationService = mock(ValidationService.class);
+
     private ProductPackService productPackService;
 
 
     @Before
     public void setup() {
-        productPackService = new ProductPackServiceImpl(productPackRepository);
+        productPackService = new ProductPackServiceImpl(productPackRepository, productPackValidationService );
     }
 
 

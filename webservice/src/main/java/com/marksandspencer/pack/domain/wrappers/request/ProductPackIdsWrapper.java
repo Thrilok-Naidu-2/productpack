@@ -11,29 +11,29 @@ import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder( {
-		"productPackIds"})
+		"productIds"})
 @XmlType(propOrder = {
-		"productPackIds"})
-@XmlRootElement(name = "productPackIds")
+		"productIds"})
+@XmlRootElement(name = "productIds")
 public class ProductPackIdsWrapper {
 
-	@JsonPropertyOrder("productPackIds")
-	private List<String> productPackIds;
+	@JsonPropertyOrder("productIds")
+	private List<String> productIds;
 
 	public List<String> getProductPackIds() {
-		return productPackIds;
+		return productIds;
 	}
 
-	public void setProductPackIds(final List<String> productPackIds) {
-		this.productPackIds = productPackIds;
+	public void setProductPackIds(final List<String> productIds) {
+		this.productIds = productIds;
 	}
 
 
 	public ProductPackIdsWrapper() {
 	}
 
-	public ProductPackIdsWrapper(final List<String> productPackIds) {
-		this.productPackIds = productPackIds;
+	public ProductPackIdsWrapper(final List<String> productIds) {
+		this.productIds = productIds;
 	}
 
 	@Override
@@ -49,21 +49,21 @@ public class ProductPackIdsWrapper {
 		ProductPackIdsWrapper that = (ProductPackIdsWrapper) o;
 
 		return new EqualsBuilder()
-				.append(productPackIds, that.productPackIds)
+				.append(productIds, that.productIds)
 				.isEquals();
 	}
 
 	@Override
 	public int hashCode() {
 		return new HashCodeBuilder(17, 37)
-				.append(productPackIds)
+				.append(productIds)
 				.toHashCode();
 	}
 
 	@Override
 	public String toString() {
 		return "ProductPackIdsWrapper{"
-				+ "productPackIds=" + productPackIds
+				+ "productPackIds=" + productIds
 				+ '}';
 	}
 

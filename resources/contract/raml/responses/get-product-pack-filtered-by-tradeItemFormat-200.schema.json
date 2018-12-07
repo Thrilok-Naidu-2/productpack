@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "packs": {
+      "type": "array",
+      "items": {
+        "$ref": "../responses/product-pack.schema.json#/properties/productpack"
+      }
+    }
+  },
+  "required": [
+    "packs"
+  ]
+}

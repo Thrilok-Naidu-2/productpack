@@ -37,6 +37,7 @@ import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static javax.servlet.http.HttpServletResponse.SC_NOT_FOUND;
+import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 import static org.apache.http.HttpStatus.SC_OK;
 import static org.hamcrest.Matchers.is;
 import static org.junit.Assert.assertThat;
@@ -58,6 +59,8 @@ public class ProductPackAcceptanceTest {
     private static final String PRODUCT_PACKS_DETAILS_PATH = "v1/details";
 
     private static final String PRODUCT_PACK_PATH = "v1/id/{packId}";
+
+    private static final String PRODUCT_PACK_FILTERING_TRADE_ITEM_FORMAT_PATH = "v1/ids";
 
     private static final String PRODUCT_PACK_LISTING_PATH = "v1/listing";
 
@@ -99,6 +102,12 @@ public class ProductPackAcceptanceTest {
 
     private static final String PARAMETER_PAGE_SIZE = "size";
 
+    private static final String PRODUCT_PACK_FILTERED_BY_TRADE_ITEM_FORMAT = "contract/raml/responses/get-product-pack-filtered-by-tradeItemFormat-200.example.json";
+
+    private static final String PRODUCT_PACK_PRODUCT_ID_EXAMPLE = "contract/raml/requests/requests-product-pack-acceptance.example.json";
+
+    private static final String EXPECTED_PRODUCT_PACK_FOR_REQUEST_WITHOUT_TRADE_ITEM_FORMAT = "contract/raml/responses/get-product-Packs-For-Product-Ids-without-tradeItemFormat-200.example.json";
+
     private static final int PAGE_NO = 0;
 
     private static final int PAGE_SIZE = 2;
@@ -106,7 +115,6 @@ public class ProductPackAcceptanceTest {
     private static final String UPDATED_FROM_ISO_DATE = "2018-01-01";
 
     private static final String UPDATED_TO_ISO_DATE = "2018-01-02";
-
 
 
     @Autowired
@@ -180,6 +188,53 @@ public class ProductPackAcceptanceTest {
     }
 
     @Test
+    public void shouldReturnExpectedPackForValidProductIdAndTradeItemFormat() {
+        final JsonNode expectedPackResponse = FileUtils.getJsonFromFile(PRODUCT_PACK_FILTERED_BY_TRADE_ITEM_FORMAT);
+
+        Response actualPackResponse = given()
+                .config(validationConfig)
+                .contentType(ContentType.JSON)
+                .header(APPLICATION_NAME, TEST_HEADER)
+                .queryParams("tradeItemFormat", "InnerPack")
+                .body(FileUtils.getJsonFromFile(PRODUCT_PACK_PRODUCT_ID_EXAMPLE))
+                .when()
+                .post(getPostProductPackPath())
+                .then().extract().response();
+        JSONAssert.assertEquals(actualPackResponse.getBody().asString(), expectedPackResponse.toString(), JSONCompareMode.LENIENT);
+
+    }
+
+    @Test
+    public void shouldReturnBadRequestForInValidTradeItemFormat() {
+
+        given()
+                .config(validationConfig)
+                .contentType(ContentType.JSON)
+                .header(APPLICATION_NAME, TEST_HEADER)
+                .queryParams("tradeItemFormat", "invalid_tradeItem_Format")
+                .body(FileUtils.getJsonFromFile(PRODUCT_PACK_PRODUCT_ID_EXAMPLE))
+                .when()
+                .post(getPostProductPackPath())
+                .then().statusCode(SC_BAD_REQUEST).extract().response();
+    }
+
+    @Test
+    public void shouldReturnProductPackForProductIdsIfNoTradeItemFormatIsGiven() {
+        final JsonNode expectedPackResponse = FileUtils.getJsonFromFile(EXPECTED_PRODUCT_PACK_FOR_REQUEST_WITHOUT_TRADE_ITEM_FORMAT);
+
+        Response actualPackResponse = given()
+                .config(validationConfig)
+                .contentType(ContentType.JSON)
+                .header(APPLICATION_NAME, TEST_HEADER)
+                .body(FileUtils.getJsonFromFile(PRODUCT_PACK_PRODUCT_ID_EXAMPLE))
+                .when()
+                .post(getPostProductPackPath())
+                .then().statusCode(SC_OK).extract().response();
+
+        JSONAssert.assertEquals(actualPackResponse.getBody().asString(), expectedPackResponse.toString(), JSONCompareMode.LENIENT);
+    }
+
+    @Test
     public void shouldReturnPackSchemaForValidPackId() {
 
         given()
@@ -213,9 +268,9 @@ public class ProductPackAcceptanceTest {
                 .header(APPLICATION_NAME, TEST_HEADER)
                 .queryParam(PARAMETER_PAGE_NO, PAGE_NO)
                 .queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
-        .when()
+                .when()
                 .get(getProductPackListingPath())
-        .then()
+                .then()
                 .statusCode(SC_OK)
                 .body(matchesJsonSchemaInClasspath("contract/raml/responses/get-product-packs-listings-paging-200.schema.json"));
 
@@ -240,6 +295,7 @@ public class ProductPackAcceptanceTest {
 
 
     }
+
 
     private void withParameter(final String parameterName, final Object value) {
 
@@ -317,6 +373,10 @@ public class ProductPackAcceptanceTest {
 
     private String getProductPackPath() {
         return productPackConfig.getEndpoint() + ":" + port + PATH + PRODUCT_PACK_PATH;
+    }
+
+    private String getPostProductPackPath() {
+        return productPackConfig.getEndpoint() + ":" + port + PATH + PRODUCT_PACK_FILTERING_TRADE_ITEM_FORMAT_PATH;
     }
 
     private String getProductPackListingPath() {

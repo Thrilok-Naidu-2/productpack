@@ -11,6 +11,8 @@ public interface ProductPackService {
 
     List<ProductPack> getPacksByProductId(final String productId);
 
+    List<ProductPack> getPacksByProductIds(final List<String> productId, final String tradeItemFormat);
+
     ProductPack getPackByPackID(String packId);
 
     Page<ProductPack> getProductPacksListing(final Pageable pageable, final String updatedFromDate, String updatedToDate);

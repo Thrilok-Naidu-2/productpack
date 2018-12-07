@@ -2,13 +2,17 @@ package com.marksandspencer.pack.service.impl;
 
 
 import com.marksandspencer.pack.domain.ProductPack;
+import com.marksandspencer.pack.domain.enums.TradeItemFormat;
 import com.marksandspencer.pack.exception.NoPackFoundException;
 import com.marksandspencer.pack.helper.DateTimeExtractUtils;
 import com.marksandspencer.pack.repository.ProductPackRepository;
 import com.marksandspencer.pack.service.ProductPackService;
+import com.marksandspencer.pack.validation.ValidationService;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.util.CollectionUtils;
 
 import java.time.Instant;
 import java.util.List;
@@ -21,8 +25,38 @@ public class ProductPackServiceImpl implements ProductPackService {
 
     private final ProductPackRepository productPackRepository;
 
-    public ProductPackServiceImpl(ProductPackRepository productPackRepository) {
+    private ValidationService productPackServiceValidation;
+
+    public ProductPackServiceImpl(ProductPackRepository productPackRepository, ValidationService productPackServiceValidation) {
         this.productPackRepository = productPackRepository;
+        this.productPackServiceValidation = productPackServiceValidation;
+    }
+
+    @Override
+    public List<ProductPack> getPacksByProductIds(final List<String> productId, final String tradeItemFormat) {
+        if (StringUtils.isNotEmpty(tradeItemFormat)) {
+            productPackServiceValidation.validateTradeItemFormat(tradeItemFormat);
+            return getPacksByProductIdsInAndTradeItemFormat(productId, TradeItemFormat.fromValue(tradeItemFormat));
+        } else {
+            return getPackByProductIds(productId);
+        }
+    }
+
+    public List<ProductPack> getPacksByProductIdsInAndTradeItemFormat(final List<String> productId, final TradeItemFormat tradeItemFormat) {
+        final List<ProductPack> productPacks = productPackRepository.findProductPacksByProductIdInAndTradeItemFormat(productId, tradeItemFormat);
+        if (CollectionUtils.isEmpty(productPacks)) {
+            throw new NoPackFoundException("No productPack found with id(s)" + productId + "matching tradeItemFormat " + tradeItemFormat);
+        }
+        return productPacks;
+    }
+
+
+    public List<ProductPack> getPackByProductIds(final List<String> productIds) {
+        List<ProductPack> productPacks = productPackRepository.findProductPackByProductIdIn(productIds);
+        if (CollectionUtils.isEmpty(productPacks)) {
+            throw new NoPackFoundException("No product packs found with product id(s) " + productIds);
+        }
+        return productPacks;
     }
 
     @Override

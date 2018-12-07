@@ -35,7 +35,7 @@ class WebTests(TaskSet):
 
     @task(5)
     def product_pack_post_by_product_id_trade_item_format(self):
-         lib.post_http_request(self.client, url="/api/packs/v1/ids", data=json.dumps({"productPackIds": productIds})
+         lib.post_http_request(self.client, url="/api/packs/v1/ids", data=json.dumps({"productIds": productIds})
 
 class WebsiteUser(HttpLocust):
     task_set = WebTests

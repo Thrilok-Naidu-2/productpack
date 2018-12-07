@@ -20,14 +20,13 @@ public class ProductPackIdsWrapper {
 	@JsonPropertyOrder("productIds")
 	private List<String> productIds;
 
-	public List<String> getProductPackIds() {
-		return productIds;
-	}
-
 	public void setProductPackIds(final List<String> productIds) {
 		this.productIds = productIds;
 	}
 
+	public List<String> getProductIds() {
+		return productIds;
+	}
 
 	public ProductPackIdsWrapper() {
 	}
@@ -63,7 +62,7 @@ public class ProductPackIdsWrapper {
 	@Override
 	public String toString() {
 		return "ProductPackIdsWrapper{"
-				+ "productPackIds=" + productIds
+				+ "productIds=" + productIds
 				+ '}';
 	}
 

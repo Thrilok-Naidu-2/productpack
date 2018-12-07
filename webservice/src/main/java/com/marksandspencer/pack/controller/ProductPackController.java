@@ -89,8 +89,8 @@ public class ProductPackController {
 	}
 
 	@PostMapping("/v1/ids")
-	public ResponseEntity<ProductPackLists> getPacksByProductIds(@Valid @RequestBody final ProductPackIdsWrapper productPackIds, final @RequestParam(required = false, value = "tradeItemFormat") String tradeItemFormat) {
-		productPackServiceValidation.validateJsonRequest(productPackIds, REQUEST_VALIDATION_SCHEMA);
-		return new ResponseEntity<>(new ProductPackLists(productPackService.getPacksByProductIds(productPackIds.getProductPackIds(), tradeItemFormat)), HttpStatus.OK);
+	public ResponseEntity<ProductPackLists> getPacksByProductIds(@Valid @RequestBody final ProductPackIdsWrapper productIds, final @RequestParam(required = false, value = "tradeItemFormat") String tradeItemFormat) {
+		productPackServiceValidation.validateJsonRequest(productIds, REQUEST_VALIDATION_SCHEMA);
+		return new ResponseEntity<>(new ProductPackLists(productPackService.getPacksByProductIds(productIds.getProductIds(), tradeItemFormat)), HttpStatus.OK);
 	}
 }

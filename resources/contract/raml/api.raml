@@ -46,24 +46,24 @@ documentation:
 
       The schema and examples for the request and response contracts are also defined. Further information about the data entities within a request can be found in the [Glossary] (https://mnscorp.sharepoint.com/sites/Glossary/Lists/Enterprise%20Data%20Glossary/Glossary.aspx)
 
-   - title: Internal URLs
-     content: |
-       The internal URLs that can be accessed within Kubernetes.
-       It can be derived from the service details the following way
-       Internal URL Syntax: http://< my-svc >.< my-namespace >.svc.cluster.local
+  - title: Internal URLs
+    content: |
+      The internal URLs that can be accessed within Kubernetes.
+      It can be derived from the service details the following way
+      Internal URL Syntax: http://< my-svc >.< my-namespace >.svc.cluster.local
 
-       where:
-         - http: The protocol is always http and not https
-         - < my-svc >: the Kubernetes service name
-           - The service name, that can be listed by: kubectl get services
-           productpack-service-dataextract
-           productpack-service-webservice
-         - < my-namespace >: the Kubernetes namespace for the target environment
-           - Dev: centralservices
-           - Stage: centralservices-staging
-           - Prod: centralservices
+      where:
+        - http: The protocol is always http and not https
+        - < my-svc >: the Kubernetes service name
+          - The service name, that can be listed by: kubectl get services
+          productpack-service-dataextract
+          productpack-service-webservice
+        - < my-namespace >: the Kubernetes namespace for the target environment
+          - Dev: centralservices
+          - Stage: centralservices-staging
+          - Prod: centralservices
 
-       The URLs for services in each target enviroment:
+      The URLs for services in each target enviroment:
         - Dev:
           - http://productpack-service-dataextract.centralservices.svc.cluster.local
           - http://productpack-service-webservice.centralservices.svc.cluster.local
@@ -71,8 +71,8 @@ documentation:
           - http://productpack-service-dataextract.centralservices-staging.svc.cluster.local
           - http://productpack-service-webservice.centralservices-staging.svc.cluster.local
         - Prod:
-         - http://productpack-service-dataextract.centralservices.svc.cluster.local
-         - http://productpack-service-webservice.centralservices.svc.cluster.local
+          - http://productpack-service-dataextract.centralservices.svc.cluster.local
+          - http://productpack-service-webservice.centralservices.svc.cluster.local
 
 
 

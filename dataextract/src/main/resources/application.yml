@@ -24,7 +24,7 @@ spring:
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: INFO
-
+logging.level.productpack-service-dataextract-aop: off
 processing:
   productPackExtract:
     type: CHUNKED
@@ -91,7 +91,7 @@ spring:
     mongodb:
       host: dev-es-azure-eun-0002-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0002-shard-00-02-o2trl.azure.mongodb.net:27017
       username: botman
-      database: stage-es-0001
+      database: prod-es-0001
       authentication-database: admin
       collectionName: ProductPack
       replicaset: dev-es-azure-eun-0002-shard-0

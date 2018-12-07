@@ -1,2 +1,0 @@
-gradle.properties
-stackTest/src/stackTest/resources/productservice_keystore.jks

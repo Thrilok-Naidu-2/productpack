@@ -92,6 +92,33 @@ traits: !include common/common-traits.yaml
           application/json:
             type: !include responses/get-product-pack-200.schema.json
             example: !include responses/get-product-pack-200.example.json
+/ids:
+  description: |
+    Returns the complete product pack definitions based on search attributes of productIds and tradeItemFormat.
+    This is a search API.
+  type: general-types
+  post:
+    displayName: POST_product_pack_details_filtered_by_productId_and_tradeItemFormat
+    description: |
+      Post a list of product Ids and get a list of product packs back with optional filters.
+    securedBy: basic
+    queryParameters:
+      tradeItemFormat?:
+        displayName: tradeItemFormat
+        description: tradeItemFormat to filter by
+        type: string
+        example: "InnerPack"
+    body:
+      application/json:
+        type: !include requests/requests-product-pack.schema.json
+        example: !include requests/request-product-pack.example.json
+    is: [with-common-error-responses-json]
+    responses:
+      200:
+        body:
+          application/json:
+            type: !include responses/get-product-pack-filtered-by-tradeItemFormat-200.schema.json
+            example: !include responses/get-product-pack-filtered-by-tradeItemFormat-200.example.json
 
 /dataextract:
   description: Extracting all product packs.

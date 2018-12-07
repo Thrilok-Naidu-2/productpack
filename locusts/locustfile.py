@@ -33,6 +33,10 @@ class WebTests(TaskSet):
     def product_by_barcode(self):
         lib.get_http_request(self.client, url="/api/packs/v1/details", params={"productId": random.choice(productIds)}, name="/api/products/v1/details?productId=[productId]")
 
+    @task(5)
+    def product_pack_post_by_product_id_trade_item_format(self):
+         lib.post_http_request(self.client, url="/api/packs/v1/ids", data=json.dumps({"productPackIds": productIds})
+
 class WebsiteUser(HttpLocust):
     task_set = WebTests
     # simulated user will wait between executing each task (in ms)

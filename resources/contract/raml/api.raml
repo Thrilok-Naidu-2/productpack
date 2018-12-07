@@ -29,22 +29,22 @@ types:
     type: !include responses/product-packs-extract.schema.json
     example: !include responses/product-packs-extract.example.json
 documentation:
-  - title: Overview
-    content: |
-      The ProductPack Service Domain contains the definition of all endpoints (operation and events) that are part of the ProductPack Service Domain.
+- title: Overview
+  content: |
+    The ProductPack Service Domain contains the definition of all endpoints (operation and events) that are part of the ProductPack Service Domain.
 
-      Each Resource (Operation / Event) described here provides:
-      - a list of the request URL,
-      - what data is required in the request,
-      - what additional queries are present.
+    Each Resource (Operation / Event) described here provides:
+    - a list of the request URL,
+    - what data is required in the request,
+    - what additional queries are present.
 
-      Enterprise Services validate incoming data from the source systems and filter out anything that doesn't match certain criteria.  The criteria is as follows:
-      - SAP status one of 03, 04, 05, 06, 07
-      - Article Category one of 00, 02, 10
-      - Article Number exists and is composed of digits only
-      - Article has an EAN in its UoM (valid barcode)
+    Enterprise Services validate incoming data from the source systems and filter out anything that doesn't match certain criteria.  The criteria is as follows:
+    - SAP status one of 03, 04, 05, 06, 07
+    - Article Category one of 00, 02, 10
+    - Article Number exists and is composed of digits only
+    - Article has an EAN in its UoM (valid barcode)
 
-      The schema and examples for the request and response contracts are also defined. Further information about the data entities within a request can be found in the [Glossary] (https://mnscorp.sharepoint.com/sites/Glossary/Lists/Enterprise%20Data%20Glossary/Glossary.aspx)
+    The schema and examples for the request and response contracts are also defined. Further information about the data entities within a request can be found in the [Glossary] (https://mnscorp.sharepoint.com/sites/Glossary/Lists/Enterprise%20Data%20Glossary/Glossary.aspx)
 resourceTypes:
   general-types: !include common/header-resourcetypes-trait.yaml
 traits: !include common/common-traits.yaml

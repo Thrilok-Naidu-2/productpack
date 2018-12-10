@@ -20,7 +20,7 @@ public class ProductPackIdsWrapper {
 	@JsonPropertyOrder("productIds")
 	private List<String> productIds;
 
-	public void setProductPackIds(final List<String> productIds) {
+	public void setProductIds(final List<String> productIds) {
 		this.productIds = productIds;
 	}
 

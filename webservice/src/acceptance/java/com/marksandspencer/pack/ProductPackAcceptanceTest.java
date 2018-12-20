@@ -15,18 +15,19 @@ import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 import org.json.JSONException;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.context.embedded.LocalServerPort;
+import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -44,10 +45,11 @@ import static org.junit.Assert.assertThat;
 import static org.junit.Assert.assertTrue;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-@RunWith(SpringRunner.class)
+@ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
 @ActiveProfiles("acceptanceTest")
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class ProductPackAcceptanceTest {
 
     private static final String PRODUCT_ID = "1234";
@@ -132,7 +134,7 @@ public class ProductPackAcceptanceTest {
     /**
      * Pre-test method to prepare the database for the tests.
      */
-    @Before
+    @BeforeEach
     public void setup() {
         final UserConfig.User user = userConfig.getUser();
         RestAssured.authentication = basic(user.getName(), user.getPassword());
@@ -140,10 +142,10 @@ public class ProductPackAcceptanceTest {
     }
 
 
-    @After
+    @AfterAll
     public void tearDown() {
         if (newlyCreatedProductPacks != null && newlyCreatedProductPacks.size() > 0) {
-            productPackRepository.delete(newlyCreatedProductPacks);
+            productPackRepository.deleteAll(newlyCreatedProductPacks);
         }
     }
 

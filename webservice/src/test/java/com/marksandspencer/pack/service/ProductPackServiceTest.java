@@ -7,9 +7,9 @@ import com.marksandspencer.pack.helper.DateTimeExtractUtils;
 import com.marksandspencer.pack.repository.ProductPackRepository;
 import com.marksandspencer.pack.service.impl.ProductPackServiceImpl;
 import com.marksandspencer.pack.validation.ValidationService;
-import org.junit.Before;
 import org.junit.Rule;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.rules.ExpectedException;
 import org.mockito.Mock;
 import org.springframework.data.domain.Page;
@@ -53,7 +53,7 @@ public class ProductPackServiceTest {
 
     private static final int PAGE_SIZE = 2;
 
-    private final PageRequest defaultPageRequest = new PageRequest(PAGE_NO, PAGE_SIZE);
+    private final PageRequest defaultPageRequest = PageRequest.of(PAGE_NO, PAGE_SIZE);
 
     private final List<ProductPack> defaultProductPackList = ProductPackFactory.getProductPacksList();
 
@@ -68,7 +68,7 @@ public class ProductPackServiceTest {
     private ProductPackService productPackService;
 
 
-    @Before
+    @BeforeEach
     public void setup() {
         productPackService = new ProductPackServiceImpl(productPackRepository, productPackValidationService );
     }

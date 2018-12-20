@@ -10,8 +10,8 @@ import com.marksandspencer.pack.validation.ProductPackValidationService;
 import com.marksandspencer.utils.files.FileUtils;
 import com.mongodb.MongoException;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
@@ -83,7 +83,7 @@ public class ProductPackControllerTest {
 
     private static final String OUTER_PACK = "OuterPack";
 
-    @Before
+    @BeforeEach
     public void setup() {
         final MockMvcBuilder mockMvcBuilder = MockMvcBuilders.standaloneSetup(new ProductPackController(productPackService, productPackValidationService))
                 .setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());

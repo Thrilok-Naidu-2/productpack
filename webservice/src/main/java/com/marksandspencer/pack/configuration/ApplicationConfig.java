@@ -38,7 +38,6 @@ import java.util.List;
 @EnableWebMvc
 @EnableCaching
 @EnableSpringDataWebSupport
-@PropertySource(value = "classpath:/productpack.properties", ignoreResourceNotFound = true)
 @Order(0)
 public class ApplicationConfig implements WebMvcConfigurer {
 
@@ -121,12 +120,12 @@ public class ApplicationConfig implements WebMvcConfigurer {
         return new ProductPackServiceImpl(repo, validationService );
     }
 
-    @Bean
+    /*@Bean
     SpringBootMetricsCollector springBootMetricsCollector(final Collection publicMetrics) {
         final SpringBootMetricsCollector springBootMetricsCollector = new SpringBootMetricsCollector(publicMetrics);
         springBootMetricsCollector.register();
         return springBootMetricsCollector;
-    }
+    }*/
 
     /**
      * Servlet registration bean.

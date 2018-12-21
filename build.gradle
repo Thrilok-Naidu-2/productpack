@@ -15,8 +15,10 @@ def restAssuredVersion = '3.1.1'
 
 apply from: 'gradleHelper/utils.gradle'
 
+sourceCompatibility = 1.8
+
 subprojects {
-    // same for all subprojects
+
     repositories {
 
         flatDir {
@@ -45,14 +47,11 @@ configure(subprojects.findAll {it.name in ["extractor","dataextract","webservice
     apply plugin: "io.spring.dependency-management"
     apply plugin: "org.springframework.boot"
 
-    // all java apps
-    sourceCompatibility = 1.8
-
     dependencies {
         compile "org.springframework.boot:spring-boot-starter:${springBootVersion}"
         compile "org.springframework.boot:spring-boot-starter-security:${springBootVersion}"
         compile "org.springframework.boot:spring-boot-starter-web:${springBootVersion}"
-        compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
+
     }
 
     // all java apps
@@ -107,12 +106,11 @@ configure(subprojects.findAll {it.name in ["extractor","dataextract","webservice
             compile "io.prometheus:simpleclient_servlet:${prometheusVersion}"
             compile "io.prometheus:simpleclient_pushgateway:${prometheusVersion}"
             compile "io.prometheus:simpleclient_spring_boot:${prometheusVersion}"
-
             compile "org.codehaus.janino:janino:3.0.8"
-
             compile "ch.qos.logback:logback-core:1.1.11"
             compile "ch.qos.logback:logback-access:1.2.3"
             compile "net.logstash.logback:logstash-logback-encoder:4.8"
+            compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
 
             testCompile "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
             testCompile "io.rest-assured:spring-mock-mvc:${restAssuredVersion}"

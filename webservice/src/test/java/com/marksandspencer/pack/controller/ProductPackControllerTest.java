@@ -18,9 +18,9 @@ import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.http.MediaType;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvcBuilder;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
-import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.util.List;
 
@@ -207,7 +207,7 @@ public class ProductPackControllerTest {
                 .accept(APPLICATION_JSON_VALUE)
                 .queryParam(PARAMETER_PAGE_NO, PAGE_NO)
                 .queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
-        .when()
+                .when()
                 .get(LISTING_PATH )
                 .then()
                 .statusCode(SC_INTERNAL_SERVER_ERROR)

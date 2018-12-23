@@ -1,4 +1,4 @@
-//Product-Pack-Service-gradle
+//ProductPack-Service-Webservice-gradle
 plugins {
     id "org.sonarqube" version "2.6.2"
 }
@@ -26,10 +26,8 @@ dependencies {
     compile "com.marksandspencer:common-utils:1.0.15"
     compile "org.codehaus.janino:janino:3.0.7"
 
-    testCompile "io.rest-assured:json-schema-validator:3.0.2"
     testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.1.1"
-
-    acceptanceTestCompile "io.rest-assured:rest-assured:3.0.2"
+    acceptanceTestCompile "io.rest-assured:rest-assured:3.1.1"
     integrationTestCompile "com.github.tomakehurst:wiremock:2.3.1"
 }
 

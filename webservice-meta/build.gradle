@@ -1,4 +1,4 @@
-//Product-Pack-Service-gradle
+//ProductPack-Service-Webservice-Meta-gradle
 plugins {
     id "org.sonarqube" version "2.6.2"
 }
@@ -6,6 +6,7 @@ plugins {
 mainClassName = "com.marksandspencer.pack.WebServiceMetaApplication"
 
 jar {
+    enabled = true
     baseName = 'productpack-service-webservice-meta'
     version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
@@ -23,10 +24,34 @@ dependencies {
     compile "com.marksandspencer:common-utils:1.0.37"
     compile "org.codehaus.janino:janino:3.0.7"
 
-    testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.0.3"
-    testCompile "io.rest-assured:spring-mock-mvc:3.0.2"
+    testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.1.1"
+    testCompile "io.rest-assured:spring-mock-mvc:3.1.1"
 
-    acceptanceTestCompile "io.rest-assured:rest-assured:3.0.2"
+    acceptanceTestCompile "io.rest-assured:rest-assured:3.1.1"
     integrationTestCompile "com.github.tomakehurst:wiremock:2.3.1"
 }
 
+bootRun {
+    // This line loads all command line arguments into gradle
+    systemProperties = System.properties
+}
+
+springBoot {
+    mainClassName = 'com.marksandspencer.pack.Application'
+}
+
+bootJar {
+    enabled = false
+}
+
+test {
+    useJUnitPlatform()
+}
+
+acceptanceTest {
+    useJUnitPlatform()
+}
+
+integrationTest {
+    useJUnitPlatform()
+}

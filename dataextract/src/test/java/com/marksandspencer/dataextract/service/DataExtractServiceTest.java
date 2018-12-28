@@ -2,14 +2,13 @@ package com.marksandspencer.dataextract.service;
 
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InOrder;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.io.IOException;
 import java.time.Instant;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
@@ -21,7 +20,7 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
 public class DataExtractServiceTest {
 
     @Mock
@@ -40,7 +39,7 @@ public class DataExtractServiceTest {
     private DataExtractServiceImpl dataExtractService;
 
     @Test
-    public void shouldStartNewExtractIfNeedNewExtract() throws IOException {
+    public void shouldStartNewExtractIfNeedNewExtract() {
         when(statusHelper.getDataExtractStatus()).thenReturn(dataExtractStatus);
         when(statusHelper.needNewExtract(dataExtractStatus)).thenReturn(true);
         when(statusHelper.setExtractionStatus(STARTED)).thenReturn(newDataExtractStatus);
@@ -55,7 +54,7 @@ public class DataExtractServiceTest {
     }
 
     @Test
-    public void shouldNotStartNewExtractIfDoesNotNeedNewExtract() throws IOException {
+    public void shouldNotStartNewExtractIfDoesNotNeedNewExtract() {
         final DataExtractStatus status = new DataExtractStatus("extractName", Instant.now(), COMPLETED);
         final DataExtractStatus expectedStatus = cloneStatus(status);
 
@@ -72,7 +71,7 @@ public class DataExtractServiceTest {
     }
 
     @Test
-    public void shouldSetStatusToInProgressIfExtractAlreadyRunning() throws IOException {
+    public void shouldSetStatusToInProgressIfExtractAlreadyRunning() {
         final DataExtractStatus status = new DataExtractStatus("extractName", Instant.now(), STARTED);
         final DataExtractStatus expectedStatus = cloneStatus(status);
         expectedStatus.setExtractStatus(IN_PROGRESS);

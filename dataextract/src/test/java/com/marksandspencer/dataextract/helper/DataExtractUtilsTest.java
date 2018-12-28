@@ -7,9 +7,9 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
-import org.junit.Before;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -22,8 +22,9 @@ import java.util.List;
 import java.util.zip.GZIPInputStream;
 
 import static java.util.Arrays.asList;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.fail;
 
 public class DataExtractUtilsTest {
 
@@ -39,7 +40,7 @@ public class DataExtractUtilsTest {
 
     private DataExtractUtils dataExtractUtils;
 
-    @Before
+    @BeforeEach
     public void setup() {
         dataExtractUtils = new DataExtractUtils("tempFilePrefix");
     }
@@ -111,17 +112,17 @@ public class DataExtractUtilsTest {
         new File(unzippedFilePath).delete();
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void mergeFailsWithExceptionIfFileDoesNotExist() throws IOException {
 
         String tempfile1Path = createTempFileWithContent(TEST_TEXT_1);
         new File(tempfile1Path).delete();
 
-        dataExtractUtils.mergeJsonArrayChunkFiles(asList(tempfile1Path));
+        assertThrows(IllegalArgumentException.class , () -> dataExtractUtils.mergeJsonArrayChunkFiles(asList(tempfile1Path)));
     }
 
     @Test
-    @Ignore //TODO: fails on concourse only. Difficult to investigate why (no proper access to the log files atm) and the test is not that significant to spend too much time on it. Would be good to investigate the reason later when have better access to infra, but not high prio.
+    @Disabled //TODO: fails on concourse only. Difficult to investigate why (no proper access to the log files atm) and the test is not that significant to spend too much time on it. Would be good to investigate the reason later when have better access to infra, but not high prio.
     public void mergeFailsWithExceptionIfFileIsNotReadable() throws IOException {
 
         String tempfile1Path = createTempFileWithContent(TEST_TEXT_1);

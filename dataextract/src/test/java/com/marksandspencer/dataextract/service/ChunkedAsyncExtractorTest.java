@@ -4,15 +4,16 @@ import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.dataextract.configuration.ChunkedProcessingConfig;
 import com.marksandspencer.dataextract.exception.NoExtractCreatedException;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.InOrder;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 import org.springframework.data.domain.Pageable;
 
 import java.io.IOException;
@@ -24,17 +25,20 @@ import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLE
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static java.util.Arrays.asList;
 import static java.util.Collections.emptyList;
-import static org.junit.Assert.fail;
-import static org.mockito.Matchers.any;
-import static org.mockito.Matchers.eq;
+import static org.junit.jupiter.api.Assertions.fail;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doThrow;
-import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.never;
-import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.inOrder;
 
-@RunWith(MockitoJUnitRunner.class)
+
+@ExtendWith(MockitoExtension.class)
+@MockitoSettings(strictness = Strictness.LENIENT)
 public class ChunkedAsyncExtractorTest {
 
     @Mock
@@ -83,7 +87,7 @@ public class ChunkedAsyncExtractorTest {
 
     private static final int SLEEPING_TIME_MS = 5000; // 5 Seconds
 
-    @Before
+    @BeforeEach
     public void setup() {
         chunkRequests = asList(chunkRequest1, chunkRequest2, chunkRequest3);
     }
@@ -179,7 +183,7 @@ public class ChunkedAsyncExtractorTest {
         if (forExtractUtility) {
             ArgumentCaptor<Collection> argument = ArgumentCaptor.forClass(Collection.class);
             inOrder.verify(dataExtractUtils).deleteFilesIgnoreError(argument.capture());
-            Assert.assertEquals(chunkExtractFilesInOrder.size() + 1, argument.getValue().size());
+            assertEquals(chunkExtractFilesInOrder.size() + 1, argument.getValue().size());
         }
     }
 

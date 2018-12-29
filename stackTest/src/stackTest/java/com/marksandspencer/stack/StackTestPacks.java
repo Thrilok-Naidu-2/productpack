@@ -12,6 +12,7 @@ import com.marksandspencer.stack.repository.ProductPackRepository;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
 import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
@@ -39,8 +40,6 @@ import static com.marksandspencer.stack.helper.FileUtils.getJsonFromFile;
 import static com.marksandspencer.stack.helper.FileUtils.getDocumentFromFile;
 import static com.marksandspencer.stack.helper.FileUtils.serialize;
 import static com.marksandspencer.stack.helper.JsonUtil.getJsonFromHttpResponse;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(classes = {ApplicationConfig.class, SecurityConfig.class, MongoConfig.class, DatabaseConfig.class})
@@ -165,7 +164,7 @@ public class StackTestPacks {
     }
 
     private void assertResponseStatusIsSuccess() {
-        assertTrue(isResponseStatusSuccess());
+        Assertions.assertTrue(isResponseStatusSuccess());
     }
 
     private void assertResponseFieldsAsExpected() throws IOException, JSONException {
@@ -185,6 +184,6 @@ public class StackTestPacks {
             productPackRepository.deleteById(expectedProductId);
         }
         pack = productPackRepository.findById(expectedProductId);
-        assertFalse(pack.isPresent());
+        Assertions.assertFalse(pack.isPresent());
     }
 }

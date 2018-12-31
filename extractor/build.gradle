@@ -3,16 +3,10 @@ plugins {
     id "org.sonarqube" version "2.6.2"
 }
 
-repositories {
-    mavenCentral()
-    flatDir {
-        dirs "../gradle/dependencies/mq"
-    }
-}
-
 mainClassName = "com.marksandspencer.extractor.ExtractorApplication"
 
 jar {
+    enabled = true
     baseName = 'productpack-extractor-service'
     version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
@@ -45,5 +39,27 @@ dependencies {
     testCompile "io.rest-assured:spring-mock-mvc:3.0.2"
     testCompile "io.rest-assured:json-schema-validator:3.0.2"
 
-//    acceptanceTestCompile group: 'de.flapdoodle.embed', name: 'de.flapdoodle.embed.mongo', version: '2.1.1'
+    acceptanceTestCompile group: 'de.flapdoodle.embed', name: 'de.flapdoodle.embed.mongo', version: '2.1.1'
+    
+}
+
+bootRun {
+    // This line loads all command line arguments into gradle
+    systemProperties = System.properties
+}
+
+bootJar {
+    enabled = false
+}
+
+test {
+    useJUnitPlatform()
+}
+
+acceptanceTest {
+    useJUnitPlatform()
+}
+
+integrationTest {
+    useJUnitPlatform()
 }

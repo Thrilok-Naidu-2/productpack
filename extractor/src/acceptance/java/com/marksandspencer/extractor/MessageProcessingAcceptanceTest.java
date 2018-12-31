@@ -44,7 +44,6 @@ import static com.marksandspencer.helper.product.ParserUtils.isArticleCategoryTo
 @EmbeddedKafka(topics = {"sample-topic"})
 @ActiveProfiles("acceptanceTest")
 @TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
-
 public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_PRODUCT = "sample-product.xml";
@@ -100,7 +99,7 @@ public class MessageProcessingAcceptanceTest {
         final Set<String> ids = getUniqueProductIdsFromMessages();
 
         for (String id : ids) {
-            //System.out.println("id to be deleted is :" + id);
+//            System.out.println("id to be deleted is :" + id);
             productPackRepository.deleteByProductId(id);
         }
     }
@@ -217,7 +216,7 @@ public class MessageProcessingAcceptanceTest {
     }
 
     private ProductPack findByProductPackByProductId(final String productId) {
-        return productPackRepository.findByProductId(productId);
+        return productPackRepository.findFirstByProductId(productId);
     }
 
     private Set<Integer> getDifferingAttributeInProductPacks() {
@@ -229,7 +228,7 @@ public class MessageProcessingAcceptanceTest {
 
     private Set<String> getUniqueProductIdsFromMessages() {
         final Set<String> ids = new HashSet<>();
-        for (ProductMessage message : messages) {
+        for (ProductMessage message : messagesPack) {
             ids.addAll(message.getProductIds());
         }
         return ids;

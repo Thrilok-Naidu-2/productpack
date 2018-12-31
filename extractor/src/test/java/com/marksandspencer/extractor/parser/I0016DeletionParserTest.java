@@ -158,7 +158,7 @@ public class I0016DeletionParserTest {
 	}
 
 	private void mockExistingProductPack(final ProductPack productPack) {
-		when(repository.findByProductId(productPack.getProductId())).thenReturn(productPack);
+		when(repository.findFirstByProductId(productPack.getProductId())).thenReturn(productPack);
 	}
 
 	private void assertResponseContainsOnlyExpectedProduct() {

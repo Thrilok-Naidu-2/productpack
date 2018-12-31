@@ -37,7 +37,7 @@ bootRun {
 }
 
 springBoot {
-    mainClassName = 'com.marksandspencer.pack.Application'
+    mainClassName = 'com.marksandspencer.pack.WebServiceMetaApplication'
 }
 
 bootJar {

@@ -201,7 +201,7 @@ public class ProductPackControllerTest {
         verify(productPackService, times(1)).getProductPacksListing(any(Pageable.class), anyString(), anyString());
     }
 
-    //@Test
+    @Test
     public void shouldGetGenericInternalServerErrorFromCustomExceptionHandler() {
         String errorMessage = "test error message that should be hidden from client but logged";
         when(productPackService.getProductPacksListing(any(Pageable.class), anyString(), anyString())).thenThrow(new MongoException(errorMessage));

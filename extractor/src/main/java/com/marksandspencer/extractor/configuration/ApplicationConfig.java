@@ -19,9 +19,13 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+import org.springframework.data.mongodb.config.EnableMongoAuditing;
+import org.springframework.web.servlet.config.annotation.CorsRegistry;
+import io.prometheus.client.CollectorRegistry;
 
 @EnableWebMvc
 @EnableCaching
+@EnableMongoAuditing
 @Configuration
 @ComponentScan(value = {"com.marksandspencer.utils", "com.marksandspencer.extractor"})
 public class ApplicationConfig implements WebMvcConfigurer  {
@@ -48,20 +52,30 @@ public class ApplicationConfig implements WebMvcConfigurer  {
 
 	@Bean
 	@Profile("!acceptanceTest")
-	public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
-		return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(azureConn).maxConnectionIdleTime(maxConnectionIdleTimeInMs));
+	public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig) {
+		return new MongoClientURI(databaseConfig.getUri(),
+				MongoClientOptions
+						.builder()
+						.sslEnabled(azureConn)
+						.applicationName("productpack-service-extractor")
+						.maxConnectionIdleTime(maxConnectionIdleTimeInMs));
 	}
 
 	@Bean
 	@Profile("!acceptanceTest")
-	public MongoClient mongoClient(final DatabaseConfig databaseConfig, final SecurityConfig securityConfig) {
-		return new MongoClient(mongoClientURI(databaseConfig, securityConfig));
+	public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
+		return new MongoClient(mongoClientURI(databaseConfig));
 	}
 
 	@Bean
 	@Profile("acceptanceTest")
-	public MongoClientOptions mongoClientOptions(final SecurityConfig securityConfig) {
-		return MongoClientOptions.builder().sslEnabled(azureConn).maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
+	public MongoClientOptions mongoClientOptions() {
+		return MongoClientOptions
+                .builder()
+                .sslEnabled(azureConn)
+                .applicationName("productpack-service-extractor-test")
+                .maxConnectionIdleTime(maxConnectionIdleTimeInMs)
+                .build();
 	}
 
 	public String getCollectionName() {
@@ -77,16 +91,29 @@ public class ApplicationConfig implements WebMvcConfigurer  {
 		return XStreamFactory.buildXStream(I0016Message.class);
 	}
 
-	/**
-	 * Servlet registration bean.
-	 *
-	 * @return the servlet registration bean
-	 */
-	@Bean
-	ServletRegistrationBean servletRegistrationBean() {
-		DefaultExports.initialize();
-		return new ServletRegistrationBean(new MetricsServlet(), "/metrics");
-	}
+    @Bean
+    public CollectorRegistry collectorRegistry() {
+        return CollectorRegistry.defaultRegistry;
+    }
+
+    @Override
+    public void addCorsMappings(CorsRegistry registry) {
+        registry
+                .addMapping("/**")
+                .allowedOrigins("*")
+                .allowedMethods("GET", "POST");
+    }
+
+    /**
+     * Servlet registration bean.
+     *
+     * @return the servlet registration bean
+     */
+    @Bean
+    ServletRegistrationBean servletRegistrationBean() {
+        DefaultExports.initialize();
+        return new ServletRegistrationBean(new MetricsServlet(), "/metrics");
+    }
 
 	@Bean
 	ValidationJsonUtils validationJsonUtils() {

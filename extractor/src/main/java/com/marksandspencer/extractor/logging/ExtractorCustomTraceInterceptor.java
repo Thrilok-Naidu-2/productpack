@@ -6,12 +6,14 @@ import org.springframework.aop.aspectj.AspectJExpressionPointcut;
 import org.springframework.aop.interceptor.CustomizableTraceInterceptor;
 import org.springframework.aop.support.DefaultPointcutAdvisor;
 import org.springframework.context.annotation.Bean;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 /**
  * This class uses the AspectJ style to create logs of each entry/exit of a method.
  */
 @Component
+@Qualifier("extractorCustomTraceInterceptor")
 public class ExtractorCustomTraceInterceptor extends CustomizableTraceInterceptor {
 
     /**

@@ -58,6 +58,9 @@ public class KafkaConfig {
         propsMap.put(ConsumerConfig.GROUP_ID_CONFIG, groupId);
         propsMap.put(ConsumerConfig.AUTO_OFFSET_RESET_CONFIG, "earliest");
         propsMap.put(ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG, false);
+        propsMap.put(ConsumerConfig.HEARTBEAT_INTERVAL_MS_CONFIG, 10000);
+        propsMap.put(ConsumerConfig.MAX_POLL_RECORDS_CONFIG, 10);
+        propsMap.put(ConsumerConfig.SESSION_TIMEOUT_MS_CONFIG, 30000);
         return propsMap;
     }
 

@@ -11,7 +11,6 @@ import com.mongodb.MongoClientOptions;
 import com.mongodb.MongoClientURI;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
-import io.prometheus.client.spring.boot.SpringBootMetricsCollector;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory;
 import org.springframework.boot.web.server.WebServerFactory;
@@ -30,7 +29,6 @@ import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-import java.util.Collection;
 import java.util.List;
 
 @Configuration
@@ -119,13 +117,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
     @Bean
     public ProductPackService productPackService(final ProductPackRepository repo, final ValidationService validationService) {
         return new ProductPackServiceImpl(repo, validationService );
-    }
-
-    @Bean
-    SpringBootMetricsCollector springBootMetricsCollector(final Collection publicMetrics) {
-        final SpringBootMetricsCollector springBootMetricsCollector = new SpringBootMetricsCollector(publicMetrics);
-        springBootMetricsCollector.register();
-        return springBootMetricsCollector;
     }
 
     /**

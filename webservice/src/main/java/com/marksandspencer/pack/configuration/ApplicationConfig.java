@@ -53,6 +53,8 @@ public class ApplicationConfig implements WebMvcConfigurer {
     @Value("${security.azureConn:false}")
     boolean azureConn;
 
+    public static final String APPLICATION_NAME = "productpack-service-webservice";
+
     public String getPackCollectionName() {
         return packCollectionName;
     }
@@ -80,7 +82,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
     @Bean
     @Profile("!acceptanceTest")
     public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig) {
-        return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(azureConn).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
+        return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().applicationName(APPLICATION_NAME).sslEnabled(azureConn).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
     }
 
     @Bean
@@ -92,7 +94,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
     @Bean
     @Profile("acceptanceTest")
     public MongoClientOptions mongoClientOptions() {
-        return MongoClientOptions.builder().sslEnabled(azureConn).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
+        return MongoClientOptions.builder().applicationName(APPLICATION_NAME).sslEnabled(azureConn).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
     }
 
     @Bean

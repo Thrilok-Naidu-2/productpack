@@ -5,11 +5,6 @@ import common_lib as lib
 productIds = []
 packIds = []
 
-class DexTests(TaskSet):
-
-    @task(1)
-    def product_pack(self):
-        lib.get_http_request(self.client, url="/api/packs/v1/dataextract")
 
 class WebTests(TaskSet):
 
@@ -35,17 +30,11 @@ class WebTests(TaskSet):
 
     @task(5)
     def product_pack_post_by_product_id_trade_item_format(self):
-         lib.post_http_request(self.client, url="/api/packs/v1/ids", data=json.dumps({"productIds": productIds})
+        lib.post_http_request(self.client, url="/api/packs/v1/ids", data=json.dumps({"productIds": productIds}))
+
 
 class WebsiteUser(HttpLocust):
     task_set = WebTests
     # simulated user will wait between executing each task (in ms)
     min_wait = 3000
     max_wait = 5000
-
-
-class DataextractUser(HttpLocust):
-    task_set = DexTests
-    # simulated user will wait between executing each task (in ms)
-    min_wait = 15000
-    max_wait = 29000

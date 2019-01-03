@@ -7,7 +7,6 @@ import com.mongodb.MongoClientOptions;
 import com.mongodb.MongoClientURI;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
-import io.prometheus.client.spring.boot.SpringBootMetricsCollector;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory;
 import org.springframework.boot.web.server.WebServerFactory;
@@ -26,7 +25,6 @@ import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-import java.util.Collection;
 import java.util.List;
 
 @Configuration
@@ -48,6 +46,10 @@ public class ApplicationConfig implements WebMvcConfigurer {
 
     @Value("${security.azureConn:false}")
     boolean azureConn;
+
+    public static final String APPLICATION_NAME = "productpack-service-webservice-meta";
+
+    public static final String TEST_APPLICATION_NAME = "productpack-service-webservice-meta-test";
 
     public String getPackCollectionName() {
         return packCollectionName;
@@ -76,7 +78,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
     @Bean
     @Profile("!test")
     public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig) {
-        return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(azureConn).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
+        return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().applicationName(APPLICATION_NAME).sslEnabled(azureConn).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
     }
 
     @Bean
@@ -88,7 +90,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
     @Bean
     @Profile("test")
     public MongoClientOptions mongoClientOptions() {
-        return MongoClientOptions.builder().sslEnabled(azureConn).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
+        return MongoClientOptions.builder().applicationName(TEST_APPLICATION_NAME).sslEnabled(azureConn).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
     }
 
     @Bean
@@ -108,20 +110,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
         logbackValve.setFilename("logback-access.xml");
         tomcat.addContextValves(logbackValve);
         return tomcat;
-    }
-
-/*
-    @Bean
-    public ProductPackService productPackService(final ProductPackRepository repo) {
-        return new ProductPackServiceImpl(repo);
-    }
-*/
-
-    @Bean
-    SpringBootMetricsCollector springBootMetricsCollector(final Collection publicMetrics) {
-        final SpringBootMetricsCollector springBootMetricsCollector = new SpringBootMetricsCollector(publicMetrics);
-        springBootMetricsCollector.register();
-        return springBootMetricsCollector;
     }
 
     /**

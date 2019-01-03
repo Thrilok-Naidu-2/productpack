@@ -3,7 +3,7 @@ productpack:
   endpoint: http://localhost
 security:
   azureConn: false
-  ignored: /metrics
+
 spring.profiles.include: 'credentials'
 spring:
   data:

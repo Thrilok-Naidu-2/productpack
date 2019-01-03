@@ -48,6 +48,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
     boolean azureConn;
 
     public static final String APPLICATION_NAME = "productpack-service-webservice-meta";
+
     public static final String TEST_APPLICATION_NAME = "productpack-service-webservice-meta-test";
 
     public String getPackCollectionName() {

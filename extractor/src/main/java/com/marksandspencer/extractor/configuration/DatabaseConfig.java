@@ -34,7 +34,7 @@ public class DatabaseConfig {
     private String uri;
 
     @PostConstruct
-    public void setMongoUri() throws Exception {
+    public void setMongoUri() {
         if (host.startsWith("localhost")) {
             this.uri = "mongodb://" + getHost();
         } else {

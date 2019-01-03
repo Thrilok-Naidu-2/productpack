@@ -52,6 +52,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
     boolean azureConn;
 
     public static final String APPLICATION_NAME = "productpack-service-webservice";
+    public static final String TEST_APPLICATION_NAME = "productpack-service-webservice-test";
 
     public String getPackCollectionName() {
         return packCollectionName;
@@ -92,7 +93,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
     @Bean
     @Profile("acceptanceTest")
     public MongoClientOptions mongoClientOptions() {
-        return MongoClientOptions.builder().applicationName(APPLICATION_NAME).sslEnabled(azureConn).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
+        return MongoClientOptions.builder().applicationName(TEST_APPLICATION_NAME).sslEnabled(azureConn).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
     }
 
     @Bean

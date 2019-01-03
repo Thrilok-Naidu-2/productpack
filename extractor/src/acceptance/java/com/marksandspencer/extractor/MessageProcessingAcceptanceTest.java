@@ -6,22 +6,23 @@ import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.ProductPackRepository;
 import com.marksandspencer.utils.files.FileUtils;
-import org.junit.After;
-import org.junit.BeforeClass;
-import org.junit.ClassRule;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.kafka.core.DefaultKafkaProducerFactory;
 import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.kafka.test.rule.KafkaEmbedded;
+import org.springframework.kafka.test.EmbeddedKafkaBroker;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.junit4.SpringRunner;
-
+import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.test.context.TestPropertySource;
+import org.springframework.kafka.test.context.EmbeddedKafka;
+import org.springframework.kafka.core.ProducerFactory;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -31,16 +32,18 @@ import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
-import static com.marksandspencer.helper.product.ParserUtils.isArticleCategoryToProcess;
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
-import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 
-@RunWith(SpringRunner.class)
-@SpringBootTest(webEnvironment = RANDOM_PORT)
-@ActiveProfiles("acceptanceTest")
+import static com.marksandspencer.helper.product.ParserUtils.isArticleCategoryToProcess;
+
+@ExtendWith(SpringExtension.class)
+@SpringBootTest
 @DirtiesContext
+@EmbeddedKafka(topics = {"sample-topic"})
+@ActiveProfiles("acceptanceTest")
+@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
 public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_PRODUCT = "sample-product.xml";
@@ -68,8 +71,8 @@ public class MessageProcessingAcceptanceTest {
     @Autowired
     private Listener productExtractor;
 
-    @ClassRule
-    public static KafkaEmbedded embeddedKafka = new KafkaEmbedded(1, false);
+    @Autowired
+    private EmbeddedKafkaBroker embeddedKafka;
 
     private static KafkaTemplate<ProductPack, String> template;
 
@@ -79,21 +82,25 @@ public class MessageProcessingAcceptanceTest {
 
     private final List<ProductPack> productPacks = new ArrayList<>();
 
-    @BeforeClass
-    public static void setUpBeforeClass() throws Exception {
-        System.setProperty("kafka.bootstrap-server", embeddedKafka.getBrokersAsString());
-        final Map<String, Object> senderProps = KafkaTestUtils.senderProps(embeddedKafka.getBrokersAsString());
-        final DefaultKafkaProducerFactory<ProductPack, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
-        template = new KafkaTemplate<>(pf);
+    private KafkaTemplate<ProductPack, String> buildKafkaTemplate() {
+        Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
+        ProducerFactory<ProductPack, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
+        return new KafkaTemplate<>(pf);
     }
 
-    @After
+    @BeforeEach
+    public void setUp() {
+        this.template = buildKafkaTemplate();
+        this.template.setDefaultTopic(topic);
+    }
+
+    @AfterEach
     public void tearDown() {
         final Set<String> ids = getUniqueProductIdsFromMessages();
 
         for (String id : ids) {
-            //System.out.println("id to be deleted is :" + id);
-            productPackRepository.delete(id);
+//            System.out.println("id to be deleted is :" + id);
+            productPackRepository.deleteByProductId(id);
         }
     }
 
@@ -158,13 +165,13 @@ public class MessageProcessingAcceptanceTest {
 
     private void assertNumberOfRepositoryUpdatesForPack(final int expectedUpdates) throws InterruptedException {
         final Set<Integer> differingAttributes = getDifferingAttributeInProductPacks();
-        assertThat(differingAttributes.size()).isEqualTo(expectedUpdates);
+        assertEquals(differingAttributes.size(), expectedUpdates);
     }
 
     private void assertNumberOfRepositoryDeletionsForPack(final int expectedDeletions) throws InterruptedException {
         final Set<Integer> differingAttributes = getDifferingAttributeInProductPacks();
         final int deletions = productPacks.size() - differingAttributes.size();
-        assertThat(deletions).isEqualTo(expectedDeletions);
+        assertEquals(deletions, expectedDeletions);
     }
 
     private void addMessageFromFile(final String fileName) {
@@ -209,7 +216,7 @@ public class MessageProcessingAcceptanceTest {
     }
 
     private ProductPack findByProductPackByProductId(final String productId) {
-        return productPackRepository.findByProductId(productId);
+        return productPackRepository.findFirstByProductId(productId);
     }
 
     private Set<Integer> getDifferingAttributeInProductPacks() {
@@ -221,7 +228,7 @@ public class MessageProcessingAcceptanceTest {
 
     private Set<String> getUniqueProductIdsFromMessages() {
         final Set<String> ids = new HashSet<>();
-        for (ProductMessage message : messages) {
+        for (ProductMessage message : messagesPack) {
             ids.addAll(message.getProductIds());
         }
         return ids;

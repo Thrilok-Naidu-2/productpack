@@ -7,18 +7,15 @@ import com.mongodb.MongoClientOptions;
 import com.mongodb.MongoClientURI;
 import io.prometheus.client.exporter.MetricsServlet;
 import io.prometheus.client.hotspot.DefaultExports;
-import io.prometheus.client.spring.boot.SpringBootMetricsCollector;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.actuate.endpoint.PublicMetrics;
-import org.springframework.boot.context.embedded.EmbeddedServletContainerFactory;
-import org.springframework.boot.context.embedded.tomcat.TomcatEmbeddedServletContainerFactory;
+import org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory;
+import org.springframework.boot.web.server.WebServerFactory;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
-import org.springframework.context.annotation.PropertySource;
 import org.springframework.core.annotation.Order;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
@@ -26,18 +23,16 @@ import org.springframework.data.web.config.EnableSpringDataWebSupport;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurerAdapter;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-import java.util.Collection;
 import java.util.List;
 
 @Configuration
 @EnableWebMvc
 @EnableCaching
 @EnableSpringDataWebSupport
-@PropertySource(value = "classpath:/productpack.properties", ignoreResourceNotFound = true)
 @Order(0)
-public class ApplicationConfig extends WebMvcConfigurerAdapter {
+public class ApplicationConfig implements WebMvcConfigurer {
 
     /**
      * This is used in the Product persistence class when setting the name of the collection in the database.
@@ -51,6 +46,10 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
 
     @Value("${security.azureConn:false}")
     boolean azureConn;
+
+    public static final String APPLICATION_NAME = "productpack-service-webservice-meta";
+
+    public static final String TEST_APPLICATION_NAME = "productpack-service-webservice-meta-test";
 
     public String getPackCollectionName() {
         return packCollectionName;
@@ -72,14 +71,14 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
     @Override
     public void addArgumentResolvers(final List<HandlerMethodArgumentResolver> argumentResolvers) {
         final PageableHandlerMethodArgumentResolver resolver = new PageableHandlerMethodArgumentResolver();
-        resolver.setFallbackPageable(new PageRequest(0, 7));
+        resolver.setFallbackPageable(PageRequest.of(0, 7));
         argumentResolvers.add(resolver);
     }
 
     @Bean
     @Profile("!test")
     public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig) {
-        return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(azureConn).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
+        return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().applicationName(APPLICATION_NAME).sslEnabled(azureConn).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)));
     }
 
     @Bean
@@ -91,7 +90,7 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
     @Bean
     @Profile("test")
     public MongoClientOptions mongoClientOptions() {
-        return MongoClientOptions.builder().sslEnabled(azureConn).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
+        return MongoClientOptions.builder().applicationName(TEST_APPLICATION_NAME).sslEnabled(azureConn).maxConnectionIdleTime(Integer.parseInt(maxConnectionIdleTimeInMs)).build();
     }
 
     @Bean
@@ -105,26 +104,12 @@ public class ApplicationConfig extends WebMvcConfigurerAdapter {
     }
 
     @Bean
-    public EmbeddedServletContainerFactory servletContainer() {
-        final TomcatEmbeddedServletContainerFactory tomcat = new TomcatEmbeddedServletContainerFactory();
+    public WebServerFactory servletContainer() {
+        final TomcatServletWebServerFactory tomcat = new TomcatServletWebServerFactory();
         final LogbackValve logbackValve = new LogbackValve();
         logbackValve.setFilename("logback-access.xml");
         tomcat.addContextValves(logbackValve);
         return tomcat;
-    }
-
-/*
-    @Bean
-    public ProductPackService productPackService(final ProductPackRepository repo) {
-        return new ProductPackServiceImpl(repo);
-    }
-*/
-
-    @Bean
-    SpringBootMetricsCollector springBootMetricsCollector(final Collection<PublicMetrics> publicMetrics) {
-        final SpringBootMetricsCollector springBootMetricsCollector = new SpringBootMetricsCollector(publicMetrics);
-        springBootMetricsCollector.register();
-        return springBootMetricsCollector;
     }
 
     /**

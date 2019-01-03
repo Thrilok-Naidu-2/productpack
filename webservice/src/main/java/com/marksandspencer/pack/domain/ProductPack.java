@@ -15,7 +15,7 @@ import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 @JsonIgnoreProperties(value = {"lastUpdatedSource"})
-@Document(collection = "#{applicationConfig.getPackCollectionName()}")
+@Document(collection = "#{@applicationConfig.getPackCollectionName()}")
 public class ProductPack {
 
     @JsonProperty

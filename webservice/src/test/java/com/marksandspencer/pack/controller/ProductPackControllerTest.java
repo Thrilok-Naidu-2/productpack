@@ -5,13 +5,16 @@ import com.marksandspencer.pack.domain.enums.TradeItemFormat;
 import com.marksandspencer.pack.exception.NoPackFoundException;
 import com.marksandspencer.pack.factory.ProductPackFactory;
 import com.marksandspencer.pack.service.ProductPackService;
-import com.marksandspencer.pack.service.impl.ProductPackServiceImpl;
 import com.marksandspencer.pack.validation.ProductPackValidationService;
 import com.marksandspencer.utils.files.FileUtils;
 import com.mongodb.MongoException;
 import io.restassured.module.mockmvc.RestAssuredMockMvc;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
@@ -26,13 +29,15 @@ import static io.restassured.module.mockmvc.RestAssuredMockMvc.given;
 import static org.apache.http.HttpStatus.SC_INTERNAL_SERVER_ERROR;
 import static org.apache.http.HttpStatus.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_OK;
-import static org.mockito.Matchers.any;
-import static org.mockito.Mockito.mock;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
+@ExtendWith(MockitoExtension.class)
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class ProductPackControllerTest {
 
     private static final String PRODUCT_ID = "1235";
@@ -45,7 +50,7 @@ public class ProductPackControllerTest {
 
     private static final String PACK_FILTER_PATH = PACK_SERVICE_PATH + "v1/ids";
 
-    private static final String LISTING_PATH = PACK_SERVICE_PATH + "/v1/listing";
+    private static final String LISTING_PATH = PACK_SERVICE_PATH + "v1/listing";
 
     private static final String PARAMETER_PRODUCT_ID = "productId";
 
@@ -75,15 +80,17 @@ public class ProductPackControllerTest {
 
     private final PageImpl<ProductPack> defaultProductList = ProductPackFactory.getProductPackList();
 
-    private final ProductPackService productPackService = mock(ProductPackServiceImpl.class);
+    @Mock
+    ProductPackService productPackService;
 
-    final ProductPackValidationService productPackValidationService = mock(ProductPackValidationService.class);
+    @Mock
+    ProductPackValidationService productPackValidationService;
 
     private static final String INNER_PACK = "InnerPack";
 
     private static final String OUTER_PACK = "OuterPack";
 
-    @Before
+    @BeforeEach
     public void setup() {
         final MockMvcBuilder mockMvcBuilder = MockMvcBuilders.standaloneSetup(new ProductPackController(productPackService, productPackValidationService))
                 .setCustomArgumentResolvers(new PageableHandlerMethodArgumentResolver()).setControllerAdvice(new RestResponseEntityExceptionHandler());
@@ -177,32 +184,36 @@ public class ProductPackControllerTest {
 
     @Test
     public void shouldGetProductPackListingForJson() throws Exception {
-        when(productPackService.getProductPacksListing(any(Pageable.class), any(String.class), any(String.class))).thenReturn(defaultProductList);
+        when(productPackService.getProductPacksListing(any(Pageable.class), anyString(), anyString())).thenReturn(defaultProductList);
 
         given()
                 .accept(APPLICATION_JSON_VALUE)
                 .queryParam(PARAMETER_PAGE_NO, PAGE_NO)
                 .queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
+                .queryParam("updatedFromDate", "18-18-2018")
+                .queryParam("updatedToDate", "18-19-2018")
                 .when()
                 .get(LISTING_PATH)
                 .then()
                 .statusCode(SC_OK)
                 .body(matchesJsonSchemaInClasspath(PRODUCT_PACK_LISTING_200_SCHEMA_JSON));
 
-        verify(productPackService, times(1)).getProductPacksListing(any(Pageable.class), any(String.class), any(String.class));
+        verify(productPackService, times(1)).getProductPacksListing(any(Pageable.class), anyString(), anyString());
     }
 
     @Test
     public void shouldGetGenericInternalServerErrorFromCustomExceptionHandler() {
         String errorMessage = "test error message that should be hidden from client but logged";
-        when(productPackService.getProductPacksListing(any(Pageable.class), any(String.class), any(String.class))).thenThrow(new MongoException(errorMessage));
+        when(productPackService.getProductPacksListing(any(Pageable.class), anyString(), anyString())).thenThrow(new MongoException(errorMessage));
 
 
         given()
                 .accept(APPLICATION_JSON_VALUE)
                 .queryParam(PARAMETER_PAGE_NO, PAGE_NO)
                 .queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
-        .when()
+                .queryParam("updatedFromDate", "18-18-2018")
+                .queryParam("updatedToDate", "18-19-2018")
+                .when()
                 .get(LISTING_PATH )
                 .then()
                 .statusCode(SC_INTERNAL_SERVER_ERROR)

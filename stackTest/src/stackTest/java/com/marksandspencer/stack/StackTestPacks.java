@@ -11,10 +11,12 @@ import com.marksandspencer.stack.helper.HttpUtils;
 import com.marksandspencer.stack.repository.ProductPackRepository;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,7 +24,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
 import org.springframework.jms.core.JmsTemplate;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
 import org.json.JSONException;
@@ -32,15 +34,16 @@ import javax.xml.transform.TransformerException;
 import java.io.IOException;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.Optional;
 
 import static com.marksandspencer.stack.helper.FileUtils.getJsonFromFile;
 import static com.marksandspencer.stack.helper.FileUtils.getDocumentFromFile;
 import static com.marksandspencer.stack.helper.FileUtils.serialize;
 import static com.marksandspencer.stack.helper.JsonUtil.getJsonFromHttpResponse;
-import static org.junit.Assert.assertTrue;
 
-@RunWith(SpringRunner.class)
+@ExtendWith(SpringExtension.class)
 @SpringBootTest(classes = {ApplicationConfig.class, SecurityConfig.class, MongoConfig.class, DatabaseConfig.class})
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class StackTestPacks {
 
 
@@ -84,15 +87,15 @@ public class StackTestPacks {
 
     private HttpResponse response;
 
-    @Before
+    @BeforeEach
     public void setup() {
         baseApiPath = applicationConfig.getPackendpoint() + PATH_BASE;
     }
 
-    @After
+    @AfterAll
     public void tearDown() {
 
-        productPackRepository.delete(expectedProductId);
+        productPackRepository.deleteById(expectedProductId);
     }
 
     @Test
@@ -161,7 +164,7 @@ public class StackTestPacks {
     }
 
     private void assertResponseStatusIsSuccess() {
-        assertTrue(isResponseStatusSuccess());
+        Assertions.assertTrue(isResponseStatusSuccess());
     }
 
     private void assertResponseFieldsAsExpected() throws IOException, JSONException {
@@ -175,10 +178,12 @@ public class StackTestPacks {
     }
 
     private void assertExpectedPackNotInDatabase() {
-        final ProductPackPlaceholder pack = productPackRepository.findOne(expectedProductId);
-        if (pack != null) {
-            System.out.println("WARNING: Product Pack ID '" + pack.getPackId() + "' left in db, probably from previous failed test. This should not have happened, please investigate the reason... Deleting now ...");
-            productPackRepository.delete(expectedProductId);
+        Optional<ProductPackPlaceholder> pack = productPackRepository.findById(expectedProductId);
+        if (pack.isPresent()) {
+            System.out.println("WARNING: Product Pack ID '" + pack.get().getPackId() + "' left in db, probably from previous failed test. This should not have happened, please investigate the reason... Deleting now ...");
+            productPackRepository.deleteById(expectedProductId);
         }
+        pack = productPackRepository.findById(expectedProductId);
+        Assertions.assertFalse(pack.isPresent());
     }
 }

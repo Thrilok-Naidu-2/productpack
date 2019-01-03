@@ -7,15 +7,17 @@ import com.marksandspencer.extractor.domain.persistence.ProductPack;
 import com.marksandspencer.extractor.util.I0016MessageCreator;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import com.marksandspencer.utils.xstream.CommonUtils;
-import org.junit.Before;
-import org.junit.Test;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.springframework.test.util.ReflectionTestUtils;
+
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.io.IOException;
 import java.util.List;
 
-import static junit.framework.TestCase.assertTrue;
-import static org.junit.Assert.assertEquals;
 
 public class I0016ValidateParserTest {
 
@@ -23,7 +25,7 @@ public class I0016ValidateParserTest {
 
 	private I0016UpdateParser i0016UpdateParser = new I0016UpdateParser();
 
-	@Before
+	@BeforeEach
 	public void setUp() {
 		ReflectionTestUtils.setField(i0016UpdateParser, "commonUtils", new CommonUtils());
 	}
@@ -34,7 +36,7 @@ public class I0016ValidateParserTest {
 		final List<ProductPack> resultProductPackList = i0016UpdateParser.parseMessageToProductPack(sapMessage);
 		final ProcessingReport result = validationJsonUtils.getJsonValidationReport(resultProductPackList.get(0));
 		assertEquals(1, resultProductPackList.size());
-		assertTrue(getReportResponse(result), result.isSuccess());
+		assertTrue(result.isSuccess(), getReportResponse(result));
 	}
 
 	/**

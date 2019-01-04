@@ -6,13 +6,15 @@ import org.springframework.aop.aspectj.AspectJExpressionPointcut;
 import org.springframework.aop.interceptor.CustomizableTraceInterceptor;
 import org.springframework.aop.support.DefaultPointcutAdvisor;
 import org.springframework.context.annotation.Bean;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
 /**
  * This class uses the AspectJ style to create logs of each entry/exit of a method.
  */
 @Component
-public class CustomTraceInterceptor extends CustomizableTraceInterceptor {
+@Qualifier("extractorCustomTraceInterceptor")
+public class ExtractorCustomTraceInterceptor extends CustomizableTraceInterceptor {
 
     /**
      * The default message used for writing method entry messages.
@@ -24,7 +26,7 @@ public class CustomTraceInterceptor extends CustomizableTraceInterceptor {
      */
     @Bean
     public CustomizableTraceInterceptor customizableTraceInterceptor() {
-        final CustomizableTraceInterceptor cti = new CustomTraceInterceptor();
+        final CustomizableTraceInterceptor cti = new ExtractorCustomTraceInterceptor();
         cti.setLoggerName("productpack-service-extractor-aop");
         cti.setEnterMessage("Entering method: '" + PLACEHOLDER_METHOD_NAME + " of class [" + PLACEHOLDER_TARGET_CLASS_NAME + "]");
         cti.setExitMessage("Exiting method: '" + PLACEHOLDER_METHOD_NAME + " ' of class [" + PLACEHOLDER_TARGET_CLASS_NAME + "] took " + PLACEHOLDER_INVOCATION_TIME + "ms.");

@@ -8,17 +8,17 @@ import com.marksandspencer.extractor.util.I0016MessageCreator;
 import com.marksandspencer.utils.logging.LoggingConstants;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.hamcrest.collection.IsEmptyCollection;
-import org.junit.Before;
-import org.junit.Test;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.time.Instant;
 import java.util.List;
 
 import static com.marksandspencer.utils.logging.LoggingConstants.INSTANT_NOT_DEFINED;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNull;
-import static org.junit.Assert.assertThat;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 public class I0016UpdateParserTest {
 
@@ -47,7 +47,7 @@ public class I0016UpdateParserTest {
 	private static final String VOLUME_UoM_ISO = "CMQ";
 
 
-	@Before
+	@BeforeEach
 	public void setUp() {
 		ReflectionTestUtils.setField(i0016UpdateParser, "commonUtils", new CommonUtils());
 	}

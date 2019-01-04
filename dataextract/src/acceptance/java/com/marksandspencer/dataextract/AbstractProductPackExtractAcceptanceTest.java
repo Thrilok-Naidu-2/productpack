@@ -15,16 +15,17 @@ import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.parsing.Parser;
 import io.restassured.response.ValidatableResponse;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.context.embedded.LocalServerPort;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.web.server.LocalServerPort;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
-import org.springframework.test.context.junit4.SpringRunner;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;
@@ -44,16 +45,17 @@ import static java.util.Arrays.asList;
 import static java.util.Arrays.stream;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.Matchers.startsWith;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertThat;
-import static org.junit.Assert.assertTrue;
-import static org.junit.Assert.fail;
+import static org.hamcrest.MatcherAssert.assertThat;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
-@RunWith(SpringRunner.class)
+@ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
 @ActiveProfiles("acceptancetest")
+@DirtiesContext
 public abstract class AbstractProductPackExtractAcceptanceTest {
 
     public static final String USAGE_MESSAGE = "The current test is designed to be run against an empty collection. Use in memory mongo OR a dedicated db instance with empty collection OR refactor the test.";
@@ -128,14 +130,14 @@ public abstract class AbstractProductPackExtractAcceptanceTest {
 
     protected abstract Collection<ProductPack> getExpectedProductPacks();
 
-    @Before
+    @BeforeEach
     public void setup() {
         setAuthentication();
         assertEmptyCollection();
         buildTestFixture();
     }
 
-    @After
+    @AfterEach
     public void teardown() {
         clearUpTestFixure();
     }
@@ -245,7 +247,7 @@ public abstract class AbstractProductPackExtractAcceptanceTest {
 
         assertThat(productPacks.length, is(expectedProductPacks.size()));
         final String missMatchBetweenResultAndExpected = "Expected productPacks missing from results";
-        assertTrue(missMatchBetweenResultAndExpected, asList(productPacks).containsAll(expectedProductPacks));
+        assertTrue(asList(productPacks).containsAll(expectedProductPacks), missMatchBetweenResultAndExpected);
     }
 
     private ValidatableResponse sendExtractRequestAndAssertCompletedResponse() {
@@ -305,7 +307,7 @@ public abstract class AbstractProductPackExtractAcceptanceTest {
     }
 
     private void deleteTestProductPacks() {
-        productPackRepository.delete(productPacks);
+        productPackRepository.deleteAll( productPacks);
     }
 
     private String getPath() {
@@ -339,7 +341,7 @@ public abstract class AbstractProductPackExtractAcceptanceTest {
     private void ensureStatusEmpty() {
         DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(getExtractName());
         if (dataExtractStatus != null) {
-            dataExtractStatusRepository.delete(dataExtractStatus.getId());
+            dataExtractStatusRepository.deleteById(dataExtractStatus.getId());
         }
     }
 

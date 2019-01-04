@@ -4,14 +4,16 @@ import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.ProductPack;
 import com.marksandspencer.extractor.factory.ProductPackFactory;
 import com.marksandspencer.extractor.repository.ProductPackRepository;
-import org.junit.Test;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-import static org.junit.Assert.assertEquals;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -41,7 +43,7 @@ public class I0016DeletionParserTest {
 
 	@Test
 	public void shouldParseForDeletionExistingProductWithCreationStatusToDelete() {
-		mockExistingProductPack(EXPECTED_PRODUCT_PACK);
+	    mockExistingProductPack(EXPECTED_PRODUCT_PACK);
 
 		setMessageCreationStatus(CREATION_STATUS_TO_DELETE);
 
@@ -156,7 +158,7 @@ public class I0016DeletionParserTest {
 	}
 
 	private void mockExistingProductPack(final ProductPack productPack) {
-		when(repository.findByProductId(productPack.getProductId())).thenReturn(productPack);
+		when(repository.findFirstByProductId(productPack.getProductId())).thenReturn(productPack);
 	}
 
 	private void assertResponseContainsOnlyExpectedProduct() {

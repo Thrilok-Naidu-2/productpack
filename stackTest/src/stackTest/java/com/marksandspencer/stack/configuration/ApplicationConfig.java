@@ -3,10 +3,10 @@ package com.marksandspencer.stack.configuration;
 import com.ibm.mq.jms.MQConnectionFactory;
 import com.ibm.msg.client.wmq.WMQConstants;
 import com.marksandspencer.stack.helper.HttpUtils;
+import org.apache.http.conn.ssl.NoopHostnameVerifier;
 import org.apache.http.conn.ssl.SSLConnectionSocketFactory;
-import org.apache.http.conn.ssl.SSLContexts;
 import org.apache.http.conn.ssl.TrustSelfSignedStrategy;
-import org.hibernate.validator.constraints.NotBlank;
+import org.apache.http.ssl.SSLContexts;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
@@ -17,6 +17,7 @@ import org.springframework.jms.core.JmsTemplate;
 import javax.jms.ConnectionFactory;
 import javax.jms.JMSException;
 import javax.net.ssl.SSLContext;
+import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import java.io.File;
 import java.io.FileInputStream;
@@ -119,11 +120,12 @@ public class ApplicationConfig {
 					.loadTrustMaterial(keyStore,
 							new TrustSelfSignedStrategy())
 					.build();
-			sslsf = new SSLConnectionSocketFactory(
+			sslsf =
+					new SSLConnectionSocketFactory(
 					sslcontext,
 					null,
 					null,
-					SSLConnectionSocketFactory.ALLOW_ALL_HOSTNAME_VERIFIER);
+					new NoopHostnameVerifier());
 		} catch (Exception e) {
 			e.printStackTrace();
 		}

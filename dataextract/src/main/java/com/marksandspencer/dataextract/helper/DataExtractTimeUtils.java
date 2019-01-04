@@ -5,7 +5,7 @@ import com.marksandspencer.dataextract.configuration.ProcessingConfig;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 
-import static org.springframework.util.Assert.notNull;
+import static org.apache.commons.lang3.Validate.notNull;
 
 public class DataExtractTimeUtils {
 

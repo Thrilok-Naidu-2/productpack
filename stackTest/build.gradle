@@ -1,7 +1,13 @@
 repositories {
-    mavenCentral()
     flatDir {
         dirs "./gradle/dependencies/mq"
+    }
+    maven {
+        credentials {
+            username nexusUsername
+            password nexusPassword
+        }
+        url "${nexusUrl}/repository/maven-public/"
     }
 }
 
@@ -16,17 +22,22 @@ configurations {
     stackTestRuntime.extendsFrom testRuntime
 }
 
+def springBootVersion = '2.1.1.RELEASE'
+
 dependencies {
-    stackTestCompile "org.apache.httpcomponents:httpclient:4.3.6"
+    stackTestCompile "org.apache.httpcomponents:httpclient:4.5.2"
     stackTestCompile "org.springframework:spring-jms:4.3.8.RELEASE"
-    stackTestCompile "junit:junit:4.12"
+    stackTestCompile "org.junit.jupiter:junit-jupiter-engine:5.2.0"
+    stackTestCompile "org.junit.platform:junit-platform-launcher:1.2.0"
+    stackTestCompile "org.junit.vintage:junit-vintage-engine:5.2.0"
     stackTestCompile "javax.jms:jms-api:1.1-rev-1"
     stackTestCompile "com.ibm:com.ibm.mqjms"
     stackTestCompile "com.ibm:com.ibm.mq"
     stackTestCompile "com.ibm:com.ibm.mq.jmqi"
     stackTestCompile "com.ibm:com.ibm.mq.headers"
     stackTestCompile "org.skyscreamer:jsonassert:1.5.0"
-    stackTestCompile "org.springframework.boot:spring-boot-starter-test:1.5.12.RELEASE"
+    stackTestCompile "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
+    stackTestCompile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
 }
 
 task stackTest(type: Test) {

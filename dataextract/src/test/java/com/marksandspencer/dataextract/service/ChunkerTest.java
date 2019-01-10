@@ -4,12 +4,14 @@ package com.marksandspencer.dataextract.service;
 import com.marksandspencer.dataextract.configuration.ChunkedProcessingConfig;
 import com.marksandspencer.dataextract.exception.ChunkExtractException;
 import com.marksandspencer.dataextract.repository.DataExtractQueries;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
-import org.mockito.runners.MockitoJUnitRunner;
+import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 
@@ -19,15 +21,16 @@ import java.util.List;
 import java.util.Map;
 
 import static java.util.Arrays.asList;
+import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.empty;
 import static org.hamcrest.Matchers.endsWith;
 import static org.hamcrest.Matchers.equalTo;
 import static org.hamcrest.Matchers.is;
-import static org.junit.Assert.assertThat;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.fail;
 import static org.mockito.Mockito.when;
 
-@RunWith(MockitoJUnitRunner.class)
+@ExtendWith(MockitoExtension.class)
+@MockitoSettings(strictness = Strictness.LENIENT)
 public class ChunkerTest {
 
 	private static final int CHUNK_SIZE = 100;
@@ -50,13 +53,13 @@ public class ChunkerTest {
 	@InjectMocks
 	private Chunker<?> chunker;
 
-	private Pageable chunkRequest1 = new PageRequest(0, CHUNK_SIZE);
+	private Pageable chunkRequest1 = PageRequest.of(0, CHUNK_SIZE);
 
-	private Pageable chunkRequest2 = new PageRequest(1, CHUNK_SIZE);
+	private Pageable chunkRequest2 = PageRequest.of(1, CHUNK_SIZE);
 
-	private Pageable chunkRequest3 = new PageRequest(2, CHUNK_SIZE);
+	private Pageable chunkRequest3 = PageRequest.of(2, CHUNK_SIZE);
 
-	@Before
+	@BeforeEach
 	public void setup() {
 		when(chunkedProcessingConfig.getChunkSize()).thenReturn(CHUNK_SIZE);
 		when(chunkedProcessingConfig.getTestMode()).thenReturn(testMode);

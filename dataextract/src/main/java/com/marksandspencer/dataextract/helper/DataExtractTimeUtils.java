@@ -1,17 +1,18 @@
 package com.marksandspencer.dataextract.helper;
 
-import com.marksandspencer.dataextract.configuration.ProcessingConfig;
+import com.marksandspencer.dataextract.configuration.ProductPackExtractProcessingConfig;
+import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import org.springframework.util.Assert;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 
-import static org.apache.commons.lang3.Validate.notNull;
 
 public class DataExtractTimeUtils {
 
-    private final ProcessingConfig processingConfig;
+    private final ProductPackExtractProcessingConfig processingConfig;
 
-    public DataExtractTimeUtils(final ProcessingConfig processingConfig) {
+    public DataExtractTimeUtils(final ProductPackExtractProcessingConfig processingConfig) {
         this.processingConfig = processingConfig;
     }
 
@@ -27,19 +28,23 @@ public class DataExtractTimeUtils {
         return startedAt.plus(processingConfig.getEstimatedTimeToCreateInSec(), ChronoUnit.SECONDS);
     }
 
-    public Instant getExpiryTime(Instant createdAt) {
-        if (createdAt == null) {
+    public Instant getExpiryTime(DataExtractStatus dataExtractStatus, String nameExtract) {
+        if (dataExtractStatus.getExtractTime() == null) {
             return null;
         }
 
-        return createdAt.plus(processingConfig.getExtractInterval(), ChronoUnit.HOURS);
+        int expiryTime = processingConfig.getExtractIntervalMap().containsKey(nameExtract) ? processingConfig.getExtractIntervalMap().get(nameExtract) : processingConfig.getExtractInterval();
+
+        return dataExtractStatus.getExtractTime().plus(expiryTime, ChronoUnit.HOURS);
     }
 
-    public boolean hasExpired(Instant extractTime) {
-        notNull(extractTime);
+    public boolean hasExpired(DataExtractStatus dataExtractStatus, String nameExtract) {
+        Assert.notNull(dataExtractStatus.getExtractTime());
 
         Instant currentTime = getCurrentTime();
 
-        return ChronoUnit.HOURS.between(extractTime, currentTime) >= processingConfig.getExtractInterval();
+        int expiryTime = processingConfig.getExtractIntervalMap().containsKey(nameExtract) ? processingConfig.getExtractIntervalMap().get(nameExtract) : processingConfig.getExtractInterval();
+
+        return ChronoUnit.HOURS.between(dataExtractStatus.getExtractTime(), currentTime) >=  expiryTime;
     }
 }

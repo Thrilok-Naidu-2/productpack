@@ -31,6 +31,9 @@ public class DatabaseConfig {
     @Value("${spring.data.mongodb.authentication-database")
     private String authentication;
 
+    @Value("${spring.data.mongodb.collectionName}")
+    private String collectionName;
+
     private String uri;
 
     @PostConstruct
@@ -97,5 +100,13 @@ public class DatabaseConfig {
 
     public void setReplicaSet(final String replicaSet) {
         this.replicaSet = replicaSet;
+    }
+
+    public String getCollectionName() {
+        return collectionName;
+    }
+
+    public void setCollectionName(String collectionName) {
+        this.collectionName = collectionName;
     }
 }

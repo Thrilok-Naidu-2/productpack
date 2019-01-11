@@ -1,5 +1,6 @@
 package com.marksandspencer.dataextract.controller;
 
+import com.marksandspencer.dataextract.domain.ProductPackRequest;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.exception.ApplicationNameHeaderMissing;
@@ -33,13 +34,10 @@ public abstract class AbstractExtractController {
         this.responseBuilder = responseBuilder;
     }
 
-    protected ResponseEntity<DataExtractResponse> getDataExtract()  {
-
-        DataExtractStatus dataExtractStatus = dataExtractService.extractData();
-
-        DataExtractResponse response = responseBuilder.createResponse(dataExtractStatus);
-        HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);
-
+    protected ResponseEntity<DataExtractResponse> getDataExtract(final ProductPackRequest productPackRequest) {
+        final DataExtractStatus dataExtractStatus = dataExtractService.extractData(productPackRequest);
+        final DataExtractResponse response = responseBuilder.createResponse(dataExtractStatus, productPackRequest.getExtractName());
+        final HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);
         return new ResponseEntity<>(response, statusCode);
     }
 

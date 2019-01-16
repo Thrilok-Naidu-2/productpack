@@ -17,13 +17,12 @@ import javax.servlet.http.HttpServletRequest;
 @RequestMapping(value = "/api/packs/v1")
 public class ProductPackExtractController extends AbstractExtractController {
 
-    private ProductPackRequestBuilder productPackRequestBuilder;
-
     @Autowired
     public ProductPackExtractController(
             @Qualifier("productPackExtractDataExtractService") DataExtractService dataExtractService,
-            @Qualifier("productPackExtractResponseBuilder") ResponseBuilder responseBuilder) {
-        super(dataExtractService, responseBuilder);
+            @Qualifier("productPackExtractResponseBuilder") ResponseBuilder responseBuilder,
+            @Qualifier("productPackExtractRequestBuilder") ProductPackRequestBuilder productPackRequestBuilder) {
+        super(dataExtractService, responseBuilder, productPackRequestBuilder);
     }
 
     @RequestMapping(value = "/dataextract", method = RequestMethod.GET)

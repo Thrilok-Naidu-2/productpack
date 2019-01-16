@@ -3,9 +3,12 @@ package com.marksandspencer.dataextract.configuration;
 import com.marksandspencer.dataextract.controller.ResponseBuilder;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.helper.ProductPackDataExtractUtils;
+import com.marksandspencer.dataextract.helper.ProductPackRequestBuilder;
+import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import com.marksandspencer.dataextract.service.DataExtractHelper;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
+import com.marksandspencer.dataextract.service.ProductPackQueryHelper;
 import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
 import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
 import com.marksandspencer.utils.serverless.helper.KubernetesHelper;
@@ -17,8 +20,6 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class ProductPackExtractConfig {
 
-	private static final String TEMP_FILE_PREFIX = "product_pack";
-
 	//This is a global name that needs to be unique across all services.
 	public static final String EXTRACT_STATUS_RECORD_NAME = "productpack";
 
@@ -28,10 +29,22 @@ public class ProductPackExtractConfig {
         return new DataExtractTimeUtils(processingConfig);
     }
 
+
     @Bean
     public ResponseBuilder productPackExtractResponseBuilder(DataExtractTimeUtils productPackExtractDataExtractTimeUtils,
                                                                      ProductPackDataExtractUtils productPackDataExtractUtils) {
         return new ResponseBuilder(productPackExtractDataExtractTimeUtils, productPackDataExtractUtils, null, null);
+    }
+
+    @Bean
+    public ProductPackQueryHelper productPackQueryHelper() {
+        return new ProductPackQueryHelper();
+    }
+
+
+    @Bean
+    public ProductPackRequestBuilder productPackExtractRequestBuilder(ProductPackQueryHelper productPackQueryHelper) {
+        return new ProductPackRequestBuilder(productPackQueryHelper);
     }
 
     @Bean
@@ -57,6 +70,14 @@ public class ProductPackExtractConfig {
     @Bean
     public KubernetesHelper kubernetesHelper() {
         return new KubernetesHelper();
+    }
+
+    @Bean
+    public DataExtractStatusHelper productPackDataExtractStatusHelper(
+            final DataExtractStatusRepository dataExtractStatusRepository,
+            final DataExtractTimeUtils parallelExtractDataExtractUtils,
+            final ProductPackExtractProcessingConfig processingConfig) {
+        return new DataExtractStatusHelper(dataExtractStatusRepository, parallelExtractDataExtractUtils , EXTRACT_STATUS_RECORD_NAME, processingConfig);
     }
 
     @Bean

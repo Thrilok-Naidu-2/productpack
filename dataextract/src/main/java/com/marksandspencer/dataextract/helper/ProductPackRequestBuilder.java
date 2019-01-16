@@ -19,31 +19,21 @@ public class ProductPackRequestBuilder {
     }
 
     public ProductPackRequest build() {
-        String query = buildQuery("default");
-        String allowDiskUse = "true";
-        return buildProductPackRequest(query, allowDiskUse);
+        String query = buildQuery();
+        return buildProductPackRequest(query);
     }
 
-    private ProductPackRequest buildProductPackRequest(String query, String allowDiskUse) {
+    private ProductPackRequest buildProductPackRequest(String query) {
         ProductPackRequest productPackRequest = new ProductPackRequest();
         productPackRequest.setUrl(url);
         productPackRequest.setDbQuery(query);
-        productPackRequest.setAllowDiskUse(allowDiskUse);
+        productPackRequest.setAllowDiskUse("true");
         return  productPackRequest;
     }
 
-    private String buildQuery(String queryType) {
+    private String buildQuery() {
         String dbQuery = productPackQueryHelper.getQueryForAllProductPacks();
         return dbQuery;
     }
 
-    /*private String setAllowDiskUse(String queryType) {
-        String allowDiskUse = null;
-        if (StringUtils.equalsIgnoreCase(queryType, PriceConstants.NODEID)) {
-            allowDiskUse = "true";
-        } else if (StringUtils.equalsIgnoreCase(queryType, PriceConstants.COSTPRICE)) {
-            allowDiskUse = "false";
-        }
-        return allowDiskUse;
-    }*/
 }

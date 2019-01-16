@@ -1,8 +1,10 @@
 package com.marksandspencer.dataextract.configuration;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
+@ConfigurationProperties(prefix = "processing.product")
 @Configuration
 public class BlobAccountConfig {
 
@@ -18,13 +20,13 @@ public class BlobAccountConfig {
     @Value("${storage.blob.account.endPointSuffix}")
     private String endPointSuffix;
 
-    @Value("${storage.blob.resourceContext.parallelProductAssemblyExtract.containerName}")
+    @Value("${storage.blob.resourceContext.productPackExtract.containerName}")
     private String containerName;
 
-    @Value("${storage.blob.resourceContext.parallelProductAssemblyExtract.storageAccessPolicyName}")
+    @Value("${storage.blob.resourceContext.productPackExtract.storageAccessPolicyName}")
     private String storageAccessPolicyName;
 
-    @Value("${processing.parallelProductAssemblyExtract.extractInterval}")
+    @Value("${storage.blob.account.extractInterval}")
     private String accessExpiryInHours;
 
     public String getDefaultEndPoint() {

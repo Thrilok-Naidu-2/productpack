@@ -26,8 +26,6 @@ public class DataExtractStatusHelper {
 
     private final String zippedDataextractExtension = ".json.gz";
 
-    private final String productPackExtractName = "extract";
-
     private final ProductPackExtractProcessingConfig processingConfig;
 
     public DataExtractStatusHelper(DataExtractStatusRepository dataExtractStatusRepository, DataExtractTimeUtils dataExtractTimeUtils, String extractName, ProductPackExtractProcessingConfig processingConfig) {
@@ -84,7 +82,7 @@ public class DataExtractStatusHelper {
     }
 
     private String getBlobName(final String timestamp, final String extension) {
-        return productPackExtractName + timestamp + extension;
+        return extractName + timestamp + extension;
     }
 
     private String getCurrentTimestampAsString() {

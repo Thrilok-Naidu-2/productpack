@@ -4,6 +4,7 @@ import com.marksandspencer.dataextract.domain.ProductPackRequest;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.exception.ApplicationNameHeaderMissing;
+import com.marksandspencer.dataextract.helper.ProductPackRequestBuilder;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -27,11 +28,15 @@ public abstract class AbstractExtractController {
 
     protected final ResponseBuilder responseBuilder;
 
+    protected final ProductPackRequestBuilder productPackRequestBuilder;
+
     protected AbstractExtractController(
             DataExtractService dataExtractService,
-            ResponseBuilder responseBuilder) {
+            ResponseBuilder responseBuilder,
+            ProductPackRequestBuilder productPackRequestBuilder) {
         this.dataExtractService = dataExtractService;
         this.responseBuilder = responseBuilder;
+        this.productPackRequestBuilder = productPackRequestBuilder;
     }
 
     protected ResponseEntity<DataExtractResponse> getDataExtract(final ProductPackRequest productPackRequest) {

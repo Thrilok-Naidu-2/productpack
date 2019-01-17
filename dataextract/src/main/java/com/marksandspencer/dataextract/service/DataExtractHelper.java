@@ -5,7 +5,7 @@ import com.marksandspencer.dataextract.configuration.DatabaseConfig;
 import com.marksandspencer.dataextract.configuration.EventHubConfig;
 import com.marksandspencer.dataextract.domain.ProductPackRequest;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
-import com.marksandspencer.dataextract.helper.ProductPackDataExtractUtils;
+import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import com.marksandspencer.utils.serverless.domain.DataExtractVariables;
 
 import java.util.HashMap;
@@ -21,21 +21,21 @@ public class DataExtractHelper {
 
 	private EventHubConfig eventHubConfig;
 
-	private ProductPackDataExtractUtils productPackDataExtractUtils;
+	private DataExtractUtils dataExtractUtils;
 
 	public DataExtractHelper(final DataExtractStatusHelper statusHelper, final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig, final EventHubConfig eventHubConfig,
-                             final ProductPackDataExtractUtils productPackDataExtractUtils) {
+                             final DataExtractUtils dataExtractUtils) {
 		this.statusHelper = statusHelper ;
 		this.blobAccountConfig = blobAccountConfig;
 		this.databaseConfig = databaseConfig;
 		this.eventHubConfig = eventHubConfig;
-		this.productPackDataExtractUtils = productPackDataExtractUtils;
+		this.dataExtractUtils = dataExtractUtils;
 	}
 
-	/** Creates AciVariables and populates environment variable to be passed to aci.
+	/** Creates dxVariables and populates environment variable to be passed to aci.
 	 * @param productPackRequest Input productPackRequest.
-	 * @param statusId MongoId of product assembly dataextractstatus.
-	 * @return AciVariables
+	 * @param statusId MongoId of product pack dataextractstatus.
+	 * @return dxVariables
 	 */
 	public DataExtractVariables populateDataExtractVariables(final ProductPackRequest productPackRequest, final String statusId, final String transactionId) {
 		final DataExtractVariables dxVariables = new DataExtractVariables();
@@ -54,7 +54,7 @@ public class DataExtractHelper {
 		aciEnvironmentVariable.put("username", databaseConfig.getUsername());
 		aciEnvironmentVariable.put("password", databaseConfig.getPassword());
 		aciEnvironmentVariable.put("database", databaseConfig.getDatabase());
-		aciEnvironmentVariable.put("host", databaseConfig.getReplicaSet());
+		aciEnvironmentVariable.put("host", databaseConfig.getClusterUrl());
 		aciEnvironmentVariable.put("collection", databaseConfig.getCollectionName());
 
 		aciEnvironmentVariable.put("accountName", blobAccountConfig.getAccountName());
@@ -68,8 +68,8 @@ public class DataExtractHelper {
 		aciEnvironmentVariable.put("endPointSuffix", blobAccountConfig.getEndPointSuffix());
 		aciEnvironmentVariable.put("extractUrl", dataExtractStatus.getExtractUrl());
 
-        aciEnvironmentVariable.put("blobUrl", productPackDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getBlobName()));
-        aciEnvironmentVariable.put("zippedBlobUrl", productPackDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getZippedBlobName()));
+        aciEnvironmentVariable.put("blobUrl", dataExtractUtils.getSharedAccessUrl(dataExtractStatus.getBlobName()));
+        aciEnvironmentVariable.put("zippedBlobUrl", dataExtractUtils.getSharedAccessUrl(dataExtractStatus.getZippedBlobName()));
         aciEnvironmentVariable.put("eventHubSasKeyName", eventHubConfig.getSasKeyName());
         aciEnvironmentVariable.put("eventHubSasKey", eventHubConfig.getSasKey());
         aciEnvironmentVariable.put("eventHubName", eventHubConfig.getEventHubName());

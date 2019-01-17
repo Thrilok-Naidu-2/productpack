@@ -2,7 +2,7 @@ package com.marksandspencer.dataextract.configuration;
 
 import com.marksandspencer.dataextract.controller.ResponseBuilder;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
-import com.marksandspencer.dataextract.helper.ProductPackDataExtractUtils;
+import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import com.marksandspencer.dataextract.helper.ProductPackRequestBuilder;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.service.DataExtractService;
@@ -21,7 +21,7 @@ import org.springframework.context.annotation.Configuration;
 public class ProductPackExtractConfig {
 
 	//This is a global name that needs to be unique across all services.
-	public static final String EXTRACT_STATUS_RECORD_NAME = "productpack";
+	public static final String EXTRACT_STATUS_NAME = "productpack";
 
 
     @Bean
@@ -32,8 +32,8 @@ public class ProductPackExtractConfig {
 
     @Bean
     public ResponseBuilder productPackExtractResponseBuilder(DataExtractTimeUtils productPackExtractDataExtractTimeUtils,
-                                                                     ProductPackDataExtractUtils productPackDataExtractUtils) {
-        return new ResponseBuilder(productPackExtractDataExtractTimeUtils, productPackDataExtractUtils, null, null);
+                                                                     DataExtractUtils dataExtractUtils) {
+        return new ResponseBuilder(productPackExtractDataExtractTimeUtils, dataExtractUtils, null, null);
     }
 
     @Bean
@@ -75,17 +75,17 @@ public class ProductPackExtractConfig {
     @Bean
     public DataExtractStatusHelper productPackDataExtractStatusHelper(
             final DataExtractStatusRepository dataExtractStatusRepository,
-            final DataExtractTimeUtils parallelExtractDataExtractUtils,
+            final DataExtractTimeUtils dataExtractTimeUtils,
             final ProductPackExtractProcessingConfig processingConfig) {
-        return new DataExtractStatusHelper(dataExtractStatusRepository, parallelExtractDataExtractUtils , EXTRACT_STATUS_RECORD_NAME, processingConfig);
+        return new DataExtractStatusHelper(dataExtractStatusRepository, dataExtractTimeUtils , EXTRACT_STATUS_NAME, processingConfig);
     }
 
     @Bean
     public DataExtractHelper productPackExtractDataExtractStatusHelper(final DataExtractStatusHelper dataExtractStatusHelper,
                                                final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,
                                                final EventHubConfig eventHubConfig,
-                                               final ProductPackDataExtractUtils productPackDataExtractUtils) {
-        return new DataExtractHelper(dataExtractStatusHelper, blobAccountConfig, databaseConfig, eventHubConfig, productPackDataExtractUtils);
+                                               final DataExtractUtils dataExtractUtils) {
+        return new DataExtractHelper(dataExtractStatusHelper, blobAccountConfig, databaseConfig, eventHubConfig, dataExtractUtils);
     }
 
 }

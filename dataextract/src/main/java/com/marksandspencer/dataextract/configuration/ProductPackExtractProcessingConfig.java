@@ -4,9 +4,8 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
 import javax.validation.constraints.NotNull;
-import java.util.HashMap;
 
-@ConfigurationProperties(prefix = "processing.product")
+@ConfigurationProperties(prefix = "processing.product-pack-extract")
 @Configuration("ProductPackExtractProcessingConfig")
 public class ProductPackExtractProcessingConfig {
 
@@ -17,9 +16,6 @@ public class ProductPackExtractProcessingConfig {
      */
     @NotNull
     private int extractInterval;
-
-    @NotNull
-    private HashMap<String, Integer> extractIntervalMap;
 
     /**
      * The estimated time of creation of a new extract. Not an exact value just a best guess. It is set based on previous runs per environment. Depends on the used dataset and the machine/environment specification.
@@ -51,11 +47,4 @@ public class ProductPackExtractProcessingConfig {
         this.estimatedTimeToCreateInSec = estimatedTimeToCreateInSec;
     }
 
-    public HashMap<String, Integer> getExtractIntervalMap() {
-        return extractIntervalMap;
-    }
-
-    public void setExtractIntervalMap(HashMap<String, Integer> extractIntervalMap) {
-        this.extractIntervalMap = extractIntervalMap;
-    }
 }

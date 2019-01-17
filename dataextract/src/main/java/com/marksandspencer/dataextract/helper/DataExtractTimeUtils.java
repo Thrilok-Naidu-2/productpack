@@ -33,7 +33,7 @@ public class DataExtractTimeUtils {
             return null;
         }
 
-        int expiryTime = processingConfig.getExtractIntervalMap().containsKey(nameExtract) ? processingConfig.getExtractIntervalMap().get(nameExtract) : processingConfig.getExtractInterval();
+        int expiryTime = processingConfig.getExtractInterval();
 
         return dataExtractStatus.getExtractTime().plus(expiryTime, ChronoUnit.HOURS);
     }
@@ -43,7 +43,7 @@ public class DataExtractTimeUtils {
 
         Instant currentTime = getCurrentTime();
 
-        int expiryTime = processingConfig.getExtractIntervalMap().containsKey(nameExtract) ? processingConfig.getExtractIntervalMap().get(nameExtract) : processingConfig.getExtractInterval();
+        int expiryTime = processingConfig.getExtractInterval();
 
         return ChronoUnit.HOURS.between(dataExtractStatus.getExtractTime(), currentTime) >=  expiryTime;
     }

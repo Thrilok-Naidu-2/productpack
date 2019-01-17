@@ -22,7 +22,8 @@ dependencies {
     compile "commons-io:commons-io:2.5"
     compile "org.apache.httpcomponents:httpclient:4.5.6"
     compile "com.marksandspencer:blob-framework:0.6"
-    compile "com.marksandspencer:common-utils:1.0.42"
+    compile "com.marksandspencer:common-utils:1.0.57"
+    compile 'io.kubernetes:client-java:2.0.0'
 
     acceptanceTestCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.1.1"
 }

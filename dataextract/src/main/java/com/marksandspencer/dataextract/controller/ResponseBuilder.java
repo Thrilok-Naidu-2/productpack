@@ -10,7 +10,7 @@ import com.marksandspencer.dataextract.domain.response.OngoingResponse;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
-import com.marksandspencer.dataextract.helper.ProductPackDataExtractUtils;
+import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import org.apache.commons.lang3.NotImplementedException;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -34,7 +34,7 @@ public class ResponseBuilder {
     public CloudBlobService cloudBlobService;
 
     @Autowired
-    public ProductPackDataExtractUtils productPackDataExtractUtils;
+    public DataExtractUtils dataExtractUtils;
 
     private final DataExtractTimeUtils dataExtractTimeUtils;
 
@@ -48,14 +48,14 @@ public class ResponseBuilder {
 
     private static final String FAILED_STATUS = "FAILED";
 
-    public static final String EXTRACT_STATUS_RECORD_NAME = "productpack";
+    public static final String EXTRACT_STATUS_NAME = "productpack";
 
     public ResponseBuilder(final DataExtractTimeUtils dataExtractTimeUtils,
-                           final ProductPackDataExtractUtils productPackDataExtractUtils,
+                           final DataExtractUtils dataExtractUtils,
                            final BlobManager blobManagerJson,
                            final BlobManager blobManagerZipped) {
         this.dataExtractTimeUtils = dataExtractTimeUtils;
-        this.productPackDataExtractUtils = productPackDataExtractUtils;
+        this.dataExtractUtils = dataExtractUtils;
         this.blobManagerJson = blobManagerJson;
         this.blobManagerZipped = blobManagerZipped;
     }
@@ -132,7 +132,7 @@ public class ResponseBuilder {
         final Instant expectedAt = dataExtractTimeUtils.getExpectedTime(startedAt);
         final Instant heartbeat = dataExtractStatus.getHeartbeat();
         final String transactionId = dataExtractStatus.getTransactionId();
-        if (StringUtils.equals(dataExtractStatus.getExtractName() , EXTRACT_STATUS_RECORD_NAME)) {
+        if (StringUtils.equals(dataExtractStatus.getExtractName() , EXTRACT_STATUS_NAME)) {
             response = (OngoingResponse) getProductPackExtractResponse( dataExtractStatus , extractStatus , ONGOING_STATUS , startedAt , heartbeat , expectedAt, null);
         } else {
             response = new OngoingResponse(extractStatus, getSasUrl(), getZippedSasUrl(), startedAt, expectedAt, transactionId);
@@ -147,7 +147,7 @@ public class ResponseBuilder {
         final Instant expiresAt = dataExtractTimeUtils.getExpiryTime(dataExtractStatus, extractName);
         final Instant heartbeat = dataExtractStatus.getHeartbeat();
         final String transactionId = dataExtractStatus.getTransactionId();
-        if (StringUtils.equals(dataExtractStatus.getExtractName() , EXTRACT_STATUS_RECORD_NAME)) {
+        if (StringUtils.equals(dataExtractStatus.getExtractName() , EXTRACT_STATUS_NAME)) {
             response = (CompletedResponse) getProductPackExtractResponse( dataExtractStatus , null , COMPLETED_STATUS , createdAt , heartbeat , null, expiresAt);
         } else {
             response = new CompletedResponse(ExtractStatus.COMPLETED, getSasUrl(), getZippedSasUrl(), createdAt, expiresAt, transactionId);
@@ -156,8 +156,8 @@ public class ResponseBuilder {
     }
 
     private DataExtractResponse getProductPackExtractResponse(final DataExtractStatus dataExtractStatus , final ExtractStatus extractStatus , final String responseType , final Instant startedAt , final Instant heartbeat, final Instant expectedAt , final Instant expiresAt) {
-        final String uncompressedSharedAccessUrl = productPackDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getBlobName());
-        final String zippedSharedAccessUrl = productPackDataExtractUtils.getSharedAccessUrl(dataExtractStatus.getZippedBlobName());
+        final String uncompressedSharedAccessUrl = dataExtractUtils.getSharedAccessUrl(dataExtractStatus.getBlobName());
+        final String zippedSharedAccessUrl = dataExtractUtils.getSharedAccessUrl(dataExtractStatus.getZippedBlobName());
         final String transactionId = dataExtractStatus.getTransactionId();
         DataExtractResponse response = null;
         if (StringUtils.equals(responseType , ONGOING_STATUS)) {

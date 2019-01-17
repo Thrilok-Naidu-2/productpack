@@ -36,6 +36,9 @@ public class DatabaseConfig {
 
     private String uri;
 
+    @Value("${spring.data.mongodb.customClusterUrl:#{null}}")
+    private String clusterUrl;
+
     @PostConstruct
     public void setMongoUri()  {
         if (host.startsWith("localhost")) {
@@ -108,5 +111,9 @@ public class DatabaseConfig {
 
     public void setCollectionName(String collectionName) {
         this.collectionName = collectionName;
+    }
+
+    public String getClusterUrl() {
+        return clusterUrl;
     }
 }

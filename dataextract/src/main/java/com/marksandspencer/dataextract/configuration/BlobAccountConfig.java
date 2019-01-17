@@ -4,7 +4,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
 
-@ConfigurationProperties(prefix = "processing.product")
+@ConfigurationProperties(prefix = "processing.product-pack-extract")
 @Configuration
 public class BlobAccountConfig {
 
@@ -26,7 +26,7 @@ public class BlobAccountConfig {
     @Value("${storage.blob.resourceContext.productPackExtract.storageAccessPolicyName}")
     private String storageAccessPolicyName;
 
-    @Value("${storage.blob.account.extractInterval}")
+    @Value("${processing.product-pack-extract.extractInterval}")
     private String accessExpiryInHours;
 
     public String getDefaultEndPoint() {

@@ -60,7 +60,7 @@ public class ResponseBuilder {
         this.blobManagerZipped = blobManagerZipped;
     }
 
-    public DataExtractResponse createResponse(final DataExtractStatus dataExtractStatus, final String extractName) {
+    public DataExtractResponse createResponse(final DataExtractStatus dataExtractStatus) {
 
         final ExtractStatus extractStatus = dataExtractStatus.getExtractStatus();
 
@@ -74,7 +74,7 @@ public class ResponseBuilder {
             }
 
             case COMPLETED: {
-                return createCompletedResponse(dataExtractStatus, extractName);
+                return createCompletedResponse(dataExtractStatus);
             }
 
             case FAILED: {
@@ -141,10 +141,10 @@ public class ResponseBuilder {
         return response;
     }
 
-    private CompletedResponse createCompletedResponse(final DataExtractStatus dataExtractStatus, final String extractName) {
+    private CompletedResponse createCompletedResponse(final DataExtractStatus dataExtractStatus) {
         CompletedResponse response = null;
         final Instant createdAt = dataExtractStatus.getExtractTime();
-        final Instant expiresAt = dataExtractTimeUtils.getExpiryTime(dataExtractStatus, extractName);
+        final Instant expiresAt = dataExtractTimeUtils.getExpiryTime(dataExtractStatus);
         final Instant heartbeat = dataExtractStatus.getHeartbeat();
         final String transactionId = dataExtractStatus.getTransactionId();
         if (StringUtils.equals(dataExtractStatus.getExtractName() , EXTRACT_STATUS_NAME)) {

@@ -41,7 +41,7 @@ public abstract class AbstractExtractController {
 
     protected ResponseEntity<DataExtractResponse> getDataExtract(final ProductPackRequest productPackRequest) {
         final DataExtractStatus dataExtractStatus = dataExtractService.extractData(productPackRequest);
-        final DataExtractResponse response = responseBuilder.createResponse(dataExtractStatus, productPackRequest.getExtractName());
+        final DataExtractResponse response = responseBuilder.createResponse(dataExtractStatus);
         final HttpStatus statusCode = responseBuilder.selectStatusCode(dataExtractStatus);
         return new ResponseEntity<>(response, statusCode);
     }

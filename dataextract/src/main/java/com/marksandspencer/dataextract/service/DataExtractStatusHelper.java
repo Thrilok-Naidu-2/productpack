@@ -56,7 +56,7 @@ public class DataExtractStatusHelper {
     public DataExtractStatus setExtractionStatusByUrl(final ExtractStatus status, final String urlCheck, final String blobName, final String zippedBlobName, final String transactionId) {
         DataExtractStatus dataExtractStatus = getDataExtractStatusByRequestUrl(urlCheck);
         if (dataExtractStatus == null) {
-            dataExtractStatus = new DataExtractStatus(extractName, null, null, urlCheck, null, transactionId);
+            dataExtractStatus = new DataExtractStatus(extractName, null, null, urlCheck, null, null);
         }
         dataExtractStatus.setExtractStatus(status);
         dataExtractStatus.setExtractTime(dataExtractTimeUtils.getCurrentTime());
@@ -68,10 +68,10 @@ public class DataExtractStatusHelper {
         return dataExtractStatus;
     }
 
-    public DataExtractStatus setExtractionStatus(final ExtractStatus status, final String transactionId) {
+    public DataExtractStatus setExtractionStatus(final ExtractStatus status) {
         DataExtractStatus dataExtractStatus = getDataExtractStatus();
         if (dataExtractStatus == null) {
-            dataExtractStatus = new DataExtractStatus(extractName, null, null, null, null, transactionId);
+            dataExtractStatus = new DataExtractStatus(extractName, null, null, null, null, null);
         }
         dataExtractStatus.setExtractStatus(status);
         dataExtractStatus.setExtractTime(dataExtractTimeUtils.getCurrentTime());
@@ -119,7 +119,7 @@ public class DataExtractStatusHelper {
     }
 
     private boolean hasExpired(final DataExtractStatus dataExtractStatus, final String nameExtract) {
-        return dataExtractTimeUtils.hasExpired(dataExtractStatus, nameExtract);
+        return dataExtractTimeUtils.hasExpired(dataExtractStatus);
     }
 
     public String getExtractName() {

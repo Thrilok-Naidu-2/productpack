@@ -28,7 +28,7 @@ public class DataExtractTimeUtils {
         return startedAt.plus(processingConfig.getEstimatedTimeToCreateInSec(), ChronoUnit.SECONDS);
     }
 
-    public Instant getExpiryTime(DataExtractStatus dataExtractStatus, String nameExtract) {
+    public Instant getExpiryTime(DataExtractStatus dataExtractStatus) {
         if (dataExtractStatus.getExtractTime() == null) {
             return null;
         }
@@ -38,7 +38,7 @@ public class DataExtractTimeUtils {
         return dataExtractStatus.getExtractTime().plus(expiryTime, ChronoUnit.HOURS);
     }
 
-    public boolean hasExpired(DataExtractStatus dataExtractStatus, String nameExtract) {
+    public boolean hasExpired(DataExtractStatus dataExtractStatus) {
         Assert.notNull(dataExtractStatus.getExtractTime());
 
         Instant currentTime = getCurrentTime();

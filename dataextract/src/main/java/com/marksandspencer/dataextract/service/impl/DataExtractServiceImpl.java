@@ -42,7 +42,7 @@ public class DataExtractServiceImpl implements DataExtractService {
     @Override
     public DataExtractStatus extractData(final ProductPackRequest productPackRequest) {
         DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(productPackRequest.getUrl());
-        if (statusHelper.needNewExtract(dataExtractStatus, productPackRequest.getExtractName())) {
+        if (statusHelper.needNewExtract(dataExtractStatus)) {
             dataExtractStatus = startDataExtract(productPackRequest);
         } else {
             if (statusHelper.isDataExtractionRunning(dataExtractStatus)) {

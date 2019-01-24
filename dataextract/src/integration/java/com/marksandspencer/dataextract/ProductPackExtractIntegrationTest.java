@@ -1,28 +1,19 @@
 package com.marksandspencer.dataextract;
 
-import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
-import com.marksandspencer.dataextract.configuration.ProcessingConfig;
-import com.marksandspencer.dataextract.configuration.ProductPackExtractConfig;
 import com.marksandspencer.dataextract.configuration.ProductPackExtractProcessingConfig;
 import com.marksandspencer.dataextract.domain.ProductPack;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Qualifier;
 
 import java.util.Collection;
 
-public class ProductPackExtractAcceptanceTest extends AbstractProductPackExtractAcceptanceTest {
+public class ProductPackExtractIntegrationTest extends AbstractProductPackExtractIntegrationTest {
 
-    private static final String EXTRACT_NAME = ProductPackExtractConfig.EXTRACT_STATUS_RECORD_NAME;
+    private static final String EXTRACT_NAME = "productpack";
 
     private static final String DATA_EXTRACT_PATH = "/api/packs/v1/dataextract";
 
     @Autowired
-    @Qualifier("productPackExtractBlobContext")
-    private DataExtractBlobContext blobContext;
-
-    @Autowired
     private ProductPackExtractProcessingConfig processingConfig;
-
 
     @Override
     protected String getExtractName() {
@@ -35,12 +26,7 @@ public class ProductPackExtractAcceptanceTest extends AbstractProductPackExtract
     }
 
     @Override
-    protected DataExtractBlobContext getBlobContext() {
-        return blobContext;
-    }
-
-    @Override
-    protected ProcessingConfig getProcessingConfig() {
+    protected ProductPackExtractProcessingConfig getProcessingConfig() {
         return processingConfig;
     }
 

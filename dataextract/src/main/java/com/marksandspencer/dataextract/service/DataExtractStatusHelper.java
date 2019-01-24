@@ -94,7 +94,7 @@ public class DataExtractStatusHelper {
         return dataExtractStatus != null && (STARTED == dataExtractStatus.getExtractStatus() || IN_PROGRESS == dataExtractStatus.getExtractStatus());
     }
 
-    public boolean needNewExtract(DataExtractStatus dataExtractStatus, final String nameExtract) {
+    public boolean needNewExtract(DataExtractStatus dataExtractStatus) {
         if (dataExtractStatus == null) {
             return true;
         }
@@ -107,7 +107,7 @@ public class DataExtractStatusHelper {
                 return false;
             }
             case COMPLETED: {
-                return hasExpired(dataExtractStatus, nameExtract);
+                return hasExpired(dataExtractStatus);
             }
             case FAILED: {
                 return true;
@@ -118,7 +118,7 @@ public class DataExtractStatusHelper {
         }
     }
 
-    private boolean hasExpired(final DataExtractStatus dataExtractStatus, final String nameExtract) {
+    private boolean hasExpired(final DataExtractStatus dataExtractStatus) {
         return dataExtractTimeUtils.hasExpired(dataExtractStatus);
     }
 

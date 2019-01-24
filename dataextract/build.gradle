@@ -25,7 +25,6 @@ dependencies {
     compile "com.marksandspencer:common-utils:1.0.57"
     compile 'io.kubernetes:client-java:2.0.0'
 
-    acceptanceTestCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.1.1"
 }
 
 bootRun {
@@ -37,10 +36,6 @@ bootJar {
 }
 
 test {
-    useJUnitPlatform()
-}
-
-acceptanceTest {
     useJUnitPlatform()
 }
 

@@ -29,7 +29,7 @@ public class ProductPackFactory {
 		final ProductPack productPack = new ProductPack();
 		productPack.setProductId(PRODUCT_ID_PREFIX + id);
 		productPack.setPackID(PRODUCT_PACK_ID_PREFIX + id);
-		productPack.setTradeItemFormat(ProductPackEnums.TradeItemFormat.DISPLAY_PACK);
+		productPack.setTradeItemFormat(ProductPackEnums.TradeItemFormat.DisplayPack);
 		productPack.setQuantityUnits(1);
 
 		ProductPack.PackVersion packVersion = new ProductPack.PackVersion();

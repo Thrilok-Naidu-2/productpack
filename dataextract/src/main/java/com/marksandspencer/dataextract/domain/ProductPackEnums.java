@@ -10,10 +10,10 @@ import java.util.Map;
 public class ProductPackEnums {
 
 	public enum TradeItemFormat {
-		INNER_PACK("InnerPack"),
-		OUTER_PACK("OuterPack"),
-		DISPLAY_PACK("DisplayPack"),
-		NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
+		InnerPack("InnerPack"),
+		OuterPack("OuterPack"),
+		DisplayPack("DisplayPack"),
+		NotDefined(LoggingConstants.STRING_NOT_DEFINED);
 
 		private String value;
 

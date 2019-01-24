@@ -5,7 +5,7 @@ import org.springframework.context.annotation.Configuration;
 
 import javax.validation.constraints.NotNull;
 
-@ConfigurationProperties(prefix = "processing.product-pack-extract")
+@ConfigurationProperties(prefix = "processing.productpackextract")
 @Configuration("ProductPackExtractProcessingConfig")
 public class ProductPackExtractProcessingConfig {
 

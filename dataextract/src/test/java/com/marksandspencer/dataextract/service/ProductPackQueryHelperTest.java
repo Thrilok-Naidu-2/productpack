@@ -17,7 +17,7 @@ public class ProductPackQueryHelperTest {
     ProductPackQueryHelper productPackQueryHelper;
 
     @Test
-    public void testQueryForProductNodeList() {
+    public void testQueryForProductPackList() {
         String actualQuery = whenProductPackQueryMethodInvoked();
         String expectedQuery = QueryFactory.getQueryForAllProductPacks();
         thenAsserDbQueryIsAsExpected(expectedQuery, actualQuery);

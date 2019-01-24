@@ -18,22 +18,34 @@ public class MongoConfig {
     @Value("${security.azureConn:false}")
     boolean azureConn;
 
+
     @Bean
-    @Profile("!acceptancetest")
+    @Profile("!test")
     public MongoClientURI mongoClientURI(final DatabaseConfig databaseConfig) {
-        return new MongoClientURI(databaseConfig.getUri(), MongoClientOptions.builder().sslEnabled(azureConn).applicationName("productpack-service-dataextract").maxConnectionIdleTime(maxConnectionIdleTimeInMs));
+        return new MongoClientURI(databaseConfig.getUri(),
+                MongoClientOptions
+                        .builder()
+                        .sslEnabled(azureConn)
+                        .applicationName("productpack-service-dataextract")
+                        .maxConnectionIdleTime(maxConnectionIdleTimeInMs));
     }
 
     @Bean
-    @Profile("!acceptancetest")
+    @Profile("!test")
     public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
         return new MongoClient(mongoClientURI(databaseConfig));
     }
 
     @Bean
-    @Profile("acceptancetest")
+    @Profile("test")
     public MongoClientOptions mongoClientOptions() {
-        return MongoClientOptions.builder().sslEnabled(azureConn).applicationName("productpack-service-dataextract-test").maxConnectionIdleTime(maxConnectionIdleTimeInMs).build();
+        return MongoClientOptions
+                .builder()
+                .sslEnabled(azureConn)
+                .applicationName("productpack-service-dataextract-test")
+                .maxConnectionIdleTime(maxConnectionIdleTimeInMs)
+                .build();
     }
+
 
 }

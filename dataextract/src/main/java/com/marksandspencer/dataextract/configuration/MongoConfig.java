@@ -1,6 +1,8 @@
 package com.marksandspencer.dataextract.configuration;
 
 
+import com.marksandspencer.dataextract.helper.EnumConverterFactory;
+import com.marksandspencer.dataextract.helper.EnumToStringConverter;
 import com.mongodb.MongoClient;
 import com.mongodb.MongoClientOptions;
 import com.mongodb.MongoClientURI;
@@ -8,16 +10,23 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
+import org.springframework.data.convert.CustomConversions;
+import org.springframework.data.mongodb.MongoDbFactory;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.convert.DefaultDbRefResolver;
+import org.springframework.data.mongodb.core.convert.MappingMongoConverter;
+import org.springframework.data.mongodb.core.mapping.MongoMappingContext;
+
+import java.util.Arrays;
 
 @Configuration
 public class MongoConfig {
 
-    @Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
-    private int maxConnectionIdleTimeInMs;
-
     @Value("${security.azureConn:false}")
     boolean azureConn;
 
+    @Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
+    private int maxConnectionIdleTimeInMs;
 
     @Bean
     @Profile("!test")
@@ -47,5 +56,17 @@ public class MongoConfig {
                 .build();
     }
 
+    @Bean
+    public MongoTemplate mongoTemplate(MongoDbFactory mongoDbFactory, MongoMappingContext context,
+                                       EnumToStringConverter enumToStringConverter ) {
+
+        MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDbFactory), context);
+        mappingMongoConverter.setCustomConversions(new CustomConversions(CustomConversions.StoreConversions.NONE, Arrays.asList(enumToStringConverter, new EnumConverterFactory())));
+
+        MongoTemplate mongoTemplate = new MongoTemplate(mongoDbFactory, mappingMongoConverter);
+        mappingMongoConverter.afterPropertiesSet();
+
+        return mongoTemplate;
+    }
 
 }

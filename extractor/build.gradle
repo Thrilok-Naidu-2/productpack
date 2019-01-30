@@ -27,7 +27,7 @@ dependencies {
     compile group: 'org.springframework', name: 'spring-oxm', version: '5.1.3.RELEASE'
     compile group: 'com.thoughtworks.xstream', name: 'xstream', version: '1.4.11.1'
 
-    compile group: 'com.marksandspencer', name: 'common-utils', version: '1.0.42'
+    compile group: 'com.marksandspencer', name: 'common-utils', version: '1.0.61'
     compile "com.microsoft.azure:azure-eventhubs:0.15.1"
 
     testCompile group: 'org.springframework.kafka', name: 'spring-kafka-test', version: '2.2.0.RELEASE'

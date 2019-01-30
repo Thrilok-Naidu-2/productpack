@@ -3,12 +3,16 @@ package com.marksandspencer.pack.domain.enums;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.marksandspencer.utils.enumconverters.EnumCustomConvertable;
+import com.marksandspencer.utils.enumconverters.EnumMapping;
 import com.marksandspencer.utils.logging.LoggingConstants;
 
-import java.util.HashMap;
-import java.util.Map;
+import java.util.function.Function;
 
-public enum TradeItemFormat {
+import static java.util.Arrays.stream;
+import static java.util.stream.Collectors.toMap;
+
+public enum TradeItemFormat implements EnumCustomConvertable {
 
     INNER_PACK("InnerPack"),
     OUTER_PACK("OuterPack"),
@@ -17,12 +21,9 @@ public enum TradeItemFormat {
 
     private String value;
 
-    private static final Map<String, TradeItemFormat> CONSTANTS = new HashMap<String, TradeItemFormat>();
-
     static {
-        for (TradeItemFormat c : values()) {
-            CONSTANTS.put(c.value, c);
-        }
+        EnumMapping.CONSTANTS.put(TradeItemFormat.class,
+                stream(values()).collect(toMap(TradeItemFormat::value, Function.identity())));
     }
 
     TradeItemFormat(final String value) {
@@ -37,12 +38,7 @@ public enum TradeItemFormat {
      */
     @JsonCreator
     public static TradeItemFormat fromValue(final String value) {
-        final TradeItemFormat constant = CONSTANTS.get(value);
-        if (constant == null) {
-            throw new IllegalArgumentException(value);
-        } else {
-            return constant;
-        }
+        return EnumMapping.getEnum(TradeItemFormat.class, value);
     }
 
     @Override

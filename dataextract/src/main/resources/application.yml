@@ -137,7 +137,7 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      collectionName: ProductPack
+      collectionName: ProductPack_01
       replicaset: dev-es-azure-eun-0002-shard-0
       customClusterUrl: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
 
@@ -168,7 +168,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: ProductPack
+      collectionName: ProductPack_01
       replicaset: dev-es-azure-eun-0001-shard-0
       customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
 
@@ -199,7 +199,7 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      collectionName: ProductPack
+      collectionName: ProductPack_01
       replicaset: prod-es-azure-eun-0001-shard-0
       customClusterUrl: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
 

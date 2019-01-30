@@ -1,15 +1,16 @@
 package com.marksandspencer.dataextract.configuration;
 
 
-import com.marksandspencer.dataextract.helper.EnumConverterFactory;
-import com.marksandspencer.dataextract.helper.EnumToStringConverter;
+import com.marksandspencer.utils.enumconverters.EnumConverterFactory;
+import com.marksandspencer.utils.enumconverters.EnumToStringConverter;
 import com.mongodb.MongoClient;
 import com.mongodb.MongoClientOptions;
 import com.mongodb.MongoClientURI;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.ComponentScan;
 import org.springframework.data.convert.CustomConversions;
 import org.springframework.data.mongodb.MongoDbFactory;
 import org.springframework.data.mongodb.core.MongoTemplate;
@@ -20,6 +21,7 @@ import org.springframework.data.mongodb.core.mapping.MongoMappingContext;
 import java.util.Arrays;
 
 @Configuration
+@ComponentScan(value = {"com.marksandspencer.utils.enumconverters"})
 public class MongoConfig {
 
     @Value("${security.azureConn:false}")

@@ -41,11 +41,11 @@ public class DataExtractServiceTest {
     private KubernetesPodService kubernetesPodService;
 
     @InjectMocks
-    private DataExtractServiceImpl parallelDataExtractService;
+    private DataExtractServiceImpl dataExtractService;
 
-    private static final String URL = "/api/assembly/v1/dataextract/productnodelist?assortmentListType=foods&nodeLevel=05&type=listing";
+    private static final String URL = "/api/packs/v1/dataextract";
 
-    private static final String EXTRACT_NAME = "parallelProductAssemblyList";
+    private static final String EXTRACT_NAME = "productPack";
 
     private static final String statusId = "1000";
 
@@ -151,7 +151,7 @@ public class DataExtractServiceTest {
     }
 
     private void whenExtractData() {
-        parallelDataExtractService.extractData(productPackRequest);
+        dataExtractService.extractData(productPackRequest);
     }
 
     private void thenAssertNewExtractIsStartedAndAciContainerIsInvoked() {

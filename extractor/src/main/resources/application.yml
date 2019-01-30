@@ -94,7 +94,7 @@ spring:
       username: botman
       database: stage-es-0001
       authentication-database: admin
-      collectionName: ProductPack
+      collectionName: ProductPack_01
       replicaset: dev-es-azure-eun-0002-shard-0
 security:
   azureConn: true
@@ -103,7 +103,7 @@ kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
-  group: stage_packsextractor_02
+  group: stage_packsextractor_04
   concurrency: 2
   handler:
     baseProductUrl: productpack-service-stage.dev.platform.mnscorp.net
@@ -117,7 +117,7 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: ProductPack
+      collectionName: ProductPack_01
       replicaset: dev-es-azure-eun-0001-shard-0
 
 security:
@@ -127,7 +127,7 @@ kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016_dev
-  group: dev_packsextractor_03
+  group: dev_packsextractor_04
   concurrency: 2
   handler:
     baseProductUrl: productpack-service.dev.platform.mnscorp.net
@@ -141,7 +141,7 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      collectionName: ProductPack
+      collectionName: ProductPack_01
       replicaset: prod-es-azure-eun-0001-shard-0
 
 security:
@@ -151,7 +151,7 @@ kafka:
   bootstrap-server: prod-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
-  group: prod_packsextractor_03
+  group: prod_packsextractor_04
   concurrency: 2
   handler:
     baseProductUrl: productpack-service.prod.services.mnscorp.net

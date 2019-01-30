@@ -38,7 +38,7 @@ import java.util.Arrays;
 @EnableCaching
 @EnableMongoAuditing
 @Configuration
-@ComponentScan(value = {"com.marksandspencer.utils", "com.marksandspencer.helper.product", "com.marksandspencer.extractor"}, excludeFilters = {
+@ComponentScan(value = {"com.marksandspencer.utils", "com.marksandspencer.extractor"}, excludeFilters = {
         @ComponentScan.Filter(type = FilterType.REGEX, pattern = "com.marksandspencer.utils.serverless.*")})
 public class ApplicationConfig implements WebMvcConfigurer  {
 

@@ -27,10 +27,9 @@ logging.level.productpack-service-dataextract-aop: off
 
 processing:
   productpackextract:
-    estimatedTimeToCreateInSec: 300
+    estimatedTimeToCreateInSec: 10
     extractInterval:  4
     maxHeartbeatAgeInSec: 120
-    maximumDays: 14
 
 storage:
   blob:
@@ -77,26 +76,6 @@ management:
         prometheus: metrics
       exposure:
         include: prometheus
-
----
-spring:
-  profiles: test
-  data:
-    mongodb:
-      host: localhost
-      port: 12345
-  artemis:
-    mode: embedded
-  mongodb:
-    embedded:
-      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-      version: 3.6.4
-
-storage:
-  blob:
-    resourceContext:
-      productPackExtract:
-        estimatedTimeToCreateInSec: 40
 
 ---
 
@@ -146,7 +125,7 @@ security:
 
 processing:
   productPackExtract:
-    estimatedTimeToCreateInSec: 3600
+    estimatedTimeToCreateInSec: 7200
 
 storage:
   blob:
@@ -177,7 +156,7 @@ security:
 
 processing:
   productPackExtract:
-    estimatedTimeToCreateInSec: 3600
+    estimatedTimeToCreateInSec: 1200
 
 storage:
   blob:
@@ -208,7 +187,7 @@ security:
 
 processing:
   productpackextract:
-    estimatedTimeToCreateInSec: 3600
+    estimatedTimeToCreateInSec: 21600
 
 storage:
   blob:

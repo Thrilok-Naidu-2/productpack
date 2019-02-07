@@ -15,6 +15,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.mockito.junit.jupiter.MockitoSettings;
+import org.mockito.quality.Strictness;
 import org.springframework.http.HttpStatus;
 
 import java.time.Instant;
@@ -28,9 +30,10 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
+@MockitoSettings(strictness = Strictness.LENIENT)
 public class ResponseBuilderTest {
 
-    private static final String EXTRACT_NAME = "anyExtractName";
+    private static final String EXTRACT_NAME = "productpack";
 
     private static final String EXTRACT_URL = "/api/packs/v1/dataextract";
 
@@ -62,11 +65,9 @@ public class ResponseBuilderTest {
     @Mock
     private DataExtractTimeUtils dataExtractTimeUtils;
 
-    @Mock(name = "productPackExtractBlobManager")
-    private BlobManager jsonBlobManager;
+    @Mock
+    private BlobManager blobManager;
 
-    @Mock(name = "productPackExtractZippedBlobManager")
-    private BlobManager zipBlobManager;
 
     @Mock
     private DataExtractUtils dataExtractUtils;
@@ -76,7 +77,7 @@ public class ResponseBuilderTest {
     // Had to set constructor here so the correct blobmanagers are initialised
     @BeforeEach
     public void setup() {
-        responseBuilder = new ResponseBuilder(dataExtractTimeUtils, dataExtractUtils, jsonBlobManager, zipBlobManager);
+        responseBuilder = new ResponseBuilder(dataExtractTimeUtils, dataExtractUtils);
     }
 
     @Test
@@ -92,10 +93,12 @@ public class ResponseBuilderTest {
 
     private void testOngoingResponseCreation(ExtractStatus extractStatus) {
         DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, extractStatus, EXTRACT_URL, CURRENT_TIME, TRANSACTION_ID);
+        dataExtractStatus.setBlobName(SAS_TEST_URL);
+        dataExtractStatus.setZippedBlobName(SAS_TEST_ZIP_URL);
 
         when(dataExtractTimeUtils.getExpectedTime(CURRENT_TIME)).thenReturn(EXPECTED_AT);
-        when(jsonBlobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_URL);
-        when(zipBlobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_ZIP_URL);
+        when(dataExtractUtils.getSharedAccessUrl("https://sastesturl")).thenReturn(SAS_TEST_URL);
+        when(dataExtractUtils.getSharedAccessUrl("https://sastestzipurl")).thenReturn(SAS_TEST_ZIP_URL);
 
         DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
 
@@ -107,13 +110,15 @@ public class ResponseBuilderTest {
     public void createCompletedResponse() {
         DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CREATED_AT, COMPLETED, EXTRACT_URL, CURRENT_TIME, TRANSACTION_ID);
 
-        when(dataExtractTimeUtils.getExpiryTime(dataExtractStatus)).thenReturn(EXPIRES_AT);
-        when(jsonBlobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_URL);
-        when(zipBlobManager.getSharedAccessSignatureUriWithPolicy()).thenReturn(SAS_TEST_ZIP_URL);
+        when(dataExtractTimeUtils.getExpiryTime(CREATED_AT)).thenReturn(EXPIRES_AT);
+        when(dataExtractUtils.getSharedAccessUrl("https://sastesturl")).thenReturn(SAS_TEST_URL);
+        when(dataExtractUtils.getSharedAccessUrl("https://sastestzipurl")).thenReturn(SAS_TEST_ZIP_URL);
+        dataExtractStatus.setBlobName(SAS_TEST_URL);
+        dataExtractStatus.setZippedBlobName(SAS_TEST_ZIP_URL);
 
         DataExtractResponse result = responseBuilder.createResponse(dataExtractStatus);
 
-        CompletedResponse expectedResponse = new CompletedResponse(COMPLETED, SAS_TEST_URL, SAS_TEST_ZIP_URL, CREATED_AT, EXPIRES_AT,   TRANSACTION_ID);
+        CompletedResponse expectedResponse = new CompletedResponse(COMPLETED, SAS_TEST_URL, SAS_TEST_ZIP_URL, CREATED_AT, EXPIRES_AT, TRANSACTION_ID);
         assertEquals(expectedResponse, result);
     }
 

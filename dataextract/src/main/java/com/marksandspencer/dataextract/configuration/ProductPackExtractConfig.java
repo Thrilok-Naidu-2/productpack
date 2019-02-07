@@ -33,7 +33,7 @@ public class ProductPackExtractConfig {
     @Bean
     public ResponseBuilder productPackExtractResponseBuilder(DataExtractTimeUtils productPackExtractDataExtractTimeUtils,
                                                                      DataExtractUtils dataExtractUtils) {
-        return new ResponseBuilder(productPackExtractDataExtractTimeUtils, dataExtractUtils, null, null);
+        return new ResponseBuilder(productPackExtractDataExtractTimeUtils, dataExtractUtils);
     }
 
     @Bean

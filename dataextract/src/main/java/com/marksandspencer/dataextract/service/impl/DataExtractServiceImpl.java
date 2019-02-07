@@ -43,6 +43,7 @@ public class DataExtractServiceImpl implements DataExtractService {
     public DataExtractStatus extractData(final ProductPackRequest productPackRequest) {
         DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(productPackRequest.getUrl());
         if (statusHelper.needNewExtract(dataExtractStatus)) {
+            logger.debug("Need new extract");
             dataExtractStatus = startDataExtract(productPackRequest);
         } else {
             if (statusHelper.isDataExtractionRunning(dataExtractStatus)) {
@@ -51,6 +52,7 @@ public class DataExtractServiceImpl implements DataExtractService {
                     dataExtractStatus = restartDataExtract(productPackRequest, dataExtractStatus);
                     dataExtractStatus.setExtractStatus(RESTARTED);
                 } else {
+                    logger.debug("Setting extract status to " + IN_PROGRESS);
                     dataExtractStatus.setExtractStatus(IN_PROGRESS);
                 }
             }

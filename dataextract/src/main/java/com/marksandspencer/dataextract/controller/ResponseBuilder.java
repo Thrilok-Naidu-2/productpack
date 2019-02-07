@@ -1,6 +1,5 @@
 package com.marksandspencer.dataextract.controller;
 
-import com.marksandspencer.blob.service.BlobManager;
 import com.marksandspencer.blob.service.CloudBlobService;
 import com.marksandspencer.dataextract.configuration.ProductPackExtractProcessingConfig;
 import com.marksandspencer.dataextract.domain.response.CompletedResponse;
@@ -38,26 +37,16 @@ public class ResponseBuilder {
 
     private final DataExtractTimeUtils dataExtractTimeUtils;
 
-    private final BlobManager blobManagerJson;
-
-    private final BlobManager blobManagerZipped;
-
     private static final String ONGOING_STATUS = "ONGOING";
 
     private static final String COMPLETED_STATUS = "COMPLETED";
 
-    private static final String FAILED_STATUS = "FAILED";
-
     public static final String EXTRACT_STATUS_NAME = "productpack";
 
     public ResponseBuilder(final DataExtractTimeUtils dataExtractTimeUtils,
-                           final DataExtractUtils dataExtractUtils,
-                           final BlobManager blobManagerJson,
-                           final BlobManager blobManagerZipped) {
+                           final DataExtractUtils dataExtractUtils) {
         this.dataExtractTimeUtils = dataExtractTimeUtils;
         this.dataExtractUtils = dataExtractUtils;
-        this.blobManagerJson = blobManagerJson;
-        this.blobManagerZipped = blobManagerZipped;
     }
 
     public DataExtractResponse createResponse(final DataExtractStatus dataExtractStatus) {
@@ -134,25 +123,17 @@ public class ResponseBuilder {
         final String transactionId = dataExtractStatus.getTransactionId();
         if (StringUtils.equals(dataExtractStatus.getExtractName() , EXTRACT_STATUS_NAME)) {
             response = (OngoingResponse) getProductPackExtractResponse( dataExtractStatus , extractStatus , ONGOING_STATUS , startedAt , heartbeat , expectedAt, null);
-        } else {
-            response = new OngoingResponse(extractStatus, getSasUrl(), getZippedSasUrl(), startedAt, expectedAt, transactionId);
         }
 
         return response;
     }
 
     private CompletedResponse createCompletedResponse(final DataExtractStatus dataExtractStatus) {
-        CompletedResponse response = null;
         final Instant createdAt = dataExtractStatus.getExtractTime();
-        final Instant expiresAt = dataExtractTimeUtils.getExpiryTime(dataExtractStatus);
+        final Instant expiresAt = dataExtractTimeUtils.getExpiryTime(createdAt);
         final Instant heartbeat = dataExtractStatus.getHeartbeat();
-        final String transactionId = dataExtractStatus.getTransactionId();
-        if (StringUtils.equals(dataExtractStatus.getExtractName() , EXTRACT_STATUS_NAME)) {
-            response = (CompletedResponse) getProductPackExtractResponse( dataExtractStatus , null , COMPLETED_STATUS , createdAt , heartbeat , null, expiresAt);
-        } else {
-            response = new CompletedResponse(ExtractStatus.COMPLETED, getSasUrl(), getZippedSasUrl(), createdAt, expiresAt, transactionId);
-        }
-        return response;
+        return (CompletedResponse) getProductPackExtractResponse( dataExtractStatus , null ,
+                COMPLETED_STATUS , createdAt , heartbeat , null, expiresAt);
     }
 
     private DataExtractResponse getProductPackExtractResponse(final DataExtractStatus dataExtractStatus , final ExtractStatus extractStatus , final String responseType , final Instant startedAt , final Instant heartbeat, final Instant expectedAt , final Instant expiresAt) {
@@ -174,14 +155,6 @@ public class ResponseBuilder {
 
     public ErrorResponse createErrorResponse(String message) {
         return new ErrorResponse(message);
-    }
-
-    private String getSasUrl() {
-        return blobManagerJson.getSharedAccessSignatureUriWithPolicy();
-    }
-
-    private String getZippedSasUrl() {
-        return blobManagerZipped.getSharedAccessSignatureUriWithPolicy();
     }
 
 }

@@ -49,39 +49,39 @@ public class DataExtractHelper {
 	 * @return Map of Aci Enviroment variable.
 	 */
 	public Map<String, String> populateDataExtractEnvironmentVariables(final ProductPackRequest productPackRequest , final String statusId, final String transactionId) {
-		final Map<String, String> aciEnvironmentVariable = new HashMap<>();
+		final Map<String, String> kubeEnvironmentVariable = new HashMap<>();
 		final DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(productPackRequest.getUrl());
-		aciEnvironmentVariable.put("username", databaseConfig.getUsername());
-		aciEnvironmentVariable.put("password", databaseConfig.getPassword());
-		aciEnvironmentVariable.put("database", databaseConfig.getDatabase());
-		aciEnvironmentVariable.put("host", databaseConfig.getClusterUrl());
-		aciEnvironmentVariable.put("collection", databaseConfig.getCollectionName());
+		kubeEnvironmentVariable.put("username", databaseConfig.getUsername());
+		kubeEnvironmentVariable.put("password", databaseConfig.getPassword());
+		kubeEnvironmentVariable.put("database", databaseConfig.getDatabase());
+		kubeEnvironmentVariable.put("host", databaseConfig.getClusterUrl());
+		kubeEnvironmentVariable.put("collection", databaseConfig.getCollectionName());
 
-		aciEnvironmentVariable.put("accountName", blobAccountConfig.getAccountName());
-		aciEnvironmentVariable.put("accountKey", blobAccountConfig.getAccountKey());
-		aciEnvironmentVariable.put("blobName", dataExtractStatus.getBlobName() );
-		aciEnvironmentVariable.put("containerName", blobAccountConfig.getContainerName());
-		aciEnvironmentVariable.put("storageAccessPolicyName", blobAccountConfig.getStorageAccessPolicyName());
-		aciEnvironmentVariable.put("accessExpiryInHours", blobAccountConfig.getAccessExpiryInHours());
-		aciEnvironmentVariable.put("zipBlobName", dataExtractStatus.getZippedBlobName() );
-		aciEnvironmentVariable.put("defaultEndPoint", blobAccountConfig.getDefaultEndPoint());
-		aciEnvironmentVariable.put("endPointSuffix", blobAccountConfig.getEndPointSuffix());
-		aciEnvironmentVariable.put("extractUrl", dataExtractStatus.getExtractUrl());
+		kubeEnvironmentVariable.put("accountName", blobAccountConfig.getAccountName());
+		kubeEnvironmentVariable.put("accountKey", blobAccountConfig.getAccountKey());
+		kubeEnvironmentVariable.put("blobName", dataExtractStatus.getBlobName() );
+		kubeEnvironmentVariable.put("containerName", blobAccountConfig.getContainerName());
+		kubeEnvironmentVariable.put("storageAccessPolicyName", blobAccountConfig.getStorageAccessPolicyName());
+		kubeEnvironmentVariable.put("accessExpiryInHours", blobAccountConfig.getAccessExpiryInHours());
+		kubeEnvironmentVariable.put("zipBlobName", dataExtractStatus.getZippedBlobName() );
+		kubeEnvironmentVariable.put("defaultEndPoint", blobAccountConfig.getDefaultEndPoint());
+		kubeEnvironmentVariable.put("endPointSuffix", blobAccountConfig.getEndPointSuffix());
+		kubeEnvironmentVariable.put("extractUrl", dataExtractStatus.getExtractUrl());
 
-        aciEnvironmentVariable.put("blobUrl", dataExtractUtils.getSharedAccessUrl(dataExtractStatus.getBlobName()));
-        aciEnvironmentVariable.put("zippedBlobUrl", dataExtractUtils.getSharedAccessUrl(dataExtractStatus.getZippedBlobName()));
-        aciEnvironmentVariable.put("eventHubSasKeyName", eventHubConfig.getSasKeyName());
-        aciEnvironmentVariable.put("eventHubSasKey", eventHubConfig.getSasKey());
-        aciEnvironmentVariable.put("eventHubName", eventHubConfig.getEventHubName());
-        aciEnvironmentVariable.put("eventHubNameSpaceName", eventHubConfig.getNameSpaceName());
-        aciEnvironmentVariable.put("eventHubCompletionConsumerGroup", eventHubConfig.getCompletionEventConsumerGroup());
+		kubeEnvironmentVariable.put("blobUrl", dataExtractUtils.getSharedAccessUrl(dataExtractStatus.getBlobName()));
+		kubeEnvironmentVariable.put("zippedBlobUrl", dataExtractUtils.getSharedAccessUrl(dataExtractStatus.getZippedBlobName()));
+		kubeEnvironmentVariable.put("eventHubSasKeyName", eventHubConfig.getSasKeyName());
+		kubeEnvironmentVariable.put("eventHubSasKey", eventHubConfig.getSasKey());
+		kubeEnvironmentVariable.put("eventHubName", eventHubConfig.getEventHubName());
+		kubeEnvironmentVariable.put("eventHubNameSpaceName", eventHubConfig.getNameSpaceName());
+		kubeEnvironmentVariable.put("eventHubCompletionConsumerGroup", eventHubConfig.getCompletionEventConsumerGroup());
 
-		aciEnvironmentVariable.put("statusId", statusId);
-        aciEnvironmentVariable.put("transactionId", transactionId);
-		aciEnvironmentVariable.put("query", productPackRequest.getDbQuery());
-		aciEnvironmentVariable.put("allowDiskUse", productPackRequest.getAllowDiskUse());
+		kubeEnvironmentVariable.put("statusId", statusId);
+		kubeEnvironmentVariable.put("transactionId", transactionId);
+		kubeEnvironmentVariable.put("query", productPackRequest.getDbQuery());
+		kubeEnvironmentVariable.put("allowDiskUse", productPackRequest.getAllowDiskUse());
 
-		return aciEnvironmentVariable;
+		return kubeEnvironmentVariable;
 	}
 
 }

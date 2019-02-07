@@ -1,7 +1,6 @@
 package com.marksandspencer.dataextract.helper;
 
 import com.marksandspencer.dataextract.configuration.ProductPackExtractProcessingConfig;
-import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -27,8 +26,6 @@ public class DataExtractTimeUtilsTest {
 
     public static final int TIME_TO_CREATE_SEC = 75;
 
-    DataExtractStatus dataExtractStatus = new DataExtractStatus(null, null, null, null, null, null);
-
     @Mock
     ProductPackExtractProcessingConfig processingConfig;
 
@@ -52,8 +49,7 @@ public class DataExtractTimeUtilsTest {
     @Test
     public void getExpiryTime() {
         Instant createdAt = Instant.now();
-        dataExtractStatus.setExtractTime(createdAt);
-        Instant expiryTime = dataExtractTimeUtils.getExpiryTime(dataExtractStatus);
+        Instant expiryTime = dataExtractTimeUtils.getExpiryTime(createdAt);
 
         assertEquals(EXTRACT_INTERVAL, ChronoUnit.HOURS.between(createdAt, expiryTime));
     }
@@ -63,8 +59,7 @@ public class DataExtractTimeUtilsTest {
         Instant currentTime = Instant.now();
 
         Instant extractTime = currentTime.minus(EXTRACT_INTERVAL, ChronoUnit.HOURS).minus(1, ChronoUnit.SECONDS);
-        dataExtractStatus.setExtractTime(extractTime);
-        boolean hasExpired = dataExtractTimeUtils.hasExpired(dataExtractStatus);
+        boolean hasExpired = dataExtractTimeUtils.hasExpired(extractTime);
 
         assertTrue(hasExpired);
 ;
@@ -75,8 +70,7 @@ public class DataExtractTimeUtilsTest {
         Instant currentTime = Instant.now();
 
         Instant extractTime = currentTime.minus(EXTRACT_INTERVAL, ChronoUnit.HOURS);
-        dataExtractStatus.setExtractTime(extractTime);
-        boolean hasExpired = dataExtractTimeUtils.hasExpired(dataExtractStatus);
+        boolean hasExpired = dataExtractTimeUtils.hasExpired(extractTime);
 
         assertTrue(hasExpired);
     }
@@ -86,8 +80,7 @@ public class DataExtractTimeUtilsTest {
         Instant currentTime = Instant.now();
 
         Instant extractTime = currentTime.minus(EXTRACT_INTERVAL, ChronoUnit.HOURS).plus(1, ChronoUnit.SECONDS);
-        dataExtractStatus.setExtractTime(extractTime);
-        boolean hasExpired = dataExtractTimeUtils.hasExpired(dataExtractStatus);
+        boolean hasExpired = dataExtractTimeUtils.hasExpired(extractTime);
 
         assertFalse(hasExpired);
     }

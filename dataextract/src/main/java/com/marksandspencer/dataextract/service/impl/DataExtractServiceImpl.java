@@ -1,13 +1,20 @@
 package com.marksandspencer.dataextract.service.impl;
 
+import com.marksandspencer.dataextract.domain.ProductPackRequest;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
-import com.marksandspencer.dataextract.service.AsyncExtractor;
+import com.marksandspencer.dataextract.service.DataExtractHelper;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
+import com.marksandspencer.utils.serverless.domain.DataExtractVariables;
+import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
+import com.marksandspencer.utils.serverless.service.KubernetesPodService;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 
+import java.util.UUID;
+
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.RESTARTED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 
 public class DataExtractServiceImpl implements DataExtractService {
@@ -16,47 +23,66 @@ public class DataExtractServiceImpl implements DataExtractService {
 
     private final DataExtractStatusHelper statusHelper;
 
-    private final AsyncExtractor asyncExtractor;
+    private final KubernetesPodService kubernetesPodService;
 
-    public DataExtractServiceImpl(
-            final DataExtractStatusHelper statusHelper,
-            final AsyncExtractor asyncExtractor) {
+    private final DataExtractHelper dataExtractHelper;
+
+    private final KubernetesParameters kubernetesParameters;
+
+    public DataExtractServiceImpl(final DataExtractStatusHelper statusHelper,
+                                          final KubernetesPodService kubernetesPodService,
+                                          final DataExtractHelper dataExtractHelper,
+                                          final KubernetesParameters kubernetesParameters) {
         this.statusHelper = statusHelper;
-        this.asyncExtractor = asyncExtractor;
+        this.kubernetesPodService = kubernetesPodService;
+        this.dataExtractHelper = dataExtractHelper;
+        this.kubernetesParameters = kubernetesParameters;
     }
 
     @Override
-    public DataExtractStatus extractData() {
-        DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatus();
-        logger.debug("Extract status at the current data extract request: " + dataExtractStatus);
-
+    public DataExtractStatus extractData(final ProductPackRequest productPackRequest) {
+        DataExtractStatus dataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(productPackRequest.getUrl());
         if (statusHelper.needNewExtract(dataExtractStatus)) {
             logger.debug("Need new extract");
-            dataExtractStatus = startDataExtract();
+            dataExtractStatus = startDataExtract(productPackRequest);
         } else {
             if (statusHelper.isDataExtractionRunning(dataExtractStatus)) {
-                //We dont set IN_PROGRESS status in the db but want to indicate it to the client
-                //therefore translating the state in this case
-                logger.debug("Setting extract status to " + IN_PROGRESS);
-                dataExtractStatus.setExtractStatus(IN_PROGRESS);
+                if (statusHelper.isDataExtractFailed(dataExtractStatus)) {
+                    logger.error("Data extract has failed for " + productPackRequest.getUrl() + "; restarting.");
+                    dataExtractStatus = restartDataExtract(productPackRequest, dataExtractStatus);
+                    dataExtractStatus.setExtractStatus(RESTARTED);
+                } else {
+                    logger.debug("Setting extract status to " + IN_PROGRESS);
+                    dataExtractStatus.setExtractStatus(IN_PROGRESS);
+                }
             }
         }
-
         return dataExtractStatus;
     }
 
-    private DataExtractStatus startDataExtract() {
-        //The STARTED status is set here and not in the async extractor because we need to return the
-        //status that was already set at the status check or what is set as a result of the check. That is needed
-        //to be able to return the right status and timing information in the response.
-        //While encapsulating it in the async method would be a primary choice it would not make possible (easily) to
-        //return the right status on time dues to the async nature.
-        logger.debug("Setting extract status to " + STARTED);
-        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatus(STARTED);
-
-        asyncExtractor.startDataExtractAsync();
-
+    private DataExtractStatus startDataExtract(final ProductPackRequest productPackRequest) {
+        final String transactionId = generateTransactionId();
+        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, productPackRequest.getUrl(), transactionId);
+        triggerDataExtract(productPackRequest, dataExtractStatus);
         return dataExtractStatus;
     }
+
+    private DataExtractStatus restartDataExtract(final ProductPackRequest productPackRequest, final DataExtractStatus previousDataExtractStatus) {
+        final String transactionId = generateTransactionId();
+        final DataExtractStatus dataExtractStatus = statusHelper.setExtractionStatusByUrl(STARTED, productPackRequest.getUrl(), previousDataExtractStatus, transactionId);
+        triggerDataExtract(productPackRequest, dataExtractStatus);
+        return dataExtractStatus;
+    }
+
+    private String generateTransactionId() {
+        return UUID.randomUUID().toString();
+    }
+
+    private void triggerDataExtract(final ProductPackRequest productPackRequest, final DataExtractStatus dataExtractStatus) {
+        logger.info("Starting azure client");
+        DataExtractVariables dataExtractVariables = dataExtractHelper.populateDataExtractVariables(productPackRequest, dataExtractStatus.getId(), dataExtractStatus.getTransactionId());
+        kubernetesPodService.createKubernetesPod(dataExtractVariables, kubernetesParameters);
+    }
+
 
 }

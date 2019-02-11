@@ -1,6 +1,6 @@
 package com.marksandspencer.dataextract.helper;
 
-import com.marksandspencer.dataextract.configuration.ProcessingConfig;
+import com.marksandspencer.dataextract.configuration.ProductPackExtractProcessingConfig;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -27,7 +27,7 @@ public class DataExtractTimeUtilsTest {
     public static final int TIME_TO_CREATE_SEC = 75;
 
     @Mock
-    ProcessingConfig processingConfig;
+    ProductPackExtractProcessingConfig processingConfig;
 
     @InjectMocks
     private DataExtractTimeUtils dataExtractTimeUtils;
@@ -59,10 +59,10 @@ public class DataExtractTimeUtilsTest {
         Instant currentTime = Instant.now();
 
         Instant extractTime = currentTime.minus(EXTRACT_INTERVAL, ChronoUnit.HOURS).minus(1, ChronoUnit.SECONDS);
-
         boolean hasExpired = dataExtractTimeUtils.hasExpired(extractTime);
 
         assertTrue(hasExpired);
+;
     }
 
     @Test
@@ -70,7 +70,6 @@ public class DataExtractTimeUtilsTest {
         Instant currentTime = Instant.now();
 
         Instant extractTime = currentTime.minus(EXTRACT_INTERVAL, ChronoUnit.HOURS);
-
         boolean hasExpired = dataExtractTimeUtils.hasExpired(extractTime);
 
         assertTrue(hasExpired);
@@ -81,7 +80,6 @@ public class DataExtractTimeUtilsTest {
         Instant currentTime = Instant.now();
 
         Instant extractTime = currentTime.minus(EXTRACT_INTERVAL, ChronoUnit.HOURS).plus(1, ChronoUnit.SECONDS);
-
         boolean hasExpired = dataExtractTimeUtils.hasExpired(extractTime);
 
         assertFalse(hasExpired);

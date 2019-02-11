@@ -10,10 +10,13 @@ import java.time.Instant;
 @Document(collection = "DataExtractStatus")
 public class DataExtractStatus {
 
-    public DataExtractStatus(final String extractName, final Instant extractTime, final ExtractStatus extractStatus) {
+    public DataExtractStatus(String extractName, Instant extractTime, ExtractStatus extractStatus, String extractUrl, Instant heartbeat, String transactionId) {
         this.extractName = extractName;
         this.extractTime = extractTime;
         this.extractStatus = extractStatus;
+        this.extractUrl = extractUrl;
+        this.heartbeat = heartbeat;
+        this.transactionId = transactionId;
     }
 
     @Id
@@ -24,6 +27,16 @@ public class DataExtractStatus {
     private Instant extractTime;
 
     private ExtractStatus extractStatus;
+
+    private String extractUrl;
+
+    private Instant heartbeat;
+
+    private String blobName;
+
+    private String zippedBlobName;
+
+    private String transactionId;
 
     public String getId() {
         return id;
@@ -57,19 +70,61 @@ public class DataExtractStatus {
         this.extractStatus = extractStatus;
     }
 
+    public String getExtractUrl() {
+        return extractUrl;
+    }
+
+    public void setExtractUrl(String extractUrl) {
+        this.extractUrl = extractUrl;
+    }
+
+    public Instant getHeartbeat() {
+        return heartbeat;
+    }
+
+    public void setHeartbeat(Instant heartbeat) {
+        this.heartbeat = heartbeat;
+    }
+
+    public String getBlobName() {
+        return blobName;
+    }
+
+    public void setBlobName(final String blobName) {
+        this.blobName = blobName;
+    }
+
+    public String getZippedBlobName() {
+        return zippedBlobName;
+    }
+
+    public void setZippedBlobName(final String zippedBlobName) {
+        this.zippedBlobName = zippedBlobName;
+    }
+
+    public String getTransactionId() {
+        return transactionId;
+    }
+
+    public void setTransactionId(String transactionId) {
+        this.transactionId = transactionId;
+    }
+
     @Override
-    public boolean equals(final Object o) {
+    public boolean equals(Object o) {
         if (this == o) return true;
 
         if (o == null || getClass() != o.getClass()) return false;
 
-        final DataExtractStatus that = (DataExtractStatus) o;
+        DataExtractStatus that = (DataExtractStatus) o;
 
         return new EqualsBuilder()
                 .append(id, that.id)
                 .append(extractName, that.extractName)
                 .append(extractTime, that.extractTime)
                 .append(extractStatus, that.extractStatus)
+                .append(extractUrl, that.extractUrl)
+                .append(transactionId, that.transactionId)
                 .isEquals();
     }
 
@@ -80,6 +135,8 @@ public class DataExtractStatus {
                 .append(extractName)
                 .append(extractTime)
                 .append(extractStatus)
+                .append(extractUrl)
+                .append(transactionId)
                 .toHashCode();
     }
 
@@ -89,7 +146,12 @@ public class DataExtractStatus {
                 + "id='" + id + '\''
                 + ", extractName='" + extractName + '\''
                 + ", extractTime=" + extractTime
-                + ", extractStatus='" + extractStatus + '\''
+                + ", extractStatus=" + extractStatus
+                + ", extractUrl='" + extractUrl + '\''
+                + ", heartbeat=" + heartbeat + '\''
+                + ", blobName='" + blobName + '\''
+                + ", transactionId='" + transactionId + '\''
+                + ", zippedBlobName='" + zippedBlobName + '\''
                 + '}';
     }
 }

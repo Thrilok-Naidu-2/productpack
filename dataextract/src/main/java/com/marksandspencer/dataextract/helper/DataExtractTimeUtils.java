@@ -1,6 +1,6 @@
 package com.marksandspencer.dataextract.helper;
 
-import com.marksandspencer.dataextract.configuration.ProcessingConfig;
+import com.marksandspencer.dataextract.configuration.ProductPackExtractProcessingConfig;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -9,9 +9,9 @@ import static org.apache.commons.lang3.Validate.notNull;
 
 public class DataExtractTimeUtils {
 
-    private final ProcessingConfig processingConfig;
+    private final ProductPackExtractProcessingConfig processingConfig;
 
-    public DataExtractTimeUtils(final ProcessingConfig processingConfig) {
+    public DataExtractTimeUtils(final ProductPackExtractProcessingConfig processingConfig) {
         this.processingConfig = processingConfig;
     }
 

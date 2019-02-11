@@ -1,6 +1,7 @@
 package com.marksandspencer.dataextract.controller;
 
-import com.marksandspencer.blob.service.BlobManager;
+import com.marksandspencer.blob.service.CloudBlobService;
+import com.marksandspencer.dataextract.configuration.ProductPackExtractProcessingConfig;
 import com.marksandspencer.dataextract.domain.response.CompletedResponse;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.response.ErrorResponse;
@@ -8,23 +9,44 @@ import com.marksandspencer.dataextract.domain.response.OngoingResponse;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
+import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import org.apache.commons.lang3.NotImplementedException;
+import org.apache.commons.lang3.StringUtils;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 
 import java.time.Instant;
 
 public class ResponseBuilder {
 
+    @Value("${storage.blob.resourceContext.productPackExtract.storageAccessPolicyName}")
+    public String storageAccessPolicyName;
+
+    @Value("${storage.blob.resourceContext.productPackExtract.containerName}")
+    public  String containerName;
+
+    @Autowired
+    public ProductPackExtractProcessingConfig processingConfig;
+
+    @Autowired
+    public CloudBlobService cloudBlobService;
+
+    @Autowired
+    public DataExtractUtils dataExtractUtils;
+
     private final DataExtractTimeUtils dataExtractTimeUtils;
 
-    private final BlobManager jsonBlobManager;
+    private static final String ONGOING_STATUS = "ONGOING";
 
-    private final BlobManager zippedBlobManager;
+    private static final String COMPLETED_STATUS = "COMPLETED";
 
-    public ResponseBuilder(final DataExtractTimeUtils dataExtractTimeUtils, final BlobManager blobManager, final BlobManager zippedBlobManager) {
+    public static final String EXTRACT_STATUS_NAME = "productpack";
+
+    public ResponseBuilder(final DataExtractTimeUtils dataExtractTimeUtils,
+                           final DataExtractUtils dataExtractUtils) {
         this.dataExtractTimeUtils = dataExtractTimeUtils;
-        this.jsonBlobManager = blobManager;
-        this.zippedBlobManager = zippedBlobManager;
+        this.dataExtractUtils = dataExtractUtils;
     }
 
     public DataExtractResponse createResponse(final DataExtractStatus dataExtractStatus) {
@@ -32,7 +54,8 @@ public class ResponseBuilder {
         final ExtractStatus extractStatus = dataExtractStatus.getExtractStatus();
 
         switch (extractStatus) {
-            case STARTED: {
+            case STARTED:
+            case RESTARTED: {
                 return createStartedResponse(dataExtractStatus);
             }
             case IN_PROGRESS: {
@@ -59,7 +82,8 @@ public class ResponseBuilder {
         final ExtractStatus extractStatus = dataExtractStatus.getExtractStatus();
 
         switch (extractStatus) {
-            case STARTED: {
+            case STARTED:
+            case RESTARTED: {
                 return HttpStatus.ACCEPTED;
             }
             case IN_PROGRESS: {
@@ -83,7 +107,7 @@ public class ResponseBuilder {
 
     private OngoingResponse createStartedResponse(final DataExtractStatus dataExtractStatus) {
 
-        return createOngoingResponse(dataExtractStatus, ExtractStatus.STARTED);
+        return createOngoingResponse(dataExtractStatus, dataExtractStatus.getExtractStatus());
     }
 
     private OngoingResponse createInProgressResponse(final DataExtractStatus dataExtractStatus) {
@@ -92,23 +116,36 @@ public class ResponseBuilder {
     }
 
     private OngoingResponse createOngoingResponse(final DataExtractStatus dataExtractStatus, final ExtractStatus extractStatus) {
+        OngoingResponse response = null;
         final Instant startedAt = dataExtractStatus.getExtractTime();
-
         final Instant expectedAt = dataExtractTimeUtils.getExpectedTime(startedAt);
-
-        final OngoingResponse response = new OngoingResponse(extractStatus, getSasUrl(), getZippedSasUrl(), startedAt, expectedAt);
+        final Instant heartbeat = dataExtractStatus.getHeartbeat();
+        final String transactionId = dataExtractStatus.getTransactionId();
+        if (StringUtils.equals(dataExtractStatus.getExtractName() , EXTRACT_STATUS_NAME)) {
+            response = (OngoingResponse) getProductPackExtractResponse( dataExtractStatus , extractStatus , ONGOING_STATUS , startedAt , heartbeat , expectedAt, null);
+        }
 
         return response;
     }
 
     private CompletedResponse createCompletedResponse(final DataExtractStatus dataExtractStatus) {
-
         final Instant createdAt = dataExtractStatus.getExtractTime();
-
         final Instant expiresAt = dataExtractTimeUtils.getExpiryTime(createdAt);
+        final Instant heartbeat = dataExtractStatus.getHeartbeat();
+        return (CompletedResponse) getProductPackExtractResponse( dataExtractStatus , null ,
+                COMPLETED_STATUS , createdAt , heartbeat , null, expiresAt);
+    }
 
-        final CompletedResponse response = new CompletedResponse(ExtractStatus.COMPLETED, getSasUrl(), getZippedSasUrl(), createdAt, expiresAt);
-
+    private DataExtractResponse getProductPackExtractResponse(final DataExtractStatus dataExtractStatus , final ExtractStatus extractStatus , final String responseType , final Instant startedAt , final Instant heartbeat, final Instant expectedAt , final Instant expiresAt) {
+        final String uncompressedSharedAccessUrl = dataExtractUtils.getSharedAccessUrl(dataExtractStatus.getBlobName());
+        final String zippedSharedAccessUrl = dataExtractUtils.getSharedAccessUrl(dataExtractStatus.getZippedBlobName());
+        final String transactionId = dataExtractStatus.getTransactionId();
+        DataExtractResponse response = null;
+        if (StringUtils.equals(responseType , ONGOING_STATUS)) {
+            response = new OngoingResponse(extractStatus, uncompressedSharedAccessUrl, zippedSharedAccessUrl, startedAt, expectedAt, transactionId);
+        } else if (StringUtils.equals(responseType , COMPLETED_STATUS)) {
+            response = new CompletedResponse(ExtractStatus.COMPLETED, uncompressedSharedAccessUrl, zippedSharedAccessUrl, startedAt, expiresAt, transactionId);
+        }
         return response;
     }
 
@@ -120,11 +157,4 @@ public class ResponseBuilder {
         return new ErrorResponse(message);
     }
 
-    private String getSasUrl() {
-        return jsonBlobManager.getSharedAccessSignatureUriWithPolicy();
-    }
-
-    private String getZippedSasUrl() {
-        return zippedBlobManager.getSharedAccessSignatureUriWithPolicy();
-    }
 }

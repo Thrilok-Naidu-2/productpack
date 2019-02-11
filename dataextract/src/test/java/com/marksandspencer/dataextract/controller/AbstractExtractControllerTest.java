@@ -2,6 +2,7 @@ package com.marksandspencer.dataextract.controller;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.marksandspencer.dataextract.domain.ProductPackRequest;
 import com.marksandspencer.dataextract.domain.response.DataExtractResponse;
 import com.marksandspencer.dataextract.domain.response.ErrorResponse;
 import com.marksandspencer.dataextract.domain.response.OngoingResponse;
@@ -20,8 +21,8 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import java.time.Instant;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
-import static org.hamcrest.Matchers.startsWith;
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.hamcrest.Matchers.startsWith;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -46,7 +47,9 @@ public abstract class AbstractExtractControllerTest {
 
 	protected static final String TEST_EXCEPTION_MESSAGE = "TestException";
 
-	protected static final OngoingResponse DUMMY_RESPONSE = new OngoingResponse(STARTED, SAS_TEST_URL, SAS_TEST_ZIP_URL, CURRENT_TIME, EXPECTED_AT);
+    private static final String TRANSACTION_ID = "1a32f58930o";
+
+	protected static final OngoingResponse DUMMY_RESPONSE = new OngoingResponse(STARTED, SAS_TEST_URL, SAS_TEST_ZIP_URL, CURRENT_TIME, EXPECTED_AT, TRANSACTION_ID);
 
 	protected static final ErrorResponse ERROR_RESPONSE = new ErrorResponse(TEST_EXCEPTION_MESSAGE);
 
@@ -61,6 +64,9 @@ public abstract class AbstractExtractControllerTest {
 	@Mock
 	protected DataExtractStatus dataExtractStatus;
 
+    @Mock
+    protected ProductPackRequest productPackRequest;
+
 	protected abstract AbstractExtractController getController();
 
 	protected abstract String getPath();
@@ -68,11 +74,12 @@ public abstract class AbstractExtractControllerTest {
 	@BeforeEach
 	public void setup() {
 		mockMvc = MockMvcBuilders.standaloneSetup(getController()).build();
+		productPackRequest = new ProductPackRequest();
 	}
 
 	@Test
 	public void shouldReturnResponseBasedOnStatus() throws Exception {
-		when(dataExtractService.extractData()).thenReturn(dataExtractStatus);
+		when(dataExtractService.extractData(productPackRequest)).thenReturn(dataExtractStatus);
 		when(responseBuilder.createResponse(dataExtractStatus)).thenReturn(DUMMY_RESPONSE);
 		when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
 
@@ -85,7 +92,7 @@ public abstract class AbstractExtractControllerTest {
 	@Test
 	public void shouldReturnErrorMessageForException() throws Exception {
 		Throwable throwable = new NullPointerException(TEST_EXCEPTION_MESSAGE);
-		when(dataExtractService.extractData()).thenThrow(throwable);
+		when(dataExtractService.extractData(productPackRequest)).thenThrow(throwable);
 		when(responseBuilder.createErrorResponse(anyString())).thenReturn(ERROR_RESPONSE);
 
 		mockMvc
@@ -100,7 +107,7 @@ public abstract class AbstractExtractControllerTest {
 		//TODO: validate UUID
 	}
 
-	protected String asJson(DataExtractResponse response) throws JsonProcessingException {
+	public String asJson(DataExtractResponse response) throws JsonProcessingException {
 		return new ObjectMapper().writeValueAsString(response);
 	}
 

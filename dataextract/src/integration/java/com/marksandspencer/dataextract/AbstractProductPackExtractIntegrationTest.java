@@ -1,8 +1,7 @@
 package com.marksandspencer.dataextract;
 
-import com.marksandspencer.dataextract.configuration.DataExtractBlobContext;
-import com.marksandspencer.dataextract.configuration.ProcessingConfig;
 import com.marksandspencer.dataextract.configuration.ProductConfig;
+import com.marksandspencer.dataextract.configuration.ProductPackExtractProcessingConfig;
 import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.ProductPack;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
@@ -44,7 +43,6 @@ import static java.time.temporal.ChronoUnit.HOURS;
 import static java.util.Arrays.asList;
 import static java.util.Arrays.stream;
 import static org.hamcrest.CoreMatchers.is;
-import static org.hamcrest.Matchers.startsWith;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -54,9 +52,9 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @TestPropertySource(properties = {"security.basic.enabled = false"})
-@ActiveProfiles("acceptancetest")
+@ActiveProfiles("integration")
 @DirtiesContext
-public abstract class AbstractProductPackExtractAcceptanceTest {
+public abstract class AbstractProductPackExtractIntegrationTest {
 
     public static final String USAGE_MESSAGE = "The current test is designed to be run against an empty collection. Use in memory mongo OR a dedicated db instance with empty collection OR refactor the test.";
 
@@ -65,8 +63,6 @@ public abstract class AbstractProductPackExtractAcceptanceTest {
     private static final int HTTP_CODE_CREATED = 201;
 
     protected static final int HTTP_CODE_ACCEPTED = 202;
-
-    protected static final String RESOURCE_URL_HEAD = "https://devdataextractblob.blob.core.windows.net";
 
     protected static final String STATUS_FIELD = "status";
 
@@ -90,9 +86,11 @@ public abstract class AbstractProductPackExtractAcceptanceTest {
 
     protected static final String TEST_ID_BASE = "0000";
 
-    protected static final String PRODUCT_PACK_ID_BASE = TEST_ID_BASE + "0000000000000000001";
+    protected static final String PRODUCT_PACK_ID_BASE = TEST_ID_BASE + "0000000000001";
 
     protected static final String PRODUCT_ID_BASE = TEST_ID_BASE + "002";
+
+    protected static final String TEST_UOM_NAME = "DIS";
 
     private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
 
@@ -102,6 +100,9 @@ public abstract class AbstractProductPackExtractAcceptanceTest {
 
     private static final String TEST_HEADER = "Test";
 
+    private static final String blobName = "productpack.json";
+
+    private static final String zippedBlobName = "productpack.json.gz";
 
     @LocalServerPort
     protected int port;
@@ -124,21 +125,21 @@ public abstract class AbstractProductPackExtractAcceptanceTest {
 
     protected abstract String getRequestPath();
 
-    protected abstract DataExtractBlobContext getBlobContext();
-
-    protected abstract ProcessingConfig getProcessingConfig();
+    protected abstract ProductPackExtractProcessingConfig getProcessingConfig();
 
     protected abstract Collection<ProductPack> getExpectedProductPacks();
 
     @BeforeEach
     public void setup() {
         setAuthentication();
+        clearUpTestFixure();
         assertEmptyCollection();
         buildTestFixture();
     }
 
     @AfterEach
     public void teardown() {
+        ensureStatusEmpty();
         clearUpTestFixure();
     }
 
@@ -150,8 +151,8 @@ public abstract class AbstractProductPackExtractAcceptanceTest {
     }
 
     @Test
-    public void shouldStartExtractionWhenFristExtract() {
-        givenFirstExtract();
+    public void shouldStartExtractionWhenFirstExtract() {
+        ensureStatusEmpty();
 
         sendExtractRequestAndAssertStartedResponse();
 
@@ -169,27 +170,6 @@ public abstract class AbstractProductPackExtractAcceptanceTest {
         waitForCompletion();
     }
 
-    private void sendExtractRequestAndAssertStartedResponse() {
-        ValidatableResponse body =
-                given()
-                        .header(APPLICATION_NAME, TEST_HEADER)
-                        .when()
-                        .get(getPath())
-                        .then()
-                        .statusCode(HTTP_CODE_ACCEPTED)
-                        .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
-                        .body(STATUS_FIELD, is(STARTED.name()))
-                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()));
-
-        assertStartAndExpectedTime(body);
-    }
-
-    @Test
-    public void shouldNotifyAboutOngoingExtractionWhenExtractStarted() {
-        givenExtractStarted();
-
-        sendExtractRequestAndAssertInProgressResponse();
-    }
 
     private void sendExtractRequestAndAssertInProgressResponse() {
         ValidatableResponse body =
@@ -200,15 +180,22 @@ public abstract class AbstractProductPackExtractAcceptanceTest {
                         .then()
                         .statusCode(HTTP_CODE_ACCEPTED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
-                        .body(STATUS_FIELD, is(ExtractStatus.IN_PROGRESS.name()))
-                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()));
+                        .body(STATUS_FIELD, is(ExtractStatus.IN_PROGRESS.name()));
 
         assertStartAndExpectedTime(body);
     }
 
+
+    @Test
+    public void shouldNotifyAboutOngoingExtractionWhenExtractStarted() {
+        givenExtractStarted();
+
+        sendExtractRequestAndAssertInProgressResponse();
+    }
+
     @Test
     public void shouldProvideCompletedMessageWhenExtractionCompletedAndNotExpired() {
-        givenFirstExtract();
+        ensureStatusEmpty();
 
         startExtraction();
 
@@ -217,9 +204,24 @@ public abstract class AbstractProductPackExtractAcceptanceTest {
         sendExtractRequestAndAssertCompletedResponse();
     }
 
+    private void sendExtractRequestAndAssertStartedResponse() {
+        ValidatableResponse body =
+                given()
+                        .header(APPLICATION_NAME, TEST_HEADER)
+                        .when()
+                        .get(getPath())
+                        .then()
+                        .statusCode(HTTP_CODE_ACCEPTED)
+                        .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
+                        .body(STATUS_FIELD, is(ExtractStatus.STARTED.name()));
+
+        assertStartAndExpectedTime(body);
+    }
+
     @Test
     public void shouldProvideValidBlobUrlInCompletedMessage() throws UnsupportedEncodingException {
-        givenFirstExtract();
+
+        ensureStatusEmpty();
 
         startExtraction();
 
@@ -259,8 +261,7 @@ public abstract class AbstractProductPackExtractAcceptanceTest {
                         .then()
                         .statusCode(HTTP_CODE_CREATED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(COMPLETED_RESPONSE_SCHEMA_JSON))
-                        .body(STATUS_FIELD, is(COMPLETED.name()))
-                        .body(RESOURCE_URL_FIELD, startsWith(getResourceUrlHead()));
+                        .body(STATUS_FIELD, is(COMPLETED.name()));
 
         assertCreatedAndExpiryTime(completedMessage);
 
@@ -272,43 +273,6 @@ public abstract class AbstractProductPackExtractAcceptanceTest {
         RestAssured.authentication = basic(user.getName(), user.getPassword());
     }
 
-    private void assertEmptyCollection() {
-        long numOfProductPacksBeforeTest = productPackRepository.count();
-        assertThat(USAGE_MESSAGE, numOfProductPacksBeforeTest, is(0L));
-    }
-
-    private void buildTestFixture() {
-        createTestProductPacks();
-        ensureStatusEmpty();
-    }
-
-    private void createTestProductPacks() {
-        createTestProductPacks(NUM_OF_PRODUCT_PACKS, PRODUCT_ID_BASE, PRODUCT_PACK_ID_BASE, productPacks);
-    }
-
-    private void createTestProductPacks(int number, String productIdBase, String productPackIdBase, Collection<ProductPack> testProductPacks) {
-        for (int index = 1; !(index > number); index++) {
-            ProductPack testProductPack = createTestProductPack(productIdBase + index, productPackIdBase + index);
-            testProductPacks.add(testProductPack);
-        }
-    }
-
-    private ProductPack createTestProductPack(String productId, String productPackId) {
-        ProductPack testProductPack = ProductPackFactory.getDefaultProductPack();
-        testProductPack.setProductId(productId);
-        testProductPack.setPackID(productPackId);
-        productPackRepository.save(testProductPack);
-        return testProductPack;
-    }
-
-    private void clearUpTestFixure() {
-        deleteTestProductPacks();
-        ensureStatusEmpty();
-    }
-
-    private void deleteTestProductPacks() {
-        productPackRepository.deleteAll( productPacks);
-    }
 
     private String getPath() {
         return productConfig.getEndpoint() + ":" + port + getRequestPath();
@@ -320,28 +284,24 @@ public abstract class AbstractProductPackExtractAcceptanceTest {
         return URLDecoder.decode(sasUri, "UTF-8");
     }
 
-    private void givenFirstExtract() {
-        ensureStatusEmpty();
-    }
-
     private void givenExtractExpired() {
         ensureStatusEmpty();
-
-        DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getTimeOutsideInterval(), COMPLETED);
+        DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getTimeOutsideInterval(), COMPLETED, getRequestPath(), null, null);
         dataExtractStatusRepository.save(dataExtractStatus);
     }
 
     private void givenExtractStarted() {
         ensureStatusEmpty();
-
-        DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getCurrentTime(), STARTED);
+        DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getCurrentTime(), STARTED, getRequestPath(), null, null);
+        dataExtractStatus.setBlobName(blobName);
+        dataExtractStatus.setZippedBlobName(zippedBlobName);
         dataExtractStatusRepository.save(dataExtractStatus);
     }
 
     private void ensureStatusEmpty() {
-        DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(getExtractName());
-        if (dataExtractStatus != null) {
-            dataExtractStatusRepository.deleteById(dataExtractStatus.getId());
+        DataExtractStatus dataExtractStatus =  dataExtractStatusRepository.findByExtractNameAndExtractUrl(getExtractName(), getRequestPath());
+        if (null != dataExtractStatus) {
+            dataExtractStatusRepository.delete(dataExtractStatus);
         }
     }
 
@@ -371,7 +331,7 @@ public abstract class AbstractProductPackExtractAcceptanceTest {
                 fail(failMessage);
             }
 
-            DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractName(getExtractName());
+            DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractNameAndExtractUrl(getExtractName(), getRequestPath());
             if (dataExtractStatus.getExtractStatus().equals(COMPLETED)) {
                 return;
             } else if (dataExtractStatus.getExtractStatus().equals(FAILED)) {
@@ -402,10 +362,6 @@ public abstract class AbstractProductPackExtractAcceptanceTest {
         assertEquals(getProcessingConfig().getExtractInterval(), ChronoUnit.HOURS.between(createdAt, expiresAt));
     }
 
-    private String getResourceUrlHead() {
-        return RESOURCE_URL_HEAD + "/" + getBlobContext().getContainerName() + "/" + getBlobContext().getBlobName();
-    }
-
     protected <T> Collection<T> allElementsOf(Collection<T>... collections) {
         List<T> mergedCollection = new ArrayList<>();
 
@@ -414,4 +370,37 @@ public abstract class AbstractProductPackExtractAcceptanceTest {
         return mergedCollection;
     }
 
+    private void assertEmptyCollection() {
+        long numOfProductPacksBeforeTest = productPackRepository.count();
+        assertThat(USAGE_MESSAGE, numOfProductPacksBeforeTest, is(0L));
+    }
+
+    private void buildTestFixture() {
+        createTestProductPacks();
+    }
+
+    private void createTestProductPacks() {
+        createTestProductPacks(NUM_OF_PRODUCT_PACKS, PRODUCT_ID_BASE, PRODUCT_PACK_ID_BASE, productPacks);
+    }
+
+    private void createTestProductPacks(int number, String productIdBase, String productPackIdBase, Collection<ProductPack> testProductPacks) {
+        for (int index = 1; !(index > number); index++) {
+            ProductPack testProductPack = createTestProductPack(productIdBase + index, productPackIdBase + index + TEST_UOM_NAME);
+            testProductPacks.add(testProductPack);
+        }
+    }
+
+    private ProductPack createTestProductPack(String productId, String productPackId) {
+        ProductPack testProductPack = ProductPackFactory.getDefaultProductPack();
+        testProductPack.setProductId(productId);
+        testProductPack.setPackID(productPackId);
+        productPackRepository.save(testProductPack);
+        return testProductPack;
+    }
+
+    private void clearUpTestFixure() {
+        productPackRepository.deleteAll();
+    }
+
 }
+

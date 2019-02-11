@@ -31,7 +31,13 @@ public class DatabaseConfig {
     @Value("${spring.data.mongodb.authentication-database")
     private String authentication;
 
+    @Value("${spring.data.mongodb.collectionName}")
+    private String collectionName;
+
     private String uri;
+
+    @Value("${spring.data.mongodb.customClusterUrl:#{null}}")
+    private String clusterUrl;
 
     @PostConstruct
     public void setMongoUri()  {
@@ -97,5 +103,17 @@ public class DatabaseConfig {
 
     public void setReplicaSet(final String replicaSet) {
         this.replicaSet = replicaSet;
+    }
+
+    public String getCollectionName() {
+        return collectionName;
+    }
+
+    public void setCollectionName(String collectionName) {
+        this.collectionName = collectionName;
+    }
+
+    public String getClusterUrl() {
+        return clusterUrl;
     }
 }

@@ -25,20 +25,12 @@ logging:
 logging.level.com.marksandspencer: INFO
 logging.level.productpack-service-dataextract-aop: off
 
-processing.productpackextract:
-    type: CHUNKED
-    extractInterval:  16
+processing:
+  productpackextract:
     estimatedTimeToCreateInSec: 10
-    chunkSize: 10000
-    queryThreadNo: 2
-    maxAttempts: 3
-    waitBetweenAttemptsMs: 3000
-    deleteTempFiles: true
-    testMode:
-      enabled: false
-      #The following parameters take effect only if testMode is enabled
-      firstChunkNo: 0
-      maxNumOfChunks: 4
+    extractInterval:  4
+    maxHeartbeatAgeInSec: 120
+
 storage:
   blob:
     account:
@@ -51,6 +43,23 @@ storage:
         containerName:  productpackextracts
         blobName: productpack.json
         blobNameZipped: productpack.json.gz
+
+eventhub:
+  sasKeyName: es
+  storageAccountName: es-dev-eventhub
+  nameSpaceName: es-eventhub
+  eventHubName: es-eventhub
+  consumerGroup:
+    completion: es-dataextractcompletion-consumergroup
+
+dataextract:
+  kubernetes:
+    podName: productpack-dataextract
+    image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.13
+    service:  productpack-service
+    namespace:  centralservices
+    configFileLocation: /etc/kubeconfig/
+    configFileName: dev-kubeconfig.yaml
 
 management:
   endpoint:
@@ -69,34 +78,34 @@ management:
         include: prometheus
 
 ---
+
 spring:
-  profiles: test
+  profiles: integration
   data:
     mongodb:
-      host: localhost
-      port: 27027
+      host: dev-es-azure-eun-0001-shard-00-00-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-01-o2trl.azure.mongodb.net:27017,dev-es-azure-eun-0001-shard-00-02-o2trl.azure.mongodb.net:27017
+      replicaSet: dev-es-azure-eun-0001-shard-0
+      port: 27017
+      username: botman
+      database: dev-es-0001-mock
+      collectionName: ProductPack_Test
+      authentication-database: admin
+      customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
 
----
-spring:
-  profiles: acceptancetest
-  data:
-    mongodb:
-      host: localhost
-      port: 27027
-  mongodb:
-      embedded:
-        features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-        version: 3.6.4
-
-processing.productpackextract:
-    chunkSize: 3
-    estimatedTimeToCreateInSec: 5
+dataextract:
+  kubernetes:
+    configFileName: dev-kubeconfig.yaml
+    configFileLocation: /etc/kubeconfig/
 
 storage:
   blob:
     resourceContext:
       productPackExtract:
-        containerName: acceptancetest-productpackextracts
+        containerName:  integration-productpackextracts
+
+security:
+  azureConn: true
+
 
 ---
 spring:
@@ -107,20 +116,27 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      collectionName: ProductPack
+      collectionName: ProductPack_01
       replicaset: dev-es-azure-eun-0002-shard-0
+      customClusterUrl: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
 
-processing.productpackextract:
-    estimatedTimeToCreateInSec: 1200
+security:
+  azureConn: true
+
+processing:
+  productPackExtract:
+    estimatedTimeToCreateInSec: 7200
 
 storage:
   blob:
     resourceContext:
-     productPackExtract:
+      productPackExtract:
         containerName: stage-productpackextracts
 
-security:
-  azureConn: true
+dataextract:
+  kubernetes:
+    namespace:  centralservices-staging
+    configFileName: stage-kubeconfig.yaml
 
 ---
 spring:
@@ -131,11 +147,16 @@ spring:
       username: botman
       database: dev-es-0001
       authentication-database: admin
-      collectionName: ProductPack
+      collectionName: ProductPack_01
       replicaset: dev-es-azure-eun-0001-shard-0
+      customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
 
-processing.productpackextract:
-    estimatedTimeToCreateInSec: 7200
+security:
+  azureConn: true
+
+processing:
+  productPackExtract:
+    estimatedTimeToCreateInSec: 1200
 
 storage:
   blob:
@@ -143,8 +164,10 @@ storage:
       productPackExtract:
         containerName: dev-productpackextracts
 
-security:
-  azureConn: true
+dataextract:
+  kubernetes:
+    namespace: centralservices
+    configFileName: dev-kubeconfig.yaml
 
 ---
 spring:
@@ -155,19 +178,26 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      collectionName: ProductPack
+      collectionName: ProductPack_01
       replicaset: prod-es-azure-eun-0001-shard-0
+      customClusterUrl: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
 
-processing.productpackextract:
+security:
+  azureConn: true
+
+processing:
+  productpackextract:
     estimatedTimeToCreateInSec: 21600
 
 storage:
   blob:
     resourceContext:
-      productPackExtract:
+      productpackextract:
         containerName: prod-productpackextracts
 
-security:
-  azureConn: true
+dataextract:
+  kubernetes:
+    namespace:  centralservices
+    configFileName: prod-kubeconfig.yaml
 
 ---

@@ -141,7 +141,7 @@ spring:
       username: botman
       database: prod-es-0001
       authentication-database: admin
-      collectionName: ProductPack_01
+      collectionName: ProductPack
       replicaset: prod-es-azure-eun-0001-shard-0
 
 security:
@@ -151,7 +151,7 @@ kafka:
   bootstrap-server: prod-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
   timeout: 10000
   topic: I0016
-  group: prod_packsextractor_04
+  group: prod_packsextractor_03
   concurrency: 2
   handler:
     baseProductUrl: productpack-service.prod.services.mnscorp.net

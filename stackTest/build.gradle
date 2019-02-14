@@ -41,7 +41,7 @@ dependencies {
 }
 
 task stackTest(type: Test) {
-    testClassesDir = sourceSets.stackTest.output.classesDirs
+    testClassesDir = sourceSets.stackTest.output.classesDir
     classpath = sourceSets.stackTest.runtimeClasspath
     mainClassName = "com.marksandspencer.stack.StackTestPacks"
 }

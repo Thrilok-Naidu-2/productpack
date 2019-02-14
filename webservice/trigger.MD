@@ -10,3 +10,4 @@ triggering new build for webservice
 #
 triggering new build for pipeline
 triggering new build
+#triggering stack test

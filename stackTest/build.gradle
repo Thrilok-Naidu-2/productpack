@@ -1,6 +1,6 @@
 repositories {
     flatDir {
-        dirs "./gradle/dependencies/mq"
+        dirs "./gradle/dependencies"
     }
     maven {
         credentials {
@@ -41,11 +41,17 @@ dependencies {
 }
 
 task stackTest(type: Test) {
-    testClassesDir = sourceSets.stackTest.output.classesDir
+    testClassesDir = sourceSets.stackTest.output.classesDirs
     classpath = sourceSets.stackTest.runtimeClasspath
     mainClassName = "com.marksandspencer.stack.StackTestPacks"
 }
 
 stackTest {
     systemProperties = System.properties
+    useJUnitPlatform()
 }
+
+test {
+    useJUnitPlatform()
+}
+

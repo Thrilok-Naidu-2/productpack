@@ -1,4 +1,7 @@
 repositories {
+    flatDir {
+        dirs "./gradle/dependencies"
+    }
     maven {
         credentials {
             username nexusUsername

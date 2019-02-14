@@ -1,6 +1,6 @@
 repositories {
     flatDir {
-        dirs "./gradle/dependencies"
+        dirs "./gradle/dependencies/mq"
     }
     maven {
         credentials {

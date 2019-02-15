@@ -35,7 +35,7 @@ public class DatabaseConfig {
 
     @PostConstruct
     public void setMongoUri() throws Exception {
-        this.uri = "mongodb://" + getUsername() + ":" + getPassword() + "@" + getHost() + "/?replicaSet=" + getReplicaSet();
+        this.uri = "mongodb+srv://" + getUsername() + ":" + getPassword() + "@" + getHost() + "/?replicaSet=" + getReplicaSet();
     }
 
     public String getProtocol() {

@@ -229,17 +229,19 @@ public class ProductPackAcceptanceTest {
     @Test
     public void shouldReturnProductPackForProductIdsIfNoTradeItemFormatIsGiven() {
         final JsonNode expectedPackResponse = FileUtils.getJsonFromFile(EXPECTED_PRODUCT_PACK_FOR_REQUEST_WITHOUT_TRADE_ITEM_FORMAT);
+        String uuid = UUID.randomUUID().toString().toUpperCase().replace("-", "");
 
         Response actualPackResponse = given()
                 .config(validationConfig)
                 .contentType(ContentType.JSON)
-                .header(APPLICATION_NAME, TEST_HEADER)
+                .header(APPLICATION_NAME, TEST_HEADER).header(gatewayCorrelationidkey, uuid)
                 .body(FileUtils.getJsonFromFile(PRODUCT_PACK_PRODUCT_ID_EXAMPLE))
                 .when()
                 .post(getPostProductPackPath())
                 .then().statusCode(SC_OK).extract().response();
 
         JSONAssert.assertEquals(actualPackResponse.getBody().asString(), expectedPackResponse.toString(), JSONCompareMode.LENIENT);
+        Assert.assertTrue(StringUtils.equals(actualPackResponse.getHeader(appUuidKey), uuid));
     }
 
     @Test

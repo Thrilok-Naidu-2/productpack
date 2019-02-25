@@ -14,7 +14,9 @@ import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
+import org.apache.commons.lang3.StringUtils;
 import org.json.JSONException;
+import org.junit.Assert;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -23,16 +25,14 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
@@ -118,6 +118,12 @@ public class ProductPackAcceptanceTest {
 
     private static final String UPDATED_TO_ISO_DATE = "2018-01-02";
 
+    @Value("${app.uuid.key:transactionId}")
+    private String appUuidKey;
+
+    @Value("${gateway.uuid.key}")
+    private String gatewayCorrelationidkey;
+
 
     @Autowired
     private ProductPackRepository productPackRepository;
@@ -192,18 +198,18 @@ public class ProductPackAcceptanceTest {
     @Test
     public void shouldReturnExpectedPackForValidProductIdAndTradeItemFormat() {
         final JsonNode expectedPackResponse = FileUtils.getJsonFromFile(PRODUCT_PACK_FILTERED_BY_TRADE_ITEM_FORMAT);
-
+        String uuid = UUID.randomUUID().toString().toUpperCase().replace("-", "");
         Response actualPackResponse = given()
                 .config(validationConfig)
                 .contentType(ContentType.JSON)
-                .header(APPLICATION_NAME, TEST_HEADER)
+                .header(APPLICATION_NAME, TEST_HEADER).header(gatewayCorrelationidkey, uuid)
                 .queryParams("tradeItemFormat", "InnerPack")
                 .body(FileUtils.getJsonFromFile(PRODUCT_PACK_PRODUCT_ID_EXAMPLE))
                 .when()
                 .post(getPostProductPackPath())
                 .then().extract().response();
         JSONAssert.assertEquals(actualPackResponse.getBody().asString(), expectedPackResponse.toString(), JSONCompareMode.LENIENT);
-
+        Assert.assertTrue(StringUtils.equals(actualPackResponse.getHeader(appUuidKey), uuid));
     }
 
     @Test

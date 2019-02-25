@@ -33,6 +33,7 @@ import org.springframework.data.mongodb.core.convert.MappingMongoConverter;
 import org.springframework.data.mongodb.core.mapping.MongoMappingContext;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.data.web.config.EnableSpringDataWebSupport;
+import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
@@ -40,6 +41,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.concurrent.Executor;
 
 @Configuration
 @EnableWebMvc
@@ -61,6 +63,12 @@ public class ApplicationConfig implements WebMvcConfigurer {
 
     @Value("${security.azureConn:false}")
     boolean azureConn;
+
+    @Value("${app.uuid.key:transactionId}")
+    private String appUuidKey;
+
+    @Value("${gateway.uuid.key}")
+    private String gatewayCorrelationidkey;
 
     public static final String APPLICATION_NAME = "productpack-service-webservice";
     
@@ -111,7 +119,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
     @Bean
     public FilterRegistrationBean filterBean() {
         final FilterRegistrationBean filterRegBean = new FilterRegistrationBean();
-        filterRegBean.setFilter(new LoggingFilter());
+        filterRegBean.setFilter(new LoggingFilter(appUuidKey, gatewayCorrelationidkey));
         filterRegBean.addUrlPatterns("/api/packs/v1/*");
         filterRegBean.setEnabled(Boolean.TRUE);
         filterRegBean.setName("Requestloggingfilter");
@@ -154,6 +162,14 @@ public class ApplicationConfig implements WebMvcConfigurer {
         mappingMongoConverter.afterPropertiesSet();
 
         return mongoTemplate;
+    }
+
+    @Bean
+    public Executor getAsyncExecutor() {
+        ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
+        executor.setTaskDecorator(new MdcTaskDecorator());
+        executor.initialize();
+        return executor;
     }
 
 }

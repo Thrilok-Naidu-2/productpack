@@ -28,6 +28,9 @@ logging:
 logging.level.com.marksandspencer: INFO
 logging.level.productpack-service-webservice-aop: off
 
+app.uuid.key: 'transactionId'
+gateway.uuid.key: 'correlationId'
+
 eventhub:
   sasKeyName: mfs
   storageAccountName: centralservices

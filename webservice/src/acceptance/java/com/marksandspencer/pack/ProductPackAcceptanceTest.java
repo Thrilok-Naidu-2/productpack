@@ -118,12 +118,8 @@ public class ProductPackAcceptanceTest {
 
     private static final String UPDATED_TO_ISO_DATE = "2018-01-02";
 
-    @Value("${app.uuid.key:transactionId}")
+    @Value("${app.uuid.key}")
     private String appUuidKey;
-
-    @Value("${gateway.uuid.key}")
-    private String gatewayCorrelationidkey;
-
 
     @Autowired
     private ProductPackRepository productPackRepository;
@@ -198,18 +194,18 @@ public class ProductPackAcceptanceTest {
     @Test
     public void shouldReturnExpectedPackForValidProductIdAndTradeItemFormat() {
         final JsonNode expectedPackResponse = FileUtils.getJsonFromFile(PRODUCT_PACK_FILTERED_BY_TRADE_ITEM_FORMAT);
-        String uuid = UUID.randomUUID().toString().toUpperCase().replace("-", "");
+
         Response actualPackResponse = given()
                 .config(validationConfig)
                 .contentType(ContentType.JSON)
-                .header(APPLICATION_NAME, TEST_HEADER).header(gatewayCorrelationidkey, uuid)
+                .header(APPLICATION_NAME, TEST_HEADER)
                 .queryParams("tradeItemFormat", "InnerPack")
                 .body(FileUtils.getJsonFromFile(PRODUCT_PACK_PRODUCT_ID_EXAMPLE))
                 .when()
                 .post(getPostProductPackPath())
                 .then().extract().response();
         JSONAssert.assertEquals(actualPackResponse.getBody().asString(), expectedPackResponse.toString(), JSONCompareMode.LENIENT);
-        Assert.assertTrue(StringUtils.equals(actualPackResponse.getHeader(appUuidKey), uuid));
+
     }
 
     @Test
@@ -229,19 +225,17 @@ public class ProductPackAcceptanceTest {
     @Test
     public void shouldReturnProductPackForProductIdsIfNoTradeItemFormatIsGiven() {
         final JsonNode expectedPackResponse = FileUtils.getJsonFromFile(EXPECTED_PRODUCT_PACK_FOR_REQUEST_WITHOUT_TRADE_ITEM_FORMAT);
-        String uuid = UUID.randomUUID().toString().toUpperCase().replace("-", "");
 
         Response actualPackResponse = given()
                 .config(validationConfig)
                 .contentType(ContentType.JSON)
-                .header(APPLICATION_NAME, TEST_HEADER).header(gatewayCorrelationidkey, uuid)
+                .header(APPLICATION_NAME, TEST_HEADER)
                 .body(FileUtils.getJsonFromFile(PRODUCT_PACK_PRODUCT_ID_EXAMPLE))
                 .when()
                 .post(getPostProductPackPath())
                 .then().statusCode(SC_OK).extract().response();
 
         JSONAssert.assertEquals(actualPackResponse.getBody().asString(), expectedPackResponse.toString(), JSONCompareMode.LENIENT);
-        Assert.assertTrue(StringUtils.equals(actualPackResponse.getHeader(appUuidKey), uuid));
     }
 
     @Test
@@ -304,6 +298,33 @@ public class ProductPackAcceptanceTest {
                 .body(matchesJsonSchemaInClasspath("contract/raml/responses/get-product-packs-listings-paging-200.schema.json"));
 
 
+    }
+
+    @Test
+    public void shouldReturnTransactionIdAddedToHeaderInResponseHeader() throws JSONException {
+
+        String uuid = getUuid();
+        Response actualPackResponse = given()
+                .header(APPLICATION_NAME, TEST_HEADER).header(appUuidKey, uuid)
+                .contentType(ContentType.JSON)
+                .when()
+                .get(getProductPackPath(), ProductPackFactory.PACK_ID)
+                .then().extract().response();
+
+        Assert.assertTrue(StringUtils.equals(actualPackResponse.getHeader(appUuidKey),uuid));
+    }
+
+    @Test
+    public void shouldReturnTransactionIdInResponseHeader() throws JSONException {
+
+        Response actualPackResponse = given()
+                .header(APPLICATION_NAME, TEST_HEADER)
+                .contentType(ContentType.JSON)
+                .when()
+                .get(getProductPackPath(), ProductPackFactory.PACK_ID)
+                .then().extract().response();
+
+        Assert.assertTrue(StringUtils.isNotBlank(actualPackResponse.getHeader(appUuidKey)));
     }
 
 
@@ -391,5 +412,9 @@ public class ProductPackAcceptanceTest {
 
     private String getProductPackListingPath() {
         return productPackConfig.getEndpoint() + ":" + port + PATH + PRODUCT_PACK_LISTING_PATH;
+    }
+
+    private static String getUuid() {
+        return UUID.randomUUID().toString().toUpperCase().replace("-", "");
     }
 }

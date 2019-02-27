@@ -1,13 +1,13 @@
 package com.marksandspencer.pack.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
-import com.marksandspencer.pack.logging.LoggingFilter;
 import com.marksandspencer.pack.repository.ProductPackRepository;
 import com.marksandspencer.pack.service.ProductPackService;
 import com.marksandspencer.pack.service.impl.ProductPackServiceImpl;
 import com.marksandspencer.pack.validation.ValidationService;
 import com.marksandspencer.utils.enumconverters.EnumConverterFactory;
 import com.marksandspencer.utils.enumconverters.EnumToStringConverter;
+import com.marksandspencer.utils.logging.LoggingFilter;
 import com.mongodb.MongoClient;
 import com.mongodb.MongoClientOptions;
 import com.mongodb.MongoClientURI;
@@ -64,7 +64,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
     @Value("${security.azureConn:false}")
     boolean azureConn;
 
-    @Value("${app.uuid.key:transactionId}")
+    @Value("${app.uuid.key}")
     private String appUuidKey;
 
     @Value("${gateway.uuid.key}")
@@ -119,7 +119,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
     @Bean
     public FilterRegistrationBean filterBean() {
         final FilterRegistrationBean filterRegBean = new FilterRegistrationBean();
-        filterRegBean.setFilter(new LoggingFilter(appUuidKey, gatewayCorrelationidkey));
+        filterRegBean.setFilter(new LoggingFilter(appUuidKey));
         filterRegBean.addUrlPatterns("/api/packs/v1/*");
         filterRegBean.setEnabled(Boolean.TRUE);
         filterRegBean.setName("Requestloggingfilter");
@@ -162,14 +162,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
         mappingMongoConverter.afterPropertiesSet();
 
         return mongoTemplate;
-    }
-
-    @Bean
-    public Executor getAsyncExecutor() {
-        ThreadPoolTaskExecutor executor = new ThreadPoolTaskExecutor();
-        executor.setTaskDecorator(new MdcTaskDecorator());
-        executor.initialize();
-        return executor;
     }
 
 }

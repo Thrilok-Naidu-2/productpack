@@ -65,9 +65,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
     @Value("${app.uuid.key}")
     private String appUuidKey;
 
-    @Value("${gateway.uuid.key}")
-    private String gatewayCorrelationidkey;
-
     public static final String APPLICATION_NAME = "productpack-service-webservice";
     
     public static final String TEST_APPLICATION_NAME = "productpack-service-webservice-test";

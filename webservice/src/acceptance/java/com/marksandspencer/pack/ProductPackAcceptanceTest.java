@@ -14,7 +14,9 @@ import io.restassured.config.SSLConfig;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
+import org.apache.commons.lang3.StringUtils;
 import org.json.JSONException;
+import org.junit.Assert;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -23,16 +25,14 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
@@ -118,6 +118,8 @@ public class ProductPackAcceptanceTest {
 
     private static final String UPDATED_TO_ISO_DATE = "2018-01-02";
 
+    @Value("${app.uuid.key}")
+    private String appUuidKey;
 
     @Autowired
     private ProductPackRepository productPackRepository;
@@ -298,6 +300,33 @@ public class ProductPackAcceptanceTest {
 
     }
 
+    @Test
+    public void shouldReturnTransactionIdAddedToHeaderInResponseHeader() throws JSONException {
+
+        String uuid = getUuid();
+        Response actualPackResponse = given()
+                .header(APPLICATION_NAME, TEST_HEADER).header(appUuidKey, uuid)
+                .contentType(ContentType.JSON)
+                .when()
+                .get(getProductPackPath(), ProductPackFactory.PACK_ID)
+                .then().extract().response();
+
+        Assert.assertTrue(StringUtils.equals(actualPackResponse.getHeader(appUuidKey),uuid));
+    }
+
+    @Test
+    public void shouldReturnTransactionIdInResponseHeader() throws JSONException {
+
+        Response actualPackResponse = given()
+                .header(APPLICATION_NAME, TEST_HEADER)
+                .contentType(ContentType.JSON)
+                .when()
+                .get(getProductPackPath(), ProductPackFactory.PACK_ID)
+                .then().extract().response();
+
+        Assert.assertTrue(StringUtils.isNotBlank(actualPackResponse.getHeader(appUuidKey)));
+    }
+
 
     private void withParameter(final String parameterName, final Object value) {
 
@@ -383,5 +412,9 @@ public class ProductPackAcceptanceTest {
 
     private String getProductPackListingPath() {
         return productPackConfig.getEndpoint() + ":" + port + PATH + PRODUCT_PACK_LISTING_PATH;
+    }
+
+    private static String getUuid() {
+        return UUID.randomUUID().toString().toUpperCase().replace("-", "");
     }
 }

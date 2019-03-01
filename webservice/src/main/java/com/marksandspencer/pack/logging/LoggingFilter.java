@@ -1,41 +1,46 @@
 package com.marksandspencer.pack.logging;
 
+import org.apache.commons.lang3.StringUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
+import org.springframework.web.filter.OncePerRequestFilter;
 
-
-import javax.servlet.Filter;
-import javax.servlet.FilterConfig;
 import javax.servlet.ServletException;
-import javax.servlet.ServletRequest;
-import javax.servlet.ServletResponse;
 import javax.servlet.FilterChain;
 import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.UUID;
 
-public class LoggingFilter implements Filter {
+public class LoggingFilter extends OncePerRequestFilter {
 
     Logger logger = LoggerFactory.getLogger(LoggingFilter.class);
 
-    public void init(final FilterConfig filterConfig) throws ServletException {
+    private String appUuidKey;
+
+    private String gatewayCorrelationKey;
+
+    public LoggingFilter(final String appUuidKey, final String gatewayCorrelationKey) {
+        this.appUuidKey = appUuidKey;
+        this.gatewayCorrelationKey = gatewayCorrelationKey;
     }
 
-    public void doFilter(final ServletRequest servletRequest, final ServletResponse servletResponse,
-                         final FilterChain filterChain) throws IOException, ServletException {
+    @Override
+    protected void doFilterInternal(final HttpServletRequest request, final HttpServletResponse response, final FilterChain filterChain) throws ServletException, IOException {
         try {
-            final HttpServletRequest httpServletRequest = (HttpServletRequest) servletRequest;
-            MDC.put("transactionId", UUID.randomUUID().toString());
-            logger.info("request Uri: " + httpServletRequest.getRequestURI()
-                    + (httpServletRequest.getQueryString() != null ? "?" + httpServletRequest.getQueryString() : ""));
-            filterChain.doFilter(servletRequest, servletResponse);
+            final String token = isGatewayCorrelationKeyValid(request)
+                    ? request.getHeader(gatewayCorrelationKey) :
+                    UUID.randomUUID().toString().toUpperCase().replace("-", "");
+            MDC.put(appUuidKey, token);
+            response.addHeader(appUuidKey, token);
+            filterChain.doFilter(request, response);
         } finally {
             MDC.clear();
         }
     }
 
-    public void destroy() {
+    private boolean isGatewayCorrelationKeyValid(final HttpServletRequest request) {
+        return !StringUtils.isEmpty(gatewayCorrelationKey) && !StringUtils.isEmpty(request.getHeader(gatewayCorrelationKey));
     }
-
 }

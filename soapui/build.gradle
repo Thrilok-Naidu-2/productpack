@@ -46,7 +46,7 @@ soapui {
         testSuite = ['ProductPack-Service-TestSuite']
         printReport = true
         junitReport = true
-        outputFolder = 'output'
+        outputFolder = 'out'
         username='mfs'
         password='demo'
         host=project.hasProperty("host") ? project["host"] :'productpack-service.dev.platform.mnscorp.net'

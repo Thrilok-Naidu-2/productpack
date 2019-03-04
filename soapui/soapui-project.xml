@@ -34,7 +34,7 @@
           </con:settings>
           <con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
           <con:request/>
-          <con:originalUri>http://localhost/api/prices/v1/</con:originalUri>
+          <con:originalUri>http://localhost/api/packs/v1/</con:originalUri>
           <con:credentials>
             <con:username>${#Project#ENDPOINT_USERNAME}</con:username>
             <con:password>${#Project#ENDPOINT_PASSWORD}</con:password>
@@ -63,7 +63,7 @@
           </con:settings>
           <con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
           <con:request/>
-          <con:originalUri>http://localhost/api/prices/v1/</con:originalUri>
+          <con:originalUri>http://localhost/api/packs/v1/</con:originalUri>
           <con:assertion type="Valid HTTP Status Codes" id="66fdd750-1971-482d-9436-88645ffa863c" name="Valid HTTP Status Codes"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:credentials>
             <con:username>${#Project#ENDPOINT_USERNAME}</con:username>
             <con:password>${#Project#ENDPOINT_PASSWORD}</con:password>

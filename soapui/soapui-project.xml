@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project id="6055271a-4ca9-470c-a7f3-52c96910983b" activeEnvironment="Default" name="productpack-service" resourceRoot="" soapui-version="5.3.0" abortOnError="false" runType="SEQUENTIAL" xmlns:con="http://eviware.com/soapui/config">
+  <con:settings/>
+  <con:interface xsi:type="con:RestService" id="d555159b-aaab-4afe-999b-c9c4b6e5a55e" wadlVersion="http://wadl.dev.java.net/2009/02" name="productpack-service-http" type="rest" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <con:settings/>
+    
+    <con:definitionCache type="TEXT" rootPart=""/><con:endpoints>
+      <con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
+    </con:endpoints>
+    
+    <con:resource name="productpack_listing" path="/api/packs/v1/listing" id="96130e52-394c-478e-a57b-6522e14750c0">
+      <con:settings/>
+      <con:parameters>
+        
+      </con:parameters>
+      <con:method name="get_productpack_listing" id="bae88fd8-1b7f-46c2-92e6-0edd764858cf" method="GET">
+        <con:settings/>
+        <con:parameters/>
+        <con:representation type="FAULT">
+          <con:mediaType>application/json;charset=UTF-8</con:mediaType>
+          <con:status>404</con:status>
+          <con:params/>
+          <con:element xmlns:v1="http://localhost/v1/">v1:Fault</con:element>
+        </con:representation>
+        <con:representation type="RESPONSE">
+          <con:mediaType>application/json;charset=UTF-8</con:mediaType>
+          <con:status>200</con:status>
+          <con:params/>
+          <con:element xmlns:v1="http://localhost/v1/">v1:Response</con:element>
+        </con:representation>
+        <con:representation type="RESPONSE"><con:mediaType xsi:nil="true"/><con:status>0</con:status><con:params/><con:element>data</con:element></con:representation><con:representation type="RESPONSE"><con:mediaType xsi:nil="true"/><con:status>0</con:status><con:params/><con:element>data</con:element></con:representation><con:representation type="RESPONSE"><con:mediaType xsi:nil="true"/><con:status>0</con:status><con:params/><con:element>data</con:element></con:representation><con:request name="get_productpack_listing_json" id="48995905-b7ea-4d46-adb8-675591547942" mediaType="application/json">
+          <con:settings>
+            <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+          </con:settings>
+          <con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
+          <con:request/>
+          <con:originalUri>http://localhost/api/prices/v1/</con:originalUri>
+          <con:credentials>
+            <con:username>${#Project#ENDPOINT_USERNAME}</con:username>
+            <con:password>${#Project#ENDPOINT_PASSWORD}</con:password>
+            <con:selectedAuthProfile>Basic</con:selectedAuthProfile>
+            <con:addedBasicAuthenticationTypes>Basic</con:addedBasicAuthenticationTypes>
+            <con:authType>Global HTTP Settings</con:authType>
+          </con:credentials>
+          <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+          <con:jmsPropertyConfig/>
+          <con:parameters/>
+          <con:parameterOrder/>
+        </con:request>
+      </con:method>
+    </con:resource>
+    
+  </con:interface>
+  <con:testSuite id="a52c4561-4a89-4316-bd06-a19ed2078b41" name="ProductPack-Service-TestSuite">
+    <con:settings/>
+    <con:runType>SEQUENTIAL</con:runType>
+    
+    
+    
+    <con:testCase id="c5ebc18c-cdb6-4faf-81ca-078431928eed" failOnError="true" failTestCaseOnErrors="true" keepSession="false" maxResults="0" name="productpack-service" searchProperties="true"><con:settings/><con:testStep type="restrequest" name="get_productpack_listing - get_productpack_listing_json" id="958b08cd-0b09-4ea2-9e2a-70c33e84decb"><con:settings/><con:config service="productpack-service-http" resourcePath="/api/packs/v1/listing" methodName="get_productpack_listing" xsi:type="con:RestRequestStep" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:restRequest name="get_productpack_listing - get_productpack_listing_json" id="48995905-b7ea-4d46-adb8-675591547942" mediaType="application/json">
+          <con:settings>
+            <con:setting id="com.eviware.soapui.impl.wsdl.WsdlRequest@request-headers">&lt;xml-fragment/></con:setting>
+          </con:settings>
+          <con:endpoint>http://${#Project#ENDPOINT_HOSTNAME}</con:endpoint>
+          <con:request/>
+          <con:originalUri>http://localhost/api/prices/v1/</con:originalUri>
+          <con:assertion type="Valid HTTP Status Codes" id="66fdd750-1971-482d-9436-88645ffa863c" name="Valid HTTP Status Codes"><con:configuration><codes>200</codes></con:configuration></con:assertion><con:credentials>
+            <con:username>${#Project#ENDPOINT_USERNAME}</con:username>
+            <con:password>${#Project#ENDPOINT_PASSWORD}</con:password>
+            <con:selectedAuthProfile>Basic</con:selectedAuthProfile>
+            <con:addedBasicAuthenticationTypes>Basic</con:addedBasicAuthenticationTypes>
+            <con:authType>Global HTTP Settings</con:authType>
+          </con:credentials>
+          <con:jmsConfig JMSDeliveryMode="PERSISTENT"/>
+          <con:jmsPropertyConfig/>
+          <con:parameters/>
+          <con:parameterOrder/>
+        </con:restRequest></con:config></con:testStep><con:properties/></con:testCase><con:properties/>
+  </con:testSuite>
+  <con:properties>
+    <con:property>
+      <con:name>ENDPOINT_HOSTNAME</con:name>
+      <con:value>productpack-service.dev.platform.mnscorp.net</con:value>
+    </con:property>
+    <con:property>
+      <con:name>ENDPOINT_USERNAME</con:name>
+      <con:value>mfs</con:value>
+    </con:property>
+    <con:property>
+      <con:name>ENDPOINT_PASSWORD</con:name>
+      <con:value>demo</con:value>
+    </con:property>
+    <con:property>
+      <con:name>ENDPOINT_PORT</con:name>
+      <con:value>8080</con:value>
+    </con:property>
+  </con:properties>
+  <con:wssContainer/>
+  <con:oAuth2ProfileContainer/>
+  <con:oAuth1ProfileContainer/>
+  <con:sensitiveInformation/>
+</con:soapui-project>

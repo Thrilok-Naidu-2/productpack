@@ -29,6 +29,7 @@ dependencies {
 
     compile group: 'com.marksandspencer', name: 'common-utils', version: '1.0.61'
     compile "com.microsoft.azure:azure-eventhubs:0.15.1"
+    compile "com.internetitem:logback-elasticsearch-appender:1.6"
 
     testCompile group: 'org.springframework.kafka', name: 'spring-kafka-test', version: '2.2.0.RELEASE'
 

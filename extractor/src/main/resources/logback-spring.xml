@@ -16,7 +16,7 @@
     <!-- elastic Search appender added to move info , debug and trace logs to elastic search and reduce the load on log stash. it wil only be used for inital load extractor run-->
     <appender name="elasticSearchAppender" class="com.internetitem.logback.elasticsearch.ElasticsearchAppender">
         <url>${elasticSearchUrl}/_bulk</url>
-        <index>productpack-service-extractor-logs-%date{yyyy-MM-dd}</index>
+        <index>${indexName}-logs-%date{yyyy-MM-dd}</index>
         <type>logger</type>
         <loggerName>productpack-service-logger</loggerName> <!-- optional -->
         <errorLoggerName>productpack-service-error-logger</errorLoggerName> <!-- optional -->
@@ -68,10 +68,6 @@
         <appender-ref ref= "${appender}" /> <!--  appender can be elasticsearch or logstashconsole appender depending on the type of extractor run-->
     </logger>
     <root level="INFO">
-        <appender-ref ref="logstashConsoleAppender"/>
-    </root>
-    <!-- elastic search log level can be INFO or OFF so as to switch this logging during the delta run-->
-    <root level= "${elasticSearchLogLevel}" >
-        <appender-ref ref="elasticSearchAppender"/>
+        <appender-ref ref="${appender}"/>
     </root>
 </configuration>

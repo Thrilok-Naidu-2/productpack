@@ -6,11 +6,6 @@ import com.marksandspencer.utils.enumconverters.EnumCustomConvertable;
 import com.marksandspencer.utils.enumconverters.EnumMapping;
 import com.marksandspencer.utils.logging.LoggingConstants;
 
-import java.util.function.Function;
-
-import static java.util.Arrays.stream;
-import static java.util.stream.Collectors.toMap;
-
 public class ProductPackEnums {
 
 	public enum TradeItemFormat implements EnumCustomConvertable {
@@ -20,12 +15,6 @@ public class ProductPackEnums {
 		NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
 
 		private String value;
-
-		static {
-			EnumMapping.CONSTANTS.put(TradeItemFormat.class,
-					stream(values()).collect(toMap(TradeItemFormat::value, Function.identity())));
-
-		}
 
 		TradeItemFormat(final String value) {
 			this.value = value;

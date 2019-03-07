@@ -1,6 +1,7 @@
 package com.marksandspencer.dataextract.configuration;
 
 
+import com.marksandspencer.dataextract.helper.ProductPackEnumMapping;
 import com.marksandspencer.utils.enumconverters.EnumConverterFactory;
 import com.marksandspencer.utils.enumconverters.EnumToStringConverter;
 import com.mongodb.MongoClient;
@@ -59,10 +60,13 @@ public class MongoConfig {
     }
 
     @Bean
+    @Profile("integration")
     public MongoTemplate mongoTemplate(MongoDbFactory mongoDbFactory, MongoMappingContext context,
                                        EnumToStringConverter enumToStringConverter,
-                                       EnumConverterFactory enumConverterFactory) {
+                                       EnumConverterFactory enumConverterFactory,
+                                       ProductPackEnumMapping enumMap) {
 
+        enumMap.initializeEnumValues();
         MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDbFactory), context);
         mappingMongoConverter.setCustomConversions(new CustomConversions(CustomConversions.StoreConversions.NONE, Arrays.asList(enumToStringConverter, enumConverterFactory)));
 

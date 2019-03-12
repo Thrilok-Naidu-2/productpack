@@ -1,6 +1,7 @@
 package com.marksandspencer.pack.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
+import com.marksandspencer.pack.helper.ProductPackEnumMapping;
 import com.marksandspencer.pack.repository.ProductPackRepository;
 import com.marksandspencer.pack.service.ProductPackService;
 import com.marksandspencer.pack.service.impl.ProductPackServiceImpl;

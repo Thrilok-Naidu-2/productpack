@@ -32,7 +32,11 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import java.util.*;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import java.util.ArrayList;
+import java.util.HashMap;
 
 import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
@@ -311,7 +315,7 @@ public class ProductPackAcceptanceTest {
                 .get(getProductPackPath(), ProductPackFactory.PACK_ID)
                 .then().extract().response();
 
-        Assert.assertTrue(StringUtils.equals(actualPackResponse.getHeader(appUuidKey),uuid));
+        Assert.assertTrue(StringUtils.equals(actualPackResponse.getHeader(appUuidKey), uuid));
     }
 
     @Test

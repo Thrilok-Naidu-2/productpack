@@ -21,8 +21,8 @@ dependencies {
     compile "com.microsoft.azure:azure-storage:8.0.0"
     compile "commons-io:commons-io:2.5"
     compile "org.apache.httpcomponents:httpclient:4.5.6"
-    compile "com.marksandspencer:blob-framework:0.6"
-    compile "com.marksandspencer:common-utils:1.0.61"
+    compile "com.marksandspencer:blob-framework:0.9"
+    compile "com.marksandspencer:common-utils:1.0.63"
     compile 'io.kubernetes:client-java:2.0.0'
 
 }

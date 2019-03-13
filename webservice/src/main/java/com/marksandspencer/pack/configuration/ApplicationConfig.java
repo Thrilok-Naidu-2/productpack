@@ -1,6 +1,7 @@
 package com.marksandspencer.pack.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
+import com.marksandspencer.pack.helper.ProductPackEnumMapping;
 import com.marksandspencer.pack.repository.ProductPackRepository;
 import com.marksandspencer.pack.service.ProductPackService;
 import com.marksandspencer.pack.service.impl.ProductPackServiceImpl;
@@ -148,8 +149,10 @@ public class ApplicationConfig implements WebMvcConfigurer {
 
     @Bean
     public MongoTemplate mongoTemplate(MongoDbFactory mongoDbFactory, MongoMappingContext context,
-                                       EnumToStringConverter enumToStringConverter ) {
+                                       EnumToStringConverter enumToStringConverter,
+                                       ProductPackEnumMapping enumMap) {
 
+        enumMap.initializeEnumValues();
         MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDbFactory), context);
         mappingMongoConverter.setCustomConversions(new CustomConversions(CustomConversions.StoreConversions.NONE, Arrays.asList(enumToStringConverter, new EnumConverterFactory())));
 

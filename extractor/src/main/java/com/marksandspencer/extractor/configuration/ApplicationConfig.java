@@ -2,6 +2,7 @@ package com.marksandspencer.extractor.configuration;
 
 import com.marksandspencer.common.service.EventHubService;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
+import com.marksandspencer.helper.product.ProductPackEnumMapping;
 import com.marksandspencer.utils.enumconverters.EnumConverterFactory;
 import com.marksandspencer.utils.enumconverters.EnumToStringConverter;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
@@ -38,7 +39,7 @@ import java.util.Arrays;
 @EnableCaching
 @EnableMongoAuditing
 @Configuration
-@ComponentScan(value = {"com.marksandspencer.utils", "com.marksandspencer.extractor"}, excludeFilters = {
+@ComponentScan(value = {"com.marksandspencer.utils", "com.marksandspencer.extractor", "com.marksandspencer.helper.*"}, excludeFilters = {
         @ComponentScan.Filter(type = FilterType.REGEX, pattern = "com.marksandspencer.utils.serverless.*")})
 public class ApplicationConfig implements WebMvcConfigurer  {
 
@@ -134,8 +135,10 @@ public class ApplicationConfig implements WebMvcConfigurer  {
 
 	@Bean
 	public MongoTemplate mongoTemplate(MongoDbFactory mongoDbFactory, MongoMappingContext context,
-                                       EnumToStringConverter enumToStringConverter ) {
+                                       EnumToStringConverter enumToStringConverter,
+									   ProductPackEnumMapping enumMap) {
 
+		enumMap.initializeEnumValues();
 		MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDbFactory), context);
 		mappingMongoConverter.setCustomConversions(new CustomConversions(CustomConversions.StoreConversions.NONE, Arrays.asList(enumToStringConverter, new EnumConverterFactory())));
 

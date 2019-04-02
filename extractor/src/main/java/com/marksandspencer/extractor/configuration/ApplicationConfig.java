@@ -11,10 +11,7 @@ import com.mongodb.MongoClient;
 import com.mongodb.MongoClientOptions;
 import com.mongodb.MongoClientURI;
 import com.thoughtworks.xstream.XStream;
-import io.prometheus.client.exporter.MetricsServlet;
-import io.prometheus.client.hotspot.DefaultExports;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.web.servlet.ServletRegistrationBean;
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.ComponentScan;
@@ -117,16 +114,6 @@ public class ApplicationConfig implements WebMvcConfigurer  {
                 .allowedMethods("GET", "POST");
     }
 
-    /**
-     * Servlet registration bean.
-     *
-     * @return the servlet registration bean
-     */
-    @Bean
-    ServletRegistrationBean servletRegistrationBean() {
-        DefaultExports.initialize();
-        return new ServletRegistrationBean(new MetricsServlet(), "/metrics");
-    }
 
 	@Bean
 	ValidationJsonUtils validationJsonUtils() {

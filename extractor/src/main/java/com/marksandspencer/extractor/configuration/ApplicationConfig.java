@@ -28,7 +28,7 @@ import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.data.mongodb.config.EnableMongoAuditing;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
-import io.prometheus.client.CollectorRegistry;
+
 
 import java.util.Arrays;
 
@@ -100,11 +100,6 @@ public class ApplicationConfig implements WebMvcConfigurer  {
 	public XStream i0016XStream() {
 		return XStreamFactory.buildXStream(I0016Message.class);
 	}
-
-    @Bean
-    public CollectorRegistry collectorRegistry() {
-        return CollectorRegistry.defaultRegistry;
-    }
 
     @Override
     public void addCorsMappings(CorsRegistry registry) {

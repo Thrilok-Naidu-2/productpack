@@ -10,7 +10,6 @@ plugins {
 }
 
 def springBootVersion = '2.1.1.RELEASE'
-def prometheusVersion = '0.5.0'
 def restAssuredVersion = '3.1.1'
 
 apply from: 'gradleHelper/utils.gradle'
@@ -101,16 +100,16 @@ configure(subprojects.findAll {it.name in ["extractor","dataextract","webservice
 
         // not stack
         dependencies {
-            compile "io.prometheus:simpleclient:${prometheusVersion}"
-            compile "io.prometheus:simpleclient_hotspot:${prometheusVersion}"
-            compile "io.prometheus:simpleclient_servlet:${prometheusVersion}"
-            compile "io.prometheus:simpleclient_pushgateway:${prometheusVersion}"
-            compile "io.prometheus:simpleclient_spring_boot:${prometheusVersion}"
-            compile "org.codehaus.janino:janino:3.0.8"
+            compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
+            compile "org.springframework.boot:spring-boot-starter-actuator:${springBootVersion}"
+
+            compile "io.micrometer:micrometer-registry-prometheus:1.0.6"
+            compile "io.micrometer:micrometer-core:1.0.6"
+            compile group: 'org.aspectj', name: 'aspectjweaver', version: '1.9.2'
+
             compile "ch.qos.logback:logback-core:1.1.11"
             compile "ch.qos.logback:logback-access:1.2.3"
             compile "net.logstash.logback:logstash-logback-encoder:4.8"
-            compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
 
             testCompile "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
             testCompile "io.rest-assured:spring-mock-mvc:${restAssuredVersion}"

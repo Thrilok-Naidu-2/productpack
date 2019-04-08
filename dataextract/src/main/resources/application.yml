@@ -55,7 +55,7 @@ eventhub:
 dataextract:
   kubernetes:
     podName: productpack-dataextract
-    image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.41
+    image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.46
     service:  productpack-service
     namespace:  centralservices
     configFileLocation: /etc/kubeconfig/

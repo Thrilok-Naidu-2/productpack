@@ -112,6 +112,7 @@ public class I0016UpdateParserTest {
 		assertEquals(ONE_POINT_ZERO, packVersion.get(0).getVolume());
 		assertEquals(VOLUME_UoM_ISO, packVersion.get(0).getUnitsOfVolume());
 		assertEquals(barcodeLong, packVersion.get(0).getBarcodes().getgTIN().get(0));
+		assertEquals("ZA", packVersion.get(0).getBarcodes().getgTIN().get(1));
 	}
 
 	@Test

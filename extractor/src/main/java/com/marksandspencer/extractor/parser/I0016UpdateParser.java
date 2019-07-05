@@ -201,6 +201,7 @@ public class I0016UpdateParser {
 			productPackBarcode = new ProductPack.Barcodes();
 			for (final I0016Message.Ean ean : uom.getEan()) {
 				gTINs.add(ean.getIntlArticleNo());
+				gTINs.add(ean.getIntlArticleNoCat());
 				productPackBarcode.setgTIN(gTINs);
 			}
 		}

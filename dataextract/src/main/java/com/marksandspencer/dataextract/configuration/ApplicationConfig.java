@@ -1,7 +1,10 @@
 package com.marksandspencer.dataextract.configuration;
 
 
+import com.marksandspencer.utils.logging.LoggingFilter;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.web.servlet.FilterRegistrationBean;
+import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 
@@ -14,6 +17,9 @@ public class ApplicationConfig {
     @Value("${spring.data.mongodb.collectionName}")
     private String collectionName;
 
+    @Value("${product.uuid.key:x-transaction-id}")
+    private String appUuidKey;
+
     public String getCollectionName() {
         return collectionName;
     }
@@ -22,5 +28,15 @@ public class ApplicationConfig {
         this.collectionName = collectionName;
     }
 
+
+    @Bean
+    public FilterRegistrationBean filterBean() {
+        final FilterRegistrationBean filterRegBean = new FilterRegistrationBean();
+        filterRegBean.setFilter(new LoggingFilter(appUuidKey));
+        filterRegBean.addUrlPatterns("/api/packs/v1/*");
+        filterRegBean.setEnabled(Boolean.TRUE);
+        filterRegBean.setName("Requestloggingfilter");
+        return filterRegBean;
+    }
 
 }

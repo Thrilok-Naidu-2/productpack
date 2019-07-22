@@ -1,4 +1,6 @@
 product:
+  uuid:
+    key: 'x-transaction-id'
   apiKey: DummyKey
   endpoint: http://localhost
 security:

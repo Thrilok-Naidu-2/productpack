@@ -1,13 +1,11 @@
 package com.marksandspencer.pack.logging;
 
 import org.apache.commons.lang3.StringUtils;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-import javax.servlet.ServletException;
 import javax.servlet.FilterChain;
+import javax.servlet.ServletException;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
@@ -15,32 +13,31 @@ import java.util.UUID;
 
 public class LoggingFilter extends OncePerRequestFilter {
 
-    Logger logger = LoggerFactory.getLogger(LoggingFilter.class);
 
     private String appUuidKey;
 
-    private String gatewayCorrelationKey;
-
-    public LoggingFilter(final String appUuidKey, final String gatewayCorrelationKey) {
+    public LoggingFilter(final String appUuidKey) {
         this.appUuidKey = appUuidKey;
-        this.gatewayCorrelationKey = gatewayCorrelationKey;
     }
 
     @Override
     protected void doFilterInternal(final HttpServletRequest request, final HttpServletResponse response, final FilterChain filterChain) throws ServletException, IOException {
+
         try {
-            final String token = isGatewayCorrelationKeyValid(request)
-                    ? request.getHeader(gatewayCorrelationKey) :
+            final String token = StringUtils.isNotBlank(request.getHeader(appUuidKey))
+                    ? request.getHeader(appUuidKey) :
                     UUID.randomUUID().toString().toUpperCase().replace("-", "");
             MDC.put(appUuidKey, token);
             response.addHeader(appUuidKey, token);
+            logger.info("request Uri: " + request.getRequestURI()
+                    + (request.getQueryString() != null ? "?" + request.getQueryString() : ""));
             filterChain.doFilter(request, response);
         } finally {
+            logger.info("response Status: " + response.getStatus());
+            logger.info("response Timestamp: " + response.getHeader("Date"));
+            logger.info("response Transaction Id: " + response.getHeader(appUuidKey));
             MDC.clear();
         }
     }
 
-    private boolean isGatewayCorrelationKeyValid(final HttpServletRequest request) {
-        return !StringUtils.isEmpty(gatewayCorrelationKey) && !StringUtils.isEmpty(request.getHeader(gatewayCorrelationKey));
-    }
 }

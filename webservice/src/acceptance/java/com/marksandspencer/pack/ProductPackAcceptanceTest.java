@@ -4,7 +4,6 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.marksandspencer.pack.configuration.ProductPackConfig;
 import com.marksandspencer.pack.configuration.UserConfig;
 import com.marksandspencer.pack.domain.ProductPack;
-import com.marksandspencer.pack.factory.ProductPackFactory;
 import com.marksandspencer.pack.repository.ProductPackRepository;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.raml.RamlValidator;

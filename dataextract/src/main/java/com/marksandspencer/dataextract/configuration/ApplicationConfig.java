@@ -1,7 +1,7 @@
 package com.marksandspencer.dataextract.configuration;
 
 
-import com.marksandspencer.utils.logging.LoggingFilter;
+import com.marksandspencer.dataextract.logging.LoggingFilter;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;

@@ -1,5 +1,8 @@
 package com.marksandspencer.dataextract;
 
+import ch.qos.logback.classic.Level;
+import ch.qos.logback.classic.spi.ILoggingEvent;
+import ch.qos.logback.core.Appender;
 import com.marksandspencer.dataextract.configuration.ProductConfig;
 import com.marksandspencer.dataextract.configuration.ProductPackExtractProcessingConfig;
 import com.marksandspencer.dataextract.configuration.UserConfig;
@@ -14,10 +17,16 @@ import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.parsing.Parser;
 import io.restassured.response.ValidatableResponse;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
+import org.mockito.Captor;
+import org.mockito.Mock;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.web.server.LocalServerPort;
@@ -33,6 +42,8 @@ import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
+
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
@@ -47,6 +58,8 @@ import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.fail;
+import static org.mockito.Mockito.atLeastOnce;
+import static org.mockito.Mockito.verify;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @ExtendWith(SpringExtension.class)
@@ -129,12 +142,21 @@ public abstract class AbstractProductPackExtractIntegrationTest {
 
     protected abstract Collection<ProductPack> getExpectedProductPacks();
 
+    @Mock
+    Appender<ILoggingEvent> appender;
+
+    @Captor
+    ArgumentCaptor<ILoggingEvent> captor;
+
+
     @BeforeEach
     public void setup() {
         setAuthentication();
         clearUpTestFixure();
         assertEmptyCollection();
         buildTestFixture();
+        ch.qos.logback.classic.Logger logger = (ch.qos.logback.classic.Logger) LoggerFactory.getLogger(Logger.ROOT_LOGGER_NAME);
+        logger.addAppender(appender);
     }
 
     @AfterEach
@@ -250,6 +272,26 @@ public abstract class AbstractProductPackExtractIntegrationTest {
         assertThat(productPacks.length, is(expectedProductPacks.size()));
         final String missMatchBetweenResultAndExpected = "Expected productPacks missing from results";
         assertTrue(asList(productPacks).containsAll(expectedProductPacks), missMatchBetweenResultAndExpected);
+        try {
+            TimeUnit.SECONDS.sleep(200);
+        } catch (InterruptedException e) {
+            e.printStackTrace();
+        }
+        verify(appender, atLeastOnce()).doAppend(captor.capture());
+        final String expectedWarning = "DataExtract pods is Running";
+        boolean b = false;
+        for (ILoggingEvent event : captor.getAllValues()) {
+            if (Level.INFO.equals(event.getLevel())) {
+                String formattedMessage = event.getFormattedMessage();
+                if (expectedWarning.equals(formattedMessage)) {
+                    b = true;
+                    break;
+                }
+            }
+        }
+        Assertions.assertTrue(
+                b
+        );
     }
 
     private ValidatableResponse sendExtractRequestAndAssertCompletedResponse() {

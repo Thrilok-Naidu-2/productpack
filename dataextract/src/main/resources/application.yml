@@ -3,6 +3,9 @@ product:
     key: 'x-transaction-id'
   apiKey: DummyKey
   endpoint: http://localhost
+  dataExtractStatusCheckInterval: 180
+  numberOfThreads: 50
+
 security:
   azureConn: false
 spring.profiles.include: 'credentials'
@@ -206,3 +209,34 @@ dataextract:
     configFileName: prod-kubeconfig.yaml
 
 ---
+
+spring:
+  profiles: statusTest
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      replicaSet: dev-es-azure-eun-0001-shard-0
+      port: 27017
+      username: botman
+      database: dev-es-0001-mock
+      collectionName: ProductPack_Test
+      authentication-database: admin
+      customClusterUrl: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+
+dataextract:
+  kubernetes:
+    image: test
+
+storage:
+  blob:
+    resourceContext:
+      productPackExtract:
+        containerName:  integration-productpackextracts
+
+security:
+  azureConn: true
+
+product:
+  dataExtractStatusCheckInterval: 180
+  numberOfThreads: 100
+

@@ -5,6 +5,8 @@ import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -12,6 +14,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
+import static com.marksandspencer.dataextract.domain.status.ExtractStatus.RESTARTED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
 
 public class DataExtractStatusHelper {
@@ -27,6 +30,8 @@ public class DataExtractStatusHelper {
     private final String zippedDataextractExtension = ".json.gz";
 
     private final ProductPackExtractProcessingConfig processingConfig;
+
+    Logger logger = LoggerFactory.getLogger(DataExtractStatusHelper.class);
 
     public DataExtractStatusHelper(DataExtractStatusRepository dataExtractStatusRepository, DataExtractTimeUtils dataExtractTimeUtils, String extractName, ProductPackExtractProcessingConfig processingConfig) {
         this.dataExtractStatusRepository = dataExtractStatusRepository;
@@ -152,4 +157,11 @@ public class DataExtractStatusHelper {
         return dataExtractStatus.getExtractTime() != null;
     }
 
+    public boolean isDataExtractionRunningOrRestarted(final DataExtractStatus dataExtractStatus) {
+        return dataExtractStatus != null && (STARTED == dataExtractStatus.getExtractStatus() || IN_PROGRESS == dataExtractStatus.getExtractStatus() || RESTARTED == dataExtractStatus.getExtractStatus());
+    }
+
+    public void logErrorMessage(String error, DataExtractStatus dataExtractStatus) {
+        logger.error(error + " Extract Url: " + dataExtractStatus.getExtractUrl());
+    }
 }

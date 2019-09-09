@@ -40,7 +40,7 @@ public class ProductPackFactory {
         final List<String> gTINListOne = new ArrayList<>();
         gTINListOne.add("12312312312312");
         gTINListOne.add("45645645645645");
-        barcodesOne.setgTIN(gTINListOne);
+        barcodesOne.setOuterPackGtin(gTINListOne);
         packVersionOne.setBarCodes(barcodesOne);
         packVersionListOne.add(packVersionOne);
         list_one.setPackVersion(packVersionListOne);
@@ -68,7 +68,7 @@ public class ProductPackFactory {
         final List<String> gTINListTwo = new ArrayList<>();
         gTINListTwo.add("12312312312312");
         gTINListTwo.add("45645645645645");
-        barcodesTwo.setgTIN(gTINListTwo);
+        barcodesTwo.setOuterPackGtin(gTINListTwo);
         packVersionTwo.setBarCodes(barcodesTwo);
         packVersionListTwo.add(packVersionTwo);
         list_two.setPackVersion(packVersionListTwo);
@@ -119,7 +119,7 @@ public class ProductPackFactory {
         final List<String> gTINList = new ArrayList<>();
         gTINList.add("12312312312312");
         gTINList.add("45645645645645");
-        barcodes.setgTIN(gTINList);
+        barcodes.setOuterPackGtin(gTINList);
         packVersions.setBarCodes(barcodes);
         packVersion.add(packVersions);
         productPack.setPackVersion(packVersion);

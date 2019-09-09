@@ -134,7 +134,7 @@
           "type": "object",
           "properties": {
             "outerPackGtin": {
-              "$ref": "#/definitions/productpack/definitions/gTIN"
+              "$ref": "#/definitions/productpack/definitions/outerPackGtin"
             }
           }
         },

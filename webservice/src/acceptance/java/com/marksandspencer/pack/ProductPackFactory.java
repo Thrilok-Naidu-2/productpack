@@ -42,7 +42,7 @@ public class ProductPackFactory {
         gTINListOne.add("000000000000Z1");
         gTINListOne.add("45645645645645");
         gTINListOne.add("000000000000Z2");
-        barcodesOne.setgTIN(gTINListOne);
+        barcodesOne.setOuterPackGtin(gTINListOne);
         packVersionOne.setBarCodes(barcodesOne);
         packVersionListOne.add(packVersionOne);
         list_one.setPackVersion(packVersionListOne);
@@ -72,7 +72,7 @@ public class ProductPackFactory {
         gTINListOne.add("000000000000Z1");
         gTINListTwo.add("45645645645645");
         gTINListOne.add("000000000000Z2");
-        barcodesTwo.setgTIN(gTINListTwo);
+        barcodesTwo.setOuterPackGtin(gTINListTwo);
         packVersionTwo.setBarCodes(barcodesTwo);
         packVersionListTwo.add(packVersionTwo);
         list_two.setPackVersion(packVersionListTwo);
@@ -125,7 +125,7 @@ public class ProductPackFactory {
         gTINList.add("000000000000Z1");
         gTINList.add("45645645645645");
         gTINList.add("000000000000Z2");
-        barcodes.setgTIN(gTINList);
+        barcodes.setOuterPackGtin(gTINList);
         packVersions.setBarCodes(barcodes);
         packVersion.add(packVersions);
         productPack.setPackVersion(packVersion);

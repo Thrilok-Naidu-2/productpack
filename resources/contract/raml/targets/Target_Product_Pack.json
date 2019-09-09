@@ -142,14 +142,14 @@
 									"maxLength": 12
 								}
 							},
-							"oUTERpACKgTIN": {
+							"outerPackGtin ": {
 								"description": "Defines the type of barcode - GTIN. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is UnitDef and ZZ is gTIN",
 								"type": "array",
 								"minItems": 1,
 								"items": {
 									"description": "The actual barcode. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo ",
 									"type": "string",
-									"minLength": 13,
+									"minLength": 8,
 									"maxLength": 14
 								}
 							}

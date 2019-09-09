@@ -133,19 +133,19 @@
           "description": "Ideally STIG but any barcode on the packaging used to identify the product trade pack",
           "type": "object",
           "properties": {
-            "gTIN": {
+            "outerPackGtin": {
               "$ref": "#/definitions/productpack/definitions/gTIN"
             }
           }
         },
-        "gTIN": {
-          "description": "Defines the type of barcode - GTIN. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is UnitDef and IntlArticleNoCat is EAN Category ",
+        "outerPackGtin": {
+          "description": "Defines the type of barcode - GTIN. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is UnitDef and ZZ is gTIN",
           "type": "array",
           "minItems": 1,
           "items": {
             "description": "The actual barcode. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo  and I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat",
             "type": "string",
-            "minLength": 14,
+            "minLength": 8,
             "maxLength": 14
           }
         }

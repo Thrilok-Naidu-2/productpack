@@ -17,7 +17,7 @@ public class ProductPackConstants {
 
     public static final List<String> STATUS_CODES_DELETE = new ArrayList<>(Collections.singletonList("08"));
 
-    public static final List<String> UPC_BARCODE_INTL_ARTICLE_NOCAT_LIST = new ArrayList<>(Arrays.asList("Z1", "Z2", "Z9", "ZA"));
+    public static final List<String> UPC_BARCODE_INTL_ARTICLE_NOCAT_LIST = new ArrayList<>(Arrays.asList("Z1", "Z2", "Z9", "ZA", "ZZ"));
 
     static {
 
@@ -39,5 +39,7 @@ public class ProductPackConstants {
     public static final String UoM_OUTER = "O0(.*)";
 
     public static final String UoM_INNER = "I0(.*)";
+
+    public static final String INTL_ARTICLE_NO_CAT = "ZZ";  // Added for MFS-3496
 
 }

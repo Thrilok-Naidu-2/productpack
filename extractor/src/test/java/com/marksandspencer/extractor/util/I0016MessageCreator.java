@@ -89,7 +89,7 @@ public class I0016MessageCreator {
         uom.setWeightUoMiso(WEIGHT_UoM_ISO);
         uom.setVolumeUoMiso(VOLUME_UoM_ISO);
         ean.setIntlArticleNo(BARCODE_LONG);
-        ean.setIntlArticleNoCat("ZA");
+        ean.setIntlArticleNoCat("ZZ");
         uom.setEan(Arrays.asList(ean));
         uomList.add(uom);
         return uomList;

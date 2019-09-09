@@ -23,6 +23,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import static com.marksandspencer.extractor.domain.kafka.ProductPackConstants.INTL_ARTICLE_NO_CAT;
+
 @Component
 public class I0016UpdateParser {
 
@@ -200,9 +202,10 @@ public class I0016UpdateParser {
 		if (uom.getEan() != null) {
 			productPackBarcode = new ProductPack.Barcodes();
 			for (final I0016Message.Ean ean : uom.getEan()) {
-				gTINs.add(ean.getIntlArticleNo());
-				gTINs.add(ean.getIntlArticleNoCat());
-				productPackBarcode.setgTIN(gTINs);
+				if (ean.getIntlArticleNoCat().equalsIgnoreCase(INTL_ARTICLE_NO_CAT)) {
+					gTINs.add(ean.getIntlArticleNo());
+				}
+				productPackBarcode.setOuterPackGtin(gTINs);
 			}
 		}
 		return productPackBarcode;

@@ -6,6 +6,7 @@ import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.Appender;
 import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.logging.ProductPackLoggingConstants;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.ProductPackRepository;
 import io.restassured.RestAssured;
@@ -103,15 +104,13 @@ public class ProductPackExtractStatusTest {
 		}
 
 		verify(appender, atLeastOnce()).doAppend(captor.capture());
-		final String expectedWarning = "DataExtract pod is not responding Extract Url: " + DATA_EXTRACT_PATH;
+		final String expectedWarning = ProductPackLoggingConstants.DATAEXTRACT_NOT_RESPONDING + DATA_EXTRACT_PATH;
 
 
 		boolean b = false;
 		for (ILoggingEvent event : captor.getAllValues()) {
 			if (Level.ERROR.equals(event.getLevel())) {
 				String formattedMessage = event.getFormattedMessage();
-				System.out.println("Expected:" + expectedWarning);
-				System.out.println("Actual:" + formattedMessage);
 				if (expectedWarning.equals(formattedMessage)) {
 					b = true;
 					break;

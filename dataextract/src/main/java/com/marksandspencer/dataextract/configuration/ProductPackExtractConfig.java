@@ -31,8 +31,7 @@ public class ProductPackExtractConfig {
 
     @Bean
     public Executor executorService() {
-        Executor executor = Executors.newFixedThreadPool(numberOfThreads);
-        return executor;
+        return Executors.newFixedThreadPool(numberOfThreads);
     }
 
 
@@ -62,10 +61,10 @@ public class ProductPackExtractConfig {
     @Bean
     public DataExtractService productPackExtractDataExtractService(final DataExtractStatusHelper dataExtractStatusHelper,
                                                                    final KubernetesPodService kubernetesPodService,
-                                                                   final DataExtractHelper dataExtractHelper, final KubernetesParameters kubernetesParameters,
-                                                                   final Executor executorService) {
+                                                                   final DataExtractHelper dataExtractHelper,
+                                                                   final KubernetesParameters kubernetesParameters) {
         return new DataExtractServiceImpl(dataExtractStatusHelper, kubernetesPodService, dataExtractHelper,
-                kubernetesParameters, executorService);
+                kubernetesParameters, executorService());
     }
 
     @Bean

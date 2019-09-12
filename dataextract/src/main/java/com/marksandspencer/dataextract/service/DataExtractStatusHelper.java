@@ -161,7 +161,4 @@ public class DataExtractStatusHelper {
         return dataExtractStatus != null && (STARTED == dataExtractStatus.getExtractStatus() || IN_PROGRESS == dataExtractStatus.getExtractStatus() || RESTARTED == dataExtractStatus.getExtractStatus());
     }
 
-    public void logErrorMessage(String error, DataExtractStatus dataExtractStatus) {
-        logger.error(error + " Extract Url: " + dataExtractStatus.getExtractUrl());
-    }
 }

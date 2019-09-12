@@ -2,6 +2,7 @@ package com.marksandspencer.dataextract.service.impl;
 
 import com.marksandspencer.dataextract.domain.ProductPackRequest;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
+import com.marksandspencer.dataextract.logging.ProductPackLoggingConstants;
 import com.marksandspencer.dataextract.service.DataExtractHelper;
 import com.marksandspencer.dataextract.service.DataExtractService;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
@@ -108,8 +109,7 @@ public class DataExtractServiceImpl implements DataExtractService {
             }
             DataExtractStatus newDataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(dataExtractStatus.getExtractUrl());
             if (statusHelper.isDataExtractionRunningOrRestarted(newDataExtractStatus) && statusHelper.isDataExtractFailed(newDataExtractStatus)) {
-                statusHelper.logErrorMessage("DataExtract pod is not responding", dataExtractStatus);
-            } else {
+				logger.error(ProductPackLoggingConstants.DATAEXTRACT_NOT_RESPONDING + dataExtractStatus.getExtractUrl());
                 logger.info("DataExtract pods is Running");
             }
         });

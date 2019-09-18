@@ -6,3 +6,4 @@
 * trigger for set version of console
 * triggering for internal url documentation
 * triggering build for api console
+* triggering build for api console

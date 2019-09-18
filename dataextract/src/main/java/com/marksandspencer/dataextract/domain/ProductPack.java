@@ -327,14 +327,14 @@ public class ProductPack {
     public static class Barcodes {
 
         @JsonProperty
-        private List<String> gTIN;
+        private List<String> outerPackGtin;
 
-        public List<String> getgTIN() {
-            return gTIN;
+        public List<String> getOuterPackGtin() {
+            return outerPackGtin;
         }
 
-        public void setgTIN(final List<String> gTIN) {
-            this.gTIN = gTIN;
+        public void setOuterPackGtin(List<String> outerPackGtin) {
+            this.outerPackGtin = outerPackGtin;
         }
 
         @Override
@@ -350,21 +350,21 @@ public class ProductPack {
             final Barcodes barcodes = (Barcodes) o;
 
             return new EqualsBuilder()
-                    .append(gTIN, barcodes.gTIN)
+                    .append(outerPackGtin, barcodes.outerPackGtin)
                     .isEquals();
         }
 
         @Override
         public int hashCode() {
             return new HashCodeBuilder(17, 37)
-                    .append(gTIN)
+                    .append(outerPackGtin)
                     .toHashCode();
         }
 
         @Override
         public String toString() {
             return new ToStringBuilder(this)
-                    .append("gTIN", gTIN)
+                    .append("outerPackGtin", outerPackGtin)
                     .toString();
         }
     }

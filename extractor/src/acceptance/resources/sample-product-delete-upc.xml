@@ -98,7 +98,7 @@
                 <SellToDateDC>00000000</SellToDateDC>
                 <ValuationClass>Z002</ValuationClass>
                 <ValuationMargin>0.00</ValuationMargin>
-                <CreationStatus>05</CreationStatus>
+                <CreationStatus>08</CreationStatus>
                 <BrandId>000</BrandId>
                 <FiberCode1Pct>000</FiberCode1Pct>
                 <FiberCode2Pct>000</FiberCode2Pct>
@@ -708,7 +708,7 @@
                 <SellToDateDC>00000000</SellToDateDC>
                 <ValuationClass>Z002</ValuationClass>
                 <ValuationMargin>0.00</ValuationMargin>
-                <CreationStatus>05</CreationStatus>
+                <CreationStatus>08</CreationStatus>
                 <BrandId>000</BrandId>
                 <FiberCode1Pct>000</FiberCode1Pct>
                 <FiberCode2Pct>000</FiberCode2Pct>
@@ -843,7 +843,7 @@
                     <EAN>
                         <Function>005</Function>
                         <IntlArticleNo>06478636</IntlArticleNo>
-                        <IntlArticleNoCat>ZZ</IntlArticleNoCat>
+                        <IntlArticleNoCat>Z1</IntlArticleNoCat>
                     </EAN>
                     <UoMArtText>
                         <ArticleNo>000000021200085999</ArticleNo>

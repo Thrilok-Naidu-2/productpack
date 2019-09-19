@@ -17,6 +17,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 
 import java.time.Instant;
+import java.time.temporal.ChronoUnit;
 
 public class ResponseBuilder {
 
@@ -117,8 +118,8 @@ public class ResponseBuilder {
 
     private OngoingResponse createOngoingResponse(final DataExtractStatus dataExtractStatus, final ExtractStatus extractStatus) {
         OngoingResponse response = null;
-        final Instant startedAt = dataExtractStatus.getExtractTime();
-        final Instant expectedAt = dataExtractTimeUtils.getExpectedTime(startedAt);
+        final Instant startedAt = dataExtractStatus.getExtractTime().truncatedTo(ChronoUnit.MILLIS);
+        final Instant expectedAt = dataExtractTimeUtils.getExpectedTime(startedAt).truncatedTo(ChronoUnit.MILLIS);
         final Instant heartbeat = dataExtractStatus.getHeartbeat();
         final String transactionId = dataExtractStatus.getTransactionId();
         if (StringUtils.equals(dataExtractStatus.getExtractName() , EXTRACT_STATUS_NAME)) {
@@ -129,8 +130,8 @@ public class ResponseBuilder {
     }
 
     private CompletedResponse createCompletedResponse(final DataExtractStatus dataExtractStatus) {
-        final Instant createdAt = dataExtractStatus.getExtractTime();
-        final Instant expiresAt = dataExtractTimeUtils.getExpiryTime(createdAt);
+        final Instant createdAt = dataExtractStatus.getExtractTime().truncatedTo(ChronoUnit.MILLIS);
+        final Instant expiresAt = dataExtractTimeUtils.getExpiryTime(createdAt).truncatedTo(ChronoUnit.MILLIS);
         final Instant heartbeat = dataExtractStatus.getHeartbeat();
         return (CompletedResponse) getProductPackExtractResponse( dataExtractStatus , null ,
                 COMPLETED_STATUS , createdAt , heartbeat , null, expiresAt);

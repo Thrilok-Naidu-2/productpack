@@ -110,7 +110,6 @@ public class DataExtractServiceImpl implements DataExtractService {
             DataExtractStatus newDataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(dataExtractStatus.getExtractUrl());
             if (statusHelper.isDataExtractionRunningOrRestarted(newDataExtractStatus) && statusHelper.isDataExtractFailed(newDataExtractStatus)) {
 				logger.error(ProductPackLoggingConstants.DATAEXTRACT_NOT_RESPONDING + dataExtractStatus.getExtractUrl());
-                logger.info("DataExtract pods is Running");
             } else {
                 logger.info("DataExtract pods is Running");
             }

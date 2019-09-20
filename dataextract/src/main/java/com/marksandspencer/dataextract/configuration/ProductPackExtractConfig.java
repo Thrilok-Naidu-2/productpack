@@ -17,11 +17,22 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.util.concurrent.Executor;
+import java.util.concurrent.Executors;
+
 @Configuration
 public class ProductPackExtractConfig {
 
 	//This is a global name that needs to be unique across all services.
 	public static final String EXTRACT_STATUS_NAME = "productpack";
+
+    @Value("${product.numberOfThreads}")
+    private int numberOfThreads;
+
+    @Bean
+    public Executor executorService() {
+        return Executors.newFixedThreadPool(numberOfThreads);
+    }
 
 
     @Bean
@@ -50,9 +61,10 @@ public class ProductPackExtractConfig {
     @Bean
     public DataExtractService productPackExtractDataExtractService(final DataExtractStatusHelper dataExtractStatusHelper,
                                                                    final KubernetesPodService kubernetesPodService,
-                                                                   final DataExtractHelper dataExtractHelper, final KubernetesParameters kubernetesParameters) {
+                                                                   final DataExtractHelper dataExtractHelper,
+                                                                   final KubernetesParameters kubernetesParameters) {
         return new DataExtractServiceImpl(dataExtractStatusHelper, kubernetesPodService, dataExtractHelper,
-                kubernetesParameters);
+                kubernetesParameters, executorService());
     }
 
     @Bean

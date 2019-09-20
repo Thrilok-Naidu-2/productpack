@@ -18,6 +18,7 @@ import org.mockito.quality.Strictness;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
+import java.util.concurrent.Executor;
 
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.RESTARTED;
@@ -42,6 +43,9 @@ public class DataExtractServiceTest {
 
     @InjectMocks
     private DataExtractServiceImpl dataExtractService;
+
+    @Mock
+    private Executor executor;
 
     private static final String URL = "/api/packs/v1/dataextract";
 

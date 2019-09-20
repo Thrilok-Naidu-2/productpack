@@ -226,6 +226,7 @@ spring:
 dataextract:
   kubernetes:
     image: test
+    configFileLocation:
 
 storage:
   blob:

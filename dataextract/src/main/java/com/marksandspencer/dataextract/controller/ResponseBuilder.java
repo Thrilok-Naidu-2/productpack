@@ -17,7 +17,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 
 import java.time.Instant;
-import java.time.temporal.ChronoUnit;
 
 public class ResponseBuilder {
 
@@ -118,8 +117,8 @@ public class ResponseBuilder {
 
     private OngoingResponse createOngoingResponse(final DataExtractStatus dataExtractStatus, final ExtractStatus extractStatus) {
         OngoingResponse response = null;
-        final Instant startedAt = dataExtractStatus.getExtractTime().truncatedTo(ChronoUnit.MILLIS);
-        final Instant expectedAt = dataExtractTimeUtils.getExpectedTime(startedAt).truncatedTo(ChronoUnit.MILLIS);
+        final Instant startedAt = dataExtractStatus.getExtractTime();
+        final Instant expectedAt = dataExtractTimeUtils.getExpectedTime(startedAt);
         final Instant heartbeat = dataExtractStatus.getHeartbeat();
         final String transactionId = dataExtractStatus.getTransactionId();
         if (StringUtils.equals(dataExtractStatus.getExtractName() , EXTRACT_STATUS_NAME)) {

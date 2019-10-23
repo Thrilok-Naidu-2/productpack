@@ -40,7 +40,7 @@ storage:
   blob:
     account:
       defaultEndPointProtocol: https
-      accountName: devdataextractblob
+      accountName: esdevdataextractblob
       endPointSuffix: core.windows.net
     resourceContext:
       productPackExtract:
@@ -135,6 +135,8 @@ processing:
 
 storage:
   blob:
+    account:
+      accountName: esdevdataextractblob
     resourceContext:
       productPackExtract:
         containerName: stage-productpackextracts

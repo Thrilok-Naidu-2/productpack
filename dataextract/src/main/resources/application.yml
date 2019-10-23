@@ -136,7 +136,7 @@ processing:
 storage:
   blob:
     account:
-      accountName: esdevdataextractblob
+      accountName: esstagedataextractblob
     resourceContext:
       productPackExtract:
         containerName: stage-productpackextracts

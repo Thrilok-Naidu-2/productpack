@@ -91,7 +91,7 @@ spring:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       replicaSet: dev-es-azure-eun-0001-shard-0
       port: 27017
-      username: botman
+      username: esuser
       database: dev-es-0001-mock
       collectionName: ProductPack_Test
       authentication-database: admin
@@ -118,7 +118,7 @@ spring:
   data:
     mongodb:
       host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
-      username: botman
+      username: esuser
       database: prod-es-0001
       authentication-database: admin
       collectionName: ProductPack_01
@@ -152,7 +152,7 @@ spring:
   data:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      username: botman
+      username: esuser
       database: dev-es-0001
       authentication-database: admin
       collectionName: ProductPack_01
@@ -221,7 +221,7 @@ spring:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
       replicaSet: dev-es-azure-eun-0001-shard-0
       port: 27017
-      username: botman
+      username: esuser
       database: dev-es-0001-mock
       collectionName: ProductPack_Test
       authentication-database: admin

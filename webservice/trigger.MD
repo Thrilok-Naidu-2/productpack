@@ -15,3 +15,4 @@ triggering new build
 #triggering stack test
 #triggering stackTest pointing MQ to private IP
 #trigger build to test soapui
+#triggering new build to test soapui

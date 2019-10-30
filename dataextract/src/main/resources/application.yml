@@ -202,6 +202,8 @@ processing:
 storage:
   blob:
     resourceContext:
+      account:
+        accountName: esproddataextractblob
       productpackextract:
         containerName: prod-productpackextracts
 

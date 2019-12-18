@@ -40,6 +40,6 @@ public class ProductPackConstants {
 
     public static final String UoM_INNER = "I0(.*)";
 
-    public static final String INTL_ARTICLE_NO_CAT = "ZZ";  // Added for MFS-3496
+    public static final List<String> INTL_ARTICLE_NO_CAT_LIST =  new ArrayList<>(Arrays.asList("ZW", "ZX", "ZY", "ZZ"));  // Added for MFS-4130
 
 }

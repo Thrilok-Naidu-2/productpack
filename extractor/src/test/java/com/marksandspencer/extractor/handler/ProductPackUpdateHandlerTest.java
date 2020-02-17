@@ -4,8 +4,9 @@ import com.marksandspencer.extractor.domain.persistence.ProductPack;
 import com.marksandspencer.extractor.factory.ProductPackFactory;
 import com.marksandspencer.extractor.repository.ProductPackRepository;
 import com.marksandspencer.common.service.EventHubService;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
 
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
@@ -29,7 +30,7 @@ public class ProductPackUpdateHandlerTest {
 
 	private final ProductPackUpdateHandler productPackUpdateHandler = new ProductPackUpdateHandler();
 
-	@Before
+	@BeforeEach
 	public void before() {
 		setField(productPackUpdateHandler, "sendEvents", true);
 		productPackUpdateHandler.setProductPackRepository(productPackRepository);

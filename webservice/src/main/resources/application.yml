@@ -79,7 +79,7 @@ spring:
   data:
     mongodb:
       host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
-      username: botman
+      username: esuser
       database: prod-es-0001
       authentication-database: admin
       packCollectionName: ProductPack_01
@@ -95,7 +95,7 @@ spring:
   data:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      username: botman
+      username: esuser
       database: dev-es-0001
       authentication-database: admin
       packCollectionName: ProductPack_01

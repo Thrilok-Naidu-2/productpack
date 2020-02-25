@@ -155,7 +155,6 @@ public class ProductPackAcceptanceTest {
     public void setup() {
         final UserConfig.User user = userConfig.getUser();
         RestAssured.authentication = basic(user.getName(), user.getPassword());
-        buildTestSetUp();
     }
 
 

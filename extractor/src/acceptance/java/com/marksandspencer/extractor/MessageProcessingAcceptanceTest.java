@@ -4,6 +4,7 @@ import com.marksandspencer.extensions.KafkaContainerExtension;
 import com.marksandspencer.extensions.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.ProductPack;
+import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.ProductPackRepository;
 import com.marksandspencer.utils.files.FileUtils;
@@ -16,6 +17,7 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import java.time.Instant;
 import java.util.ArrayList;
@@ -33,6 +35,7 @@ import static com.marksandspencer.helper.product.ParserUtils.isArticleCategoryTo
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
 @DirtiesContext
+@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_PRODUCT = "sample-product.xml";
@@ -58,6 +61,9 @@ public class MessageProcessingAcceptanceTest {
 
     @Autowired
     private KafkaMessageParser kafkaMessageParser;
+
+    @Autowired
+    private Listener productExtractor;
 
 
     private final List<ProductMessage> messages = new ArrayList<>();

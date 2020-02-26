@@ -4,7 +4,6 @@ import com.marksandspencer.extensions.KafkaContainerExtension;
 import com.marksandspencer.extensions.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.ProductPack;
-import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.ProductPackRepository;
 import com.marksandspencer.utils.files.FileUtils;
@@ -59,9 +58,6 @@ public class MessageProcessingAcceptanceTest {
 
     @Autowired
     private KafkaMessageParser kafkaMessageParser;
-
-    @Autowired
-    private Listener productExtractor;
 
 
     private final List<ProductMessage> messages = new ArrayList<>();

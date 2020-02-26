@@ -1,5 +1,7 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.extensions.KafkaContainerExtension;
+import com.marksandspencer.extensions.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.ProductPack;
 import com.marksandspencer.extractor.kafka.Listener;
@@ -11,26 +13,16 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.kafka.core.DefaultKafkaProducerFactory;
-import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.kafka.test.EmbeddedKafkaBroker;
-import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-import org.springframework.test.context.TestPropertySource;
-import org.springframework.kafka.test.context.EmbeddedKafka;
-import org.springframework.kafka.core.ProducerFactory;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -42,9 +34,6 @@ import static com.marksandspencer.helper.product.ParserUtils.isArticleCategoryTo
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
 @DirtiesContext
-@EmbeddedKafka(topics = {"sample-topic"})
-@ActiveProfiles("acceptanceTest")
-@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
 public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_PRODUCT = "sample-product.xml";
@@ -57,11 +46,13 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_PRODUCT_DELETE_UPC = "sample-product-delete-upc.xml";
 
-    @Value("${kafka.topic}")
-    private String topic;
 
-    @Value("${kafka.timeout}")
-    private int kafkaTimeout;
+    @RegisterExtension
+    public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
+
+    @RegisterExtension
+    public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
+
 
     @Autowired
     private ProductPackRepository productPackRepository;
@@ -72,10 +63,6 @@ public class MessageProcessingAcceptanceTest {
     @Autowired
     private Listener productExtractor;
 
-    @Autowired
-    private EmbeddedKafkaBroker embeddedKafka;
-
-    private static KafkaTemplate<ProductPack, String> template;
 
     private final List<ProductMessage> messages = new ArrayList<>();
 
@@ -83,22 +70,18 @@ public class MessageProcessingAcceptanceTest {
 
     private final List<ProductPack> productPacks = new ArrayList<>();
 
-    private KafkaTemplate<ProductPack, String> buildKafkaTemplate() {
-        Map<String, Object> senderProps = KafkaTestUtils.producerProps(embeddedKafka);
-        ProducerFactory<ProductPack, String> pf = new DefaultKafkaProducerFactory<>(senderProps);
-        return new KafkaTemplate<>(pf);
-    }
 
     @BeforeAll
     public static void beforeAll() {
         System.setProperty("appender", "logstashConsoleAppender");
         System.setProperty("elasticSearchUrl", "");
+        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+        System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
     }
 
     @BeforeEach
     public void setUp() {
-        this.template = buildKafkaTemplate();
-        this.template.setDefaultTopic(topic);
+        KAFKA_CONTAINER_EXTENSION.createProducer();
     }
 
     @AfterEach
@@ -106,7 +89,6 @@ public class MessageProcessingAcceptanceTest {
         final Set<String> ids = getUniqueProductIdsFromMessages();
 
         for (String id : ids) {
-//            System.out.println("id to be deleted is :" + id);
             productPackRepository.deleteByProductId(id);
         }
     }
@@ -206,7 +188,7 @@ public class MessageProcessingAcceptanceTest {
 
     private void processMessagesIntoProductPacks() throws InterruptedException {
         for (final ProductMessage message : messagesPack) {
-            putMessageOnKafka(message.getMessage());
+            KAFKA_CONTAINER_EXTENSION.runProducer("topic", message.getMessage());
             productPacks.addAll(findProductPacksInRepositoryByMessage(message));
         }
     }
@@ -216,11 +198,6 @@ public class MessageProcessingAcceptanceTest {
         return message.getProductIds().stream().map(productId -> findByProductPackByProductId(productId)).collect(Collectors.toList());
     }
 
-    private void putMessageOnKafka(final String message) throws InterruptedException {
-        template.send(topic, message);
-        productExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        productExtractor.resetLatch();
-    }
 
     private ProductPack findByProductPackByProductId(final String productId) {
         return productPackRepository.findFirstByProductId(productId);

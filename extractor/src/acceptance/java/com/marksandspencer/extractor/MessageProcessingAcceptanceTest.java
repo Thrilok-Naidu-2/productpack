@@ -172,6 +172,8 @@ public class MessageProcessingAcceptanceTest {
     private void addMessageFromFile(final String fileName) {
         final ProductMessage message = buildProductMessageFromFile(fileName);
         messagesPack.add(message);
+        System.out.println("messagesPack size: " + messagesPack.size());
+
     }
 
     private ProductMessage buildProductMessageFromFile(final String fileName) {

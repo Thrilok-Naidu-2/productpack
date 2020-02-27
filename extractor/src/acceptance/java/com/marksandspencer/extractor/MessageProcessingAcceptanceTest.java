@@ -15,6 +15,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.TestPropertySource;
@@ -24,6 +25,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -35,7 +37,7 @@ import static com.marksandspencer.helper.product.ParserUtils.isArticleCategoryTo
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
 @DirtiesContext
-@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration, org.springframework.boot.autoconfigure.kafka.KafkaAutoConfiguration"})
+@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_PRODUCT = "sample-product.xml";
@@ -55,6 +57,8 @@ public class MessageProcessingAcceptanceTest {
     @RegisterExtension
     public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
 
+    @Value("${kafka.timeout}")
+    private int kafkaTimeout;
 
     @Autowired
     private ProductPackRepository productPackRepository;
@@ -191,7 +195,11 @@ public class MessageProcessingAcceptanceTest {
     private void processMessagesIntoProductPacks() throws InterruptedException {
         for (final ProductMessage message : messagesPack) {
             KAFKA_CONTAINER_EXTENSION.runProducer("topic", message.getMessage());
+            productExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+            productExtractor.resetLatch();
             productPacks.addAll(findProductPacksInRepositoryByMessage(message));
+            System.out.println("productpacks: " + productPacks);
+
         }
     }
 

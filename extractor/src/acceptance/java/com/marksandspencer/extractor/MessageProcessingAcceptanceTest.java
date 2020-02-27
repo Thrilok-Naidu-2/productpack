@@ -207,7 +207,11 @@ public class MessageProcessingAcceptanceTest {
 
 
     private List<ProductPack> findProductPacksInRepositoryByMessage(final ProductMessage message) {
-        return message.getProductIds().stream().map(productId -> findByProductPackByProductId(productId)).collect(Collectors.toList());
+
+        List<ProductPack> productPackList = message.getProductIds().stream().map(productId -> findByProductPackByProductId(productId)).collect(Collectors.toList());
+        System.out.println("productPackList:" + productPackList);
+        System.out.println("productPacks from message :" + message.getProductIds());
+        return productPackList;
     }
 
 

@@ -5,6 +5,14 @@ plugins {
 
 mainClassName = "com.marksandspencer.extractor.ExtractorApplication"
 
+repositories {
+
+    flatDir {
+        dirs "$rootDir/gradle/dependencies/mq"
+    }
+}
+
+
 jar {
     enabled = true
     baseName = 'productpack-extractor-service'

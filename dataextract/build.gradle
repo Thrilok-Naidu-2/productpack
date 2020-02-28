@@ -4,6 +4,13 @@ plugins {
 
 mainClassName = "com.marksandspencer.dataextract.DataextractApplication"
 
+repositories {
+
+    flatDir {
+        dirs "$rootDir/gradle/dependencies/mq"
+    }
+}
+
 jar {
     enabled = true
     baseName = 'product-pack-dataextract-service'

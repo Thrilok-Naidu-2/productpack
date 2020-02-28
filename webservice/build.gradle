@@ -5,6 +5,13 @@ plugins {
 
 mainClassName = "com.marksandspencer.pack.Application"
 
+repositories {
+
+    flatDir {
+        dirs "$rootDir/gradle/dependencies/mq"
+    }
+}
+
 jar {
     enabled = true
     baseName = 'productpack-service-webservice'

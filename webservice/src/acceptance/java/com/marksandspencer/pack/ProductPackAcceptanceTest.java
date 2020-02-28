@@ -392,14 +392,11 @@ public class ProductPackAcceptanceTest {
     private void buildTestSetUp() {
 
         final int initialData = (int) productPackRepository.count();
-        System.out.println("initialData 0: " + initialData);
         assertThat(initialData, is(0));
 
         createAndAddProductPack();
 
         final int newCount = (int) productPackRepository.count();
-        System.out.println("initialData 1: " + initialData);
-        System.out.println("newCount: " + newCount);
         assertThat(newCount, is(initialData + 1));
     }
 

@@ -57,6 +57,9 @@ public class MessageProcessingAcceptanceTest {
     @RegisterExtension
     public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
 
+    @Value("${kafka.topic}")
+    private String topic;
+
     @Value("${kafka.timeout}")
     private int kafkaTimeout;
 
@@ -88,6 +91,7 @@ public class MessageProcessingAcceptanceTest {
     @BeforeEach
     public void setUp() {
         KAFKA_CONTAINER_EXTENSION.createProducer();
+
     }
 
     @AfterEach
@@ -180,6 +184,7 @@ public class MessageProcessingAcceptanceTest {
         final String fileContents = FileUtils.readFile(fileName);
         final I0016Message i0016Message = getI0016FromMessage(fileContents);
         final List<String> productIds = getProductIdsFromArticles(i0016Message.getPayload().getArticleHeader().getArticle());
+        System.out.println("productIds: " + productIds);
         return new ProductMessage(productIds, fileContents);
     }
 
@@ -196,7 +201,7 @@ public class MessageProcessingAcceptanceTest {
 
     private void processMessagesIntoProductPacks() throws InterruptedException {
         for (final ProductMessage message : messagesPack) {
-            KAFKA_CONTAINER_EXTENSION.runProducer("topic", message.getMessage());
+            KAFKA_CONTAINER_EXTENSION.runProducer(topic, message.getMessage());
             productExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
             productExtractor.resetLatch();
             productPacks.addAll(findProductPacksInRepositoryByMessage(message));

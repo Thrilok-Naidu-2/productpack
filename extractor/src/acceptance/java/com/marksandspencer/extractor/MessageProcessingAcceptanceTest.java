@@ -176,7 +176,6 @@ public class MessageProcessingAcceptanceTest {
     private void addMessageFromFile(final String fileName) {
         final ProductMessage message = buildProductMessageFromFile(fileName);
         messagesPack.add(message);
-        System.out.println("messagesPack size: " + messagesPack.size());
 
     }
 
@@ -184,7 +183,6 @@ public class MessageProcessingAcceptanceTest {
         final String fileContents = FileUtils.readFile(fileName);
         final I0016Message i0016Message = getI0016FromMessage(fileContents);
         final List<String> productIds = getProductIdsFromArticles(i0016Message.getPayload().getArticleHeader().getArticle());
-        System.out.println("productIds: " + productIds);
         return new ProductMessage(productIds, fileContents);
     }
 
@@ -205,7 +203,6 @@ public class MessageProcessingAcceptanceTest {
             productExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
             productExtractor.resetLatch();
             productPacks.addAll(findProductPacksInRepositoryByMessage(message));
-            System.out.println("productpacks: " + productPacks);
 
         }
     }
@@ -214,8 +211,6 @@ public class MessageProcessingAcceptanceTest {
     private List<ProductPack> findProductPacksInRepositoryByMessage(final ProductMessage message) {
 
         List<ProductPack> productPackList = message.getProductIds().stream().map(productId -> findByProductPackByProductId(productId)).collect(Collectors.toList());
-        System.out.println("productPackList:" + productPackList);
-        System.out.println("productPacks from message :" + message.getProductIds());
         return productPackList;
     }
 

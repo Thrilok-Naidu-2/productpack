@@ -45,6 +45,7 @@ import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInC
 import static javax.servlet.http.HttpServletResponse.SC_NOT_FOUND;
 import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 import static org.apache.http.HttpStatus.SC_OK;
+import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.is;
 import org.junit.jupiter.api.BeforeAll;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -389,13 +390,16 @@ public class ProductPackAcceptanceTest {
 
     private void buildTestSetUp() {
 
-        //final int initialData = (int) productPackRepository.count();
-        //assertThat(initialData, is(0));
+        final int initialData = (int) productPackRepository.count();
+        System.out.println("initialData 0: " + initialData);
+        assertThat(initialData, is(0));
 
         createAndAddProductPack();
 
-        //final int newCount = (int) productPackRepository.count();
-        //assertThat(newCount, is(initialData + 1));
+        final int newCount = (int) productPackRepository.count();
+        System.out.println("initialData 1: " + initialData);
+        System.out.println("newCount: " + newCount);
+        assertThat(newCount, is(initialData + 1));
     }
 
 

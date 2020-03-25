@@ -22,6 +22,7 @@ jar {
     }
 }
 
+
 dependencies {
     compile "com.github.fge:json-schema-validator:2.2.6"
     compile "io.springfox:springfox-swagger2:2.5.0"
@@ -30,8 +31,8 @@ dependencies {
     compile "org.springframework:spring-oxm:4.3.6.RELEASE"
     compile "org.javers:javers-core:3.1.0"
     compile "org.apache.httpcomponents:httpclient:4.5.2"
-    compile "com.marksandspencer:common-utils:1.0.69"
     compile "org.codehaus.janino:janino:3.0.7"
+    compile "com.marksandspencer:common-utils:1.0.79"
 
     testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.1.1"
     acceptanceTestCompile "io.rest-assured:rest-assured:3.1.1"
@@ -62,4 +63,7 @@ acceptanceTest {
 integrationTest {
     useJUnitPlatform()
 }
+backwardCompatibilityTest {
+    useJUnitPlatform()
+} 
 

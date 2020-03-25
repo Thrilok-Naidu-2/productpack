@@ -3,6 +3,7 @@ plugins {
     id "org.springframework.boot" version "2.1.1.RELEASE"
     id "com.marksandspencer.acceptance-test" version "1.0.2"
     id "com.marksandspencer.integration-test" version "1.0.1"
+    id "com.marksandspencer.backward-compatibility-test" version "1.0.0"
     id "java"
     id "com.bmuschko.docker-remote-api" version "3.6.0"
     id "com.bmuschko.docker-java-application" version "3.6.0"
@@ -45,6 +46,7 @@ configure(subprojects.findAll {it.name in ["extractor","dataextract","webservice
     apply plugin: 'checkstyle'
     apply plugin: "io.spring.dependency-management"
     apply plugin: "org.springframework.boot"
+    apply plugin: "com.marksandspencer.backward-compatibility-test"
 
     dependencies {
         compile "org.springframework.boot:spring-boot-starter:${springBootVersion}"
@@ -86,6 +88,7 @@ configure(subprojects.findAll {it.name in ["extractor","dataextract","webservice
         // This line loads all command line arguments into gradle
         systemProperties = System.properties
     }
+   
 }
     // These are all exposed java modules now
     // we use allprojects because we are already in a loop, they are no longer subprojects but each actual project
@@ -113,6 +116,7 @@ configure(subprojects.findAll {it.name in ["extractor","dataextract","webservice
             compile "javax.xml.bind:jaxb-api:2.3.0"
             compile group: 'com.sun.xml.bind', name: 'jaxb-impl', version: '2.2.3-1'
             compile group: 'com.sun.xml.bind', name: 'jaxb-core', version: '2.3.0.1'
+            
 
             testCompile "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
             testCompile "io.rest-assured:spring-mock-mvc:${restAssuredVersion}"
@@ -163,7 +167,12 @@ configure(subprojects.findAll {it.name in ["extractor","dataextract","webservice
         integrationTest {
             systemProperties = System.properties
         }
-}
+
+       backwardCompatibilityTest {
+            systemProperties = System.properties
+            systemProperties['user.dir'] = workingDir
+        } 
+    }
 
     configure(subprojects.findAll {it.name in ["webservice","dataextract","webservice-meta"]}) {
     apply plugin: "com.moowork.node"

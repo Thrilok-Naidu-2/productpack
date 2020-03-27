@@ -34,13 +34,13 @@ public class RegressionTest {
 
     private static final String GET_PRODUCT_PACK_BY_PRODUCT_ID = "/api/packs/v1/details?productId=000000020026058001";
 
-    private static final String GET_PRODUCT_PACK_BY_PACK_ID = "/api/packs/v1/id/000000020026058001DIS";
+    private static final String GET_PRODUCT_PACK_BY_PACK_ID = "/api/packs/v1/id/000000000060194345DIS";
 
     private static final String GET_ALL_PRODUCT_PACK = "/api/packs/v1/listing";
 
     private static final String GET_ALL_PRODUCT_PACKS_BY_PRODUCT_IDS = "/api/packs/v1/ids";
 
-    private static final String BODY_POST_PRODUCT_IDS_JSON = "{\"productIds\":[\"1111\"]}";
+    private static final String BODY_POST_PRODUCT_IDS_JSON = "{\"productIds\":[\"000000000060194345\"]}";
 
     private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 

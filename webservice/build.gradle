@@ -34,7 +34,7 @@ dependencies {
     compile "org.codehaus.janino:janino:3.0.7"
     compile "com.marksandspencer:common-utils:1.0.79"
     
-    //testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.1.1"
+    testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.1.1"
     acceptanceTestCompile "io.rest-assured:rest-assured:3.1.1"
     integrationTestCompile "com.github.tomakehurst:wiremock:2.3.1"
 }

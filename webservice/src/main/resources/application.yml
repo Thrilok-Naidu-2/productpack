@@ -122,3 +122,22 @@ security:
   azureConn: true
 
 ---
+
+spring:
+  profiles: backwardcompatibility
+  data:
+    mongodb:
+      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
+      username: esuser
+      database: dev-es-0001
+      authentication-database: admin
+      packCollectionName: ProductPack_01
+      replicaset: dev-es-azure-eun-0001-shard-0
+      port: 27017
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8084/api/keys/
+primary:
+  endpoint: https://productpack-service.dev.platform.mnscorp.net

@@ -8,7 +8,9 @@ import java.util.List;
 
 public class I0016MessageCreator {
 
-    private static final String BARCODE_LONG = "12312312312312";
+    private static final String BARCODE_LONG1 = "12312312312312";
+
+    private static final String BARCODE_LONG2 = "12311111111321";
 
     private static final String CREATED_ON = "20110217";
 
@@ -77,7 +79,9 @@ public class I0016MessageCreator {
     public static List<I0016Message.Uom> createUomListForPack(final String uomName) {
         final List<I0016Message.Uom> uomList = new ArrayList<>(1);
         final I0016Message.Uom uom = new I0016Message.Uom();
-        final I0016Message.Ean ean = new I0016Message.Ean();
+        final List<I0016Message.Ean> eanlist = new ArrayList<>();
+        final I0016Message.Ean ean1 = new I0016Message.Ean();
+        final I0016Message.Ean ean2 = new I0016Message.Ean();
         uom.setUomName(uomName);
         uom.setUomToBaseUoMNumerator("1");
         uom.setLength(ONE_POINT_ZERO);
@@ -88,9 +92,13 @@ public class I0016MessageCreator {
         uom.setUoDiso(UoDISO);
         uom.setWeightUoMiso(WEIGHT_UoM_ISO);
         uom.setVolumeUoMiso(VOLUME_UoM_ISO);
-        ean.setIntlArticleNo(BARCODE_LONG);
-        ean.setIntlArticleNoCat("ZZ");
-        uom.setEan(Arrays.asList(ean));
+        ean1.setIntlArticleNo(BARCODE_LONG1);
+        ean1.setIntlArticleNoCat("ZZ");
+        ean2.setIntlArticleNo(BARCODE_LONG2);
+        ean2.setIntlArticleNoCat("ZU");
+        eanlist.add(ean1);
+        eanlist.add(ean2);
+        uom.setEan(eanlist);
         uomList.add(uom);
         return uomList;
     }

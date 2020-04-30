@@ -24,7 +24,9 @@ public class I0016UpdateParserTest {
 
 	private static final String DIS = "DIS" ;
 
-	private final String barcodeLong = "12312312312312";
+	private final String barcodeLong1 = "12312312312312";
+
+	private final String barcodeLong2 = "12311111111321";
 
 	private I0016UpdateParser i0016UpdateParser = new I0016UpdateParser();
 
@@ -111,7 +113,8 @@ public class I0016UpdateParserTest {
 		assertEquals(WEIGHT_UoM_ISO, packVersion.get(0).getUnitsOfWeight());
 		assertEquals(ONE_POINT_ZERO, packVersion.get(0).getVolume());
 		assertEquals(VOLUME_UoM_ISO, packVersion.get(0).getUnitsOfVolume());
-		assertEquals(barcodeLong, packVersion.get(0).getBarcodes().getOuterPackGtin().get(0));
+		assertEquals(barcodeLong1, packVersion.get(0).getBarcodes().getOuterPackGtin().get(0));
+		assertEquals(barcodeLong2, packVersion.get(0).getBarcodes().getOuterPackGtin().get(1));
 	}
 
 	@Test

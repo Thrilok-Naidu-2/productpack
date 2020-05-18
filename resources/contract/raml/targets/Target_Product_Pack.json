@@ -153,7 +153,7 @@
 									"maxLength": 14
 								}
 							},
-							"outerPackGtinWithBarcodeType": {
+							"barcodeByType": {
 								"description": "Defines the barcode type and GTIN associated, based on the IntlArticleNoCat",
 								"type": "array",
 								"minItems": 1,
@@ -165,7 +165,7 @@
 											"type": "string",
 											"enum": [
 												"brandedOuterPacks",
-												"M&S-outerPacks",
+												"mandsOuterPacks",
 												"NotDefined"
 											]
 										},

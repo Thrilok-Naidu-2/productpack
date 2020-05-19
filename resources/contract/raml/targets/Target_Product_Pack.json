@@ -161,7 +161,7 @@
 									"type": "object",
 									"properties": {
 										"barcodeType": {
-											"description": "Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is UnitDef and ZW, ZX, ZY, ZZ, ZU are gTIN. If IntlArticleNoCat ZW,ZX,ZY,ZZ then barcodeType = brandedOuterPacks. If IntlArticleNoCat is ZU then barcodeType = M&S-outerPacks ",
+											"description": "Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is UnitDef and ZW, ZX, ZY, ZZ, ZU are gTIN. If IntlArticleNoCat ZW,ZX,ZY,ZZ then barcodeType = brandedOuterPacks. If IntlArticleNoCat is ZU then barcodeType = mandsOuterPacks ",
 											"type": "string",
 											"enum": [
 												"brandedOuterPacks",

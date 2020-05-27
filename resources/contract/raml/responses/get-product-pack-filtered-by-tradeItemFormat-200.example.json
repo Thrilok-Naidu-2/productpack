@@ -19,7 +19,7 @@
           "unitsOfVolume":"MMQ",
           "barcodes":{
             "outerPackGtin":["12312312312312", "00000000000031", "00000000000032", "45645645645645"],
-            "barcodeByType": [{"barcodeType": "brandedOuterPacks", "outePackGtin": "12312312312312"}, {"barcodeType": "mandsOuterPacks", "outePackGtin": "00000000000031"}, {"barcodeType": "brandedOuterPacks", "outePackGtin": "00000000000032"}, {"barcodeType": "mandsOuterPacks", "outePackGtin": "45645645645645"}]
+            "barcodeByType": [{"barcodeType": "brandedOuterPacks", "outePackGtin": "12312312312312"}, {"barcodeType": "mandsOuterPacks", "outePackGtin": "00000000000031"}, {"barcodeType": "mandsOuterPacks", "outePackGtin": "00000000000032"}, {"barcodeType": "brandedOuterPacks", "outePackGtin": "45645645645645"}]
           }
         }
       ]

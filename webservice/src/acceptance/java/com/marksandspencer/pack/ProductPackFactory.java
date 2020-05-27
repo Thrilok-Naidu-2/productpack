@@ -1,6 +1,8 @@
 package com.marksandspencer.pack;
 
+import com.marksandspencer.pack.domain.BarcodeByType;
 import com.marksandspencer.pack.domain.ProductPack;
+import com.marksandspencer.pack.domain.enums.BarcodeType;
 import com.marksandspencer.pack.domain.enums.TradeItemFormat;
 import org.springframework.data.domain.PageImpl;
 
@@ -125,12 +127,38 @@ public class ProductPackFactory {
         gTINList.add("00000000000031");
         gTINList.add("45645645645645");
         gTINList.add("00000000000032");
+        barcodes.setBarcodeByType(getBacrcodeByType());
         barcodes.setOuterPackGtin(gTINList);
         packVersions.setBarCodes(barcodes);
         packVersion.add(packVersions);
         productPack.setPackVersion(packVersion);
 
         return productPack;
+    }
+
+    private static List<BarcodeByType> getBacrcodeByType() {
+        List<BarcodeByType> barcodeByTypeList = new ArrayList<>();
+
+        BarcodeByType barcodeByType = new BarcodeByType();
+        barcodeByType.setBarcodeType(BarcodeType.BRANDED_OUTER_PACKS);
+        barcodeByType.setOuterPackGtin("12312312312312");
+
+        BarcodeByType barcodeByType1 = new BarcodeByType();
+        barcodeByType1.setBarcodeType(BarcodeType.MANDS_OUTER_PACKS);
+        barcodeByType1.setOuterPackGtin("00000000000031");
+
+        BarcodeByType barcodeByType2 = new BarcodeByType();
+        barcodeByType1.setBarcodeType(BarcodeType.BRANDED_OUTER_PACKS);
+        barcodeByType1.setOuterPackGtin("45645645645645");
+
+        BarcodeByType barcodeByType3 = new BarcodeByType();
+        barcodeByType1.setBarcodeType(BarcodeType.MANDS_OUTER_PACKS);
+        barcodeByType1.setOuterPackGtin("00000000000032");
+
+        barcodeByTypeList.add(barcodeByType);
+        barcodeByTypeList.add(barcodeByType1);
+
+        return barcodeByTypeList;
     }
 
     public static PageImpl<ProductPack> getProductPackList() {

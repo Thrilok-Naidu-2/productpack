@@ -18,7 +18,7 @@
         "unitsOfVolume":"MMQ",
         "barcodes":{
           "outerPackGtin":["12312312312312","000000000041","45645645645645","000000000052"],
-          "barcodeByType": [{"barcodeType": "brandedOuterPacks", "outePackGtin": "12312312312312"}, {"barcodeType": "mandsOuterPacks", "outePackGtin": "000000000041"}, {"barcodeType": "brandedOuterPacks", "outePackGtin": "45645645645645"}, {"barcodeType": "mandsOuterPacks", "outePackGtin": "000000000052"}]
+          "barcodeByType": [{"barcodeType": "brandedOuterPacks", "outerPackGtin": "12312312312312"}, {"barcodeType": "mandsOuterPacks", "outerPackGtin": "000000000041"}, {"barcodeType": "brandedOuterPacks", "outerPackGtin": "45645645645645"}, {"barcodeType": "mandsOuterPacks", "outerPackGtin": "000000000052"}]
         }
       }
     ]
@@ -42,7 +42,7 @@
         "unitsOfVolume": "MMQ",
         "barcodes": {
           "outerPackGtin": ["12312312312312", "00000000000031", "45645645645645", "00000000000052"],
-          "barcodeByType": [{"barcodeType": "brandedOuterPacks", "outePackGtin": "12312312312312"}, {"barcodeType": "mandsOuterPacks", "outePackGtin": "00000000000031"}, {"barcodeType": "brandedOuterPacks", "outePackGtin": "45645645645645"}, {"barcodeType": "mandsOuterPacks", "outePackGtin": "00000000000052"}]
+          "barcodeByType": [{"barcodeType": "brandedOuterPacks", "outerPackGtin": "12312312312312"}, {"barcodeType": "mandsOuterPacks", "outerPackGtin": "00000000000031"}, {"barcodeType": "brandedOuterPacks", "outerPackGtin": "45645645645645"}, {"barcodeType": "mandsOuterPacks", "outerPackGtin": "00000000000052"}]
         }
       }
     ]
@@ -66,7 +66,7 @@
         "unitsOfVolume":"MMQ",
         "barcodes":{
           "outerPackGtin":["12312312312312","00000000000031","45645645645645","00000000000022"],
-          "barcodeByType": [{"barcodeType": "brandedOuterPacks", "outePackGtin": "12312312312312"}, {"barcodeType": "mandsOuterPacks", "outePackGtin": "00000000000031"}, {"barcodeType": "brandedOuterPacks", "outePackGtin": "45645645645645"}, {"barcodeType": "mandsOuterPacks", "outePackGtin": "00000000000022"}]
+          "barcodeByType": [{"barcodeType": "brandedOuterPacks", "outerPackGtin": "12312312312312"}, {"barcodeType": "mandsOuterPacks", "outerPackGtin": "00000000000031"}, {"barcodeType": "brandedOuterPacks", "outerPackGtin": "45645645645645"}, {"barcodeType": "mandsOuterPacks", "outerPackGtin": "00000000000022"}]
         }
       }
     ]
@@ -90,7 +90,7 @@
         "unitsOfVolume":"MMQ",
         "barcodes":{
           "outerPackGtin":["12312312312312","00000000000071","45645645645645","00000000000032"],
-          "barcodeByType": [{"barcodeType": "brandedOuterPacks", "outePackGtin": "12312312312312"}, {"barcodeType": "mandsOuterPacks", "outePackGtin": "00000000000071"}, {"barcodeType": "brandedOuterPacks", "outePackGtin": "45645645645645"}, {"barcodeType": "mandsOuterPacks", "outePackGtin": "00000000000032"}]
+          "barcodeByType": [{"barcodeType": "brandedOuterPacks", "outerPackGtin": "12312312312312"}, {"barcodeType": "mandsOuterPacks", "outerPackGtin": "00000000000071"}, {"barcodeType": "brandedOuterPacks", "outerPackGtin": "45645645645645"}, {"barcodeType": "mandsOuterPacks", "outerPackGtin": "00000000000032"}]
         }
       }
     ]

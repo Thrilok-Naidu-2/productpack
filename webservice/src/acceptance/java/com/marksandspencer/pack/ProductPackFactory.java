@@ -148,15 +148,17 @@ public class ProductPackFactory {
         barcodeByType1.setOuterPackGtin("00000000000031");
 
         BarcodeByType barcodeByType2 = new BarcodeByType();
-        barcodeByType1.setBarcodeType(BarcodeType.BRANDED_OUTER_PACKS);
-        barcodeByType1.setOuterPackGtin("45645645645645");
+        barcodeByType2.setBarcodeType(BarcodeType.BRANDED_OUTER_PACKS);
+        barcodeByType2.setOuterPackGtin("45645645645645");
 
         BarcodeByType barcodeByType3 = new BarcodeByType();
-        barcodeByType1.setBarcodeType(BarcodeType.MANDS_OUTER_PACKS);
-        barcodeByType1.setOuterPackGtin("00000000000032");
+        barcodeByType3.setBarcodeType(BarcodeType.MANDS_OUTER_PACKS);
+        barcodeByType3.setOuterPackGtin("00000000000032");
 
         barcodeByTypeList.add(barcodeByType);
         barcodeByTypeList.add(barcodeByType1);
+        barcodeByTypeList.add(barcodeByType2);
+        barcodeByTypeList.add(barcodeByType3);
 
         return barcodeByTypeList;
     }

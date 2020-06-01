@@ -1,9 +1,11 @@
 package com.marksandspencer.extractor.parser;
 
+import com.marksandspencer.extractor.domain.enums.BarcodeType;
 import com.marksandspencer.extractor.domain.enums.TradeItemFormat;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductPackConstants;
 import com.marksandspencer.extractor.domain.persistence.AssortmentListType;
+import com.marksandspencer.extractor.domain.persistence.BarcodeByType;
 import com.marksandspencer.extractor.domain.persistence.ProductPack;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
 import com.marksandspencer.helper.product.ParserUtils;
@@ -22,7 +24,6 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
-
 
 
 @Component
@@ -106,7 +107,6 @@ public class I0016UpdateParser {
 	 * "tradeItemFormat",
 	 * "quantityUnits",
 	 * "packVersion.version"
-	 *
 	 */
 	private List<ProductPack> createProductPack(final I0016Message i0016Message, final I0016Message.Article article) {
 		List<ProductPack> productPacks = new ArrayList<ProductPack>();
@@ -197,6 +197,8 @@ public class I0016UpdateParser {
 	}
 
 	private ProductPack.Barcodes createProductPackBarcode(I0016Message.Uom uom) {
+		List<BarcodeByType> barcodeByTypeList = new ArrayList<>();
+		BarcodeByType barcodeByType;
 		ProductPack.Barcodes productPackBarcode = null;
 		List<String> gTINs = new ArrayList<String>();
 		if (uom.getEan() != null) {
@@ -205,6 +207,26 @@ public class I0016UpdateParser {
 				if (ProductPackConstants.INTL_ARTICLE_NO_CAT_LIST.contains(ean.getIntlArticleNoCat())) {
 					gTINs.add(ean.getIntlArticleNo());
 				}
+				if (ProductPackConstants.BRANDED_OUTER_PACKS_INTL_ARTICLE_NO_CAT_LIST.contains(ean.getIntlArticleNoCat())) {
+					barcodeByType = new BarcodeByType();
+					barcodeByType.setBarcodeType(BarcodeType.BRANDED_OUTER_PACKS);
+					barcodeByType.setOuterPackGtin(ean.getIntlArticleNo());
+					barcodeByTypeList.add(barcodeByType);
+				}
+				if (ProductPackConstants.MANDS_OUTER_PACKS_INTL_ARTICLE_NO_CAT_LIST.contains(ean.getIntlArticleNoCat())) {
+					barcodeByType = new BarcodeByType();
+					barcodeByType.setBarcodeType(BarcodeType.MANDS_OUTER_PACKS);
+					barcodeByType.setOuterPackGtin(ean.getIntlArticleNo());
+					barcodeByTypeList.add(barcodeByType);
+				}
+				if (!ProductPackConstants.BRANDED_OUTER_PACKS_INTL_ARTICLE_NO_CAT_LIST.contains(ean.getIntlArticleNoCat())
+						&& !ProductPackConstants.MANDS_OUTER_PACKS_INTL_ARTICLE_NO_CAT_LIST.contains(ean.getIntlArticleNoCat())) {
+					barcodeByType = new BarcodeByType();
+					barcodeByType.setBarcodeType(BarcodeType.NOT_DEFINED);
+					barcodeByType.setOuterPackGtin(ean.getIntlArticleNo());
+					barcodeByTypeList.add(barcodeByType);
+				}
+				productPackBarcode.setBarcodeByType(barcodeByTypeList);
 				productPackBarcode.setOuterPackGtin(gTINs);
 			}
 		}

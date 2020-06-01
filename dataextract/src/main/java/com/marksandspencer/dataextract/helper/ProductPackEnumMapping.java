@@ -13,6 +13,8 @@ public class ProductPackEnumMapping implements EnumMapping {
 
         putEnumValues(ProductPackEnums.TradeItemFormat.values());
 
+        putEnumValues(ProductPackEnums.BarcodeType.values());
+
     }
 
 }

@@ -327,7 +327,12 @@ public class ProductPack {
     public static class Barcodes {
 
         @JsonProperty
+        @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
         private List<String> outerPackGtin;
+
+        @JsonProperty
+        @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+        private List<BarcodeByType> barcodeByType;
 
         public List<String> getOuterPackGtin() {
             return outerPackGtin;
@@ -335,6 +340,14 @@ public class ProductPack {
 
         public void setOuterPackGtin(List<String> outerPackGtin) {
             this.outerPackGtin = outerPackGtin;
+        }
+
+        public List<BarcodeByType> getBarcodeByType() {
+            return barcodeByType;
+        }
+
+        public void setBarcodeByType(final List<BarcodeByType> barcodeByType) {
+            this.barcodeByType = barcodeByType;
         }
 
         @Override
@@ -350,14 +363,16 @@ public class ProductPack {
             final Barcodes barcodes = (Barcodes) o;
 
             return new EqualsBuilder()
-                    .append(outerPackGtin, barcodes.outerPackGtin)
+                    .append(getOuterPackGtin(), barcodes.getOuterPackGtin())
+                    .append(getBarcodeByType(), barcodes.getBarcodeByType())
                     .isEquals();
         }
 
         @Override
         public int hashCode() {
             return new HashCodeBuilder(17, 37)
-                    .append(outerPackGtin)
+                    .append(getOuterPackGtin())
+                    .append(getBarcodeByType())
                     .toHashCode();
         }
 
@@ -365,7 +380,9 @@ public class ProductPack {
         public String toString() {
             return new ToStringBuilder(this)
                     .append("outerPackGtin", outerPackGtin)
+                    .append("barcodeByType", barcodeByType)
                     .toString();
         }
+
     }
 }

@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.parser;
 
+import com.marksandspencer.extractor.domain.enums.BarcodeType;
 import com.marksandspencer.extractor.domain.enums.TradeItemFormat;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductPackConstants;
@@ -8,6 +9,8 @@ import com.marksandspencer.extractor.util.I0016MessageCreator;
 import com.marksandspencer.utils.logging.LoggingConstants;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.hamcrest.collection.IsEmptyCollection;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.springframework.test.util.ReflectionTestUtils;
 
 import java.time.Instant;
@@ -17,12 +20,10 @@ import static com.marksandspencer.utils.logging.LoggingConstants.INSTANT_NOT_DEF
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
 
 public class I0016UpdateParserTest {
 
-	private static final String DIS = "DIS" ;
+	private static final String DIS = "DIS";
 
 	private final String barcodeLong1 = "12312312312312";
 
@@ -115,6 +116,10 @@ public class I0016UpdateParserTest {
 		assertEquals(VOLUME_UoM_ISO, packVersion.get(0).getUnitsOfVolume());
 		assertEquals(barcodeLong1, packVersion.get(0).getBarcodes().getOuterPackGtin().get(0));
 		assertEquals(barcodeLong2, packVersion.get(0).getBarcodes().getOuterPackGtin().get(1));
+		assertEquals(BarcodeType.BRANDED_OUTER_PACKS, packVersion.get(0).getBarcodes().getBarcodeByType().get(0).getBarcodeType());
+		assertEquals(barcodeLong1, packVersion.get(0).getBarcodes().getBarcodeByType().get(0).getOuterPackGtin());
+		assertEquals(BarcodeType.MANDS_OUTER_PACKS, packVersion.get(0).getBarcodes().getBarcodeByType().get(1).getBarcodeType());
+		assertEquals(barcodeLong2, packVersion.get(0).getBarcodes().getBarcodeByType().get(1).getOuterPackGtin());
 	}
 
 	@Test

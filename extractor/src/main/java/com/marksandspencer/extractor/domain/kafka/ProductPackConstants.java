@@ -42,4 +42,8 @@ public class ProductPackConstants {
 
     public static final List<String> INTL_ARTICLE_NO_CAT_LIST =  new ArrayList<>(Arrays.asList("ZW", "ZX", "ZY", "ZZ", "ZU"));  // Added for MFS-4130
 
+    public static final List<String> BRANDED_OUTER_PACKS_INTL_ARTICLE_NO_CAT_LIST =  new ArrayList<>(Arrays.asList("ZW", "ZX", "ZY", "ZZ"));  // Added for MFS-4130
+
+    public static final List<String> MANDS_OUTER_PACKS_INTL_ARTICLE_NO_CAT_LIST =  new ArrayList<>(Arrays.asList("ZU"));  // Added for MFS-4130
+
 }

@@ -197,7 +197,7 @@ public class I0016UpdateParser {
 	}
 
 	private ProductPack.Barcodes createProductPackBarcode(I0016Message.Uom uom) {
-		List<BarcodeByType> list = new ArrayList<>();
+		List<BarcodeByType> barcodeByTypeList = new ArrayList<>();
 		BarcodeByType barcodeByType;
 		ProductPack.Barcodes productPackBarcode = null;
 		List<String> gTINs = new ArrayList<String>();
@@ -211,21 +211,22 @@ public class I0016UpdateParser {
 					barcodeByType = new BarcodeByType();
 					barcodeByType.setBarcodeType(BarcodeType.BRANDED_OUTER_PACKS);
 					barcodeByType.setOuterPackGtin(ean.getIntlArticleNo());
-					list.add(barcodeByType);
+					barcodeByTypeList.add(barcodeByType);
 				}
 				if (ProductPackConstants.MANDS_OUTER_PACKS_INTL_ARTICLE_NO_CAT_LIST.contains(ean.getIntlArticleNoCat())) {
 					barcodeByType = new BarcodeByType();
 					barcodeByType.setBarcodeType(BarcodeType.MANDS_OUTER_PACKS);
 					barcodeByType.setOuterPackGtin(ean.getIntlArticleNo());
-					list.add(barcodeByType);
+					barcodeByTypeList.add(barcodeByType);
 				}
-				if (!ProductPackConstants.INTL_ARTICLE_NO_CAT_LIST.contains(ean.getIntlArticleNoCat())) {
+				if (!ProductPackConstants.BRANDED_OUTER_PACKS_INTL_ARTICLE_NO_CAT_LIST.contains(ean.getIntlArticleNoCat())
+						&& !ProductPackConstants.MANDS_OUTER_PACKS_INTL_ARTICLE_NO_CAT_LIST.contains(ean.getIntlArticleNoCat())) {
 					barcodeByType = new BarcodeByType();
 					barcodeByType.setBarcodeType(BarcodeType.NOT_DEFINED);
 					barcodeByType.setOuterPackGtin(ean.getIntlArticleNo());
-					list.add(barcodeByType);
+					barcodeByTypeList.add(barcodeByType);
 				}
-				productPackBarcode.setBarcodeByType(list);
+				productPackBarcode.setBarcodeByType(barcodeByTypeList);
 				productPackBarcode.setOuterPackGtin(gTINs);
 			}
 		}

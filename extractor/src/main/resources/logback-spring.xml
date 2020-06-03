@@ -64,8 +64,9 @@
     </appender>
 
     <property name="LOG_FILE_LOCATION" value="./logs" />
-    <property name="APP_NAME" value="product-pack-service-extractor-app" />
+    <property name="APP_NAME" value="productpack-service-extractor-app" />
 
+    <!-- RollingFileAppender is used in V1 cluster for collecting log files by fluent-bit sidecar -->
     <appender name="rollingFileJsonAppender" class="ch.qos.logback.core.rolling.RollingFileAppender">
         <file>${LOG_FILE_LOCATION}/${APP_NAME}-log.log</file>
         <append>true</append>

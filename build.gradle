@@ -110,9 +110,9 @@ configure(subprojects.findAll {it.name in ["extractor","dataextract","webservice
             compile "io.micrometer:micrometer-core:1.0.6"
             compile group: 'org.aspectj', name: 'aspectjweaver', version: '1.9.2'
 
-            compile "ch.qos.logback:logback-core:1.1.11"
+            compile "ch.qos.logback:logback-core:1.2.3"
             compile "ch.qos.logback:logback-access:1.2.3"
-            compile "net.logstash.logback:logstash-logback-encoder:4.8"
+            compile "net.logstash.logback:logstash-logback-encoder:6.1"
             compile "javax.xml.bind:jaxb-api:2.3.0"
             compile group: 'com.sun.xml.bind', name: 'jaxb-impl', version: '2.2.3-1'
             compile group: 'com.sun.xml.bind', name: 'jaxb-core', version: '2.3.0.1'

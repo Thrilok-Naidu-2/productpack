@@ -64,7 +64,7 @@
     </appender>
 
     <property name="LOG_FILE_LOCATION" value="./logs" />
-    <property name="APP_NAME" value="purchase-order-service-extractor-app" />
+    <property name="APP_NAME" value="product-pack-service-extractor-app" />
 
     <appender name="rollingFileJsonAppender" class="ch.qos.logback.core.rolling.RollingFileAppender">
         <file>${LOG_FILE_LOCATION}/${APP_NAME}-log.log</file>

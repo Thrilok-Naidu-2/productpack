@@ -1,25 +1,47 @@
 {
-  "packs":[
+  "packs": [
     {
-      "packID":"123123123123123123",
-      "productId":"1234",
-      "tradeItemFormat":"InnerPack",
-      "quantityUnits":1,
-      "packVersion":[
+      "packID": "123123123123123123",
+      "productId": "1234",
+      "tradeItemFormat": "OuterPack",
+      "quantityUnits": 1,
+      "packVersion": [
         {
-          "version":0,
-          "depth":"180.000",
-          "height":"70.000",
-          "width":"90.000",
-          "unitsOfDimension":"MMT",
-          "netWeight":"100.00",
-          "grossWeight":"108.00",
-          "unitsOfWeight":"GRM",
-          "volume":"73728000.00",
-          "unitsOfVolume":"MMQ",
-          "barcodes":{
-            "outerPackGtin":["12312312312312", "00000000000031", "45645645645645",  "00000000000032"],
-            "barcodeByType": [{"barcodeType": "brandedOuterPacks", "outerPackGtin": "12312312312312"}, {"barcodeType": "mandsOuterPacks", "outerPackGtin": "00000000000031"}, {"barcodeType": "brandedOuterPacks", "outerPackGtin": "45645645645645"},  {"barcodeType": "mandsOuterPacks", "outerPackGtin": "00000000000032"}]
+          "version": 0,
+          "depth": "180.000",
+          "height": "70.000",
+          "width": "90.000",
+          "unitsOfDimension": "MMT",
+          "netWeight": "100.00",
+          "grossWeight": "108.00",
+          "unitsOfWeight": "GRM",
+          "volume": "73728000.00",
+          "unitsOfVolume": "MMQ",
+          "barcodes": {
+            "outerPackGtin": [
+              "12312312312312",
+              "00000000000031",
+              "45645645645645",
+              "00000000000032"
+            ],
+            "barcodeByType": [
+              {
+                "barcodeType": "brandedOuterPacks",
+                "outerPackGtin": "12312312312312"
+              },
+              {
+                "barcodeType": "mandsOuterPacks",
+                "outerPackGtin": "00000000000031"
+              },
+              {
+                "barcodeType": "brandedOuterPacks",
+                "outerPackGtin": "45645645645645"
+              },
+              {
+                "barcodeType": "mandsOuterPacks",
+                "outerPackGtin": "00000000000032"
+              }
+            ]
           }
         }
       ]

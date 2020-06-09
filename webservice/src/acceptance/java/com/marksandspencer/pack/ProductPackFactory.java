@@ -24,7 +24,7 @@ public class ProductPackFactory {
 
         list_one.setPackID("000000000060110794DIS");
         list_one.setProductId("1235");
-        list_one.setTradeItemFormat(TradeItemFormat.INNER_PACK);
+        list_one.setTradeItemFormat(TradeItemFormat.OUTER_PACK);
         list_one.setQuantityUnits(1);
         final List<ProductPack.PackVersion> packVersionListOne = new ArrayList<>();
         final ProductPack.PackVersion packVersionOne = new ProductPack.PackVersion();
@@ -107,7 +107,7 @@ public class ProductPackFactory {
 
         productPack.setProductId(productId);
         productPack.setPackID(PACK_ID);
-        productPack.setTradeItemFormat(TradeItemFormat.INNER_PACK);
+        productPack.setTradeItemFormat(TradeItemFormat.OUTER_PACK);
         productPack.setQuantityUnits(1);
         final List<ProductPack.PackVersion> packVersion = new ArrayList<>();
         final ProductPack.PackVersion packVersions = new ProductPack.PackVersion();

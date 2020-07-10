@@ -17,7 +17,7 @@ public class ProductPackConstants {
 
     public static final List<String> STATUS_CODES_DELETE = new ArrayList<>(Collections.singletonList("08"));
 
-    public static final List<String> UPC_BARCODE_INTL_ARTICLE_NOCAT_LIST = new ArrayList<>(Arrays.asList("Z1", "Z2", "Z9", "ZA", "ZW", "ZX", "ZY", "ZZ", "ZU"));
+    public static final List<String> UPC_BARCODE_INTL_ARTICLE_NOCAT_LIST = new ArrayList<>(Arrays.asList("Z1", "Z2", "Z9", "ZA", "ZF", "ZW", "ZX", "ZY", "ZZ", "ZU"));
 
     static {
 

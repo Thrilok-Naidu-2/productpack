@@ -20,6 +20,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
+
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -28,11 +29,10 @@ import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-
 import static com.marksandspencer.helper.product.ParserUtils.isArticleCategoryToProcess;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
@@ -49,6 +49,8 @@ public class MessageProcessingAcceptanceTest {
     private static final String FILE_NAME_PRODUCT_08_STATUS = "sample-product-08-status.xml";
 
     private static final String FILE_NAME_PRODUCT_DELETE_UPC = "sample-product-delete-upc.xml";
+
+    private static final String FILE_NAME_PRODUCT_BARCODE_TYPE_ZF = "sample-product-barcodeType-zf.xml";
 
 
     @RegisterExtension
@@ -106,6 +108,15 @@ public class MessageProcessingAcceptanceTest {
     @Test
     public void shouldAddProductPackFromKafkaMessage() throws InterruptedException {
         addMessageFromFile(FILE_NAME_PRODUCT);
+
+        processMessagesIntoProductPacks();
+
+        assertNumberOfRepositoryUpdatesForPack(1);
+    }
+
+    @Test
+    public void shouldCreateProductPackForBarcodeTypeZf() throws InterruptedException {
+        addMessageFromFile(FILE_NAME_PRODUCT_BARCODE_TYPE_ZF);
 
         processMessagesIntoProductPacks();
 

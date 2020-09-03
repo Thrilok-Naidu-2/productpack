@@ -3,5 +3,5 @@
 #
 # Previous tag:
 # 1.0.172
-# Deploy stage tag:
+# Deploy tag:
 1.0.177

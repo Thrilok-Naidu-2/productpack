@@ -52,6 +52,9 @@ public class ProductPack {
 	private String offset;
 
 	@JsonProperty
+	private String partition;
+
+	@JsonProperty
 	private String sourceTransactionId;
 
 	@JsonProperty
@@ -142,6 +145,14 @@ public class ProductPack {
 
 	public void setOffset(final String offset) {
 		this.offset = offset;
+	}
+
+	public String getPartition() {
+		return partition;
+	}
+
+	public void setPartition(String partition) {
+		this.partition = partition;
 	}
 
 	public String getSourceTransactionId() {

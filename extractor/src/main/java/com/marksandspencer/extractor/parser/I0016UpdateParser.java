@@ -122,6 +122,7 @@ public class I0016UpdateParser {
 				productPack.setSourceTransactionId(getSourceTransactionId(i0016Message));
 				productPack.setMessageId(getMessageId(i0016Message));
 				productPack.setOffset(MDC.get("offset"));
+				productPack.setPartition(MDC.get("partition"));
 				productPacks.add(productPack);
 			}
 		}

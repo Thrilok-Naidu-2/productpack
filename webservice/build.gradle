@@ -32,7 +32,7 @@ dependencies {
     compile "org.javers:javers-core:3.1.0"
     compile "org.apache.httpcomponents:httpclient:4.5.2"
     compile "org.codehaus.janino:janino:3.0.8"
-    compile "com.marksandspencer:common-utils:1.0.79"
+    compile "com.marksandspencer:common-utils:1.0.90"
     
     testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.1.1"
     acceptanceTestCompile "io.rest-assured:rest-assured:3.1.1"

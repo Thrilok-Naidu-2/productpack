@@ -108,8 +108,8 @@ public class ProductPackExtractConfig {
     public DataExtractHelper productPackExtractDataExtractStatusHelper(final DataExtractStatusHelper dataExtractStatusHelper,
                                                final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,
                                                final EventHubConfig eventHubConfig,
-                                               final DataExtractUtils dataExtractUtils) {
-        return new DataExtractHelper(dataExtractStatusHelper, blobAccountConfig, databaseConfig, eventHubConfig, dataExtractUtils);
+                                               final DataExtractUtils dataExtractUtils, KafkaConfig kafkaConfig) {
+        return new DataExtractHelper(dataExtractStatusHelper, blobAccountConfig, databaseConfig, eventHubConfig, dataExtractUtils, kafkaConfig);
     }
 
 }

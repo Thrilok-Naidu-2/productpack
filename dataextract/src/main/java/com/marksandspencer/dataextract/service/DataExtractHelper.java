@@ -7,6 +7,11 @@ import com.marksandspencer.dataextract.domain.ProductPackRequest;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import com.marksandspencer.utils.serverless.domain.DataExtractVariables;
+import com.marksandspencer.dataextract.configuration.KafkaConfig;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import java.util.Optional;
+import java.util.UUID;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -22,14 +27,19 @@ public class DataExtractHelper {
 	private EventHubConfig eventHubConfig;
 
 	private DataExtractUtils dataExtractUtils;
+	
+	private KafkaConfig kafkaConfig;
+
+	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	public DataExtractHelper(final DataExtractStatusHelper statusHelper, final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig, final EventHubConfig eventHubConfig,
-                             final DataExtractUtils dataExtractUtils) {
+                             final DataExtractUtils dataExtractUtils, KafkaConfig kafkaConfig) {
 		this.statusHelper = statusHelper ;
 		this.blobAccountConfig = blobAccountConfig;
 		this.databaseConfig = databaseConfig;
 		this.eventHubConfig = eventHubConfig;
 		this.dataExtractUtils = dataExtractUtils;
+		this.kafkaConfig = kafkaConfig;
 	}
 
 	/** Creates dxVariables and populates environment variable to be passed to aci.
@@ -57,6 +67,7 @@ public class DataExtractHelper {
 		kubeEnvironmentVariable.put("host", databaseConfig.getClusterUrl());
 		kubeEnvironmentVariable.put("collection", databaseConfig.getCollectionName());
 
+		kubeEnvironmentVariable.put("replicaSet", databaseConfig.getReplicaSet());
 		kubeEnvironmentVariable.put("accountName", blobAccountConfig.getAccountName());
 		kubeEnvironmentVariable.put("accountKey", blobAccountConfig.getAccountKey());
 		kubeEnvironmentVariable.put("blobName", dataExtractStatus.getBlobName() );
@@ -77,11 +88,25 @@ public class DataExtractHelper {
 		kubeEnvironmentVariable.put("eventHubCompletionConsumerGroup", eventHubConfig.getCompletionEventConsumerGroup());
 
 		kubeEnvironmentVariable.put("statusId", statusId);
-		kubeEnvironmentVariable.put("transactionId", transactionId);
+		kubeEnvironmentVariable.put("transactionId", populateTransactionId(dataExtractStatus));
 		kubeEnvironmentVariable.put("query", productPackRequest.getDbQuery());
 		kubeEnvironmentVariable.put("allowDiskUse", productPackRequest.getAllowDiskUse());
+		
+		kubeEnvironmentVariable.put("bootstrapServers", kafkaConfig.getBootstrapServer());
+		kubeEnvironmentVariable.put("maxRequestSize", kafkaConfig.getMaxRequestSize());
+		kubeEnvironmentVariable.put("acknowledgement", kafkaConfig.getAcknowledgement());
+		kubeEnvironmentVariable.put("concurrency", kafkaConfig.getConcurrency());
+		kubeEnvironmentVariable.put("topic", kafkaConfig.getEventsTopic());
 
 		return kubeEnvironmentVariable;
+	}
+	
+	private String populateTransactionId(DataExtractStatus dataExtractStatus) {
+		String transactionId = Optional.ofNullable(dataExtractStatus)
+				.map(DataExtractStatus::getTransactionId)
+				.orElse(UUID.randomUUID().toString());
+		logger.info("dex_transactionId : {}", transactionId);
+		return transactionId;
 	}
 
 }

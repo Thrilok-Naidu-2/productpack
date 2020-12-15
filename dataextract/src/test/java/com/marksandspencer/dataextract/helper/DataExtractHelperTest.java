@@ -2,6 +2,7 @@ package com.marksandspencer.dataextract.helper;
 
 import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
 import com.marksandspencer.dataextract.configuration.DatabaseConfig;
+import com.marksandspencer.dataextract.configuration.KafkaConfig;
 import com.marksandspencer.dataextract.configuration.EventHubConfig;
 import com.marksandspencer.dataextract.configuration.ProductPackExtractProcessingConfig;
 import com.marksandspencer.dataextract.domain.ProductPackEnums;
@@ -54,6 +55,9 @@ public class DataExtractHelperTest {
 
     @Mock
     private DataExtractTimeUtils dataExtractTimeUtils;
+    
+    @Mock
+    private KafkaConfig kafkaConfig;
 
     @Mock
     private ProductPackExtractProcessingConfig processingConfig;

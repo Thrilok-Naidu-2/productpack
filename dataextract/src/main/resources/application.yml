@@ -84,6 +84,13 @@ management:
         prometheus: metrics
       exposure:
         include: prometheus, health
+        
+kafka:
+  maxrequest-size: 1048576
+  acks: 1
+  concurrency: 1
+  bootstrap-server: localhost:9092
+  events-topic: es_events_dataextract_function_local_v1x00
 
 ---
 

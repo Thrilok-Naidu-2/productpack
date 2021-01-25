@@ -1,0 +1,193 @@
+package com.marksandspencer.extractor;
+
+import com.marksandspencer.extensions.KafkaContainerExtension;
+import com.marksandspencer.extensions.MongoContainerExtension;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.marksandspencer.extractor.domain.kafka.EventInput;
+import com.marksandspencer.extractor.domain.kafka.EventOutput;
+import com.marksandspencer.extractor.kafka.Listener;
+import com.marksandspencer.extractor.parser.InputEventParser;
+import com.marksandspencer.extractor.parser.KafkaMessageParser;
+import com.marksandspencer.utils.files.FileUtils;
+import org.apache.kafka.clients.consumer.Consumer;
+
+import org.apache.kafka.clients.consumer.ConsumerRecords;
+import org.apache.kafka.common.TopicPartition;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.extension.RegisterExtension;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.test.context.SpringBootTest;
+
+import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.TestPropertySource;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
+
+
+
+import java.io.IOException;
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.concurrent.TimeUnit;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
+
+@SpringBootTest
+@ActiveProfiles("acceptanceTest")
+@DirtiesContext
+@ExtendWith(SpringExtension.class)
+@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration", "appender=logstashConsoleAppender", "elasticSearchUrl="})
+public class MessageProcessingAcceptanceTest  {
+
+    private static final String SAMPLE_INPUT_EVENT = "input-event-sample.json";
+
+    private static final String ID = "8260080C7E0000003A2B022C0100296E5A10046B764F4FF50D483E9366C1640CB5F9D2463C5F6964003C303030303030303030303231313234353338000004";
+
+    private static final String EXPECTED_PACK_ID = "000000020026058002DIS";
+
+    private static final String EXPECTED_IDOC_NO = "0000001973169098";
+
+
+
+    @Value("${kafka.topic}")
+    private String topic;
+
+    @Value("${kafka.timeout}")
+    private int kafkaTimeout;
+
+    @Value("${kafka.statusEvent.topic}")
+    private String productStatusEventTopic;
+
+    @Autowired
+    private KafkaMessageParser kafkaMessageParser;
+
+    @Autowired
+    private Listener productExtractor;
+
+    @Autowired
+    private InputEventParser i0016Parser;
+
+    ObjectMapper objectMapper;
+
+    @RegisterExtension
+    public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
+
+    @RegisterExtension
+    public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
+
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+    private final List<EventInput> messages = new ArrayList<>();
+
+
+    private String pathToProduct = "product-service-local.dev.platform.mnscorp.net/api/products/v1/details/id/";
+
+    @BeforeAll
+    public static void doFirst() {
+        System.setProperty("appender", "logstashConsoleAppender");
+        System.setProperty("elasticSearchUrl", "");
+        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+        System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
+    }
+
+    @BeforeEach
+    public void setUp() {
+        KAFKA_CONTAINER_EXTENSION.createProducer();
+    }
+
+    @Test
+    public void shouldSendProductStatusEvent() throws Exception {
+
+        Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
+        consumer.subscribe(Collections.singletonList(productStatusEventTopic));
+
+        addMessageFromFile(SAMPLE_INPUT_EVENT);
+
+        processMessagesIntoProducts();
+
+        final int giveUp = 1;
+        int noRecordsCount = 0;
+        while (true) {
+            final ConsumerRecords<String, String> receivedProductStatusEvent = consumer.poll(Duration.ofMillis(1000));
+
+            if (receivedProductStatusEvent.count() == 0) {
+                noRecordsCount++;
+                if (noRecordsCount > giveUp) {
+                    break;
+                } else {
+					continue;
+				}
+            }
+
+            assertEquals(receivedProductStatusEvent.isEmpty() , false);
+            pollKafkaTopicAndAssertEventData(receivedProductStatusEvent);
+
+            consumer.commitAsync();
+
+        }
+
+        consumer.close();
+    }
+
+    private void addMessageFromFile(final String fileName) {
+        final EventInput eventInput = buildProductMessageFromFile(fileName);
+        messages.add(eventInput);
+    }
+
+    private EventInput buildProductMessageFromFile(final String fileName) {
+        final String fileContents = FileUtils.readFile(fileName);
+        final EventInput eventInput = getI0016FromMessage(fileContents);
+        return eventInput;
+    }
+
+    private EventInput getI0016FromMessage(final String message) {
+
+        EventInput eventInput = null;
+        try {
+            eventInput = objectMapper.readValue(message, EventInput.class);
+        } catch (Exception e) {
+            logger.error("Message unsuccessfully read from Kafka due to invalid Json.", e);
+        }
+        return eventInput;
+    }
+
+
+    private void processMessagesIntoProducts() throws InterruptedException {
+        for (final EventInput message : messages) {
+            KAFKA_CONTAINER_EXTENSION.runProducer(topic, message.toString());
+            productExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+            productExtractor.resetLatch();
+        }
+    }
+
+
+
+
+    private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedProductStatusEvent) throws InterruptedException, IOException {
+        //Assert event is sent when the new message is received
+
+        assertNotNull(receivedProductStatusEvent.records(new TopicPartition(productStatusEventTopic, 0)).get(0), "Productpack Status Event not sent");
+        EventOutput eventOutput = new ObjectMapper().readValue(receivedProductStatusEvent.records(new TopicPartition(productStatusEventTopic, 0)).get(0).value(), EventOutput.class);
+        assertStatusEventData(eventOutput);
+
+    }
+
+    private void assertStatusEventData(EventOutput eventOutput) {
+
+        assertEquals(ID, eventOutput.getId());
+        assertNotNull(eventOutput.getData());
+        assertEquals(EXPECTED_PACK_ID, eventOutput.getData().getPackID());
+        assertEquals(EXPECTED_IDOC_NO, eventOutput.getIdoc());
+    }
+}

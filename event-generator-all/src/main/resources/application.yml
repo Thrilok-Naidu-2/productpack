@@ -8,9 +8,9 @@ spring:
       roles: USER
   main:
     allow-bean-definition-overriding: true
- # profiles:
-   # active: dev
-   # include: 'credentials'
+  profiles:
+    active: dev
+    include: 'credentials'
   data:
     mongodb:
       host: localhost:27017
@@ -30,7 +30,7 @@ logging:
 kafka:
   bootstrap-server: localhost:9092
   timeout: 10000
-  topic: pack_source_topic
+  topic: es_raw_events_productpack_all_v1
   group: local_packsextractor_02
   concurrency: 2
   acks: all
@@ -115,7 +115,7 @@ security:
 kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  topic: pack_source_topic
+  topic: es_raw_events_productpack_all_v1_dev
   group: dev_packsextractor_2
   concurrency: 2
   statusEvent:

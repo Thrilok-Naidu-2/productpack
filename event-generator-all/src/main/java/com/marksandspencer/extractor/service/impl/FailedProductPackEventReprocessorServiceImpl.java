@@ -29,13 +29,17 @@ public class FailedProductPackEventReprocessorServiceImpl implements FailedEvent
 	@Override
 	public void reprocessFailedEvents() {
 		logger.info("Start job - FailedProductPackEventReprocessor");
-		List<EventOutput> failedProductPackEvents;
-		do {
-			failedProductPackEvents = failedProductPackEventRepository.findAll();
-			if (hasMoreEventsToBeReprocessed(failedProductPackEvents)) {
-				failedProductPackEvents.forEach(this::resendProductPackEventToKafka);
+		List<EventOutput> failedProductPackEvents = failedProductPackEventRepository.findAll();
+		if (!failedProductPackEvents.isEmpty()) {
+
+			for (EventOutput eventOutput: failedProductPackEvents) {
+
+				if (eventOutput != null) {
+					resendProductPackEventToKafka(eventOutput);
+				}
 			}
-		} while (hasMoreEventsToBeReprocessed(failedProductPackEvents));
+		}
+
 		logger.info("End job - FailedProductPackEventReprocessor");
 	}
 
@@ -48,7 +52,4 @@ public class FailedProductPackEventReprocessorServiceImpl implements FailedEvent
 		}
 	}
 
-	private boolean hasMoreEventsToBeReprocessed(List<EventOutput> failedProductPackEvents) {
-		return ((failedProductPackEvents != null) && !(failedProductPackEvents.isEmpty()));
-	}
 }

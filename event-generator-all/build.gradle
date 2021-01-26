@@ -6,7 +6,7 @@ plugins {
 repositories {
     mavenCentral()
     flatDir {
-        dirs "../gradle/dependencies/mq"
+        dirs "$rootDir/gradle/dependencies/mq"
     }
 }
 
@@ -14,10 +14,10 @@ mainClassName = "com.marksandspencer.extractor.ExtractorApplication"
 
 jar {
     enabled = true
-    baseName = 'product-service-extractor-send-status-event'
+    baseName = 'productpack-service-event-generator-all'
     version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
-        attributes 'Implementation-Title': 'Product-Service-Extractor-Send-Status-Event',
+        attributes 'Implementation-Title': 'Productpack-event-generator-all',
                 'Implementation-Version': version
     }
 }

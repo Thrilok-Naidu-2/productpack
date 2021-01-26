@@ -1,4 +1,4 @@
-package com.marksandspencer.extractor;
+/*package com.marksandspencer.extractor;
 
 import com.marksandspencer.extensions.KafkaContainerExtension;
 import com.marksandspencer.extensions.MongoContainerExtension;
@@ -118,4 +118,4 @@ public class FailedEventsReprocessorAcceptanceTest {
 		assertNotNull(receivedProductPackEvent.records(new TopicPartition(productPackEventTopic, 0)).get(0), "Product Status Event not sent");
 		assertEquals( Collections.emptyList(), failedProductPackEventRepository.findAll(), "Reprocessed event not deleted from db");
 	}
-}
+} */

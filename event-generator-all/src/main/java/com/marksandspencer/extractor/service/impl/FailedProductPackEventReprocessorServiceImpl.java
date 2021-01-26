@@ -49,6 +49,6 @@ public class FailedProductPackEventReprocessorServiceImpl implements FailedEvent
 	}
 
 	private boolean hasMoreEventsToBeReprocessed(List<EventOutput> failedProductPackEvents) {
-		return failedProductPackEvents != null && !failedProductPackEvents.isEmpty();
+		return ((failedProductPackEvents != null) && !(failedProductPackEvents.isEmpty()));
 	}
 }

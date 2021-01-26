@@ -4,6 +4,10 @@ import com.marksandspencer.extensions.KafkaContainerExtension;
 import com.marksandspencer.extensions.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.kafka.EventOutput;
 import com.marksandspencer.extractor.factory.events.ProductPackOutputEventFactory;
+import com.marksandspencer.extractor.kafka.KafkaMessageSender;
+import com.marksandspencer.extractor.kafka.Listener;
+import com.marksandspencer.extractor.parser.InputEventParser;
+import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.extractor.repository.FailedProductPackEventRepository;
 import com.marksandspencer.extractor.scheduler.FailedEventReprocessor;
 import org.apache.kafka.clients.consumer.Consumer;
@@ -48,6 +52,18 @@ public class FailedEventsReprocessorAcceptanceTest {
 
 	@Autowired
 	FailedEventReprocessor failedEventReprocessor;
+
+	@Autowired
+	private KafkaMessageParser kafkaMessageParser;
+
+	@Autowired
+	private Listener productExtractor;
+
+	@Autowired
+	private InputEventParser inputEventParser;
+
+	@Autowired
+	private KafkaMessageSender KafkaMessageSender;
 
 
 	@Value("${kafka.topic}")

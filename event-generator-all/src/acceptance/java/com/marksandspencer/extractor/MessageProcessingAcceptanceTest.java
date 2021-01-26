@@ -71,13 +71,13 @@ public class MessageProcessingAcceptanceTest  {
     private int kafkaTimeout;
 
     @Value("${kafka.statusEvent.topic}")
-    private String productStatusEventTopic;
+    private String productPackOutputEventTopic;
 
     @Autowired
     private KafkaMessageParser kafkaMessageParser;
 
     @Autowired
-    private Listener productExtractor;
+    private Listener productPackListener;
 
     @Autowired
     private InputEventParser inputEventParser;
@@ -105,11 +105,11 @@ public class MessageProcessingAcceptanceTest  {
     public void shouldSendProductPackEvent() throws Exception {
 
         Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
-        consumer.subscribe(Collections.singletonList(productStatusEventTopic));
+        consumer.subscribe(Collections.singletonList(productPackOutputEventTopic));
 
         final String packInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
         putMessageOnKafka(topic, packInputEvent);
-        productExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+        productPackListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(1000);
 
 
@@ -147,8 +147,8 @@ public class MessageProcessingAcceptanceTest  {
     private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedProductPackEvent) throws InterruptedException, IOException {
         //Assert event is sent when the new message is received
 
-        assertNotNull(receivedProductPackEvent.records(new TopicPartition(productStatusEventTopic, 0)).get(0), "Productpack Status Event not sent");
-        EventOutput eventOutput = new ObjectMapper().readValue(receivedProductPackEvent.records(new TopicPartition(productStatusEventTopic, 0)).get(0).value(), EventOutput.class);
+        assertNotNull(receivedProductPackEvent.records(new TopicPartition(productPackOutputEventTopic, 0)).get(0), "Productpack Status Event not sent");
+        EventOutput eventOutput = new ObjectMapper().readValue(receivedProductPackEvent.records(new TopicPartition(productPackOutputEventTopic, 0)).get(0).value(), EventOutput.class);
         assertStatusEventData(eventOutput);
 
     }

@@ -36,12 +36,13 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 import java.io.IOException;
 import java.time.Duration;
 import java.util.Collections;
+import java.util.concurrent.TimeUnit;
 
 
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @DirtiesContext
-@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration", "appender=logstashConsoleAppender", "elasticSearchUrl="})
+@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 public class FailedEventsReprocessorAcceptanceTest {
 
 	@Value("${kafka.statusEvent.topic}")
@@ -57,7 +58,7 @@ public class FailedEventsReprocessorAcceptanceTest {
 	private KafkaMessageParser kafkaMessageParser;
 
 	@Autowired
-	private Listener productExtractor;
+	private Listener productPackListener;
 
 	@Autowired
 	private InputEventParser inputEventParser;
@@ -68,6 +69,9 @@ public class FailedEventsReprocessorAcceptanceTest {
 
 	@Value("${kafka.topic}")
 	private String topic;
+
+	@Value("${kafka.timeout}")
+	private int kafkaTimeout;
 
 	@Autowired
 	private FailedProductPackEventRepository failedProductPackEventRepository;
@@ -105,6 +109,8 @@ public class FailedEventsReprocessorAcceptanceTest {
 		Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
 		consumer.subscribe(Collections.singletonList(productPackEventTopic));
 		failedEventReprocessor.reprocessFailedProductStatusEvents();
+		productPackListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+		Thread.sleep(1000);
 
 		final int giveUp = 1;
 		int noRecordsCount = 0;

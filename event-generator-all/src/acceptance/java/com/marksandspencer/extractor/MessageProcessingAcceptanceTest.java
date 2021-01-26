@@ -107,14 +107,12 @@ public class MessageProcessingAcceptanceTest  {
         Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
         consumer.subscribe(Collections.singletonList(productStatusEventTopic));
 
-        //addMessageFromFile(SAMPLE_INPUT_EVENT);
         final String packInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
         putMessageOnKafka(topic, packInputEvent);
         productExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(1000);
 
 
-        //processMessagesIntoProducts();
 
         final int giveUp = 1;
         int noRecordsCount = 0;
@@ -144,39 +142,6 @@ public class MessageProcessingAcceptanceTest  {
         Thread.sleep(5000);
         KAFKA_CONTAINER_EXTENSION.runProducer(topic, message);
     }
-
-   /* private void addMessageFromFile(final String fileName) {
-        final EventInput eventInput = buildProductMessageFromFile(fileName);
-        messages.add(eventInput);
-    }
-
-    private EventInput buildProductMessageFromFile(final String fileName) {
-        final String fileContents = FileUtils.readFile(fileName);
-        final EventInput eventInput = getInputEventFromMessage(fileContents);
-        return eventInput;
-    }
-
-    private EventInput getInputEventFromMessage(final String message) {
-
-        EventInput eventInput = null;
-        try {
-            eventInput = new ObjectMapper().readValue(message, EventInput.class);
-        } catch (Exception e) {
-            logger.error("Message unsuccessfully read from Kafka due to invalid Json.", e);
-        }
-        return eventInput;
-    }
-
-
-    private void processMessagesIntoProducts() throws InterruptedException {
-        for (final EventInput message : messages) {
-            KAFKA_CONTAINER_EXTENSION.runProducer(topic, message.toString());
-            productExtractor.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-            productExtractor.resetLatch();
-        }
-    } */
-
-
 
 
     private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedProductPackEvent) throws InterruptedException, IOException {

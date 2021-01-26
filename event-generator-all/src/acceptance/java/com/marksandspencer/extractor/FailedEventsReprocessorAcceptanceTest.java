@@ -1,4 +1,4 @@
-/*package com.marksandspencer.extractor;
+package com.marksandspencer.extractor;
 
 import com.marksandspencer.extensions.KafkaContainerExtension;
 import com.marksandspencer.extensions.MongoContainerExtension;
@@ -10,6 +10,7 @@ import org.apache.kafka.clients.consumer.Consumer;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.apache.kafka.common.TopicPartition;
@@ -34,7 +35,7 @@ import java.util.Collections;
 
 
 @ExtendWith(SpringExtension.class)
-@SpringBootTest
+@SpringBootTest(webEnvironment = RANDOM_PORT)
 @DirtiesContext
 @TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration", "appender=logstashConsoleAppender", "elasticSearchUrl="})
 public class FailedEventsReprocessorAcceptanceTest {
@@ -118,4 +119,4 @@ public class FailedEventsReprocessorAcceptanceTest {
 		assertNotNull(receivedProductPackEvent.records(new TopicPartition(productPackEventTopic, 0)).get(0), "Product Status Event not sent");
 		assertEquals( Collections.emptyList(), failedProductPackEventRepository.findAll(), "Reprocessed event not deleted from db");
 	}
-} */
+}

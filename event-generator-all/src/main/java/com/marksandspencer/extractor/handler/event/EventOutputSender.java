@@ -36,6 +36,8 @@ public class EventOutputSender {
 
 	private static final String CONTENT_TYPE = "application/json";
 
+	private static final String TYPE = "enterpriseservices.productpack.all";
+
 
 	public EventOutputSender(final KafkaMessageSender kafkaMessageSender, final FailedProductPackEventRepository failedProductPackEventRepository) {
 		this.kafkaMessageSender = kafkaMessageSender;
@@ -59,13 +61,15 @@ public class EventOutputSender {
 		EventOutput eventOutput = new EventOutput();
 		eventOutput.setData(productPack);
 		eventOutput.setDataContentType(CONTENT_TYPE);
-		eventOutput.setId(eventInput.getId().getData());
+		if (eventInput.getId() != null) {
+			eventOutput.setId(eventInput.getId().getData());
+		}
 		eventOutput.setIdoc(eventInput.getFullDocument().getSourceTransactionId());
 		eventOutput.setSource(SOURCE_PATH);
 		eventOutput.setSpecVersion("1.0");
 		eventOutput.setSubject(GET_PACK_PATH + productPack.getPackID());
 		eventOutput.setTime(Instant.now());
-		eventOutput.setType("enterpriseservices.productpack.all");
+		eventOutput.setType(TYPE);
 		return eventOutput;
 	}
 

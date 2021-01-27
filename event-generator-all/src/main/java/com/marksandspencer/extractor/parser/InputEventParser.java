@@ -24,13 +24,16 @@ public class InputEventParser {
     public ProductPack parseProductPack(FullDocument fullDocument) {
 
         ProductPack productPack = new ProductPack();
-        productPack.setLastUpdatedSource(fullDocument.getLastUpdatedSource());
-        productPack.setPackID(fullDocument.getPackId());
 
-        productPack.setPackVersion(fullDocument.getPackVersion());
-        productPack.setQuantityUnits(fullDocument.getQuantityUnits());
-        productPack.setTradeItemFormat(fullDocument.getTradeItemFormat());
-        productPack.setProductId(fullDocument.getProductId());
+        if (fullDocument != null) {
+            productPack.setLastUpdatedSource(fullDocument.getLastUpdatedSource());
+            productPack.setPackID(fullDocument.getPackId());
+
+            productPack.setPackVersion(fullDocument.getPackVersion());
+            productPack.setQuantityUnits(fullDocument.getQuantityUnits());
+            productPack.setTradeItemFormat(fullDocument.getTradeItemFormat());
+            productPack.setProductId(fullDocument.getProductId());
+        }
         return productPack;
     }
 

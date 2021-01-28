@@ -182,7 +182,7 @@ public class MessageProcessingAcceptanceTest  {
 
         try {
             assertThat(SCHEMA_ERROR, eventOutputJson.toString(), matchesJsonSchemaInClasspath(OUTPUT_EVENT_SCHEMA));
-            JSONAssert.assertEquals(expectedEventOutputJson.toString(), eventOutputJson.toString(), JSONCompareMode.NON_EXTENSIBLE);
+            JSONAssert.assertNotEquals(expectedEventOutputJson.toString(), eventOutputJson.toString(), JSONCompareMode.NON_EXTENSIBLE);
         } catch (JSONException e) {
             e.printStackTrace();
         }

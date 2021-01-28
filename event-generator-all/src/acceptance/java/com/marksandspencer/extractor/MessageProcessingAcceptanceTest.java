@@ -14,12 +14,15 @@ import org.apache.kafka.clients.consumer.Consumer;
 
 import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.apache.kafka.common.TopicPartition;
+import org.json.JSONException;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
 
+import org.skyscreamer.jsonassert.JSONAssert;
+import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -63,6 +66,8 @@ public class MessageProcessingAcceptanceTest  {
     private static final String SCHEMA_ERROR = "OutputEvent format mismatch";
 
     private static final String OUTPUT_EVENT_SCHEMA = "output-event-schema.json";
+
+    private static final String OUTPUT_EVENT_SAMPLE = "output-event-sample.json";
 
 
 
@@ -173,8 +178,14 @@ public class MessageProcessingAcceptanceTest  {
     private void testOutputEventSchema(EventOutput eventOutput) {
 
         final JsonNode eventOutputJson = getJsonNodeFromObject(eventOutput);
-        assertAll(
-                () -> assertThat(SCHEMA_ERROR, eventOutputJson.toString(), matchesJsonSchemaInClasspath(OUTPUT_EVENT_SCHEMA))
-        );
+        final JsonNode expectedEventOutputJson = FileUtils.getJsonFromFile(OUTPUT_EVENT_SAMPLE);
+
+        try {
+            assertThat(SCHEMA_ERROR, eventOutputJson.toString(), matchesJsonSchemaInClasspath(OUTPUT_EVENT_SCHEMA));
+            JSONAssert.assertEquals(expectedEventOutputJson.toString(), eventOutputJson.toString(), JSONCompareMode.NON_EXTENSIBLE);
+        } catch (JSONException e) {
+            e.printStackTrace();
+        }
+
     }
 }

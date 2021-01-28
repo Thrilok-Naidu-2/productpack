@@ -1,0 +1,27 @@
+{
+  "data":{
+    "packID":"000000020026058002DIS",
+    "productId":"000000020026058002",
+    "tradeItemFormat":"DisplayPack",
+    "quantityUnits":1,
+    "packVersion":[
+      {
+        "version":0,
+        "depth":"0.000",
+        "height":"0.000",
+        "width":"0.000",
+        "unitsOfDimension":"MMT",
+        "grossWeight":"0.000"
+      }
+    ],
+    "lastUpdatedSource":"2020-09-08T15:32:14.000Z",
+  },
+  "dataContentType":"application/json",
+  "id":"8260080C7E0000003A2B022C0100296E5A10046B764F4FF50D483E9366C1640CB5F9D2463C5F6964003C303030303030303030303231313234353338000004",
+  "source":"/api/packs/v1",
+  "specVersion":"1.0",
+  "subject":"/api/packs/v1/id/000000020026058002DIS",
+  "time":"2021-01-28T07:04:17.483Z",
+  "idoc":"0000001973169098",
+  "type":"enterpriseservices.productpack.all"
+}

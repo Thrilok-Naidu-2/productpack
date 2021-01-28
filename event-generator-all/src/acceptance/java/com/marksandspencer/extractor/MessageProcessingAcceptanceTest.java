@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.marksandspencer.extensions.KafkaContainerExtension;
 import com.marksandspencer.extensions.MongoContainerExtension;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -38,8 +39,10 @@ import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromObject;
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+import static org.junit.Assert.assertThat;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 
@@ -56,6 +59,11 @@ public class MessageProcessingAcceptanceTest  {
     private static final String EXPECTED_PACK_ID = "000000020026058002DIS";
 
     private static final String EXPECTED_IDOC_NO = "0000001973169098";
+
+    private static final String SCHEMA_ERROR = "OutputEvent format mismatch";
+
+    private static final String OUTPUT_EVENT_SCHEMA = "output-event-schema.json";
+
 
 
     @RegisterExtension
@@ -155,9 +163,18 @@ public class MessageProcessingAcceptanceTest  {
 
     private void assertStatusEventData(EventOutput eventOutput) {
 
+        testOutputEventSchema(eventOutput);
         assertEquals(ID, eventOutput.getId());
         assertNotNull(eventOutput.getData());
         assertEquals(EXPECTED_PACK_ID, eventOutput.getData().getPackID());
         assertEquals(EXPECTED_IDOC_NO, eventOutput.getIdoc());
+    }
+
+    private void testOutputEventSchema(EventOutput eventOutput) {
+
+        final JsonNode eventOutputJson = getJsonNodeFromObject(eventOutput);
+        assertAll(
+                () -> assertThat(SCHEMA_ERROR, eventOutputJson.toString(), matchesJsonSchemaInClasspath(OUTPUT_EVENT_SCHEMA))
+        );
     }
 }

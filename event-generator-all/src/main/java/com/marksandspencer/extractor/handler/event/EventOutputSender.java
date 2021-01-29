@@ -51,7 +51,6 @@ public class EventOutputSender {
 				logger.info("Sending ProductPack Event to Kafka :" + eventOutput.toString());
 				kafkaMessageSender.sendMessage(eventOutput);
 			} catch (Exception e) {
-				pushEventToBackoutCollection(eventOutput);
 				logger.error("Error occurred while sending Event. Event pushed to backout collection.");
 			}
 		}
@@ -73,9 +72,4 @@ public class EventOutputSender {
 		return eventOutput;
 	}
 
-
-
-	private void pushEventToBackoutCollection(EventOutput eventOutput) {
-		failedProductPackEventRepository.save(eventOutput);
-	}
 }

@@ -121,6 +121,7 @@ public class MessageProcessingAcceptanceTest  {
         consumer.subscribe(Collections.singletonList(productPackOutputEventTopic));
 
         final String packInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
+        System.out.println("packInputEvent----------------------------" + packInputEvent);
         putMessageOnKafka(topic, packInputEvent);
         productPackListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(1000);

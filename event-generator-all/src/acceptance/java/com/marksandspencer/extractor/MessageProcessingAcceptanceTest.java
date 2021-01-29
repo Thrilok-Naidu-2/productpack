@@ -66,7 +66,7 @@ public class MessageProcessingAcceptanceTest  {
 
     private static final String OUTPUT_EVENT_SCHEMA = "output-event-schema.json";
 
-    private static final String OUTPUT_EVENT_SAMPLE = "output-event-sample-json.json";
+    private static final String OUTPUT_EVENT_SAMPLE = "output-event-sample.json";
 
 
 

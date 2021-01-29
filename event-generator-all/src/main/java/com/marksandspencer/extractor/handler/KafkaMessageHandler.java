@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.handler;
 
+import com.marksandspencer.extractor.domain.FullDocument;
 import com.marksandspencer.extractor.domain.kafka.EventInput;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
@@ -32,24 +33,26 @@ public class KafkaMessageHandler {
     }
 
     private void process(final EventInput eventInput) {
-        logWithMessageId(eventInput);
-        logWithIDocNum(eventInput);
-        logger.info("Processing message.");
-        productPackHandler.processProductPack(eventInput);
+        if (eventInput != null && eventInput.getFullDocument() != null) {
+            logWithMessageId(eventInput.getFullDocument());
+            logWithIDocNum(eventInput.getFullDocument());
+            logger.info("Processing message.");
+            productPackHandler.processProductPack(eventInput);
+        }
     }
 
-    private void logWithMessageId(final EventInput eventInput) {
-        if (eventInput != null && eventInput.getFullDocument() != null) {
-            String messageId = eventInput.getFullDocument().getMessageId();
+    private void logWithMessageId(final FullDocument fullDocument) {
+        if (fullDocument.getMessageId() != null) {
+            String messageId = fullDocument.getMessageId();
             MDC.put("messageId", messageId);
         } else {
             logger.warn("No Message ID found for message");
         }
     }
 
-    private void logWithIDocNum(final EventInput eventInput) {
-        if (eventInput != null && eventInput.getFullDocument() != null) {
-            String iDocNum = eventInput.getFullDocument().getSourceTransactionId();
+    private void logWithIDocNum(final FullDocument fullDocument) {
+        if (fullDocument.getSourceTransactionId() != null) {
+            String iDocNum = fullDocument.getSourceTransactionId();
             MDC.put("sourceTransactionId", iDocNum);
         } else {
             logger.warn("No IDocNum found for message");

@@ -121,7 +121,6 @@ public class MessageProcessingAcceptanceTest  {
         consumer.subscribe(Collections.singletonList(productPackOutputEventTopic));
 
         final String packInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
-        System.out.println("packInputEvent----------------------------" + packInputEvent);
         putMessageOnKafka(topic, packInputEvent);
         productPackListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(1000);
@@ -160,16 +159,15 @@ public class MessageProcessingAcceptanceTest  {
 
     private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedProductPackEvent) throws InterruptedException, IOException {
         //Assert event is sent when the new message is received
-        System.out.println("Inside pollKafkaTopicAndAssertEventData---------------------------");
         assertNotNull(receivedProductPackEvent.records(new TopicPartition(productPackOutputEventTopic, 0)).get(0), "Productpack Status Event not sent");
         EventOutput eventOutput = new ObjectMapper().readValue(receivedProductPackEvent.records(new TopicPartition(productPackOutputEventTopic, 0)).get(0).value(), EventOutput.class);
         assertStatusEventData(eventOutput);
 
     }
 
+
     private void assertStatusEventData(EventOutput eventOutput) {
 
-        System.out.println("Inside assertStatusEventData---------------------------");
         testOutputEventSchema(eventOutput);
         assertEquals(ID, eventOutput.getId());
         assertNotNull(eventOutput.getData());
@@ -177,29 +175,21 @@ public class MessageProcessingAcceptanceTest  {
         assertEquals(EXPECTED_IDOC_NO, eventOutput.getIdoc());
     }
 
+
+
     private void testOutputEventSchema(EventOutput eventOutput) {
 
-        System.out.println("Inside testOutputEventSchema---------------------------");
-        System.out.println("eventOutput---------------------------" + eventOutput);
-
         final JsonNode eventOutputJson = getJsonNodeFromObject(eventOutput);
-        System.out.println("eventOutput  Json---------------------------" + eventOutputJson);
+
         EventOutput expectedEventOutput = ProductPackOutputEventFactory.buildOutputEvent();
         expectedEventOutput.setTime(eventOutput.getTime());
         final JsonNode expectedEventOutputJson = getJsonNodeFromObject(expectedEventOutput);
-        //final JsonNode expectedEventOutputJson = FileUtils.getJsonFromFile(OUTPUT_EVENT_SAMPLE);
-        //final JsonNode expectedEventOutputJson = FileUtils.get
-        //final String packInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
-        System.out.println("expectedEventOutput  Json---------------------------" + expectedEventOutputJson);
-
 
         try {
             assertThat(SCHEMA_ERROR, eventOutputJson.toString(), matchesJsonSchemaInClasspath(OUTPUT_EVENT_SCHEMA));
-            System.out.println("inside try---------------------------");
             JSONAssert.assertEquals(expectedEventOutputJson.toString(), eventOutputJson.toString(), JSONCompareMode.NON_EXTENSIBLE);
         } catch (JSONException e) {
             e.printStackTrace();
         }
-
     }
 }

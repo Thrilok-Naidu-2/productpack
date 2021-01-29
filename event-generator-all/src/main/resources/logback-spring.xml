@@ -1,6 +1,6 @@
 <configuration>
     <property name="LOG_FILE_LOCATION" value="./logs" />
-    <property name="APP_NAME" value="product-service-extractor-send-status-event-app" />
+    <property name="APP_NAME" value="productpack-service-event-generator-all-app" />
 
     <appender name="rollingFileJsonAppender" class="ch.qos.logback.core.rolling.RollingFileAppender">
         <file>${LOG_FILE_LOCATION}/${APP_NAME}-log.log</file>
@@ -34,7 +34,7 @@
                 <levelValue>[ignore]</levelValue>
                 <thread>[ignore]</thread>
             </fieldNames>
-            <customFields>{"app": "product-service-extractor-send-status-event"}</customFields>
+            <customFields>{"app": "productpack-service-event-generator-all"}</customFields>
         </encoder>
     </appender>
 
@@ -43,8 +43,8 @@
         <url>${elasticSearchUrl}/_bulk</url>
         <index>${indexName}-logs-%date{yyyy-MM-dd}</index>
         <type>logger</type>
-        <loggerName>product-service-extractor-send-status-event-logger</loggerName> <!-- optional -->
-        <errorLoggerName>product-service-extractor-send-status-event-error-logger</errorLoggerName> <!-- optional -->
+        <loggerName>productpack-service-event-generator-all-logger</loggerName> <!-- optional -->
+        <errorLoggerName>productpack-service-event-generator-all-error-logger</errorLoggerName> <!-- optional -->
         <connectTimeout>30000</connectTimeout> <!-- optional (in ms, default 30000) -->
         <errorsToStderr>${errorsToStderr}</errorsToStderr> <!-- optional (default false) -->
         <includeCallerData>false</includeCallerData> <!-- optional (default false) -->
@@ -89,7 +89,7 @@
     </appender>
 
     <!-- This logger is set as TRACE so that the CustomizableTraceInterceptor is invoked. -->
-    <logger name="product-service-extractor-send-status-event-aop" additivity="false" level="trace">
+    <logger name="productpack-service-event-generator-all-aop" additivity="false" level="trace">
         <appender-ref ref="${appender}"/>
     </logger>
     <root level="INFO">

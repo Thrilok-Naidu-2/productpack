@@ -6,7 +6,6 @@ import com.marksandspencer.extractor.domain.kafka.EventOutput;
 import com.marksandspencer.extractor.factory.PackFactory;
 import com.marksandspencer.extractor.factory.events.ProductPackInputEventFactory;
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
-import com.marksandspencer.extractor.repository.FailedProductPackEventRepository;
 import org.junit.jupiter.api.Test;
 
 
@@ -22,9 +21,8 @@ public class EventOutputSenderTest {
 
     private final KafkaMessageSender kafkaMessageSender = mock(KafkaMessageSender.class);
 
-    private final FailedProductPackEventRepository failedProductPackEventRepository = mock(FailedProductPackEventRepository.class);
 
-    private final EventOutputSender eventOutputSender = new EventOutputSender(kafkaMessageSender, failedProductPackEventRepository);
+    private final EventOutputSender eventOutputSender = new EventOutputSender(kafkaMessageSender);
 
     private String pathToProduct = "product-service.dev.platform.mnscorp.net/api/products/v1/details/id/";
 

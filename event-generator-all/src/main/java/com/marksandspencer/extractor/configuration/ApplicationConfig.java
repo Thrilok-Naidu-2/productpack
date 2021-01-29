@@ -31,8 +31,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
 	@Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
 	private int maxConnectionIdleTimeInMs;
 
-	@Value("${scheduler.delay.failedStatusEventReprocessor}")
-	private String failedStatusEventReprocessorDelay;
 
 	@Bean
 	@Profile(value = {"!test", "!acceptanceTest"})
@@ -64,10 +62,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
 
 	public CollectorRegistry collectorRegistry() {
 		return CollectorRegistry.defaultRegistry;
-	}
-
-	public String getFailedStatusEventReprocessorDelay() {
-		return failedStatusEventReprocessorDelay;
 	}
 
 	@Override

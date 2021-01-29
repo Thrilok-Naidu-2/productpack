@@ -13,7 +13,6 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
-import static org.springframework.test.util.ReflectionTestUtils.setField;
 
 public class ProductPackHandlerTest {
 
@@ -28,7 +27,6 @@ public class ProductPackHandlerTest {
 
 	private final ProductPackHandler productPackHandler = new ProductPackHandler();
 
-	private static final String SEND_KAFKA_EVENTS_FLAG = "sendKafkaEvents";
 
 	@BeforeEach
 	public void before() {
@@ -40,7 +38,6 @@ public class ProductPackHandlerTest {
 	public void testHandlerIfSendEventsFlagIsTrueAndProductStatusEventHandlerIsInvoked() throws Exception {
 
 		//System.out.println("productPackHandler in test -------------------------" + productPackHandler);
-		setField(productPackHandler, SEND_KAFKA_EVENTS_FLAG, true);
 
 		productPackHandler.processProductPack(EVENTINPUT);
 

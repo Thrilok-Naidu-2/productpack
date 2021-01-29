@@ -4,7 +4,6 @@ import com.marksandspencer.extractor.domain.ProductPack;
 import com.marksandspencer.extractor.domain.kafka.EventOutput;
 import com.marksandspencer.extractor.domain.kafka.EventInput;
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
-import com.marksandspencer.extractor.repository.FailedProductPackEventRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,8 +26,6 @@ public class EventOutputSender {
 	@Autowired
 	private final KafkaMessageSender kafkaMessageSender;
 
-	@Autowired
-	private final FailedProductPackEventRepository failedProductPackEventRepository;
 
 	private static final String SOURCE_PATH = "/api/packs/v1";
 
@@ -39,9 +36,8 @@ public class EventOutputSender {
 	private static final String TYPE = "enterpriseservices.productpack.all";
 
 
-	public EventOutputSender(final KafkaMessageSender kafkaMessageSender, final FailedProductPackEventRepository failedProductPackEventRepository) {
+	public EventOutputSender(final KafkaMessageSender kafkaMessageSender ) {
 		this.kafkaMessageSender = kafkaMessageSender;
-		this.failedProductPackEventRepository = failedProductPackEventRepository;
 	}
 
 	public void process(final EventInput eventInput, ProductPack productPack) {

@@ -159,7 +159,7 @@ public class MessageProcessingAcceptanceTest  {
 
     private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedProductPackEvent) throws InterruptedException, IOException {
         //Assert event is sent when the new message is received
-
+        System.out.println("Inside pollKafkaTopicAndAssertEventData---------------------------");
         assertNotNull(receivedProductPackEvent.records(new TopicPartition(productPackOutputEventTopic, 0)).get(0), "Productpack Status Event not sent");
         EventOutput eventOutput = new ObjectMapper().readValue(receivedProductPackEvent.records(new TopicPartition(productPackOutputEventTopic, 0)).get(0).value(), EventOutput.class);
         assertStatusEventData(eventOutput);
@@ -168,6 +168,7 @@ public class MessageProcessingAcceptanceTest  {
 
     private void assertStatusEventData(EventOutput eventOutput) {
 
+        System.out.println("Inside assertStatusEventData---------------------------");
         testOutputEventSchema(eventOutput);
         assertEquals(ID, eventOutput.getId());
         assertNotNull(eventOutput.getData());
@@ -177,12 +178,19 @@ public class MessageProcessingAcceptanceTest  {
 
     private void testOutputEventSchema(EventOutput eventOutput) {
 
+        System.out.println("Inside testOutputEventSchema---------------------------");
+        System.out.println("eventOutput---------------------------" + eventOutput);
+
         final JsonNode eventOutputJson = getJsonNodeFromObject(eventOutput);
+        System.out.println("eventOutput  Json---------------------------" + eventOutputJson);
         final JsonNode expectedEventOutputJson = FileUtils.getJsonFromFile(OUTPUT_EVENT_SAMPLE);
+        System.out.println("expectedEventOutput  Json---------------------------" + expectedEventOutputJson);
+
 
         try {
             assertThat(SCHEMA_ERROR, eventOutputJson.toString(), matchesJsonSchemaInClasspath(OUTPUT_EVENT_SCHEMA));
-            JSONAssert.assertNotEquals(expectedEventOutputJson.toString(), eventOutputJson.toString(), JSONCompareMode.NON_EXTENSIBLE);
+            System.out.println("inside try---------------------------");
+            JSONAssert.assertEquals(expectedEventOutputJson.toString(), eventOutputJson.toString(), JSONCompareMode.NON_EXTENSIBLE);
         } catch (JSONException e) {
             e.printStackTrace();
         }

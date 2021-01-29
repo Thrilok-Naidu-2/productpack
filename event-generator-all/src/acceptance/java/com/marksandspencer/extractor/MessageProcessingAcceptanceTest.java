@@ -34,7 +34,7 @@ import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 
-
+import java.io.File;
 import java.io.IOException;
 import java.time.Duration;
 import java.util.ArrayList;
@@ -184,7 +184,17 @@ public class MessageProcessingAcceptanceTest  {
 
         final JsonNode eventOutputJson = getJsonNodeFromObject(eventOutput);
         System.out.println("eventOutput  Json---------------------------" + eventOutputJson);
-        final JsonNode expectedEventOutputJson = FileUtils.getJsonFromFile(OUTPUT_EVENT_SAMPLE);
+        ObjectMapper mapper = new ObjectMapper();
+        File from = new File(OUTPUT_EVENT_SAMPLE);
+        JsonNode expectedEventOutputJson = null;
+        try {
+            expectedEventOutputJson = mapper.readTree(from);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        //final JsonNode expectedEventOutputJson = FileUtils.getJsonFromFile(OUTPUT_EVENT_SAMPLE);
+        //final JsonNode expectedEventOutputJson = FileUtils.get
+        //final String packInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
         System.out.println("expectedEventOutput  Json---------------------------" + expectedEventOutputJson);
 
 

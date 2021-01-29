@@ -6,6 +6,7 @@ import com.marksandspencer.extensions.MongoContainerExtension;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.kafka.EventInput;
 import com.marksandspencer.extractor.domain.kafka.EventOutput;
+import com.marksandspencer.extractor.factory.events.ProductPackOutputEventFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.InputEventParser;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
@@ -183,7 +184,9 @@ public class MessageProcessingAcceptanceTest  {
 
         final JsonNode eventOutputJson = getJsonNodeFromObject(eventOutput);
         System.out.println("eventOutput  Json---------------------------" + eventOutputJson);
-        final JsonNode expectedEventOutputJson = FileUtils.getJsonFromFile(OUTPUT_EVENT_SAMPLE);
+        EventOutput expectedEventOutput = ProductPackOutputEventFactory.buildOutputEvent();
+        final JsonNode expectedEventOutputJson = getJsonNodeFromObject(expectedEventOutput);
+        //final JsonNode expectedEventOutputJson = FileUtils.getJsonFromFile(OUTPUT_EVENT_SAMPLE);
         //final JsonNode expectedEventOutputJson = FileUtils.get
         //final String packInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
         System.out.println("expectedEventOutput  Json---------------------------" + expectedEventOutputJson);

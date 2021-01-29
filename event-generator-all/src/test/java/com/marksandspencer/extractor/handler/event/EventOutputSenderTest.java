@@ -34,7 +34,7 @@ public class EventOutputSenderTest {
 
     private static final String DEFAULT_PACK_ID = "000000020026058002DIS";
 
-    private static final String DEFAULT_IDOC_NO = "0000001798198162";
+    private static final String DEFAULT_IDOC_NO = "0000001973169098";
 
 
     private static final String URL = "product-service.dev.platform.mnscorp.net";

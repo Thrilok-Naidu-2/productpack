@@ -185,6 +185,7 @@ public class MessageProcessingAcceptanceTest  {
         final JsonNode eventOutputJson = getJsonNodeFromObject(eventOutput);
         System.out.println("eventOutput  Json---------------------------" + eventOutputJson);
         EventOutput expectedEventOutput = ProductPackOutputEventFactory.buildOutputEvent();
+        expectedEventOutput.setTime(eventOutput.getTime());
         final JsonNode expectedEventOutputJson = getJsonNodeFromObject(expectedEventOutput);
         //final JsonNode expectedEventOutputJson = FileUtils.getJsonFromFile(OUTPUT_EVENT_SAMPLE);
         //final JsonNode expectedEventOutputJson = FileUtils.get

@@ -1,8 +1,7 @@
 package com.marksandspencer.extractor.factory;
 
-import com.marksandspencer.extractor.domain.FullDocument;
+import com.marksandspencer.extractor.domain.kafka.ProductPack;
 import com.marksandspencer.extractor.domain.PackVersion;
-import com.marksandspencer.extractor.domain.ProductPack;
 import com.marksandspencer.extractor.domain.enums.TradeItemFormat;
 import org.springframework.stereotype.Component;
 
@@ -19,8 +18,8 @@ public class PackFactory {
 
     private static final String DEFAULT_IDOC_NO = "0000001973169098";
 
-    public static ProductPack getProductPack() {
-        final ProductPack productPack = new ProductPack();
+    public static com.marksandspencer.extractor.domain.event.ProductPack getProductPack() {
+        final com.marksandspencer.extractor.domain.event.ProductPack productPack = new com.marksandspencer.extractor.domain.event.ProductPack();
         productPack.setProductId(DEFAULT_PRODUCT_ID);
         productPack.setPackID(DEFAULT_PACK_ID);
 
@@ -42,24 +41,24 @@ public class PackFactory {
         return productPack;
     }
 
-    public static FullDocument getFullDocument() {
-        final FullDocument fullDocument = new FullDocument();
-        fullDocument.setProductId(DEFAULT_PRODUCT_ID);
-        fullDocument.setPackId(DEFAULT_PACK_ID);
-        fullDocument.setSourceTransactionId(DEFAULT_IDOC_NO);
+    public static ProductPack getFullDocument() {
+        final ProductPack productPack = new ProductPack();
+        productPack.setProductId(DEFAULT_PRODUCT_ID);
+        productPack.setPackId(DEFAULT_PACK_ID);
+        productPack.setSourceTransactionId(DEFAULT_IDOC_NO);
 
-        fullDocument.setTradeItemFormat(TradeItemFormat.DISPLAY_PACK);
-        fullDocument.setQuantityUnits(1);
+        productPack.setTradeItemFormat(TradeItemFormat.DISPLAY_PACK);
+        productPack.setQuantityUnits(1);
         List<PackVersion> versions = new ArrayList<>(1);
         PackVersion version = new PackVersion();
         version.setDepth("10");
         version.setHeight("20");
         versions.add(version);
-        fullDocument.setPackVersion(versions);
+        productPack.setPackVersion(versions);
 
         final Instant instant = Instant.parse("2020-03-14T13:23:03Z");
-        fullDocument.setLastUpdatedSource(instant);
-        return fullDocument;
+        productPack.setLastUpdatedSource(instant);
+        return productPack;
     }
 
 }

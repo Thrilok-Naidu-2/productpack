@@ -1,7 +1,6 @@
 package com.marksandspencer.extractor.parser;
 
-import com.marksandspencer.extractor.domain.FullDocument;
-import com.marksandspencer.extractor.domain.ProductPack;
+import com.marksandspencer.extractor.domain.kafka.ProductPack;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -21,9 +20,9 @@ public class InputEventParser {
     }
 
 
-    public ProductPack parseProductPack(FullDocument fullDocument) {
+    public com.marksandspencer.extractor.domain.event.ProductPack parseProductPack(ProductPack fullDocument) {
 
-        ProductPack productPack = new ProductPack();
+        com.marksandspencer.extractor.domain.event.ProductPack productPack = new com.marksandspencer.extractor.domain.event.ProductPack();
 
         if (fullDocument != null) {
             productPack.setLastUpdatedSource(fullDocument.getLastUpdatedSource());

@@ -4,8 +4,8 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.marksandspencer.extensions.KafkaContainerExtension;
 import com.marksandspencer.extensions.MongoContainerExtension;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.marksandspencer.extractor.domain.kafka.EventInput;
-import com.marksandspencer.extractor.domain.kafka.EventOutput;
+import com.marksandspencer.extractor.domain.kafka.RawProductPackEvent;
+import com.marksandspencer.extractor.domain.event.ProductPackEvent;
 import com.marksandspencer.extractor.factory.events.ProductPackOutputEventFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.InputEventParser;
@@ -98,7 +98,7 @@ public class MessageProcessingAcceptanceTest  {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    private final List<EventInput> messages = new ArrayList<>();
+    private final List<RawProductPackEvent> messages = new ArrayList<>();
 
 
     @BeforeAll
@@ -160,30 +160,30 @@ public class MessageProcessingAcceptanceTest  {
     private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedProductPackEvent) throws InterruptedException, IOException {
         //Assert event is sent when the new message is received
         assertNotNull(receivedProductPackEvent.records(new TopicPartition(productPackOutputEventTopic, 0)).get(0), "Productpack Status Event not sent");
-        EventOutput eventOutput = new ObjectMapper().readValue(receivedProductPackEvent.records(new TopicPartition(productPackOutputEventTopic, 0)).get(0).value(), EventOutput.class);
-        assertStatusEventData(eventOutput);
+        ProductPackEvent productPackEvent = new ObjectMapper().readValue(receivedProductPackEvent.records(new TopicPartition(productPackOutputEventTopic, 0)).get(0).value(), ProductPackEvent.class);
+        assertStatusEventData(productPackEvent);
 
     }
 
 
-    private void assertStatusEventData(EventOutput eventOutput) {
+    private void assertStatusEventData(ProductPackEvent productPackEvent) {
 
-        testOutputEventSchema(eventOutput);
-        assertEquals(ID, eventOutput.getId());
-        assertNotNull(eventOutput.getData());
-        assertEquals(EXPECTED_PACK_ID, eventOutput.getData().getPackID());
-        assertEquals(EXPECTED_IDOC_NO, eventOutput.getIdoc());
+        testOutputEventSchema(productPackEvent);
+        assertEquals(ID, productPackEvent.getId());
+        assertNotNull(productPackEvent.getData());
+        assertEquals(EXPECTED_PACK_ID, productPackEvent.getData().getPackID());
+        assertEquals(EXPECTED_IDOC_NO, productPackEvent.getIdoc());
     }
 
 
 
-    private void testOutputEventSchema(EventOutput eventOutput) {
+    private void testOutputEventSchema(ProductPackEvent productPackEvent) {
 
-        final JsonNode eventOutputJson = getJsonNodeFromObject(eventOutput);
+        final JsonNode eventOutputJson = getJsonNodeFromObject(productPackEvent);
 
-        EventOutput expectedEventOutput = ProductPackOutputEventFactory.buildOutputEvent();
-        expectedEventOutput.setTime(eventOutput.getTime());
-        final JsonNode expectedEventOutputJson = getJsonNodeFromObject(expectedEventOutput);
+        ProductPackEvent expectedProductPackEvent = ProductPackOutputEventFactory.buildOutputEvent();
+        expectedProductPackEvent.setTime(productPackEvent.getTime());
+        final JsonNode expectedEventOutputJson = getJsonNodeFromObject(expectedProductPackEvent);
 
         try {
             assertThat(SCHEMA_ERROR, eventOutputJson.toString(), matchesJsonSchemaInClasspath(OUTPUT_EVENT_SCHEMA));

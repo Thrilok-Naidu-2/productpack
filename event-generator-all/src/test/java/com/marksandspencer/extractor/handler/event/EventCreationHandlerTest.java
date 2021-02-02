@@ -1,10 +1,11 @@
 package com.marksandspencer.extractor.handler.event;
 
-import com.marksandspencer.extractor.domain.ProductPack;
-import com.marksandspencer.extractor.domain.kafka.EventInput;
-import com.marksandspencer.extractor.domain.kafka.EventOutput;
+import com.marksandspencer.extractor.domain.event.ProductPack;
+import com.marksandspencer.extractor.domain.kafka.RawProductPackEvent;
+import com.marksandspencer.extractor.domain.event.ProductPackEvent;
 import com.marksandspencer.extractor.factory.PackFactory;
 import com.marksandspencer.extractor.factory.events.ProductPackInputEventFactory;
+import com.marksandspencer.extractor.handler.EventCreationHandler;
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
 import org.junit.jupiter.api.Test;
 
@@ -17,12 +18,12 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.springframework.test.util.ReflectionTestUtils.setField;
 
-public class EventOutputSenderTest {
+public class EventCreationHandlerTest {
 
     private final KafkaMessageSender kafkaMessageSender = mock(KafkaMessageSender.class);
 
 
-    private final EventOutputSender eventOutputSender = new EventOutputSender(kafkaMessageSender);
+    private final EventCreationHandler eventCreationHandler = new EventCreationHandler(kafkaMessageSender);
 
     private String pathToProduct = "product-service.dev.platform.mnscorp.net/api/products/v1/details/id/";
 
@@ -39,15 +40,15 @@ public class EventOutputSenderTest {
 
     private static final String SEND_PRODUCT_STATUS_EVENT_FLAG = "sendStatusEvent";
 
-    private static final EventInput EVENTINPUT = ProductPackInputEventFactory.buildInputEvent();
+    private static final RawProductPackEvent EVENTINPUT = ProductPackInputEventFactory.buildInputEvent();
 
     private static final ProductPack PRODUCT_PACK = PackFactory.getProductPack();
 
     @Test
     public void testEventSenderIfProductPackEventIsEmitted() throws Exception {
-        setField(eventOutputSender, SEND_PRODUCT_STATUS_EVENT_FLAG, true);
+        setField(eventCreationHandler, SEND_PRODUCT_STATUS_EVENT_FLAG, true);
 
-        eventOutputSender.process(EVENTINPUT, PRODUCT_PACK);
+        eventCreationHandler.process(EVENTINPUT, PRODUCT_PACK);
 
         verify(kafkaMessageSender, times(1)).sendMessage(any());
     }
@@ -55,10 +56,10 @@ public class EventOutputSenderTest {
     @Test
     public void testEventSenderIfEventAttributesAreValid() throws Exception {
 
-        final EventOutput eventOutput = eventOutputSender.buildEvent(EVENTINPUT, PRODUCT_PACK);
-        assertEquals(ID, eventOutput.getId());
-        assertNotNull(eventOutput.getData());
-        assertEquals(DEFAULT_PACK_ID, eventOutput.getData().getPackID());
-        assertEquals(DEFAULT_IDOC_NO, eventOutput.getIdoc());
+        final ProductPackEvent productPackEvent = eventCreationHandler.buildEvent(EVENTINPUT, PRODUCT_PACK);
+        assertEquals(ID, productPackEvent.getId());
+        assertNotNull(productPackEvent.getData());
+        assertEquals(DEFAULT_PACK_ID, productPackEvent.getData().getPackID());
+        assertEquals(DEFAULT_IDOC_NO, productPackEvent.getIdoc());
     }
 }

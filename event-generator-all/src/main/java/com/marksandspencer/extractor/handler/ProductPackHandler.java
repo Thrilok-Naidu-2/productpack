@@ -1,8 +1,7 @@
 package com.marksandspencer.extractor.handler;
 
-import com.marksandspencer.extractor.domain.ProductPack;
-import com.marksandspencer.extractor.domain.kafka.EventInput;
-import com.marksandspencer.extractor.handler.event.EventOutputSender;
+import com.marksandspencer.extractor.domain.event.ProductPack;
+import com.marksandspencer.extractor.domain.kafka.RawProductPackEvent;
 
 import com.marksandspencer.extractor.parser.InputEventParser;
 import com.marksandspencer.utils.xstream.CommonUtils;
@@ -19,7 +18,7 @@ public class ProductPackHandler {
 
 
     @Autowired
-    private EventOutputSender eventOutputSender;
+    private EventCreationHandler eventCreationHandler;
 
     @Autowired
     private InputEventParser inputEventParser;
@@ -28,20 +27,20 @@ public class ProductPackHandler {
     private CommonUtils commonUtils;
 
 
-    protected void processProductPack(final EventInput eventInput) {
+    protected void processProductPack(final RawProductPackEvent rawProductPackEvent) {
 
-        ProductPack productPack = inputEventParser.parseProductPack(eventInput.getFullDocument());
+        ProductPack productPack = inputEventParser.parseProductPack(rawProductPackEvent.getProductPack());
 
-        eventOutputSender.process(eventInput, productPack);
+        eventCreationHandler.process(rawProductPackEvent, productPack);
 
     }
 
-    public EventOutputSender getEventOutputSender() {
-        return eventOutputSender;
+    public EventCreationHandler getEventCreationHandler() {
+        return eventCreationHandler;
     }
 
-    public void setEventOutputSender(final EventOutputSender eventOutputSender) {
-        this.eventOutputSender = eventOutputSender;
+    public void setEventCreationHandler(final EventCreationHandler eventCreationHandler) {
+        this.eventCreationHandler = eventCreationHandler;
     }
 
     public InputEventParser getInputEventParser() {

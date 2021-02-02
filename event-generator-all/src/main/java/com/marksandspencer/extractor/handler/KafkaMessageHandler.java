@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor.handler;
 
-import com.marksandspencer.extractor.domain.FullDocument;
-import com.marksandspencer.extractor.domain.kafka.EventInput;
+import com.marksandspencer.extractor.domain.kafka.ProductPack;
+import com.marksandspencer.extractor.domain.kafka.RawProductPackEvent;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
@@ -23,8 +23,8 @@ public class KafkaMessageHandler {
 
     public void process(final ConsumerRecord<?, ?> record) {
         try {
-            EventInput eventInput = kafkaMessageParser.unmarshal(record);
-            process(eventInput);
+            RawProductPackEvent rawProductPackEvent = kafkaMessageParser.unmarshal(record);
+            process(rawProductPackEvent);
         } catch (Exception e) {
             logger.error("Processing message failed.", e);
         } finally {
@@ -32,27 +32,27 @@ public class KafkaMessageHandler {
         }
     }
 
-    private void process(final EventInput eventInput) {
-        if (eventInput != null && eventInput.getFullDocument() != null) {
-            logWithMessageId(eventInput.getFullDocument());
-            logWithIDocNum(eventInput.getFullDocument());
+    private void process(final RawProductPackEvent rawProductPackEvent) {
+        if (rawProductPackEvent != null && rawProductPackEvent.getProductPack() != null) {
+            logWithMessageId(rawProductPackEvent.getProductPack());
+            logWithIDocNum(rawProductPackEvent.getProductPack());
             logger.info("Processing message.");
-            productPackHandler.processProductPack(eventInput);
+            productPackHandler.processProductPack(rawProductPackEvent);
         }
     }
 
-    private void logWithMessageId(final FullDocument fullDocument) {
-        if (fullDocument.getMessageId() != null) {
-            String messageId = fullDocument.getMessageId();
+    private void logWithMessageId(final ProductPack productPack) {
+        if (productPack.getMessageId() != null) {
+            String messageId = productPack.getMessageId();
             MDC.put("messageId", messageId);
         } else {
             logger.warn("No Message ID found for message");
         }
     }
 
-    private void logWithIDocNum(final FullDocument fullDocument) {
-        if (fullDocument.getSourceTransactionId() != null) {
-            String iDocNum = fullDocument.getSourceTransactionId();
+    private void logWithIDocNum(final ProductPack productPack) {
+        if (productPack.getSourceTransactionId() != null) {
+            String iDocNum = productPack.getSourceTransactionId();
             MDC.put("sourceTransactionId", iDocNum);
         } else {
             logger.warn("No IDocNum found for message");

@@ -3,7 +3,6 @@ package com.marksandspencer.extractor.domain.kafka;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyDescription;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
-import com.marksandspencer.extractor.domain.FullDocument;
 import com.marksandspencer.extractor.domain.Id;
 
 import java.util.Objects;
@@ -12,7 +11,7 @@ import java.util.Objects;
         "id",
         "fullDocument"
         })
-public class EventInput {
+public class RawProductPackEvent {
 
     @JsonProperty("_id")
     @JsonPropertyDescription("id")
@@ -20,14 +19,14 @@ public class EventInput {
 
     @JsonProperty("fullDocument")
     @JsonPropertyDescription("mongo document")
-    private FullDocument fullDocument;
+    private ProductPack productPack;
 
-    public FullDocument getFullDocument() {
-        return fullDocument;
+    public ProductPack getProductPack() {
+        return productPack;
     }
 
-    public void setFullDocument(FullDocument fullDocument) {
-        this.fullDocument = fullDocument;
+    public void setProductPack(ProductPack productPack) {
+        this.productPack = productPack;
     }
 
     public Id getId() {
@@ -42,21 +41,21 @@ public class EventInput {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
-        EventInput that = (EventInput) o;
+        RawProductPackEvent that = (RawProductPackEvent) o;
         return Objects.equals(id, that.id)
-                && Objects.equals(fullDocument, that.fullDocument);
+                && Objects.equals(productPack, that.productPack);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id, fullDocument);
+        return Objects.hash(id, productPack);
     }
 
     @Override
     public String toString() {
         return "EventInput{"
                 + "id=" + id
-                + ", fullDocument=" + fullDocument
+                + ", fullDocument=" + productPack
                 + '}';
     }
 }

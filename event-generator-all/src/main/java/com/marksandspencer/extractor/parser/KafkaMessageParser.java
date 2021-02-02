@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor.parser;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.marksandspencer.extractor.domain.kafka.EventInput;
+import com.marksandspencer.extractor.domain.kafka.RawProductPackEvent;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -24,20 +24,20 @@ public class KafkaMessageParser {
         this.objectMapper = objectMapper;
     }
 
-    public EventInput unmarshal(final ConsumerRecord<?, ?> record) {
-        EventInput eventInput = null;
+    public RawProductPackEvent unmarshal(final ConsumerRecord<?, ?> record) {
+        RawProductPackEvent rawProductPackEvent = null;
         try {
             MDC.put("transactionId", UUID.randomUUID().toString());
             MDC.put("offset", Objects.toString(record.offset()));
             //logger.info("Reading message from Kafka");
-            eventInput = objectMapper.readValue(record.value().toString(), EventInput.class);
+            rawProductPackEvent = objectMapper.readValue(record.value().toString(), RawProductPackEvent.class);
 
             //logger.info("Message successfully read from Kafka");
 
         } catch (Exception e) {
             logger.error("Message unsuccessfully read from Kafka due to invalid Json.", e);
         }
-        return eventInput;
+        return rawProductPackEvent;
     }
 
 

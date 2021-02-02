@@ -1,8 +1,7 @@
 package com.marksandspencer.extractor.handler;
 
-import com.marksandspencer.extractor.domain.kafka.EventInput;
+import com.marksandspencer.extractor.domain.kafka.RawProductPackEvent;
 import com.marksandspencer.extractor.factory.events.ProductPackInputEventFactory;
-import com.marksandspencer.extractor.handler.event.EventOutputSender;
 import com.marksandspencer.extractor.parser.InputEventParser;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.junit.jupiter.api.BeforeEach;
@@ -16,11 +15,11 @@ import static org.mockito.Mockito.verify;
 
 public class ProductPackHandlerTest {
 
-	private static final EventInput EVENTINPUT = ProductPackInputEventFactory.buildInputEvent();
+	private static final RawProductPackEvent EVENTINPUT = ProductPackInputEventFactory.buildInputEvent();
 
 	private final InputEventParser inputEventParser = mock(InputEventParser.class);
 
-	private final EventOutputSender eventOutputSender = mock(EventOutputSender.class);
+	private final EventCreationHandler eventCreationHandler = mock(EventCreationHandler.class);
 
 	private final CommonUtils commonUtils = mock(CommonUtils.class);
 
@@ -30,7 +29,7 @@ public class ProductPackHandlerTest {
 
 	@BeforeEach
 	public void before() {
-		productPackHandler.setEventOutputSender(eventOutputSender);
+		productPackHandler.setEventCreationHandler(eventCreationHandler);
 		productPackHandler.setInputEventParser(inputEventParser);
 	}
 
@@ -41,7 +40,7 @@ public class ProductPackHandlerTest {
 
 		productPackHandler.processProductPack(EVENTINPUT);
 
-		verify(eventOutputSender, times(1)).process(any(), any());
+		verify(eventCreationHandler, times(1)).process(any(), any());
 	}
 
 }

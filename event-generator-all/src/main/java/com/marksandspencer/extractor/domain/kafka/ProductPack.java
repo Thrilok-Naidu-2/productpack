@@ -1,9 +1,10 @@
-package com.marksandspencer.extractor.domain;
+package com.marksandspencer.extractor.domain.kafka;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.extractor.domain.PackVersion;
 import com.marksandspencer.extractor.domain.enums.TradeItemFormat;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
@@ -16,7 +17,7 @@ import java.time.Instant;
 import java.util.List;
 
 
-public class FullDocument {
+public class ProductPack {
 
 	@JsonProperty("_id")
 	private String packId;
@@ -117,14 +118,14 @@ public class FullDocument {
 			return false;
 		}
 
-		final FullDocument fullDocument = (FullDocument) o;
+		final ProductPack productPack = (ProductPack) o;
 
 		return new EqualsBuilder()
-				.append(packId, fullDocument.packId)
-				.append(productId, fullDocument.productId)
-				.append(tradeItemFormat, fullDocument.tradeItemFormat)
-				.append(quantityUnits, fullDocument.quantityUnits)
-				.append(packVersion, fullDocument.packVersion)
+				.append(packId, productPack.packId)
+				.append(productId, productPack.productId)
+				.append(tradeItemFormat, productPack.tradeItemFormat)
+				.append(quantityUnits, productPack.quantityUnits)
+				.append(packVersion, productPack.packVersion)
 				.isEquals();
 	}
 

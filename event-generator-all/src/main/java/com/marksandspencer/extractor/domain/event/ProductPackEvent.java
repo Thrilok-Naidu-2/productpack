@@ -1,9 +1,8 @@
-package com.marksandspencer.extractor.domain.kafka;
+package com.marksandspencer.extractor.domain.event;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.marksandspencer.extractor.domain.ProductPack;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import org.springframework.data.annotation.Id;
@@ -22,7 +21,7 @@ import java.util.Objects;
 		"idoc",
 		"type"})
 @Document(collection = "FailedProductEvents")
-public class EventOutput {
+public class ProductPackEvent {
 
 
 	private ProductPack data;
@@ -122,7 +121,7 @@ public class EventOutput {
 	public boolean equals(Object o) {
 		if (this == o) return true;
 		if (o == null || getClass() != o.getClass()) return false;
-		EventOutput that = (EventOutput) o;
+		ProductPackEvent that = (ProductPackEvent) o;
 		return data.equals(that.data)
 				&& dataContentType.equals(that.dataContentType)
 				&& id.equals(that.id)

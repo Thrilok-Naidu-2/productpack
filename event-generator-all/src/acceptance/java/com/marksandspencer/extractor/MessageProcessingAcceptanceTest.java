@@ -2,7 +2,6 @@ package com.marksandspencer.extractor;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.marksandspencer.extensions.KafkaContainerExtension;
-import com.marksandspencer.extensions.MongoContainerExtension;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.kafka.RawProductPackEvent;
 import com.marksandspencer.extractor.domain.event.ProductPackEvent;
@@ -31,7 +30,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 
@@ -52,7 +50,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @DirtiesContext
 @ExtendWith(SpringExtension.class)
-@TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 public class MessageProcessingAcceptanceTest  {
 
     private static final String SAMPLE_INPUT_EVENT = "input-event-sample.json";
@@ -69,10 +66,6 @@ public class MessageProcessingAcceptanceTest  {
 
     private static final String OUTPUT_EVENT_SAMPLE = "output-event-sample.json";
 
-
-
-    @RegisterExtension
-    public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
 
     @RegisterExtension
     public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
@@ -105,7 +98,6 @@ public class MessageProcessingAcceptanceTest  {
     public static void doFirst() {
         System.setProperty("appender", "logstashConsoleAppender");
         System.setProperty("elasticSearchUrl", "");
-        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
         System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
     }
 

@@ -4,7 +4,6 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.marksandspencer.extractor.domain.PackVersion;
 import com.marksandspencer.extractor.domain.enums.TradeItemFormat;
-import org.springframework.data.mongodb.core.index.Indexed;
 
 
 import java.util.List;
@@ -17,7 +16,6 @@ public class ProductPack {
 	private String packId;
 
 	@JsonProperty
-	@Indexed(name = "product_id_index", background = true)
 	private String productId;
 
 	@JsonProperty

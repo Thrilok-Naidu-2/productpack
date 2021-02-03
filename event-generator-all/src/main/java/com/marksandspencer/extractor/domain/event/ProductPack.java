@@ -13,8 +13,7 @@ import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.index.Indexed;
-import org.springframework.data.mongodb.core.mapping.Field;
+
 
 import java.time.Instant;
 import java.util.List;
@@ -24,11 +23,9 @@ public class ProductPack {
 
     @JsonProperty
     @Id
-    @Field(value = "_id")
     private String packID;
 
     @JsonProperty
-    @Indexed(name = "product_id_index", background = true)
     private String productId;
 
     @JsonProperty

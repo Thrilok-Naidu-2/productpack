@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component;
  */
 @Component
 @Qualifier("sendStatusEventCustomTraceInterceptor")
-public class SendPackEventEventCustomTraceInterceptor extends CustomizableTraceInterceptor {
+public class SendPackEventCustomTraceInterceptor extends CustomizableTraceInterceptor {
 
     /**
      * The default message used for writing method entry messages.
@@ -26,7 +26,7 @@ public class SendPackEventEventCustomTraceInterceptor extends CustomizableTraceI
      */
     @Bean
     public CustomizableTraceInterceptor customizableTraceInterceptor() {
-        final CustomizableTraceInterceptor cti = new SendPackEventEventCustomTraceInterceptor();
+        final CustomizableTraceInterceptor cti = new SendPackEventCustomTraceInterceptor();
         cti.setLoggerName("product-service-extractor-send-status-event-aop");
         cti.setEnterMessage("Entering method: '" + PLACEHOLDER_METHOD_NAME + " of class [" + PLACEHOLDER_TARGET_CLASS_NAME + "]");
         cti.setExitMessage("Exiting method: '" + PLACEHOLDER_METHOD_NAME + " ' of class [" + PLACEHOLDER_TARGET_CLASS_NAME + "] took " + PLACEHOLDER_INVOCATION_TIME + "ms.");

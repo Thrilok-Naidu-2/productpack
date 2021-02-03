@@ -2,19 +2,13 @@ package com.marksandspencer.extractor.domain.kafka;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.extractor.domain.PackVersion;
 import com.marksandspencer.extractor.domain.enums.TradeItemFormat;
-import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
-import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
-import org.apache.commons.lang3.builder.EqualsBuilder;
-import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.mongodb.core.index.Indexed;
 
 
-import java.time.Instant;
 import java.util.List;
+import java.util.Objects;
 
 
 public class ProductPack {
@@ -38,10 +32,7 @@ public class ProductPack {
 	private List<PackVersion> packVersion;
 
 	@JsonProperty
-	@JsonSerialize(using = CustomInstantIsoSerializer.class)
-	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
-	private Instant lastUpdatedSource;
-
+	private String lastUpdatedSource;
 
 	@JsonProperty
 	private String messageId;
@@ -54,11 +45,6 @@ public class ProductPack {
 
 	@JsonProperty
 	private String sourceTransactionId;
-
-	@JsonProperty
-	@LastModifiedDate
-	@JsonSerialize(using = CustomInstantIsoSerializer.class)
-	private Instant lastUpdated;
 
 	public String getPackId() {
 		return packId;
@@ -100,33 +86,12 @@ public class ProductPack {
 		this.packVersion = packVersion;
 	}
 
-	public Instant getLastUpdatedSource() {
+	public String getLastUpdatedSource() {
 		return lastUpdatedSource;
 	}
 
-	public void setLastUpdatedSource(final Instant lastUpdatedSource) {
+	public void setLastUpdatedSource(String lastUpdatedSource) {
 		this.lastUpdatedSource = lastUpdatedSource;
-	}
-
-	@Override
-	public boolean equals(final Object o) {
-		if (this == o) {
-			return true;
-		}
-
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
-
-		final ProductPack productPack = (ProductPack) o;
-
-		return new EqualsBuilder()
-				.append(packId, productPack.packId)
-				.append(productId, productPack.productId)
-				.append(tradeItemFormat, productPack.tradeItemFormat)
-				.append(quantityUnits, productPack.quantityUnits)
-				.append(packVersion, productPack.packVersion)
-				.isEquals();
 	}
 
 	public String getMessageId() {
@@ -161,15 +126,44 @@ public class ProductPack {
 		this.sourceTransactionId = sourceTransactionId;
 	}
 
-	public Instant getLastUpdated() {
-		return lastUpdated;
+	@Override
+	public boolean equals(Object o) {
+		if (this == o) return true;
+		if (o == null || getClass() != o.getClass()) return false;
+		ProductPack that = (ProductPack) o;
+		return quantityUnits == that.quantityUnits
+				&& Objects.equals(packId, that.packId)
+				&& Objects.equals(productId, that.productId)
+				&& tradeItemFormat == that.tradeItemFormat
+				&& Objects.equals(packVersion, that.packVersion)
+				&& Objects.equals(lastUpdatedSource, that.lastUpdatedSource)
+				&& Objects.equals(messageId, that.messageId)
+				&& Objects.equals(offset, that.offset)
+				&& Objects.equals(partition, that.partition)
+				&& Objects.equals(sourceTransactionId, that.sourceTransactionId);
 	}
 
-	public void setLastUpdated(final Instant lastUpdated) {
-		this.lastUpdated = lastUpdated;
+	@Override
+	public int hashCode() {
+		return Objects.hash(packId, productId, tradeItemFormat, quantityUnits, packVersion, lastUpdatedSource,
+				messageId, offset, partition, sourceTransactionId);
 	}
 
-
+	@Override
+	public String toString() {
+		return "ProductPack{"
+				+ "packId='" + packId + '\''
+				+ ", productId='" + productId + '\''
+				+ ", tradeItemFormat=" + tradeItemFormat
+				+ ", quantityUnits=" + quantityUnits
+				+ ", packVersion=" + packVersion
+				+ ", lastUpdatedSource='" + lastUpdatedSource + '\''
+				+ ", messageId='" + messageId + '\''
+				+ ", offset='" + offset + '\''
+				+ ", partition='" + partition + '\''
+				+ ", sourceTransactionId='" + sourceTransactionId + '\''
+				+ '}';
+	}
 }
 
 

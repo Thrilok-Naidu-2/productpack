@@ -55,9 +55,7 @@ public class PackFactory {
         version.setHeight("20");
         versions.add(version);
         productPack.setPackVersion(versions);
-
-        final Instant instant = Instant.parse("2020-03-14T13:23:03Z");
-        productPack.setLastUpdatedSource(instant);
+        productPack.setLastUpdatedSource("1572282612000");
         return productPack;
     }
 

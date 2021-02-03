@@ -10,7 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import java.time.Instant;
+import java.util.Date;
 
 @Component
 public class EventCreationHandler {
@@ -63,7 +63,13 @@ public class EventCreationHandler {
 		productPackEvent.setSource(SOURCE_PATH);
 		productPackEvent.setSpecVersion("1.0");
 		productPackEvent.setSubject(GET_PACK_PATH + productPack.getPackID());
-		productPackEvent.setTime(Instant.now());
+
+		if (null != rawProductPackEvent.getClusterTime()) {
+			long date = Long.parseLong(rawProductPackEvent.getClusterTime().getTimestamp().getT());
+			Date eventTime = new Date(date * 1000 );
+			productPackEvent.setTime(eventTime.toInstant());
+		}
+
 		productPackEvent.setType(TYPE);
 		return productPackEvent;
 	}

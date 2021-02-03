@@ -7,6 +7,8 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.time.Instant;
+
 @Component
 public class InputEventParser {
 
@@ -25,7 +27,8 @@ public class InputEventParser {
         com.marksandspencer.extractor.domain.event.ProductPack productPack = new com.marksandspencer.extractor.domain.event.ProductPack();
 
         if (fullDocument != null) {
-            productPack.setLastUpdatedSource(fullDocument.getLastUpdatedSource());
+
+            productPack.setLastUpdatedSource(Instant.ofEpochMilli(Long.parseLong(fullDocument.getLastUpdatedSource())));
             productPack.setPackID(fullDocument.getPackId());
 
             productPack.setPackVersion(fullDocument.getPackVersion());

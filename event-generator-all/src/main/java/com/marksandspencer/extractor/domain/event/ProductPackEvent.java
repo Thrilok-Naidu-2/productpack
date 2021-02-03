@@ -6,30 +6,28 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.Instant;
 import java.util.Objects;
 
-@JsonPropertyOrder(value = {"data",
+@JsonPropertyOrder(value = {"id",
 		"dataContentType",
-		"id",
 		"source",
 		"specVersion",
 		"subject",
 		"time",
-		"idoc",
-		"type"})
-@Document(collection = "FailedProductEvents")
+		"type",
+		"data",
+		"idoc"
+		})
+
 public class ProductPackEvent {
 
 
-	private ProductPack data;
-
-	private String dataContentType;
-
 	@Id
 	private String id;
+
+	private String dataContentType;
 
 	private String source;
 
@@ -41,9 +39,12 @@ public class ProductPackEvent {
 	@JsonDeserialize(using = CustomInstantIsoDeserializer.class)
 	private Instant time;
 
+	private String type;
+
+	private ProductPack data;
+
 	private String idoc;
 
-	private String type;
 
 	public ProductPack getData() {
 		return data;

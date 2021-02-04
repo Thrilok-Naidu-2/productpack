@@ -29,8 +29,6 @@ public class ProductPack {
 	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	private List<PackVersion> packVersion;
 
-	@JsonProperty
-	private String lastUpdatedSource;
 
 	@JsonProperty
 	private String messageId;
@@ -84,13 +82,6 @@ public class ProductPack {
 		this.packVersion = packVersion;
 	}
 
-	public String getLastUpdatedSource() {
-		return lastUpdatedSource;
-	}
-
-	public void setLastUpdatedSource(String lastUpdatedSource) {
-		this.lastUpdatedSource = lastUpdatedSource;
-	}
 
 	public String getMessageId() {
 		return messageId;
@@ -134,7 +125,6 @@ public class ProductPack {
 				&& Objects.equals(productId, that.productId)
 				&& tradeItemFormat == that.tradeItemFormat
 				&& Objects.equals(packVersion, that.packVersion)
-				&& Objects.equals(lastUpdatedSource, that.lastUpdatedSource)
 				&& Objects.equals(messageId, that.messageId)
 				&& Objects.equals(offset, that.offset)
 				&& Objects.equals(partition, that.partition)
@@ -143,7 +133,7 @@ public class ProductPack {
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(packId, productId, tradeItemFormat, quantityUnits, packVersion, lastUpdatedSource,
+		return Objects.hash(packId, productId, tradeItemFormat, quantityUnits, packVersion,
 				messageId, offset, partition, sourceTransactionId);
 	}
 
@@ -155,7 +145,6 @@ public class ProductPack {
 				+ ", tradeItemFormat=" + tradeItemFormat
 				+ ", quantityUnits=" + quantityUnits
 				+ ", packVersion=" + packVersion
-				+ ", lastUpdatedSource='" + lastUpdatedSource + '\''
 				+ ", messageId='" + messageId + '\''
 				+ ", offset='" + offset + '\''
 				+ ", partition='" + partition + '\''

@@ -176,7 +176,6 @@ public class MessageProcessingAcceptanceTest  {
         final JsonNode eventOutputJson = getJsonNodeFromObject(productPackEvent);
 
         ProductPackEvent expectedProductPackEvent = ProductPackOutputEventFactory.buildOutputEvent();
-        expectedProductPackEvent.setTime(productPackEvent.getTime());
         final JsonNode expectedEventOutputJson = getJsonNodeFromObject(expectedProductPackEvent);
 
         try {

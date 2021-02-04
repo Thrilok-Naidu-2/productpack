@@ -3,7 +3,6 @@ package com.marksandspencer.extractor.handler;
 import com.marksandspencer.extractor.domain.kafka.RawProductPackEvent;
 import com.marksandspencer.extractor.factory.events.ProductPackInputEventFactory;
 import com.marksandspencer.extractor.parser.InputEventParser;
-import com.marksandspencer.utils.xstream.CommonUtils;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -20,8 +19,6 @@ public class ProductPackHandlerTest {
 	private final InputEventParser inputEventParser = mock(InputEventParser.class);
 
 	private final EventCreationHandler eventCreationHandler = mock(EventCreationHandler.class);
-
-	private final CommonUtils commonUtils = mock(CommonUtils.class);
 
 
 	private final ProductPackHandler productPackHandler = new ProductPackHandler();

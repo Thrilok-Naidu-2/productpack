@@ -4,7 +4,6 @@ import com.marksandspencer.extractor.domain.event.ProductPack;
 import com.marksandspencer.extractor.domain.kafka.RawProductPackEvent;
 
 import com.marksandspencer.extractor.parser.InputEventParser;
-import com.marksandspencer.utils.xstream.CommonUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -22,9 +21,6 @@ public class ProductPackHandler {
 
     @Autowired
     private InputEventParser inputEventParser;
-
-    @Autowired
-    private CommonUtils commonUtils;
 
 
     protected void processProductPack(final RawProductPackEvent rawProductPackEvent) {

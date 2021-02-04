@@ -31,11 +31,16 @@ dependencies {
     compile group: 'org.springframework.kafka', name: 'spring-kafka', version: '2.2.0.RELEASE'
     testCompile group: 'org.springframework.kafka', name: 'spring-kafka-test', version: '2.2.0.RELEASE'
     compile "com.thoughtworks.xstream:xstream:1.4.11.1"
-    compile "com.marksandspencer:common-utils:1.0.6"
+
+    compile ("com.marksandspencer:common-utils:1.0.6") {
+        exclude group: 'org.springframework.boot', module: 'spring-boot-starter-data-mongodb'
+    }
     compile group: 'com.internetitem', name: 'logback-elasticsearch-appender', version: '1.6'
 
-    testCompile "de.flapdoodle.embed:de.flapdoodle.embed.mongo:2.1.1"
-    testCompile "com.marksandspencer:junit-container-extension:1.0.5"
+
+    testCompile ("com.marksandspencer:junit-container-extension:1.0.5") {
+        exclude group: 'org.springframework.boot', module: 'spring-boot-starter-data-mongodb'
+    }
 
     acceptanceTestCompile "org.awaitility:awaitility:3.1.2"
 }

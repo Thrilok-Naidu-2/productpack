@@ -2,27 +2,19 @@ package com.marksandspencer.extractor.domain.event;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 
 import com.marksandspencer.extractor.domain.PackVersion;
 import com.marksandspencer.extractor.domain.enums.TradeItemFormat;
-import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
-import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
-import org.springframework.data.annotation.Id;
 
-
-import java.time.Instant;
 import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class ProductPack {
 
     @JsonProperty
-    @Id
     private String packID;
 
     @JsonProperty
@@ -37,10 +29,6 @@ public class ProductPack {
     @JsonProperty
     private List<PackVersion> packVersion;
 
-    @JsonProperty
-    @JsonSerialize(using = CustomInstantIsoSerializer.class)
-    @JsonDeserialize(using = CustomInstantIsoDeserializer.class)
-    private Instant lastUpdatedSource;
 
     public String getPackID() {
         return packID;
@@ -82,13 +70,6 @@ public class ProductPack {
         this.packVersion = packVersion;
     }
 
-    public Instant getLastUpdatedSource() {
-        return lastUpdatedSource;
-    }
-
-    public void setLastUpdatedSource(final Instant lastUpdatedSource) {
-        this.lastUpdatedSource = lastUpdatedSource;
-    }
 
     @Override
     public boolean equals(final Object o) {
@@ -108,7 +89,6 @@ public class ProductPack {
                 .append(tradeItemFormat, productPack.tradeItemFormat)
                 .append(quantityUnits, productPack.quantityUnits)
                 .append(packVersion, productPack.packVersion)
-                .append(lastUpdatedSource, productPack.lastUpdatedSource)
                 .isEquals();
     }
 
@@ -121,7 +101,6 @@ public class ProductPack {
                 .append(tradeItemFormat)
                 .append(quantityUnits)
                 .append(packVersion)
-                .append(lastUpdatedSource)
                 .toHashCode();
     }
 
@@ -133,7 +112,6 @@ public class ProductPack {
                 .append("tradeItemFormat", tradeItemFormat)
                 .append("quantityUnits", quantityUnits)
                 .append("packVersion", packVersion)
-                .append("lastUpdatedSource", lastUpdatedSource)
                 .toString();
     }
 

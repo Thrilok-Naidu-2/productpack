@@ -5,7 +5,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
-import org.springframework.data.annotation.Id;
+
 
 import java.time.Instant;
 import java.util.Objects;
@@ -24,7 +24,6 @@ import java.util.Objects;
 public class ProductPackEvent {
 
 
-	@Id
 	private String id;
 
 	private String dataContentType;

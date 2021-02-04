@@ -29,7 +29,7 @@ public class ProductPackOutputEventFactory {
         productPackEvent.setSource(SOURCE_PATH);
         productPackEvent.setSpecVersion("1.0");
         productPackEvent.setSubject(GET_PACK_PATH + productPack.getPackID());
-        final Instant instant = Instant.parse("2021-01-08T19:32:41Z");
+        final Instant instant = Instant.parse("2021-01-20T10:57:02Z");
         productPackEvent.setTime(instant);
         productPackEvent.setType("enterpriseservices.productpack.all");
         return productPackEvent;

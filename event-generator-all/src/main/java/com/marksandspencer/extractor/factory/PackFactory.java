@@ -5,7 +5,6 @@ import com.marksandspencer.extractor.domain.PackVersion;
 import com.marksandspencer.extractor.domain.enums.TradeItemFormat;
 import org.springframework.stereotype.Component;
 
-import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -36,8 +35,6 @@ public class PackFactory {
         versions.add(version);
         productPack.setPackVersion(versions);
 
-        final Instant instant = Instant.parse("2020-09-08T15:32:14Z");
-        productPack.setLastUpdatedSource(instant);
         return productPack;
     }
 
@@ -55,7 +52,6 @@ public class PackFactory {
         version.setHeight("20");
         versions.add(version);
         productPack.setPackVersion(versions);
-        productPack.setLastUpdatedSource("1572282612000");
         return productPack;
     }
 

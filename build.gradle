@@ -107,7 +107,6 @@ configure(subprojects.findAll {it.name in ["extractor","event-generator-all","da
 
         // not stack
         dependencies {
-            compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
             compile "org.springframework.boot:spring-boot-starter-actuator:${springBootVersion}"
 
             compile "io.micrometer:micrometer-registry-prometheus:1.0.6"
@@ -128,8 +127,7 @@ configure(subprojects.findAll {it.name in ["extractor","event-generator-all","da
             testCompile group: 'org.mockito', name: 'mockito-core', version: '2.22.0'
             testCompile group: 'org.mockito', name: 'mockito-junit-jupiter', version: '2.22.0'
             testCompile "org.junit.jupiter:junit-jupiter-engine:5.2.0"
-            testCompile "com.marksandspencer:junit-container-extension:1.0.5"
-            
+
             testRuntime("org.junit.platform:junit-platform-launcher:1.2.0")
             testRuntime("org.junit.vintage:junit-vintage-engine:5.2.0")
         }
@@ -176,6 +174,13 @@ configure(subprojects.findAll {it.name in ["extractor","event-generator-all","da
             systemProperties = System.properties
             systemProperties['user.dir'] = workingDir
         } 
+    }
+
+    configure(subprojects.findAll {it.name in ["extractor","dataextract","webservice","webservice-meta","stackTest"]}) {
+        dependencies {
+            compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
+            testCompile "com.marksandspencer:junit-container-extension:1.0.5"
+        }
     }
 
     configure(subprojects.findAll {it.name in ["webservice","dataextract","webservice-meta"]}) {

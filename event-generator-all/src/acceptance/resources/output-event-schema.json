@@ -70,9 +70,6 @@
               ]
             }
           ]
-        },
-        "lastUpdatedSource": {
-          "type": "string"
         }
       },
       "required": [

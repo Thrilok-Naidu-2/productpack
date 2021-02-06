@@ -1,0 +1,24 @@
+{
+  "data":{
+    "packID":"000000020026058002DIS",
+    "productId":"000000020026058002",
+    "tradeItemFormat":"DisplayPack",
+    "quantityUnits":1,
+    "packVersion":[
+      {
+        "version":0,
+        "depth":"10",
+        "height":"20",
+        "width":"0.000",
+        "unitsOfDimension":"MMT",
+        "grossWeight":"0.000"
+      }
+    ]
+  },
+  "dataContentType":"application/json",
+  "source":"/api/packs/v1",
+  "specVersion":"1.0",
+  "subject":"/api/packs/v1/id/000000020026058002DIS",
+  "time":"2021-01-08T19:32:41Z",
+  "type":"enterpriseservices.productpack.all"
+}

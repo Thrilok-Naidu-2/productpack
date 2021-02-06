@@ -66,7 +66,7 @@ public class MessageProcessingAcceptanceTest  {
 
     private static final String OUTPUT_EVENT_SCHEMA = "output-event-schema.json";
 
-    private static final String OUTPUT_EVENT_SAMPLE = "output-event-sample.json";
+    private static final String INVALID_OUTPUT_EVENT_SAMPLE = "output-event-sample-invalid.json";
 
 
     @RegisterExtension
@@ -184,5 +184,13 @@ public class MessageProcessingAcceptanceTest  {
         } catch (JSONException e) {
             e.printStackTrace();
         }
+    }
+
+    @Test
+    public void testCompareInvalidOutputEventWithValidSchema() {
+
+        final JsonNode invalidEventOutputJson = FileUtils.getJsonFromFile(INVALID_OUTPUT_EVENT_SAMPLE);
+        assertThat(invalidEventOutputJson.toString(), matchesJsonSchemaInClasspath(OUTPUT_EVENT_SCHEMA));
+
     }
 }

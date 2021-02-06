@@ -31,7 +31,7 @@ public class ProductPackHandlerTest {
 	}
 
 	@Test
-	public void testHandlerIfSendEventsFlagIsTrueAndProductStatusEventHandlerIsInvoked() throws Exception {
+	public void testHandlerIfProductPackEventHandlerIsInvoked() throws Exception {
 
 		//System.out.println("productPackHandler in test -------------------------" + productPackHandler);
 

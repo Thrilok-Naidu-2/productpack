@@ -26,15 +26,14 @@ logging:
 kafka:
   bootstrap-server: localhost:9092
   timeout: 10000
-  topic: es_raw_events_productpack_all_v1x00
+  source-event-topic: es_raw_events_productpack_all_v1x00
   group: local_packex_04
   concurrency: 2
   acks: all
   maxrequest-size: "25000000"
   sendEvents: true
-  statusEvent:
-    topic: es_events_productpack_all_v1x00
-    enabled: true
+  dest-event-topic: es_events_productpack_all_v1x00
+
 
 
 server:
@@ -78,12 +77,11 @@ security:
 kafka:
   bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
   timeout: 10000
-  topic: es_raw_events_productpack_all_v1x00_dev
+  source-event-topic: es_raw_events_productpack_all_v1x00_dev
   group: dev_packex_04
   concurrency: 2
-  statusEvent:
-    topic: es_events_productpack_all_v1x00_dev
-    enabled: true
+  dest-event-topic: es_events_productpack_all_v1x00_dev
+
 
 baseProductUrl: productpack-service.dev.platform.mnscorp.net
 

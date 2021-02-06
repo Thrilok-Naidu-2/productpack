@@ -16,7 +16,6 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
-import static org.springframework.test.util.ReflectionTestUtils.setField;
 
 public class EventCreationHandlerTest {
 
@@ -38,7 +37,6 @@ public class EventCreationHandlerTest {
 
     private static final String URL = "product-service.dev.platform.mnscorp.net";
 
-    private static final String SEND_PRODUCT_STATUS_EVENT_FLAG = "sendStatusEvent";
 
     private static final RawProductPackEvent EVENTINPUT = ProductPackInputEventFactory.buildInputEvent();
 
@@ -46,7 +44,6 @@ public class EventCreationHandlerTest {
 
     @Test
     public void testEventSenderIfProductPackEventIsEmitted() throws Exception {
-        setField(eventCreationHandler, SEND_PRODUCT_STATUS_EVENT_FLAG, true);
 
         eventCreationHandler.process(EVENTINPUT, PRODUCT_PACK);
 

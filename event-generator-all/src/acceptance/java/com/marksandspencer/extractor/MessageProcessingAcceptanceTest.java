@@ -73,13 +73,13 @@ public class MessageProcessingAcceptanceTest  {
     @RegisterExtension
     public static final KafkaContainerExtension KAFKA_CONTAINER_EXTENSION = new KafkaContainerExtension();
 
-    @Value("${kafka.topic}")
+    @Value("${kafka.source-event-topic}")
     private String topic;
 
     @Value("${kafka.timeout}")
     private int kafkaTimeout;
 
-    @Value("${kafka.statusEvent.topic}")
+    @Value("${kafka.dest-event-topic}")
     private String productPackOutputEventTopic;
 
     @Autowired

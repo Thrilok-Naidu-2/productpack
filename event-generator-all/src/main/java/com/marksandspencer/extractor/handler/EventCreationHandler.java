@@ -20,8 +20,6 @@ public class EventCreationHandler {
 	@Value("${baseProductUrl}")
 	private String baseUrl;
 
-	@Value("${kafka.statusEvent.enabled}")
-	private boolean sendStatusEvent;
 
 	@Autowired
 	private final KafkaMessageSender kafkaMessageSender;
@@ -41,15 +39,15 @@ public class EventCreationHandler {
 	}
 
 	public void process(final RawProductPackEvent rawProductPackEvent, ProductPack productPack) {
-		if (sendStatusEvent) {
-			final ProductPackEvent productPackEvent = buildEvent(rawProductPackEvent, productPack);
-			try {
-				logger.info("Sending ProductPack Event to Kafka :" + productPackEvent.toString());
-				kafkaMessageSender.sendMessage(productPackEvent);
-			} catch (Exception e) {
-				logger.error("Error occurred while sending Event. Event pushed to backout collection.");
-			}
+
+		final ProductPackEvent productPackEvent = buildEvent(rawProductPackEvent, productPack);
+		try {
+			logger.info("Sending ProductPack Event to Kafka :" + productPackEvent.toString());
+			kafkaMessageSender.sendMessage(productPackEvent);
+		} catch (Exception e) {
+			logger.error("Error occurred while sending Event. Event pushed to backout collection.");
 		}
+
 	}
 
 	public ProductPackEvent buildEvent(RawProductPackEvent rawProductPackEvent, ProductPack productPack) {

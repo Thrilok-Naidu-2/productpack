@@ -140,7 +140,7 @@ public class ProductPackEvent {
 
 	@Override
 	public String toString() {
-		return "ProductStatusEvent{"
+		return "ProductPackEvent{"
 				+ "data='" + data + '\''
 				+ ", datacontenttype='" + dataContentType + '\''
 				+ ", id='" + id + '\''

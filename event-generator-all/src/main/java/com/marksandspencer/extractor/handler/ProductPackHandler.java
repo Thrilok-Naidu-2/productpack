@@ -3,7 +3,6 @@ package com.marksandspencer.extractor.handler;
 import com.marksandspencer.extractor.domain.event.ProductPack;
 import com.marksandspencer.extractor.domain.kafka.RawProductPackEvent;
 
-import com.marksandspencer.extractor.parser.InputEventParser;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -19,13 +18,10 @@ public class ProductPackHandler {
     @Autowired
     private EventCreationHandler eventCreationHandler;
 
-    @Autowired
-    private InputEventParser inputEventParser;
-
 
     protected void processProductPack(final RawProductPackEvent rawProductPackEvent) {
 
-        ProductPack productPack = inputEventParser.parseProductPack(rawProductPackEvent.getProductPack());
+        ProductPack productPack = parseProductPack(rawProductPackEvent.getProductPack());
 
         eventCreationHandler.process(rawProductPackEvent, productPack);
 
@@ -39,12 +35,22 @@ public class ProductPackHandler {
         this.eventCreationHandler = eventCreationHandler;
     }
 
-    public InputEventParser getInputEventParser() {
-        return inputEventParser;
+
+    public com.marksandspencer.extractor.domain.event.ProductPack parseProductPack(com.marksandspencer.extractor.domain.kafka.ProductPack fullDocument) {
+
+        com.marksandspencer.extractor.domain.event.ProductPack productPack = new com.marksandspencer.extractor.domain.event.ProductPack();
+
+        if (fullDocument != null) {
+
+            productPack.setPackID(fullDocument.getPackId());
+
+            productPack.setPackVersion(fullDocument.getPackVersion());
+            productPack.setQuantityUnits(fullDocument.getQuantityUnits());
+            productPack.setTradeItemFormat(fullDocument.getTradeItemFormat());
+            productPack.setProductId(fullDocument.getProductId());
+        }
+        return productPack;
     }
 
-    public void setInputEventParser(InputEventParser inputEventParser) {
-        this.inputEventParser = inputEventParser;
-    }
 }
 

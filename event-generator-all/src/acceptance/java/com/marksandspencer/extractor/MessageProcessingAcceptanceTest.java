@@ -7,7 +7,6 @@ import com.marksandspencer.extractor.domain.kafka.RawProductPackEvent;
 import com.marksandspencer.extractor.domain.event.ProductPackEvent;
 import com.marksandspencer.extractor.factory.events.ProductPackOutputEventFactory;
 import com.marksandspencer.extractor.kafka.Listener;
-import com.marksandspencer.extractor.parser.InputEventParser;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.utils.files.FileUtils;
 import org.apache.kafka.clients.consumer.Consumer;
@@ -87,9 +86,6 @@ public class MessageProcessingAcceptanceTest  {
 
     @Autowired
     private Listener productPackListener;
-
-    @Autowired
-    private InputEventParser inputEventParser;
 
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());

@@ -33,6 +33,7 @@ public class KafkaMessageSender {
 			Future<RecordMetadata> record = kafkaProducer.send(new ProducerRecord(topic, productPackEvent));
 			RecordMetadata messageMetaData = record.get();
 			logger.info("Recording partition:" + messageMetaData.partition() + ", offset: " + messageMetaData.offset() + " , topic:" + messageMetaData.topic());
+			logger.info("event generated successfully for productPack Id: " + productPackEvent.getData().getPackID() + ", IDoc no: " + productPackEvent.getIdoc() + ", offset: " + messageMetaData.offset() + " , topic:" + messageMetaData.topic());
 			kafkaProducer.flush();
 		} catch (Exception exception) {
 			logger.error("Kafka processing failed: " + exception.getMessage());

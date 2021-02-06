@@ -13,8 +13,8 @@ import org.springframework.stereotype.Component;
  * This class uses the AspectJ style to create logs of each entry/exit of a method.
  */
 @Component
-@Qualifier("sendStatusEventCustomTraceInterceptor")
-public class SendPackEventCustomTraceInterceptor extends CustomizableTraceInterceptor {
+@Qualifier("eventGeneratorAllCustomTraceInterceptor")
+public class EventGeneratorAllCustomTraceInterceptor extends CustomizableTraceInterceptor {
 
     /**
      * The default message used for writing method entry messages.
@@ -26,8 +26,8 @@ public class SendPackEventCustomTraceInterceptor extends CustomizableTraceInterc
      */
     @Bean
     public CustomizableTraceInterceptor customizableTraceInterceptor() {
-        final CustomizableTraceInterceptor cti = new SendPackEventCustomTraceInterceptor();
-        cti.setLoggerName("product-service-extractor-send-status-event-aop");
+        final CustomizableTraceInterceptor cti = new EventGeneratorAllCustomTraceInterceptor();
+        cti.setLoggerName("productpack-service-event-generator-all-aop");
         cti.setEnterMessage("Entering method: '" + PLACEHOLDER_METHOD_NAME + " of class [" + PLACEHOLDER_TARGET_CLASS_NAME + "]");
         cti.setExitMessage("Exiting method: '" + PLACEHOLDER_METHOD_NAME + " ' of class [" + PLACEHOLDER_TARGET_CLASS_NAME + "] took " + PLACEHOLDER_INVOCATION_TIME + "ms.");
         cti.setExceptionMessage("Exception thrown in method: '" + PLACEHOLDER_METHOD_NAME + "' of class [" + PLACEHOLDER_TARGET_CLASS_NAME + "] gave: " + PLACEHOLDER_EXCEPTION);

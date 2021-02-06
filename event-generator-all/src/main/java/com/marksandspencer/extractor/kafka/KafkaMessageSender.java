@@ -36,7 +36,7 @@ public class KafkaMessageSender {
 			logger.info("event generated successfully for productPack Id: " + productPackEvent.getData().getPackID() + ", IDoc no: " + productPackEvent.getIdoc() + ", offset: " + messageMetaData.offset() + " , topic:" + messageMetaData.topic());
 			kafkaProducer.flush();
 		} catch (Exception exception) {
-			logger.error("Kafka processing failed: " + exception.getMessage());
+			logger.error("Kafka event generation failed for productPack Id: " + productPackEvent.getData().getPackID() + ", IDoc no: " + productPackEvent.getIdoc() + " with exception: " + exception.getMessage());
 			throw exception;
 		}
 		return productPackEvent;

@@ -21,7 +21,7 @@ public class ProductPackHandler {
 
     protected void processProductPack(final RawProductPackEvent rawProductPackEvent) {
 
-        ProductPack productPack = parseProductPack(rawProductPackEvent.getProductPack());
+        ProductPack productPack = mapProductPack(rawProductPackEvent.getProductPack());
 
         eventCreationHandler.process(rawProductPackEvent, productPack);
 
@@ -36,7 +36,7 @@ public class ProductPackHandler {
     }
 
 
-    public com.marksandspencer.extractor.domain.event.ProductPack parseProductPack(com.marksandspencer.extractor.domain.kafka.ProductPack fullDocument) {
+    public com.marksandspencer.extractor.domain.event.ProductPack mapProductPack(com.marksandspencer.extractor.domain.kafka.ProductPack fullDocument) {
 
         com.marksandspencer.extractor.domain.event.ProductPack productPack = new com.marksandspencer.extractor.domain.event.ProductPack();
 

@@ -1,0 +1,119 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "type": "object",
+  "properties": {
+    "data": {
+      "type": "object",
+      "properties": {
+        "packID": {
+          "type": "string"
+        },
+        "productId": {
+          "type": "string"
+        },
+        "tradeItemFormat": {
+          "type": "string"
+        },
+        "quantityUnits": {
+          "type": "integer"
+        },
+        "packVersion": {
+          "type": "array",
+          "items": [
+            {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "type": "integer"
+                },
+                "depth": {
+                  "type": "string"
+                },
+                "height": {
+                  "type": "string"
+                },
+                "width": {
+                  "type": "string"
+                },
+                "barcodes": {
+                  "type": "object",
+                  "properties": {
+                    "outerPackGtin": {
+                      "type": "array",
+                      "items": [
+                        {
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    "barcodeByType": {
+                      "type": "array",
+                      "items": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "barcodeType": {
+                              "type": "string"
+                            },
+                            "outerPackGtin": {
+                              "type": "string"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "required": [
+                "version"
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "packID",
+        "productId",
+        "tradeItemFormat",
+        "quantityUnits",
+        "packVersion"
+      ]
+    },
+    "dataContentType": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "specVersion": {
+      "type": "string"
+    },
+    "subject": {
+      "type": "string"
+    },
+    "time": {
+      "type": "string"
+    },
+    "idoc": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "data",
+    "dataContentType",
+    "id",
+    "source",
+    "specVersion",
+    "subject",
+    "time",
+    "idoc",
+    "type"
+  ]
+}

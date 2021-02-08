@@ -1,0 +1,40 @@
+package com.marksandspencer.extractor.handler;
+
+import com.marksandspencer.extractor.domain.kafka.RawProductPackEvent;
+import com.marksandspencer.extractor.factory.events.ProductPackInputEventFactory;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+
+public class ProductPackHandlerTest {
+
+	private static final RawProductPackEvent EVENTINPUT = ProductPackInputEventFactory.buildInputEvent();
+
+
+	private final EventCreationHandler eventCreationHandler = mock(EventCreationHandler.class);
+
+
+	private final ProductPackHandler productPackHandler = new ProductPackHandler();
+
+
+	@BeforeEach
+	public void before() {
+		productPackHandler.setEventCreationHandler(eventCreationHandler);
+	}
+
+	@Test
+	public void testHandlerIfProductPackEventHandlerIsInvoked() throws Exception {
+
+		//System.out.println("productPackHandler in test -------------------------" + productPackHandler);
+
+		productPackHandler.processProductPack(EVENTINPUT);
+
+		verify(eventCreationHandler, times(1)).process(any(), any());
+	}
+
+}

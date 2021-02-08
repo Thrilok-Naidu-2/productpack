@@ -1,0 +1,51 @@
+package com.marksandspencer.extractor.logging;
+
+import org.slf4j.Logger;
+
+public class Tracer {
+
+    private static final String STARTING_PREFIX = "Starting:";
+
+    private static final String FINISHED_PREFIX = "Finished:";
+
+    private static final String FAILED_PREFIX = "Failed:";
+
+    private final Logger logger;
+
+    public Tracer(Logger logger) {
+        this.logger = logger;
+    }
+
+    public void start(String message) {
+        logger.info(startMessage(message));
+    }
+
+    public void debugStart(String message) {
+        logger.debug(startMessage(message));
+    }
+
+    public void end(String message) {
+        logger.info(endMessage(message));
+    }
+
+    public void debugEnd(String message) {
+        logger.debug(endMessage(message));
+    }
+
+    public void failed(String message, Exception exception) {
+        logger.error(failedMessage(message), exception);
+    }
+
+    private String startMessage(String message) {
+        return STARTING_PREFIX + " " + message;
+    }
+
+    private String endMessage(String message) {
+        return FINISHED_PREFIX + " " + message;
+    }
+
+    private String failedMessage(String message) {
+        return FAILED_PREFIX + " " + message;
+    }
+
+}

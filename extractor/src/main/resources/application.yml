@@ -39,7 +39,7 @@ kafka:
     baseProductUrl: productpack-service-local.dev.platform.mnscorp.net
 
 eventhub:
-  sendEvents: true
+  sendEvents: false
   sasKeyName: es
   storageAccountName: es-dev-eventhub
   nameSpaceName: es-eventhub

@@ -80,7 +80,7 @@
         "packVersion"
       ]
     },
-    "dataContentType": {
+    "datacontenttype": {
       "type": "string"
     },
     "id": {
@@ -89,7 +89,7 @@
     "source": {
       "type": "string"
     },
-    "specVersion": {
+    "specversion": {
       "type": "string"
     },
     "subject": {
@@ -107,10 +107,10 @@
   },
   "required": [
     "data",
-    "dataContentType",
+    "datacontenttype",
     "id",
     "source",
-    "specVersion",
+    "specversion",
     "subject",
     "time",
     "idoc",

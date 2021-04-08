@@ -53,13 +53,13 @@ public class EventCreationHandler {
 	public ProductPackEvent buildEvent(RawProductPackEvent rawProductPackEvent, ProductPack productPack) {
 		ProductPackEvent productPackEvent = new ProductPackEvent();
 		productPackEvent.setData(productPack);
-		productPackEvent.setDataContentType(CONTENT_TYPE);
+		productPackEvent.setDatacontenttype(CONTENT_TYPE);
 		if (rawProductPackEvent.getId() != null) {
 			productPackEvent.setId(rawProductPackEvent.getId().getData());
 		}
 		productPackEvent.setIdoc(rawProductPackEvent.getProductPack().getSourceTransactionId());
 		productPackEvent.setSource(SOURCE_PATH);
-		productPackEvent.setSpecVersion("1.0");
+		productPackEvent.setSpecversion("1.0");
 		productPackEvent.setSubject(GET_PACK_PATH + productPack.getPackID());
 
 		if (null != rawProductPackEvent.getClusterTime()) {

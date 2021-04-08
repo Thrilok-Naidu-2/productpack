@@ -11,9 +11,9 @@ import java.time.Instant;
 import java.util.Objects;
 
 @JsonPropertyOrder(value = {"id",
-		"dataContentType",
+		"datacontenttype",
 		"source",
-		"specVersion",
+		"specversion",
 		"subject",
 		"time",
 		"type",
@@ -26,11 +26,11 @@ public class ProductPackEvent {
 
 	private String id;
 
-	private String dataContentType;
+	private String datacontenttype;
 
 	private String source;
 
-	private String specVersion;
+	private String specversion;
 
 	private String subject;
 
@@ -53,12 +53,12 @@ public class ProductPackEvent {
 		this.data = data;
 	}
 
-	public String getDataContentType() {
-		return dataContentType;
+	public String getDatacontenttype() {
+		return datacontenttype;
 	}
 
-	public void setDataContentType(String dataContentType) {
-		this.dataContentType = dataContentType;
+	public void setDatacontenttype(String datacontenttype) {
+		this.datacontenttype = datacontenttype;
 	}
 
 	public String getId() {
@@ -77,12 +77,12 @@ public class ProductPackEvent {
 		this.source = source;
 	}
 
-	public String getSpecVersion() {
-		return specVersion;
+	public String getSpecversion() {
+		return specversion;
 	}
 
-	public void setSpecVersion(String specVersion) {
-		this.specVersion = specVersion;
+	public void setSpecversion(String specversion) {
+		this.specversion = specversion;
 	}
 
 	public String getSubject() {
@@ -123,10 +123,10 @@ public class ProductPackEvent {
 		if (o == null || getClass() != o.getClass()) return false;
 		ProductPackEvent that = (ProductPackEvent) o;
 		return data.equals(that.data)
-				&& dataContentType.equals(that.dataContentType)
+				&& datacontenttype.equals(that.datacontenttype)
 				&& id.equals(that.id)
 				&& source.equals(that.source)
-				&& specVersion.equals(that.specVersion)
+				&& specversion.equals(that.specversion)
 				&& subject.equals(that.subject)
 				&& time.equals(that.time)
 				&& idoc.equals(that.idoc)
@@ -135,17 +135,17 @@ public class ProductPackEvent {
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(data, dataContentType, id, source, specVersion, subject, time, idoc, type);
+		return Objects.hash(data, datacontenttype, id, source, specversion, subject, time, idoc, type);
 	}
 
 	@Override
 	public String toString() {
 		return "ProductPackEvent{"
 				+ "data='" + data + '\''
-				+ ", datacontenttype='" + dataContentType + '\''
+				+ ", datacontenttype='" + datacontenttype + '\''
 				+ ", id='" + id + '\''
 				+ ", source='" + source + '\''
-				+ ", specversion='" + specVersion + '\''
+				+ ", specversion='" + specversion + '\''
 				+ ", subject='" + subject + '\''
 				+ ", time=" + time
 				+ ", idoc='" + idoc + '\''

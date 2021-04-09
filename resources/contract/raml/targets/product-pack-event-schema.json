@@ -1,0 +1,190 @@
+{
+  "$schema":"http://json-schema.org/draft-07/schema#",
+  "type":"object",
+  "properties":{
+    "id":{
+      "description":"Universally unique id.",
+      "type":"string"
+    },
+    "datacontenttype":{
+      "description":"Content type of the data attribute.",
+      "type":"string",
+      "default":"application/json"
+    },
+    "source":{
+      "description":"Source API and its version",
+      "type":"string"
+    },
+    "specversion":{
+      "description":"The version of the CloudEvents specification which the event uses.",
+      "type":"string"
+    },
+    "subject":{
+      "description":"URI to the original data for which the event is generated.",
+      "type":"string"
+    },
+    "time":{
+      "description":"Timestamp of when the occurrence happened.",
+      "type":"string",
+      "format":"date-time"
+    },
+    "type":{
+      "description":"Describes the type of event",
+      "type":"string"
+    },
+    "idoc":{
+      "description":"SAP Idoc number which causes the event.",
+      "type":"string"
+    },
+    "data":{
+      "type":"object",
+      "description":"The event payload.",
+      "properties": {
+        "packID": {
+          "description": "Unique ID of the pack type which would be used for ordering and stock keeping. Suppliers with their own barcodes may deliver with a different STIG. Mapping  I0016/ArticleHeader/Article/ArticleNo concatenated with I0016/ArticleHeader/Article/UoM/UoM (e.g. 000000021200085001DIS) where UOM not equal to KG, EA or POR",
+          "type": "string",
+          "minLength": 18,
+          "maxLength": 128
+        },
+        "productId": {
+          "description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. Mapping I0016/ArticleHeader/Article/ArticleNo",
+          "type": "string",
+          "maxLength": 18
+        },
+        "tradeItemFormat": {
+          "description": "Display or replenishment pack as defined in source system.  Mapping I0016/ArticleHeader/Article/UoM/UoM, DIS is DisplayPack, O0* is Outerpack, I0* is inner pack. If value is POR, EA, KG then ignore, as this is portion within a consumable product",
+          "type": "string",
+          "enum": [
+            "InnerPack",
+            "OuterPack",
+            "DisplayPack",
+            "NotDefined"
+          ]
+        },
+        "quantityUnits": {
+          "description": "Number of consumer units in the pack. Depending on the  Pack type this could be  the consumable item or another pack. I0016/ArticleHeader/Article/UoM/UoMToBaseUoMNumerator",
+          "type": "number"
+        },
+        "packVersion": {
+          "description": "defines consumable product dimensions, packaging and version",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "properties": {
+              "version": {
+                "description": "Defines version of the pack incase multiple versions are available. ",
+                "type": "number",
+                "default": 0
+              },
+              "depth": {
+                "description": "The depth of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Length, where UOM.UoM = PackID",
+                "type": "string",
+                "maxLength": 17
+              },
+              "height": {
+                "description": "The height of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Height, where UOM.UoM = PackID",
+                "type": "string",
+                "maxLength": 17
+              },
+              "width": {
+                "description": "The width of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Width, where UOM.UoM = PackID",
+                "type": "string",
+                "maxLength": 17
+              },
+              "unitsOfDimension": {
+                "description": "ISO 3 digit dimension code for height, width, depth. Mapped from I0016/ArticleHeader/Article/UoM/UoDISO",
+                "type": "string",
+                "maxLength": 3
+              },
+              "netWeight": {
+                "description": "The weight of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/FoodsTrayWeight/VendorNetWeight, for the packID (UoM) defined by Article/POUoM and current date",
+                "type": "string",
+                "maxLength": 15
+              },
+              "grossWeight": {
+                "description": "The weight of a given product. This is used to determine how products are to be displayed. For foods: Mapped from I0016/ArticleHeader/Article/FoodsTrayWeight/VendorGrossWeight, for the packID (UoM) defined by Article/POUoM and current date. For CnH: Mapped from I0016/ArticleHeader/Article/UoM/GrossWeight, where UOM.UoM = PackID",
+                "type": "string",
+                "maxLength": 15
+              },
+              "unitsOfWeight": {
+                "description": "ISO 3 digit dimension code for height, width, depth. Mapped from I0016/ArticleHeader/Article/UoM/WeightUoMISO, where UOM.UoM = Article.BaseUoM",
+                "type": "string",
+                "maxLength": 3
+              },
+              "volume": {
+                "description": "The volume of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Volume, where UOM.UoM = Article.BaseUoM",
+                "type": "string",
+                "maxLength": 15
+              },
+              "unitsOfVolume": {
+                "description": "ISO 3 digit dimension code for height, width, depth. Mapped from I0016/ArticleHeader/Article/UoM/VolumeUOMISO, where UOM.UoM = Article.BaseUoM",
+                "type": "string",
+                "maxLength": 3
+              },
+              "barcodes": {
+                "description": "Ideally STIG but any barcode on the packaging used to identify the product trade pack",
+                "type": "object",
+                "properties": {
+                  "outerPackGtin": {
+                    "description": "Defines the type of barcode - GTIN. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is UnitDef and ZW, ZX, ZY, ZZ, ZU are gTIN",
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "description": "The actual barcode. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo ",
+                      "type": "string",
+                      "minLength": 8,
+                      "maxLength": 14
+                    }
+                  },
+                  "barcodeByType": {
+                    "description": "Defines the barcode type and GTIN associated, based on the IntlArticleNoCat",
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "barcodeType": {
+                          "description": "Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is UnitDef and ZW, ZX, ZY, ZZ, ZU are gTIN. If IntlArticleNoCat ZW,ZX,ZY,ZZ then barcodeType = brandedOuterPacks. If IntlArticleNoCat is ZU then barcodeType = mandsOuterPacks ",
+                          "type": "string",
+                          "enum": [
+                            "brandedOuterPacks",
+                            "mandsOuterPacks",
+                            "NotDefined"
+                          ]
+                        },
+                        "outerPackGtin" : {
+                          "description": "Defines the type of barcode - GTIN. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is UnitDef and ZW, ZX, ZY, ZZ, ZU are gTIN ",
+                          "type": "string",
+                          "minLength": 8,
+                          "maxLength": 14
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "required": [
+              "version"
+            ]
+          }
+        }
+      },
+      "required":[
+        "packID",
+        "productId",
+        "tradeItemFormat",
+        "quantityUnits",
+        "packVersion"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required":[
+    "id",
+    "source",
+    "specversion",
+    "type"
+  ]
+}

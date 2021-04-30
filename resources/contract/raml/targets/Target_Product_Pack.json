@@ -1,6 +1,6 @@
 {
 	"$schema": "http://json-schema.org/draft-04/schema#",
-	"description": "Definition of any packs related to a product. This could  be display or replenishment pack. The UOMs KG and EA define the consumable and not the pack so are omitted. The UOM POR defines a portion so also omitted",
+	"description": "Definition of any packs related to a product. This could  be display or replenishment pack. The UOMs KG and EA define the consumable and not the pack so are omitted. The UOM POR defines a portion so also omitted , V1.0 30/04/2021 AssortmentListType added as new field ",
 	"type": "object",
 	"properties": {
 		"packID": {
@@ -27,6 +27,10 @@
 		"quantityUnits": {
 			"description": "Number of consumer units in the pack. Depending on the  Pack type this could be  the consumable item or another pack. I0016/ArticleHeader/Article/UoM/UoMToBaseUoMNumerator",
 			"type": "number"
+		},
+		"AssortmentListType": {
+			"description": "AssortmentListType. A = C&H, B=Food, C=Outlet",
+			"type": "string"
 		},
 		"packVersion": {
 			"description": "defines consumable product dimensions, packaging and version",
@@ -169,7 +173,7 @@
 												"NotDefined"
 											]
 										},
-										"outerPackGtin" : {
+										"outerPackGtin": {
 											"description": "Defines the type of barcode - GTIN. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is UnitDef and ZW, ZX, ZY, ZZ, ZU are gTIN ",
 											"type": "string",
 											"minLength": 8,

@@ -25,7 +25,7 @@ import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLE
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.IN_PROGRESS;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.when;
 

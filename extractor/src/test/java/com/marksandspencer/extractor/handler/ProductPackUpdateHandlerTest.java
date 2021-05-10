@@ -3,7 +3,6 @@ package com.marksandspencer.extractor.handler;
 import com.marksandspencer.extractor.domain.persistence.ProductPack;
 import com.marksandspencer.extractor.factory.ProductPackFactory;
 import com.marksandspencer.extractor.repository.ProductPackRepository;
-import com.marksandspencer.common.service.EventHubService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -26,8 +25,6 @@ public class ProductPackUpdateHandlerTest {
 
 	private final ProductPackRepository productPackRepository = mock(ProductPackRepository.class);
 
-	private final EventHubService eventHubService = mock(EventHubService.class);
-
 	private final ProductPackUpdateHandler productPackUpdateHandler = new ProductPackUpdateHandler();
 
 	@BeforeEach
@@ -42,7 +39,7 @@ public class ProductPackUpdateHandlerTest {
 
 		verify(productPackRepository, times(1)).save(PRODUCT_PACK_UPDATED);
 	}
-	
+
 	@Test
 	public void testHandlerIfProductIsUpdatedInDb1() throws Exception {
 		productPackUpdateHandler.saveProductPack(PRODUCT_PACK_UPDATED, PRODUCTPACK);

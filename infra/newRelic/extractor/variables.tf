@@ -1,6 +1,6 @@
 variable "service"{
     type = string
-    default = "productpack-service"
+    default = "supplier-service"
 }
 
 variable "application"{
@@ -10,6 +10,11 @@ variable "application"{
 
 variable "env"{
     type = string
+}
+
+variable "jiraAuth" {
+    type = string
+    sensitive   = true
 }
 
 locals {

@@ -3,8 +3,8 @@ locals {
 
   alerts = {
 
-    "Commit Failed Info" = {
-      title = "Commit Failed Info"
+    "Commit Failed Exception" = {
+      title = "Commit Failed Exception"
       widget_type = "widget_line"
       query = "FROM Log SELECT count(*) WHERE ${local.filter_service} AND level='ERROR' AND message LIKE '%CommitFailedException%' SINCE 1 day ago TIMESERIES"
     }

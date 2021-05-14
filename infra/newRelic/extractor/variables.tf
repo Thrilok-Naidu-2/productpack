@@ -1,6 +1,6 @@
 variable "service"{
     type = string
-    default = "supplier-service"
+    default = "productpack-service"
 }
 
 variable "application"{

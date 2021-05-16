@@ -1,6 +1,4 @@
 <configuration>
-    <property name="LOG_FILE_LOCATION" value="./logs" />
-    <property name="APP_NAME" value="productpack-service-event-generator-all-app" />
 
     <!-- These logstash encoders transform the output into JSON -->
     <appender name="logstashConsoleAppender" class="ch.qos.logback.core.ConsoleAppender">

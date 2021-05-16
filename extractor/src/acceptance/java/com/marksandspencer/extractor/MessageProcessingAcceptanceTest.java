@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor;
 
-import com.marksandspencer.extensions.KafkaContainerExtension;
-import com.marksandspencer.extensions.MongoContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.ProductPack;
 import com.marksandspencer.extractor.kafka.Listener;
@@ -175,13 +175,13 @@ public class MessageProcessingAcceptanceTest {
 
     private void assertNumberOfRepositoryUpdatesForPack(final int expectedUpdates) throws InterruptedException {
         final Set<Integer> differingAttributes = getDifferingAttributeInProductPacks();
-        assertEquals(differingAttributes.size(), expectedUpdates);
+        assertEquals(expectedUpdates, differingAttributes.size());
     }
 
     private void assertNumberOfRepositoryDeletionsForPack(final int expectedDeletions) throws InterruptedException {
         final Set<Integer> differingAttributes = getDifferingAttributeInProductPacks();
         final int deletions = productPacks.size() - differingAttributes.size();
-        assertEquals(deletions, expectedDeletions);
+        assertEquals(expectedDeletions, deletions);
     }
 
     private void addMessageFromFile(final String fileName) {

@@ -6,11 +6,10 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
-import springfox.documentation.builders.ParameterBuilder;
 import springfox.documentation.builders.PathSelectors;
 import springfox.documentation.builders.RequestHandlerSelectors;
-import springfox.documentation.schema.ModelRef;
-import springfox.documentation.service.Parameter;
+import springfox.documentation.builders.RequestParameterBuilder;
+import springfox.documentation.service.RequestParameter;
 import springfox.documentation.spi.DocumentationType;
 import springfox.documentation.spring.web.plugins.Docket;
 import springfox.documentation.swagger2.annotations.EnableSwagger2;
@@ -33,28 +32,15 @@ public class SwaggerConfig {
      */
     @Bean
     public Docket api() {
-        return new Docket(DocumentationType.SWAGGER_2)
-                .globalOperationParameters(buildParameterList())
+        RequestParameterBuilder requestParameterBuilder = new RequestParameterBuilder();
+        requestParameterBuilder.name(appUuidKey).description("Transaction Id").in("header").required(false);
+        List<RequestParameter> requestParameters = new ArrayList<>(1);
+        requestParameters.add(requestParameterBuilder.build());
+        return new Docket(DocumentationType.OAS_30).globalRequestParameters(requestParameters)
                 .select()
                 .apis(RequestHandlerSelectors.withClassAnnotation(RestController.class))
                 .paths(PathSelectors.any())
                 .build();
-    }
-
-    private List<Parameter> buildParameterList() {
-        ParameterBuilder transactionIdHeaderParameter = buildHeaderParameter(appUuidKey, "Transaction Id", false);
-        ParameterBuilder applicationNameHeaderParameter = buildHeaderParameter("Application-Name", "Application-Name needs to be present for every request", true);
-        List<Parameter> operationParameters = new ArrayList<>();
-        operationParameters.add(transactionIdHeaderParameter.build());
-        operationParameters.add(applicationNameHeaderParameter.build());
-        return operationParameters;
-    }
-
-    private ParameterBuilder buildHeaderParameter(final String name, final String description,  final boolean required ) {
-        ParameterBuilder headerParameterBuilder = new ParameterBuilder();
-        headerParameterBuilder.name(name).modelRef(new ModelRef("string")).description(description).parameterType("header").required(required);
-        return headerParameterBuilder;
-
     }
 
 }

@@ -39,6 +39,12 @@ public class DatabaseConfig {
     @Value("${spring.data.mongodb.customClusterUrl:#{null}}")
     private String clusterUrl;
 
+    @Value("${security.azureConn:false}")
+    private boolean azureConn;
+
+    @Value("${spring.data.mongodb.maxConnectionIdleTimeInMs}")
+    private int maxConnectionIdleTimeInMs;
+
     @PostConstruct
     public void setMongoUri()  {
         if (host.startsWith("localhost")) {
@@ -53,40 +59,20 @@ public class DatabaseConfig {
         return protocol;
     }
 
-    public void setProtocol(final String protocol) {
-        this.protocol = protocol;
-    }
-
     public String getHost() {
         return host;
-    }
-
-    public void setHost(final String host) {
-        this.host = host;
     }
 
     public String getDatabase() {
         return database;
     }
 
-    public void setDatabase(final String database) {
-        this.database = database;
-    }
-
     public String getUsername() {
         return username;
     }
 
-    public void setUsername(final String username) {
-        this.username = username;
-    }
-
     public String getPassword() {
         return password;
-    }
-
-    public void setPassword(final String password) {
-        this.password = password;
     }
 
     public String getUri() {
@@ -101,19 +87,19 @@ public class DatabaseConfig {
         return replicaSet;
     }
 
-    public void setReplicaSet(final String replicaSet) {
-        this.replicaSet = replicaSet;
-    }
-
     public String getCollectionName() {
         return collectionName;
     }
 
-    public void setCollectionName(String collectionName) {
-        this.collectionName = collectionName;
-    }
-
     public String getClusterUrl() {
         return clusterUrl;
+    }
+
+    public boolean isAzureConn() {
+        return azureConn;
+    }
+
+    public int getMaxConnectionIdleTimeInMs() {
+        return maxConnectionIdleTimeInMs;
     }
 }

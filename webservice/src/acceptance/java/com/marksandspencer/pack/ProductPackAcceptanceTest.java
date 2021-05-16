@@ -1,13 +1,13 @@
 package com.marksandspencer.pack;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.marksandspencer.extensions.MongoContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.pack.configuration.ProductPackConfig;
 import com.marksandspencer.pack.configuration.UserConfig;
 import com.marksandspencer.pack.domain.ProductPack;
 import com.marksandspencer.pack.repository.ProductPackRepository;
 import com.marksandspencer.utils.files.FileUtils;
-import com.marksandspencer.utils.raml.RamlValidator;
+import com.marksandspencer.test.utils.raml.RamlValidator;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
@@ -16,8 +16,8 @@ import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 import org.apache.commons.lang3.StringUtils;
 import org.json.JSONException;
-import org.junit.Assert;
 import org.junit.jupiter.api.AfterEach;
+
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -31,6 +31,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.web.server.LocalServerPort;
 import org.springframework.test.annotation.DirtiesContext;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
@@ -54,7 +55,8 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @DirtiesContext
-@TestPropertySource(properties = {"security.basic.enabled = false", "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
+@TestPropertySource(properties = {"spring.security.basic.enabled = false", "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
+@ActiveProfiles("acceptanceTest")
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class ProductPackAcceptanceTest {
 
@@ -327,7 +329,7 @@ public class ProductPackAcceptanceTest {
                 .get(getProductPackPath(), ProductPackFactory.PACK_ID)
                 .then().extract().response();
 
-        Assert.assertTrue(StringUtils.equals(actualPackResponse.getHeader(appUuidKey), uuid));
+        assertTrue(StringUtils.equals(actualPackResponse.getHeader(appUuidKey), uuid));
     }
 
     @Test
@@ -340,7 +342,7 @@ public class ProductPackAcceptanceTest {
                 .get(getProductPackPath(), ProductPackFactory.PACK_ID)
                 .then().extract().response();
 
-        Assert.assertTrue(StringUtils.isNotBlank(actualPackResponse.getHeader(appUuidKey)));
+        assertTrue(StringUtils.isNotBlank(actualPackResponse.getHeader(appUuidKey)));
     }
 
 

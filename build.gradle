@@ -1,22 +1,18 @@
 
 plugins {
-    id "org.springframework.boot" version "2.1.1.RELEASE"
-    id "com.marksandspencer.acceptance-test" version "1.0.2"
-    id "com.marksandspencer.integration-test" version "1.0.1"
-    id "com.marksandspencer.backward-compatibility-test" version "1.0.0"
+    id "org.springframework.boot" version "2.4.1"
+    id "com.marksandspencer.acceptance-test" version "2.0.0"
+    id "com.marksandspencer.integration-test" version "2.0.0"
+    id "com.marksandspencer.backward-compatibility-test" version "2.0.0"
     id "java"
-    id "com.bmuschko.docker-remote-api" version "3.6.0"
-    id "com.bmuschko.docker-java-application" version "3.6.0"
-    id "com.moowork.node" version "1.2.0"
+    id "io.spring.dependency-management" version "1.0.10.RELEASE"
+    id 'com.google.cloud.tools.jib' version '2.8.0'
+    id "com.github.node-gradle.node" version "2.2.4"
     id "com.github.ManifestClasspath" version "0.1.0-RELEASE"
-
 }
 
-def springBootVersion = '2.1.1.RELEASE'
-def restAssuredVersion = '3.1.1'
 
-apply from: 'gradleHelper/utils.gradle'
-
+apply from: 'gradle/utils.gradle'
 apply plugin: "com.github.ManifestClasspath"
 
 sourceCompatibility = JavaVersion.VERSION_11
@@ -24,40 +20,33 @@ sourceCompatibility = JavaVersion.VERSION_11
 subprojects {
 
     repositories {
-
+        jcenter()
+        mavenCentral()
         flatDir {
             dirs "$rootDir/gradle/dependencies"
+            dirs "$rootDir/gradle/dependencies/mq"
         }
-         maven{
+        maven{
             credentials {
-                 username nexusUsername
-                 password nexusPassword
-             }
-             url  "${nexusUrl}/repository/maven-public/"
-         }
-    }
-    bootJar {
-        mainClassName = 'dummy.main.class.name'
+                username nexusUsername
+                password nexusPassword
+            }
+            url  "${nexusUrl}/repository/maven-releases/"
+        }
     }
 }
 
-
+def newrelicVersion = '6.4.2'
 // These are all java code applications
 configure(subprojects.findAll {it.name in ["extractor","event-generator-all","dataextract","webservice","webservice-meta","stackTest"]}){
     // all java
     apply plugin: "application"
     apply plugin: "java"
     apply plugin: 'checkstyle'
-    apply plugin: "io.spring.dependency-management"
     apply plugin: "org.springframework.boot"
-    apply plugin: "com.marksandspencer.backward-compatibility-test"
+    apply plugin: "io.spring.dependency-management"
 
-    dependencies {
-        compile "org.springframework.boot:spring-boot-starter:${springBootVersion}"
-        compile "org.springframework.boot:spring-boot-starter-security:${springBootVersion}"
-        compile "org.springframework.boot:spring-boot-starter-web:${springBootVersion}"
-
-    }
+    sourceCompatibility = JavaVersion.VERSION_11
 
     // all java apps
     checkstyle {
@@ -84,119 +73,127 @@ configure(subprojects.findAll {it.name in ["extractor","event-generator-all","da
         }
     }
 
-    springBoot {
-        //mainClass = mainClassName
+    processResources {
+        duplicatesStrategy = DuplicatesStrategy.INCLUDE
     }
 
     bootRun {
         // This line loads all command line arguments into gradle
         systemProperties = System.properties
     }
-   
-}
-    // These are all exposed java modules now
-    // we use allprojects because we are already in a loop, they are no longer subprojects but each actual project
-    //configure(allprojects.findAll {it.name != "stackTest"}) {
-    configure(subprojects.findAll {it.name in ["extractor","event-generator-all","dataextract","webservice","webservice-meta"]}){
-        // not stack
-        apply plugin: "com.bmuschko.docker-remote-api"
-        apply plugin: "com.bmuschko.docker-java-application"
-        // these are across all the java apps since concourse will call the tests even if there are none in the project
-        apply plugin: "com.marksandspencer.integration-test"
-        apply plugin: "com.marksandspencer.acceptance-test"
 
-        // not stack
-        dependencies {
-            compile "org.springframework.boot:spring-boot-starter-actuator:${springBootVersion}"
+    dependencies {
+        implementation "org.springframework.boot:spring-boot-autoconfigure"
+        implementation "org.springframework.boot:spring-boot-starter"
+        implementation "org.springframework.boot:spring-boot-starter-actuator"
+        implementation "org.springframework.boot:spring-boot-starter-security"
+        implementation "org.springframework.boot:spring-boot-starter-validation"
+        implementation "org.springframework.boot:spring-boot-starter-web"
 
-            compile "io.micrometer:micrometer-registry-prometheus:1.0.6"
-            compile "io.micrometer:micrometer-core:1.0.6"
-            compile group: 'org.aspectj', name: 'aspectjweaver', version: '1.9.2'
-
-            compile "ch.qos.logback:logback-core:1.2.3"
-            compile "ch.qos.logback:logback-access:1.2.3"
-            compile "net.logstash.logback:logstash-logback-encoder:6.1"
-            compile "javax.xml.bind:jaxb-api:2.3.0"
-            compile group: 'com.sun.xml.bind', name: 'jaxb-impl', version: '2.2.3-1'
-            compile group: 'com.sun.xml.bind', name: 'jaxb-core', version: '2.3.0.1'
-            
-
-            testCompile "org.springframework.boot:spring-boot-starter-test:${springBootVersion}"
-            testCompile "io.rest-assured:spring-mock-mvc:${restAssuredVersion}"
-            testCompile "io.rest-assured:json-schema-validator:${restAssuredVersion}"
-            testCompile group: 'org.mockito', name: 'mockito-core', version: '2.22.0'
-            testCompile group: 'org.mockito', name: 'mockito-junit-jupiter', version: '2.22.0'
-            testCompile "org.junit.jupiter:junit-jupiter-engine:5.2.0"
-
-            testRuntime("org.junit.platform:junit-platform-launcher:1.2.0")
-            testRuntime("org.junit.vintage:junit-vintage-engine:5.2.0")
+        testImplementation("org.springframework.boot:spring-boot-starter-test") {
+            exclude group: "com.vaadin.external.google", module: "android-json"
         }
 
-        // not stack
-        group = "services"
-        project.version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
-        def registry = project.hasProperty("registry") ? project["registry"] : lookupESRegistryHost()
+        runtimeOnly "com.newrelic.agent.java:newrelic-agent:$newrelicVersion"
+    }
+}
 
-        // not stack
-        docker {
-            url = lookupDockerHost()
-            certPath = lookupSslKeysDirectory()
-            registryCredentials {
-                url = registry + "/v2"
+// These are all exposed java modules now
+// we use allprojects because we are already in a loop, they are no longer subprojects but each actual project
+//configure(allprojects.findAll {it.name != "stackTest"}) {
+configure(subprojects.findAll {it.name in ["extractor","event-generator-all","dataextract","webservice","webservice-meta"]}){
+    // not stack
+    apply plugin: "com.google.cloud.tools.jib"
+    // these are across all the java apps since concourse will call the tests even if there are none in the project
+    apply plugin: "com.marksandspencer.integration-test"
+    apply plugin: "com.marksandspencer.acceptance-test"
+
+    repositories {
+        maven {
+            url "https://repository-master.mulesoft.org/nexus/content/repositories/releases"
+        }
+        maven {
+            url "https://jitpack.io"
+        }
+    }
+
+    // not stack
+    dependencies {
+
+        implementation "io.micrometer:micrometer-registry-prometheus"
+
+        runtimeOnly "ch.qos.logback:logback-access:1.2.3"
+        runtimeOnly "net.logstash.logback:logstash-logback-encoder:6.1"
+
+        acceptanceTestImplementation "com.marksandspencer:common-test-utils:1.2.1"
+
+    }
+
+    // not stack
+    group = "services"
+    project.version = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
+    def registry = project.hasProperty("registry") ? project["registry"] : lookupESRegistryHost()
+
+    // not stack
+    jib {
+        from {
+            image = 'gcr.io/distroless/java-debian10:11'
+        }
+        to {
+            image = "${registry}/${group}/${rootProject.name}-${name}"
+            tags = ["${project.version}"]
+            auth {
                 username = lookupDockerRegistryUser()
                 password = lookupDockerRegistryPassword()
             }
-
-            javaApplication {
-                baseImage = "${registry}/build-infra/openjdk-11.0.3:latest"
-                maintainer = "Enterprise Services team 'grp-mainframeservicesteam@mnscorp.onmicrosoft.com'"
-                ports = [8080]
-                tag = "${registry}/${group}/${rootProject.name}-${name}:${project.version}"
-            }
         }
-
-        // not stack
-        test {
-            systemProperties = System.properties
-        }
-
-        // not all java apps
-        acceptanceTest {
-            systemProperties = System.properties
-        }
-
-        // not all java apps
-        integrationTest {
-            systemProperties = System.properties
-        }
-
-       backwardCompatibilityTest {
-            systemProperties = System.properties
-            systemProperties['user.dir'] = workingDir
-        } 
-    }
-
-    configure(subprojects.findAll {it.name in ["extractor","dataextract","webservice","webservice-meta","stackTest"]}) {
-        dependencies {
-            compile "org.springframework.boot:spring-boot-starter-data-mongodb:${springBootVersion}"
-            testCompile "com.marksandspencer:junit-container-extension:1.0.5"
+        container {
+            user = '5128'
+            workingDirectory = '/home/mns'
+            jvmFlags = [
+                    '-javaagent:/app/libs/newrelic-agent-' + newrelicVersion + '.jar'
+            ]
         }
     }
 
-    configure(subprojects.findAll {it.name in ["webservice","dataextract","webservice-meta"]}) {
-    apply plugin: "com.moowork.node"
+    // not stack
+    test {
+        systemProperties = System.properties
+        useJUnitPlatform()
+    }
 
+    acceptanceTest {
+        systemProperties = System.properties
+        useJUnitPlatform()
+    }
+
+    integrationTest {
+        systemProperties = System.properties
+        useJUnitPlatform()
+    }
+}
+
+configure(subprojects.findAll {it.name in ["extractor","dataextract","webservice","webservice-meta","stackTest"]}) {
     dependencies {
-        compile "org.raml:raml-parser-2:1.0.9"
+        implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     }
+}
 
-    npm_install{
+configure(subprojects.findAll {it.name in ["webservice","webservice-meta","dataextract"]}) {
+    apply plugin: "com.github.node-gradle.node"
+    apply plugin: "com.marksandspencer.backward-compatibility-test"
+
+    npm_install {
         copy {
             from "${project.projectDir}/../api-console/deref.js"
             into "${project.projectDir}"
         }
         copy {
             from "${project.projectDir}/../api-console/package.json"
+            into "${project.projectDir}"
+        }
+        copy {
+            from "${project.projectDir}/../api-console/package-lock.json"
             into "${project.projectDir}"
         }
         copy {
@@ -210,8 +207,8 @@ configure(subprojects.findAll {it.name in ["extractor","event-generator-all","da
     }
 
     node {
-        version = '8.1.4'
-        npmVersion = '5.0.3'
+        version = '14.16.0'
+        npmVersion = '7.8.0'
         download = true
         // distBaseUrl = Custom artifactory location here for node/npm.
     }
@@ -234,6 +231,11 @@ configure(subprojects.findAll {it.name in ["extractor","event-generator-all","da
         delete  "${project.projectDir}/../resources/contract/raml-deref/"
         delete  "${project.projectDir}/package.json"
         delete  "${project.projectDir}/deref.js"
+    }
+
+    backwardCompatibilityTest {
+        systemProperties = System.properties
+        systemProperties['user.dir'] = workingDir
     }
 
     derefSchema.dependsOn npmInstall

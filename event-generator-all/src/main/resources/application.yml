@@ -8,9 +8,8 @@ spring:
       roles: USER
   main:
     allow-bean-definition-overriding: true
-  profiles:
-    active: dev
-    include: 'credentials'
+  config:
+    import: optional:classpath:application-credentials.yml
 
   aop:
     # We want output names of classes rather than the name of the proxy class
@@ -69,7 +68,9 @@ baseProductUrl: productpack-service-local.dev.platform.mnscorp.net
 
 ---
 spring:
-  profiles: dev
+  config:
+    activate:
+      on-profile: dev
 
 security:
   azureConn: true

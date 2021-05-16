@@ -14,8 +14,6 @@
         </encoder>
     </appender>
 
-    <property name="APP_NAME" value="productpack-service-extractor-app" />
-
     <!-- This logger is set as TRACE so that the CustomizableTraceInterceptor is invoked. -->
     <logger name="productpack-service-extractor-aop" additivity="false" level="trace">
         <appender-ref ref= "logstashConsoleAppender" /> <!--  appender can be elasticsearch or logstashconsole appender depending on the type of extractor run-->

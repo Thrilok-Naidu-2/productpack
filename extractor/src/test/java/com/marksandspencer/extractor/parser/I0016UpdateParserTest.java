@@ -4,6 +4,7 @@ import com.marksandspencer.extractor.domain.enums.BarcodeType;
 import com.marksandspencer.extractor.domain.enums.TradeItemFormat;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductPackConstants;
+import com.marksandspencer.extractor.domain.persistence.AssortmentListType;
 import com.marksandspencer.extractor.domain.persistence.ProductPack;
 import com.marksandspencer.extractor.util.I0016MessageCreator;
 import com.marksandspencer.utils.logging.LoggingConstants;
@@ -100,6 +101,7 @@ public class I0016UpdateParserTest {
 		assertEquals(PRODUCT_ID, resultProductPackList.get(0).getProductId());
 		assertEquals(TradeItemFormat.DISPLAY_PACK, resultProductPackList.get(0).getTradeItemFormat());
 		assertEquals(ONE, resultProductPackList.get(0).getQuantityUnits());
+		assertEquals(AssortmentListType.C_AND_H, resultProductPackList.get(0).getAssortmentListType());
 		validateProductPackVersionAttributes(resultProductPackList.get(0).getPackVersion());
 	}
 

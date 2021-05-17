@@ -3,6 +3,7 @@ package com.marksandspencer.pack.domain;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.marksandspencer.pack.domain.enums.AssortmentListType;
 import com.marksandspencer.pack.domain.enums.TradeItemFormat;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -30,6 +31,9 @@ public class ProductPack {
 
     @JsonProperty
     private int quantityUnits;
+
+    @JsonProperty
+    private AssortmentListType assortmentListType;
 
     @JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
@@ -85,6 +89,14 @@ public class ProductPack {
         this.lastUpdatedSource = lastUpdatedSource;
     }
 
+    public AssortmentListType getAssortmentListType() {
+        return assortmentListType;
+    }
+
+    public void setAssortmentListType(AssortmentListType assortmentListType) {
+        this.assortmentListType = assortmentListType;
+    }
+
     @Override
     public boolean equals(final Object o) {
         if (this == o) {
@@ -103,6 +115,7 @@ public class ProductPack {
                 .append(tradeItemFormat, productPack.tradeItemFormat)
                 .append(quantityUnits, productPack.quantityUnits)
                 .append(packVersion, productPack.packVersion)
+                .append(assortmentListType, productPack.assortmentListType)
                 .isEquals();
     }
 
@@ -113,6 +126,7 @@ public class ProductPack {
                 .append(productId)
                 .append(tradeItemFormat)
                 .append(packVersion)
+                .append(assortmentListType)
                 .toHashCode();
 
     }
@@ -124,6 +138,7 @@ public class ProductPack {
                 .append("productId", productId)
                 .append("tradeItemFormat", tradeItemFormat)
                 .append("packVersion", packVersion)
+                .append("assortmentListType", assortmentListType)
                 .toString();
 
     }

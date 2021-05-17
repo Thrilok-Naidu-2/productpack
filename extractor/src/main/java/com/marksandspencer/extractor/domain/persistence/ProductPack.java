@@ -37,6 +37,9 @@ public class ProductPack {
 	private int quantityUnits;
 
 	@JsonProperty
+	private AssortmentListType assortmentListType;
+
+	@JsonProperty
 	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	private List<PackVersion> packVersion;
 
@@ -110,6 +113,14 @@ public class ProductPack {
 		this.lastUpdatedSource = lastUpdatedSource;
 	}
 
+	public AssortmentListType getAssortmentListType() {
+		return assortmentListType;
+	}
+
+	public void setAssortmentListType(AssortmentListType assortmentListType) {
+		this.assortmentListType = assortmentListType;
+	}
+
 	@Override
 	public boolean equals(final Object o) {
 		if (this == o) {
@@ -128,6 +139,7 @@ public class ProductPack {
 				.append(tradeItemFormat, productPack.tradeItemFormat)
 				.append(quantityUnits, productPack.quantityUnits)
 				.append(packVersion, productPack.packVersion)
+				.append(assortmentListType, productPack.assortmentListType)
 				.isEquals();
 	}
 

@@ -26,6 +26,10 @@
             "NotDefined"
           ]
         },
+        "assortmentListType": {
+          "description": "AssortmentListType. A = C&H, B=Food, C=Outlet",
+          "type": "string"
+        },
         "quantityUnits": {
           "description": "Number of consumer units in the pack. Depending on the  Pack type this could be  the consumable item or another pack. I0016/ArticleHeader/Article/UoM/UoMToBaseUoMNumerator",
           "type": "number"

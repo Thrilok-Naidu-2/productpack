@@ -117,6 +117,7 @@ public class I0016UpdateParser {
 				productPack.setProductId((String) commonUtils.requiredFieldConversion(article.getArticleNo(), "productId"));
 				productPack.setTradeItemFormat(createTradeItemFormat(uom.getUomName()));
 				productPack.setQuantityUnits((Integer) commonUtils.requiredFieldConversion((uom.getUomToBaseUoMNumerator()), "quantityUnits", Integer.class));
+				productPack.setAssortmentListType(parseAssortmentListType(article.getAssortmentListType()));
 				productPack.setPackVersion(createPackVersions(uom, parseAssortmentListType(article.getAssortmentListType()), article.getFoodsTrayWeight(), article.getBaseUoM(), article.getPoUoM()));
 				productPack.setLastUpdatedSource(getLastUpdatedSource(i0016Message));
 				productPack.setSourceTransactionId(getSourceTransactionId(i0016Message));

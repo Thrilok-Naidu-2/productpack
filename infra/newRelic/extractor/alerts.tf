@@ -3,10 +3,10 @@ locals {
 
   alerts = {
 
-    "Commit Failed Exception" = {
-      title = "Commit Failed Exception"
+    "Missing Supplier Info" = {
+      title = "Missing Supplier Info"
       widget_type = "widget_line"
-      query = "FROM Log SELECT count(*) WHERE ${local.filter_service} AND level='ERROR' AND message LIKE '%CommitFailedException%' SINCE 1 day ago TIMESERIES"
+      query = "FROM Log SELECT count(*) WHERE ${local.filter_service} AND level='WARN' AND message LIKE '%Failing attribute%' SINCE 1 day ago TIMESERIES"
     }
     "ERROR at Extractor" = {
       title = "ERROR at Extractor"

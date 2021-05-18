@@ -1,19 +1,19 @@
 package com.marksandspencer.extractor;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.marksandspencer.extensions.KafkaContainerExtension;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.kafka.RawProductPackEvent;
 import com.marksandspencer.extractor.domain.event.ProductPackEvent;
 import com.marksandspencer.extractor.factory.events.ProductPackOutputEventFactory;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
+import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
 import com.marksandspencer.utils.files.FileUtils;
 import org.apache.kafka.clients.consumer.Consumer;
 
 import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.apache.kafka.common.TopicPartition;
-import org.json.JSONException;
+
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -42,9 +42,10 @@ import java.util.concurrent.TimeUnit;
 
 import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromObject;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.not;
-import static org.junit.Assert.assertThat;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 
@@ -128,8 +129,8 @@ public class MessageProcessingAcceptanceTest  {
                 if (noRecordsCount > giveUp) {
                     break;
                 } else {
-					continue;
-				}
+                    continue;
+                }
             }
 
             assertEquals(receivedProductPackEvent.isEmpty() , false);
@@ -174,13 +175,8 @@ public class MessageProcessingAcceptanceTest  {
 
         ProductPackEvent expectedProductPackEvent = ProductPackOutputEventFactory.buildOutputEvent();
         final JsonNode expectedEventOutputJson = getJsonNodeFromObject(expectedProductPackEvent);
-
-        try {
-            assertThat(SCHEMA_ERROR, eventOutputJson.toString(), matchesJsonSchemaInClasspath(OUTPUT_EVENT_SCHEMA));
-            JSONAssert.assertEquals(expectedEventOutputJson.toString(), eventOutputJson.toString(), JSONCompareMode.NON_EXTENSIBLE);
-        } catch (JSONException e) {
-            e.printStackTrace();
-        }
+        assertThat(SCHEMA_ERROR, eventOutputJson.toString(), matchesJsonSchemaInClasspath(OUTPUT_EVENT_SCHEMA));
+        JSONAssert.assertEquals(expectedEventOutputJson.toString(), eventOutputJson.toString(), JSONCompareMode.NON_EXTENSIBLE);
     }
 
     @Test

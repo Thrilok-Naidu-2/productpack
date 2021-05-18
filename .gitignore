@@ -24,3 +24,6 @@ npm-debug.log
 /webservice/package.json
 /resources/contract/raml-deref
 /stackTest/src/stackTest/resources/keystore.jks
+/webservice-meta/package-lock.json
+/event-generator-all/logs/
+/extractor/logs/

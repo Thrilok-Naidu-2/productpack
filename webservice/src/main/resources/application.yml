@@ -4,8 +4,9 @@ productpack:
 security:
   azureConn: false
 
-spring.profiles.include: 'credentials'
 spring:
+  config:
+    import: optional:classpath:application-credentials.yml
   data:
     mongodb:
       protocol: https
@@ -14,7 +15,7 @@ spring:
       documentDb: false
       packCollectionName: ProductPack
       maxConnectionIdleTimeInMs: 1740000
-# Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
+  # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
     exclude: com.marksandspencer.logging.LoggingAutoConfiguration
   aop:
@@ -26,7 +27,7 @@ spring:
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: INFO
-logging.level.productpack-service-webservice-aop: off
+logging.level.productpack-service-webservice-aop: INFO
 
 app:
   uuid:
@@ -61,24 +62,20 @@ management:
         prometheus : metrics
       exposure:
         include: prometheus, health
-
 ---
 spring:
-  profiles: acceptanceTest
+  config:
+    activate:
+      on-profile: acceptanceTest
   data:
     mongodb:
       host: localhost
-      port: 27017
-      database: regDB
-      packCollectionName: ProductPack
-      maxConnectionIdleTimeInMs: 1740000
-  mongodb:
-        embedded:
-          features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-          version: 4.0.2
+      port: 27077
 ---
 spring:
-  profiles: stage
+  config:
+    activate:
+      on-profile: stage
   data:
     mongodb:
       host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
@@ -94,7 +91,9 @@ security:
 
 ---
 spring:
-  profiles: dev
+  config:
+    activate:
+      on-profile: dev
   data:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
@@ -110,7 +109,9 @@ security:
 
 ---
 spring:
-  profiles: prod
+  config:
+    activate:
+      on-profile: prod
   data:
     mongodb:
       host: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
@@ -127,7 +128,9 @@ security:
 ---
 
 spring:
-  profiles: backwardcompatibility
+  config:
+    activate:
+      on-profile: backwardcompatibility
   data:
     mongodb:
       host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net

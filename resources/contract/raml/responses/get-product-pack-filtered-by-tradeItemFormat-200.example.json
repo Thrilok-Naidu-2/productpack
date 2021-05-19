@@ -4,6 +4,7 @@
       "packID": "123123123123123123",
       "productId": "1234",
       "tradeItemFormat": "OuterPack",
+      "assortmentListType": "ClothingAndHome",
       "quantityUnits": 1,
       "packVersion": [
         {

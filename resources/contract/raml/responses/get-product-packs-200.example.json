@@ -51,6 +51,7 @@
       "packID": "000000022470538001I01",
       "productId": "000000022470538001",
       "tradeItemFormat": "InnerPack",
+      "assortmentListType": "ClothingAndHome",
       "quantityUnits": 8,
       "packVersion": [
         {
@@ -97,6 +98,7 @@
       "packID": "000000022470538001O01",
       "productId": "000000022470538001",
       "tradeItemFormat": "InnerPack",
+      "assortmentListType": "ClothingAndHome",
       "quantityUnits": 8,
       "packVersion": [
         {
@@ -143,6 +145,7 @@
       "packID": "000000022470538001WEA",
       "productId": "000000022470538001",
       "tradeItemFormat": "InnerPack",
+      "assortmentListType": "ClothingAndHome",
       "quantityUnits": 1,
       "packVersion": [
         {

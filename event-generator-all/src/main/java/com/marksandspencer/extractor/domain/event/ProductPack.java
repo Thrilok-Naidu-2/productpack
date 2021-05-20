@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import com.marksandspencer.extractor.domain.PackVersion;
+import com.marksandspencer.extractor.domain.enums.AssortmentListType;
 import com.marksandspencer.extractor.domain.enums.TradeItemFormat;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -22,6 +23,9 @@ public class ProductPack {
 
     @JsonProperty
     private TradeItemFormat tradeItemFormat;
+
+    @JsonProperty
+    private AssortmentListType assortmentListType;
 
     @JsonProperty
     private int quantityUnits;
@@ -52,6 +56,14 @@ public class ProductPack {
 
     public void setTradeItemFormat(TradeItemFormat tradeItemFormat) {
         this.tradeItemFormat = tradeItemFormat;
+    }
+
+    public AssortmentListType getAssortmentListType() {
+        return assortmentListType;
+    }
+
+    public void setAssortmentListType(AssortmentListType assortmentListType) {
+        this.assortmentListType = assortmentListType;
     }
 
     public int getQuantityUnits() {
@@ -87,6 +99,7 @@ public class ProductPack {
                 .append(packID, productPack.packID)
                 .append(productId, productPack.productId)
                 .append(tradeItemFormat, productPack.tradeItemFormat)
+                .append(assortmentListType, productPack.assortmentListType)
                 .append(quantityUnits, productPack.quantityUnits)
                 .append(packVersion, productPack.packVersion)
                 .isEquals();
@@ -99,6 +112,7 @@ public class ProductPack {
                 .append(packID)
                 .append(productId)
                 .append(tradeItemFormat)
+                .append(assortmentListType)
                 .append(quantityUnits)
                 .append(packVersion)
                 .toHashCode();
@@ -110,6 +124,7 @@ public class ProductPack {
                 .append("packID", packID)
                 .append("productId", productId)
                 .append("tradeItemFormat", tradeItemFormat)
+                .append("assortmentListType", assortmentListType)
                 .append("quantityUnits", quantityUnits)
                 .append("packVersion", packVersion)
                 .toString();

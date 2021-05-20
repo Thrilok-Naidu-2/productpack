@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.domain.kafka;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.marksandspencer.extractor.domain.PackVersion;
+import com.marksandspencer.extractor.domain.enums.AssortmentListType;
 import com.marksandspencer.extractor.domain.enums.TradeItemFormat;
 
 
@@ -21,6 +22,9 @@ public class ProductPack {
 	@JsonProperty
 	@JsonInclude(JsonInclude.Include.NON_EMPTY)
 	private TradeItemFormat tradeItemFormat;
+
+	@JsonProperty
+	private AssortmentListType assortmentListType;
 
 	@JsonProperty
 	private int quantityUnits;
@@ -64,6 +68,14 @@ public class ProductPack {
 
 	public void setTradeItemFormat(final TradeItemFormat tradeItemFormat) {
 		this.tradeItemFormat = tradeItemFormat;
+	}
+
+	public AssortmentListType getAssortmentListType() {
+		return assortmentListType;
+	}
+
+	public void setAssortmentListType(AssortmentListType assortmentListType) {
+		this.assortmentListType = assortmentListType;
 	}
 
 	public int getQuantityUnits() {
@@ -123,6 +135,7 @@ public class ProductPack {
 		return quantityUnits == that.quantityUnits
 				&& Objects.equals(packId, that.packId)
 				&& Objects.equals(productId, that.productId)
+				&& Objects.equals(assortmentListType, that.assortmentListType)
 				&& tradeItemFormat == that.tradeItemFormat
 				&& Objects.equals(packVersion, that.packVersion)
 				&& Objects.equals(messageId, that.messageId)
@@ -143,6 +156,7 @@ public class ProductPack {
 				+ "packId='" + packId + '\''
 				+ ", productId='" + productId + '\''
 				+ ", tradeItemFormat=" + tradeItemFormat
+				+ ", assortmentListType=" + assortmentListType
 				+ ", quantityUnits=" + quantityUnits
 				+ ", packVersion=" + packVersion
 				+ ", messageId='" + messageId + '\''

@@ -48,6 +48,7 @@ public class ProductPackHandler {
             productPack.setQuantityUnits(fullDocument.getQuantityUnits());
             productPack.setTradeItemFormat(fullDocument.getTradeItemFormat());
             productPack.setProductId(fullDocument.getProductId());
+            productPack.setAssortmentListType(fullDocument.getAssortmentListType());
         }
         return productPack;
     }

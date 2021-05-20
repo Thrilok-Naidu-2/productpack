@@ -3,6 +3,7 @@ package com.marksandspencer.pack.domain;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.marksandspencer.pack.domain.enums.AssortmentListType;
 import com.marksandspencer.pack.domain.enums.TradeItemFormat;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
@@ -32,7 +33,7 @@ public class ProductPack {
     private int quantityUnits;
 
     @JsonProperty
-    private String assortmentListType;
+    private AssortmentListType assortmentListType;
 
     @JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
@@ -88,11 +89,11 @@ public class ProductPack {
         this.lastUpdatedSource = lastUpdatedSource;
     }
 
-    public String getAssortmentListType() {
+    public AssortmentListType getAssortmentListType() {
         return assortmentListType;
     }
 
-    public void setAssortmentListType(String assortmentListType) {
+    public void setAssortmentListType(AssortmentListType assortmentListType) {
         this.assortmentListType = assortmentListType;
     }
 

@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.handler.event;
 
+import com.marksandspencer.extractor.domain.enums.AssortmentListType;
 import com.marksandspencer.extractor.domain.event.ProductPack;
 import com.marksandspencer.extractor.domain.kafka.RawProductPackEvent;
 import com.marksandspencer.extractor.domain.event.ProductPackEvent;
@@ -58,5 +59,6 @@ public class EventCreationHandlerTest {
         assertNotNull(productPackEvent.getData());
         assertEquals(DEFAULT_PACK_ID, productPackEvent.getData().getPackID());
         assertEquals(DEFAULT_IDOC_NO, productPackEvent.getIdoc());
+        assertEquals(AssortmentListType.C_AND_H, productPackEvent.getData().getAssortmentListType());
     }
 }

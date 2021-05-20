@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.factory;
 
+import com.marksandspencer.extractor.domain.enums.AssortmentListType;
 import com.marksandspencer.extractor.domain.kafka.ProductPack;
 import com.marksandspencer.extractor.domain.PackVersion;
 import com.marksandspencer.extractor.domain.enums.TradeItemFormat;
@@ -23,6 +24,7 @@ public class PackFactory {
         productPack.setPackID(DEFAULT_PACK_ID);
 
         productPack.setTradeItemFormat(TradeItemFormat.DISPLAY_PACK);
+        productPack.setAssortmentListType(AssortmentListType.C_AND_H);
         productPack.setQuantityUnits(1);
         List<PackVersion> versions = new ArrayList<>(1);
         PackVersion version = new PackVersion();

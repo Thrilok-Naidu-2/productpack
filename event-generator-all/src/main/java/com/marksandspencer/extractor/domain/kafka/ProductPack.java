@@ -3,7 +3,6 @@ package com.marksandspencer.extractor.domain.kafka;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.marksandspencer.extractor.domain.PackVersion;
-import com.marksandspencer.extractor.domain.enums.AssortmentListType;
 import com.marksandspencer.extractor.domain.enums.TradeItemFormat;
 
 
@@ -24,7 +23,7 @@ public class ProductPack {
 	private TradeItemFormat tradeItemFormat;
 
 	@JsonProperty
-	private AssortmentListType assortmentListType;
+	private String assortmentListType;
 
 	@JsonProperty
 	private int quantityUnits;
@@ -70,11 +69,11 @@ public class ProductPack {
 		this.tradeItemFormat = tradeItemFormat;
 	}
 
-	public AssortmentListType getAssortmentListType() {
+	public String getAssortmentListType() {
 		return assortmentListType;
 	}
 
-	public void setAssortmentListType(AssortmentListType assortmentListType) {
+	public void setAssortmentListType(String assortmentListType) {
 		this.assortmentListType = assortmentListType;
 	}
 

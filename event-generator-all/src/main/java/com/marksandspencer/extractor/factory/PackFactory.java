@@ -24,7 +24,7 @@ public class PackFactory {
         productPack.setPackID(DEFAULT_PACK_ID);
 
         productPack.setTradeItemFormat(TradeItemFormat.DISPLAY_PACK);
-        productPack.setAssortmentListType(AssortmentListType.C_AND_H);
+        productPack.setAssortmentListType(AssortmentListType.FOODS);
         productPack.setQuantityUnits(1);
         List<PackVersion> versions = new ArrayList<>(1);
         PackVersion version = new PackVersion();

@@ -2,6 +2,7 @@ package com.marksandspencer.extractor;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.marksandspencer.extractor.domain.enums.AssortmentListType;
 import com.marksandspencer.extractor.domain.kafka.RawProductPackEvent;
 import com.marksandspencer.extractor.domain.event.ProductPackEvent;
 import com.marksandspencer.extractor.factory.events.ProductPackOutputEventFactory;
@@ -165,6 +166,7 @@ public class MessageProcessingAcceptanceTest  {
         assertNotNull(productPackEvent.getData());
         assertEquals(EXPECTED_PACK_ID, productPackEvent.getData().getPackID());
         assertEquals(EXPECTED_IDOC_NO, productPackEvent.getIdoc());
+        assertEquals(AssortmentListType.FOODS, productPackEvent.getData().getAssortmentListType());
     }
 
 

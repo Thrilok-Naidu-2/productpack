@@ -59,6 +59,6 @@ public class EventCreationHandlerTest {
         assertNotNull(productPackEvent.getData());
         assertEquals(DEFAULT_PACK_ID, productPackEvent.getData().getPackID());
         assertEquals(DEFAULT_IDOC_NO, productPackEvent.getIdoc());
-        assertEquals(AssortmentListType.C_AND_H, productPackEvent.getData().getAssortmentListType());
+        assertEquals(AssortmentListType.FOODS, productPackEvent.getData().getAssortmentListType());
     }
 }

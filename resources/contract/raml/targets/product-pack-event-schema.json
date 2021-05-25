@@ -61,7 +61,7 @@
 						"NotDefined"
 					]
 				},
-				"AssortmentListType": {
+				"assortmentListType": {
 					"description": "AssortmentListType. A = C&H, B=Food, C=Outlet",
 					"type": "string"
 				},

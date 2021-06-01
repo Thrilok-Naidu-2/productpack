@@ -3,7 +3,6 @@ package com.marksandspencer.pack;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.pack.configuration.ProductPackConfig;
-import com.marksandspencer.pack.configuration.UserConfig;
 import com.marksandspencer.pack.domain.ProductPack;
 import com.marksandspencer.pack.repository.ProductPackRepository;
 import com.marksandspencer.utils.files.FileUtils;
@@ -41,7 +40,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 import static javax.servlet.http.HttpServletResponse.SC_NOT_FOUND;
@@ -144,9 +142,6 @@ public class ProductPackAcceptanceTest {
     @Autowired
     private ProductPackConfig productPackConfig;
 
-    @Autowired
-    private UserConfig userConfig;
-
     @LocalServerPort
     private int port;
 
@@ -155,8 +150,6 @@ public class ProductPackAcceptanceTest {
      */
     @BeforeEach
     public void setup() {
-        final UserConfig.User user = userConfig.getUser();
-        RestAssured.authentication = basic(user.getName(), user.getPassword());
         productPackRepository.deleteAll();
         buildTestSetUp();
     }

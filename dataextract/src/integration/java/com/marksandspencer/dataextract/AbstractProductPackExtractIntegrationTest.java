@@ -5,6 +5,7 @@ import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.Appender;
 import com.marksandspencer.dataextract.configuration.ProductConfig;
 import com.marksandspencer.dataextract.configuration.ProductPackExtractProcessingConfig;
+import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.ProductPack;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
@@ -12,6 +13,7 @@ import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.ProductPackRepository;
 import com.marksandspencer.dataextract.testutils.ProductPackFactory;
 import com.marksandspencer.test.utils.raml.RamlValidator;
+import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.parsing.Parser;
 import io.restassured.response.ValidatableResponse;
@@ -46,6 +48,7 @@ import java.util.concurrent.TimeUnit;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
+import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static java.time.temporal.ChronoUnit.HOURS;
 import static java.util.Arrays.asList;
@@ -126,6 +129,9 @@ public abstract class AbstractProductPackExtractIntegrationTest {
     @Autowired
     protected ProductPackRepository productPackRepository;
 
+    @Autowired
+    protected UserConfig userConfig;
+
     protected List<ProductPack> productPacks = new ArrayList<>(NUM_OF_PRODUCT_PACKS);
 
     protected abstract String getExtractName();
@@ -145,6 +151,7 @@ public abstract class AbstractProductPackExtractIntegrationTest {
 
     @BeforeEach
     public void setup() {
+        setAuthentication();
         clearUpTestFixure();
         assertEmptyCollection();
         buildTestFixture();
@@ -302,6 +309,12 @@ public abstract class AbstractProductPackExtractIntegrationTest {
 
         return completedMessage;
     }
+
+    protected void setAuthentication() {
+        final UserConfig.User user = userConfig.getUser();
+        RestAssured.authentication = basic(user.getName(), user.getPassword());
+    }
+
 
     private String getPath() {
         return productConfig.getEndpoint() + ":" + port + getRequestPath();

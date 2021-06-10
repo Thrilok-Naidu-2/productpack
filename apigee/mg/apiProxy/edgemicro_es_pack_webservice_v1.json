@@ -12,7 +12,7 @@
       }
     },
     "host": "productpack-service-webservice",
-    "basePath": "/api/packs/v1/",
+    "basePath": "/api/packs/v1",
     "schemes": [
       "http"
     ],

@@ -54,4 +54,4 @@ spec:
   owner: enterprise-services
   system: productpack-system
   definition:
-    $text: https://github.com/DigitalInnovation/location-service/blob/openapi-docs/stage/webservice-openapi.json
+    $text: https://github.com/DigitalInnovation/productpack-service/blob/openapi-docs/stage/webservice-openapi.json

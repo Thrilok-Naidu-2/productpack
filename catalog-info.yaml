@@ -2,9 +2,59 @@ apiVersion: backstage.io/v1alpha1
 kind: Component
 metadata:
   name: productpack-service
+  description: |
+    The Product Pack Enterprise Service manages the services related to packs in which the product may be displayed, purchased and moved.
   annotations:
+    # backstage.io/techdocs-ref: 'url:https://github.com/DigitalInnovation/productpack-service'
     github.com/project-slug: DigitalInnovation/productpack-service
+    kafka.apache.org/consumer-groups: "esi-non-prod/stage_packsextractor_07"
+    # 'backstage.io/kubernetes-id': productpack-service
+    pagerduty.com/integration-key: e2c669171e414507c0a3eac7b45d83e3
+    sonarqube.org/project-key: "productpack-service:webservice"
+  tags:
+    - java
+    - spring-boot
+  links:
+    - url: "https://github.com/DigitalInnovation/productpack-service"
+      title: GitHub Repo
+      icon: github
+    - url: "https://confluence.marksandspencer.app/display/SER/Product+Pack"
+      title: About Product Pack Enterprise Service
+      icon: catalog
+    - url: " https://forms.office.com/Pages/ResponsePage.aspx?id=E2dcvZlzMUu-eXjy0HjlQ1srLQp0tjZMrIbVIoLv3CpUOE81MTlVR1ZXUUVBQzlRSlZKQllLQ0RLUCQlQCN0PWcu"
+      title: Consumer Onboarding Form
+      icon: docs
+    #- url: "https://confluence.marksandspencer.app/display/EE/Product+Pack"
+      #title: Use Cases
+      #icon: help
+    - url: "https://confluence.marksandspencer.app/display/EE/Product+Pack+Service+Consumers"
+      title: Product Pack Service Consumers
+      icon: group
+    - url: "https://productpack-service-console.dev.platform.mnscorp.net"
+      title: API Console
+      icon: web
+    - url: "https://productpack-service.dev.platform.mnscorp.net/swagger-ui.html"
+      title: Swagger UI
+      icon: web
 spec:
-  type: other
-  lifecycle: unknown
+  type: service
+  lifecycle: production
+  owner: team-data-services
+  system: productpack-system
+  providesApis:
+    - productpack-webservice
+    # - productpack-dataextract-openapi
+    # - productpack-events-asyncapi
+---
+apiVersion: backstage.io/v1alpha1
+kind: API
+metadata:
+  name: productpack-webservice
+  description: The Product-Pack Webservice API
+spec:
+  type: openapi
+  lifecycle: production
   owner: enterprise-services
+  system: productpack-system
+  definition:
+    $text: https://github.com/DigitalInnovation/productpack-service/blob/openapi-docs/stage/webservice-openapi.json

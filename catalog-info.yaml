@@ -12,8 +12,6 @@ metadata:
     pagerduty.com/integration-key: e2c669171e414507c0a3eac7b45d83e3
     sonarqube.org/project-key: "productpack-service:webservice"
   tags:
-    - java
-    - spring-boot
     - site
     - customer
   links:

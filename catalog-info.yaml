@@ -36,11 +36,12 @@ spec:
   type: service
   lifecycle: production
   owner: Data-Services
-  system: Product-Pack
+  system: Product
   providesApis:
     - productpack-webservice
     # - productpack-dataextract-openapi
     # - productpack-events-asyncapi
+  dependsOn: [component:common-utils]  
 ---
 apiVersion: backstage.io/v1alpha1
 kind: API
@@ -51,6 +52,6 @@ spec:
   type: openapi
   lifecycle: production
   owner: Data-Services
-  system: Product-Pack
+  system: Product
   definition:
     $text: https://github.com/DigitalInnovation/productpack-service/blob/openapi-docs/stage/webservice-openapi.json

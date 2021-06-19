@@ -12,8 +12,7 @@ metadata:
     pagerduty.com/integration-key: e2c669171e414507c0a3eac7b45d83e3
     sonarqube.org/project-key: "productpack-service:webservice"
   tags:
-    - site
-    - customer
+    - product
   links:
     - url: "https://github.com/DigitalInnovation/productpack-service"
       title: GitHub Repo
@@ -36,8 +35,8 @@ metadata:
 spec:
   type: service
   lifecycle: production
-  owner: Data Services
-  system: Product Pack
+  owner: Data-Services
+  system: Product-Pack
   providesApis:
     - productpack-webservice
     # - productpack-dataextract-openapi
@@ -51,7 +50,7 @@ metadata:
 spec:
   type: openapi
   lifecycle: production
-  owner: Data Services
-  system: Product Pack
+  owner: Data-Services
+  system: Product-Pack
   definition:
     $text: https://github.com/DigitalInnovation/productpack-service/blob/openapi-docs/stage/webservice-openapi.json

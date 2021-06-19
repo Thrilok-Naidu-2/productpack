@@ -40,7 +40,7 @@ spec:
   providesApis:
     - productpack-webservice
     # - productpack-dataextract-openapi
-    # - productpack-events-asyncapi
+    - product-pack-events
   dependsOn: [component:common-utils]  
 ---
 apiVersion: backstage.io/v1alpha1

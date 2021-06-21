@@ -46,22 +46,30 @@ paging:
 
 management:
   endpoint:
-    prometheus:
-      enabled: true
     health:
       show-details: always
       enabled: true
+    prometheus:
+      enabled: true
   endpoints:
-    enabled-by-default: false
-    jmx:
-      exposure:
-        exclude: '*'
     web:
-      base-path: /
+      base-path: /actuator/packs/
       path-mapping:
-        prometheus : metrics
+        prometheus: metrics
       exposure:
         include: prometheus, health
+
+springfox:
+  documentation:
+    swaggerUi:
+      enabled: false
+      baseUrl: /api/packs/v1
+    openApi:
+      v3:
+        path: /api/packs/v1/api-docs
+
+server:
+  shutdown: graceful
 ---
 spring:
   config:

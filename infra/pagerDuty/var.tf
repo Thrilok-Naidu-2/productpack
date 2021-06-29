@@ -13,3 +13,7 @@ variable "productpack-jms-service" {
 variable "productpack-ext-service" {
   type = string
 }
+
+variable "productpack-event-generator-all-service" {
+  type = string
+}

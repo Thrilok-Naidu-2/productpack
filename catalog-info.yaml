@@ -59,7 +59,7 @@ spec:
 apiVersion: backstage.io/v1alpha1
 kind: API
 metadata:
-  name: productpack-events-asyncapi
+  name: product-pack-events
   description: AsnycApi (Events) definitions, schema and onboarding for Product Pack change events.
   tags:
     - events-schema

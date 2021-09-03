@@ -34,6 +34,9 @@ public class DatabaseConfig {
     @Value("${spring.data.mongodb.collectionName}")
     private String collectionName;
 
+    @Value("${spring.data.mongodb.dataExtractStatusCollectionName}")
+    private String dataExtractStatusCollectionName;
+
     private String uri;
 
     @Value("${spring.data.mongodb.customClusterUrl:#{null}}")
@@ -89,6 +92,10 @@ public class DatabaseConfig {
 
     public String getCollectionName() {
         return collectionName;
+    }
+
+    public String getDataExtractStatusCollectionName() {
+        return dataExtractStatusCollectionName;
     }
 
     public String getClusterUrl() {

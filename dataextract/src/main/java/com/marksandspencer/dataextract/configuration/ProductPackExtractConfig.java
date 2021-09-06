@@ -75,7 +75,7 @@ public class ProductPackExtractConfig {
     }
 
     @Bean
-    public ContainerResource resourceLimit(@Value("${dataextract.kubernetes.resourceLimit.cpu:2}") final String resourceLimitCpu, @Value("${dataextract.kubernetes.resourceLimit.memory:5Gi}") final String resourceLimitMemory) {
+    public ContainerResource resourceLimit(@Value("${dataextract.kubernetes.resourceLimit.cpu:2}") final String resourceLimitCpu, @Value("${dataextract.kubernetes.resourceLimit.memory:3Gi}") final String resourceLimitMemory) {
         return new ContainerResource(resourceLimitCpu, resourceLimitMemory);
     }
 

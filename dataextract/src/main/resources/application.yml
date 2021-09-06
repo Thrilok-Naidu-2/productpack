@@ -16,6 +16,7 @@ spring:
       host: localhost:27017
       database: regDB
       collectionName: ProductPack
+      dataExtractStatusCollectionName: DataExtractStatus
       maxConnectionIdleTimeInMs: 1740000
   # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
@@ -41,7 +42,7 @@ storage:
   blob:
     account:
       defaultEndPointProtocol: https
-      accountName: esdevdataextractblob
+      accountName: esecpdevdataextractblob
       endPointSuffix: core.windows.net
     resourceContext:
       productPackExtract:
@@ -61,11 +62,11 @@ eventhub:
 dataextract:
   kubernetes:
     podName: productpack-dataextract
-    image:  registry-mainframeservices.platform.mnscorp.net/services/dataextractfunction-dataextractfunction:1.0.136
+    image:  mnsesieunacr01.azurecr.io/services/dataextractfunction-dataextractfunction:2.0.4
     service:  productpack-service
-    namespace:  centralservices
+    namespace:  esi-dev
     configFileLocation: /etc/kubeconfig/
-    configFileName: dev-kubeconfig.yaml
+    configFileName: dev-esi-kubeconfig.yaml
 
 management:
   endpoint:
@@ -80,7 +81,7 @@ management:
       exposure:
         exclude: '*'
     web:
-      base-path: /
+      base-path: /actuator/packs/dex
       path-mapping:
         prometheus: metrics
       exposure:
@@ -92,6 +93,15 @@ kafka:
   concurrency: 1
   bootstrap-server: localhost:9092
   events-topic: es_events_dataextract_function_local_v1x00
+
+springfox:
+  documentation:
+    swaggerUi:
+      enabled: false
+      baseUrl: /api/packs/dex/v1
+    openApi:
+      v3:
+        path: /api/packs/dex/v1/api-docs
 
 ---
 
@@ -112,7 +122,7 @@ spring:
 
 dataextract:
   kubernetes:
-    configFileName: dev-kubeconfig.yaml
+    configFileName: dev-esi-kubeconfig.yaml
     configFileLocation: /etc/kubeconfig/
 
 storage:
@@ -124,42 +134,6 @@ storage:
 security:
   azureConn: true
 
-
----
-spring:
-  config:
-    activate:
-      on-profile: stage
-  data:
-    mongodb:
-      host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
-      username: esuser
-      database: prod-es-0001
-      authentication-database: admin
-      collectionName: ProductPack_01
-      replicaset: dev-es-azure-eun-0002-shard-0
-      customClusterUrl: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
-      port: 27017
-
-security:
-  azureConn: true
-
-processing:
-  productPackExtract:
-    estimatedTimeToCreateInSec: 7200
-
-storage:
-  blob:
-    account:
-      accountName: esstagedataextractblob
-    resourceContext:
-      productPackExtract:
-        containerName: stage-productpackextracts
-
-dataextract:
-  kubernetes:
-    namespace:  centralservices-staging
-    configFileName: stage-kubeconfig.yaml
 
 ---
 spring:
@@ -193,46 +167,9 @@ storage:
 dataextract:
   kubernetes:
     namespace: centralservices
-    configFileName: dev-kubeconfig.yaml
+    configFileName: dev-esi-kubeconfig.yaml
 
 ---
-spring:
-  config:
-    activate:
-      on-profile: prod
-  data:
-    mongodb:
-      host: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
-      username: botman
-      database: prod-es-0001
-      authentication-database: admin
-      collectionName: ProductPack_01
-      replicaset: prod-es-azure-eun-0001-shard-0
-      customClusterUrl: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
-      port: 27017
-
-security:
-  azureConn: true
-
-processing:
-  productpackextract:
-    estimatedTimeToCreateInSec: 21600
-
-storage:
-  blob:
-    account:
-      accountName: esproddataextractblob
-    resourceContext:
-      productpackextract:
-        containerName: prod-productpackextracts
-
-dataextract:
-  kubernetes:
-    namespace:  centralservices
-    configFileName: prod-kubeconfig.yaml
-
----
-
 spring:
   config:
     activate:

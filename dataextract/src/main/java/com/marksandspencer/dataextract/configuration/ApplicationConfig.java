@@ -17,6 +17,9 @@ public class ApplicationConfig {
     @Value("${spring.data.mongodb.collectionName}")
     private String collectionName;
 
+    @Value("${spring.data.mongodb.dataExtractStatusCollectionName}")
+    private String dataExtractStatusCollectionName;
+
     @Value("${product.uuid.key:x-transaction-id}")
     private String appUuidKey;
 
@@ -26,6 +29,10 @@ public class ApplicationConfig {
 
     public void setCollectionName(final String collectionName) {
         this.collectionName = collectionName;
+    }
+
+    public String getDataExtractStatusCollectionName() {
+        return dataExtractStatusCollectionName;
     }
 
 

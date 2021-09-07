@@ -166,7 +166,7 @@ storage:
 
 dataextract:
   kubernetes:
-    namespace: centralservices
+    namespace: esi-dev
     configFileName: dev-esi-kubeconfig.yaml
 
 ---

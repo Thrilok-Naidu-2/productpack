@@ -125,7 +125,6 @@ public class DataExtractStatus {
                 .append(extractStatus, that.extractStatus)
                 .append(extractUrl, that.extractUrl)
                 .append(transactionId, that.transactionId)
-            
                 .isEquals();
     }
 

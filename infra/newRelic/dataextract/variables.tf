@@ -15,6 +15,7 @@ variable "jiraAuth" {
     sensitive   = true
 }
 
+
 locals {
     filter_service = "app='${var.service}-${var.application}' AND namespace_name='esi-${var.env}'"
     filter_child_pod = "pod_name like '%product-pack-${var.application}%' AND namespace_name='esi-${var.env}'"

@@ -21,7 +21,7 @@
                 <contentLength>[ignore]</contentLength>
                 <elapsedTime>duration</elapsedTime>
             </fieldNames>
-            <customFields>{"app": "product-pack-service-dataextract"}</customFields>
+            <customFields>{"app": "productpack-service-dataextract"}</customFields>
         </encoder>
         <filter class="ch.qos.logback.core.filter.EvaluatorFilter">
             <evaluator class="ch.qos.logback.access.net.URLEvaluator">

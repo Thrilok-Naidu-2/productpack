@@ -9,6 +9,8 @@ locals {
          stage = "jira"
          prod = "pagerDuty"
       }
+      threshold = 10
+      threshold_duration = 120
     }
     "ERROR at webservice" = {
       title = "ERROR at webservice"
@@ -17,6 +19,8 @@ locals {
         stage = "jira"
         prod = "pagerDuty"
       }
+      threshold = 5
+      threshold_duration = 120
     }
 
   }

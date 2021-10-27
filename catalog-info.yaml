@@ -9,7 +9,7 @@ metadata:
     github.com/project-slug: DigitalInnovation/productpack-service
     kafka.apache.org/consumer-groups: "esi-non-prod/stage_packsextractor_07"
     # 'backstage.io/kubernetes-id': productpack-service
-    pagerduty.com/integration-key: e2c669171e414507c0a3eac7b45d83e3
+    pagerduty.com/integration-key: 40541cbb8afb4b0ad0a43e6bdf130a6f
     sonarqube.org/project-key: "productpack-service:webservice"
   tags:
     - product

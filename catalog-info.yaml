@@ -11,6 +11,7 @@ metadata:
     # 'backstage.io/kubernetes-id': productpack-service
     pagerduty.com/integration-key: 40541cbb8afb4b0ad0a43e6bdf130a6f
     sonarqube.org/project-key: "productpack-service:webservice"
+    onboarding-form-path: 'https://github.com/DigitalInnovation/service-whisks/blob/master/infra/apigee/edge/resources/developerAppCredentials.csv'
   tags:
     - product
   links:
@@ -47,6 +48,8 @@ kind: API
 metadata:
   name: productpack-webservice
   description: The Product-Pack Webservice API
+  annotations:
+    mnscorp.net/apigee-mg-onboarding-creds-path: 'https://github.com/DigitalInnovation/service-whisks/blob/master/infra/apigee/edge/resources/developerAppCredentials.csv'
 spec:
   type: openapi
   lifecycle: production
@@ -62,6 +65,8 @@ metadata:
   description: AsnycApi (Events) definitions, schema and onboarding for Product Pack change events.
   tags:
     - events-schema
+  annotations:
+    mnscorp.net/apigee-mg-onboarding-creds-path: 'https://github.com/DigitalInnovation/service-whisks/blob/master/infra/apigee/edge/resources/developerAppCredentials.csv'
 spec:
   type: asyncapi
   lifecycle: experimental

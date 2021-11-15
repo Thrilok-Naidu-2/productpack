@@ -65,8 +65,6 @@ metadata:
   description: AsnycApi (Events) definitions, schema and onboarding for Product Pack change events.
   tags:
     - events-schema
-  annotations:
-    mnscorp.net/apigee-mg-onboarding-creds-path: 'https://github.com/DigitalInnovation/service-whisks/blob/master/infra/apigee/edge/resources/developerAppCredentials.csv'
 spec:
   type: asyncapi
   lifecycle: experimental

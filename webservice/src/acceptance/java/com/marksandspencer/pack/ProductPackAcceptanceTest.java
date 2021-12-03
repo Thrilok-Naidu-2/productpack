@@ -14,6 +14,8 @@ import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.http.HttpStatus;
+import org.hamcrest.core.StringContains;
 import org.json.JSONException;
 import org.junit.jupiter.api.AfterEach;
 
@@ -63,6 +65,8 @@ public class ProductPackAcceptanceTest {
 
     private static final String PRODUCT_ID_2 = "15423";
 
+    private String baseUrl = "http://localhost:";
+
     private static final String PATH = "/api/packs/";
 
     private static final String PRODUCT_PACKS_DETAILS_PATH = "v1/details";
@@ -74,6 +78,14 @@ public class ProductPackAcceptanceTest {
     private static final String PRODUCT_PACK_LISTING_PATH = "v1/listing";
 
     private static final String PARAMETER_PRODUCT_ID = "productId";
+
+    private static final String BODY_POST_MALFORMED_PRODUCTID_JSON = "{\"productIds\": }\"X\"}";
+
+    private static final String errorMessageForMalformedJson = "JSON parse error: Unexpected character ('}' (code 125))";
+
+    private final String message = "message";
+
+    private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
     private static final String CONTRACT_RAML_PATH = "contract/raml";
 
@@ -427,5 +439,15 @@ public class ProductPackAcceptanceTest {
 
     private static String getUuid() {
         return UUID.randomUUID().toString().toUpperCase().replace("-", "");
+    }
+
+    @Test
+    public void shouldThrowExceptionForMalformedJson() {
+        final String path = baseUrl + port + PATH + PRODUCT_PACK_FILTERING_TRADE_ITEM_FORMAT_PATH ;
+        given().config(relaxedValidationConfig).contentType(ContentType.JSON)
+                .body(BODY_POST_MALFORMED_PRODUCTID_JSON)
+                .post(path).then().statusCode(HttpStatus.SC_BAD_REQUEST)
+                .body(message, StringContains.containsString(errorMessageForMalformedJson))
+                .and().body(message, StringContains.containsString("Error Reference:"));
     }
 }

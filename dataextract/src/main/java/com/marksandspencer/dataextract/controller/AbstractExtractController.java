@@ -52,7 +52,7 @@ public abstract class AbstractExtractController {
     public ResponseEntity<DataExtractResponse> handleApplicationHeaderMissing(ApplicationNameHeaderMissing exception) {
         UUID uuid = UUID.randomUUID();
 
-        logger.error(APPLICATION_NAME_MISSING + uuid, exception);
+        logger.info(APPLICATION_NAME_MISSING + uuid, exception);
 
         DataExtractResponse dataExtractResponse = responseBuilder.createErrorResponse(APPLICATION_NAME_MISSING);
 

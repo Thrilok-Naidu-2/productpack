@@ -47,7 +47,7 @@ public class ProductPackUpdateHandler {
 		final Instant comparisonProductPackCreationTimestamp = comparisonProductPack.getLastUpdatedSource();
 		final int cmp = productPackCreationTimestamp.compareTo(comparisonProductPackCreationTimestamp);
 		if (cmp == 0) {
-			logger.info("Duplicate product pack");
+			logger.debug("Duplicate product pack");
 		}
 		return comparisonProductPackCreationTimestamp == null || (productPackCreationTimestamp != null
 				&& cmp >= 0);
@@ -58,7 +58,7 @@ public class ProductPackUpdateHandler {
 		List<ProductPack> productPacks = Collections.emptyList();
 		try {
 			productPacks = i0016UpdateParser.parseMessageToProductPack(message);
-			logger.info("Successfully parsed record for saving");
+			logger.debug("Successfully parsed record for saving");
 		} catch (Exception e) {
 			logger.error("Unsuccessfully parsed record for saving", e);
 		}
@@ -72,7 +72,7 @@ public class ProductPackUpdateHandler {
 			if (productPackIsMoreRecentOrSameAsProductPack(productPack, existingProductPack)) {
 				saveProductPack(productPack, existingProductPack);
 			} else {
-				logger.info("Product Pack not most recent Ignoring");
+				logger.debug("Product Pack not most recent Ignoring");
 			}
 		} finally {
 			MDC.remove(LOGGING_FIELD_PACKID);
@@ -81,7 +81,7 @@ public class ProductPackUpdateHandler {
 
 	protected void saveProductPack(final ProductPack productPack, final ProductPack existingProductPack) {
 		if (existingProductPack != null) {
-			logger.info("ProductPack exists in database and will be updated");
+			logger.debug("ProductPack exists in database and will be updated");
 		}
 		saveProductPack(productPack);
 	}

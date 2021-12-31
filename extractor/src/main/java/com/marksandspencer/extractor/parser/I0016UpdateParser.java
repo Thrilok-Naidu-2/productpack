@@ -40,7 +40,7 @@ public class I0016UpdateParser {
 			final List<ProductPack> productPacks = articles.stream().filter(this::isArticleToUpdate).map(article -> parseArticleToProductPack(i0016Message, article)).flatMap(List::stream).collect(Collectors.toList());
 			return productPacks;
 		} catch (Exception e) {
-			logger.error("Articles could not be parsed", e);
+			logger.warn("Articles could not be parsed", e);
 			throw e;
 		}
 	}
@@ -50,7 +50,7 @@ public class I0016UpdateParser {
 			final List<ProductPack> productPack = createProductPack(message, article);
 			return productPack;
 		} catch (Exception e) {
-			logger.error("Article could not be parsed", e);
+			logger.warn("Article could not be parsed", e);
 			throw e;
 		} finally {
 			MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PACKID);

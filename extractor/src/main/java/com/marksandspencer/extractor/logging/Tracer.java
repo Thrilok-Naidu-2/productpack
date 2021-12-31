@@ -17,7 +17,7 @@ public class Tracer {
     }
 
     public void start(String message) {
-        logger.info(startMessage(message));
+        logger.debug(startMessage(message));
     }
 
     public void debugStart(String message) {
@@ -25,7 +25,7 @@ public class Tracer {
     }
 
     public void end(String message) {
-        logger.info(endMessage(message));
+        logger.debug(endMessage(message));
     }
 
     public void debugEnd(String message) {

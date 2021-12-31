@@ -27,7 +27,7 @@ spring:
 logging:
   level.root: ERROR
 logging.level.com.marksandspencer: INFO
-logging.level.productpack-service-webservice-aop: INFO
+logging.level.productpack-service-webservice-aop: off
 
 app:
   uuid:

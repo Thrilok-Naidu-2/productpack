@@ -27,7 +27,7 @@ public class KafkaMessageHandler {
             I0016Message i0016Message = kafkaMessageParser.unmarshal(record);
             process(i0016Message);
         } catch (Exception e) {
-            logger.error("Message Processing Failed", e);
+            logger.warn("Message Processing Failed", e);
         } finally {
             MDC.clear();
         }

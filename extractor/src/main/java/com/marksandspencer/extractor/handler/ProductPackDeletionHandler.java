@@ -36,7 +36,7 @@ public class ProductPackDeletionHandler {
 		try {
 			deletionIds = i0016DeletionParser.parse(message);
 			MDC.put(LOGGING_FIELD_DELETIONIDS, Objects.toString(deletionIds));
-			logger.info("Successfully parsed records for deletion.");
+			logger.debug("Successfully parsed records for deletion.");
 		} catch (Exception e) {
 			logger.warn("Parsing records for deletion failed.", e);
 		} finally {
@@ -52,7 +52,7 @@ public class ProductPackDeletionHandler {
 	private void deleteProductPack(final String id) {
 		try {
 			productPackRepository.deleteByProductId(id);
-			logger.warn("ProductPack with productID: " + id + " deleted successfully");
+			logger.info("ProductPack with productID: " + id + " deleted successfully");
 		} catch (Exception e) {
 			logger.error("ProductPack with productID: " + id + " was not deleted successfully", e);
 		}

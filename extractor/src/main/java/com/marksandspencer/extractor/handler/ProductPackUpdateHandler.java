@@ -72,7 +72,7 @@ public class ProductPackUpdateHandler {
 			if (productPackIsMoreRecentOrSameAsProductPack(productPack, existingProductPack)) {
 				saveProductPack(productPack, existingProductPack);
 			} else {
-				logger.debug("Product Pack not most recent Ignoring");
+				logger.debug("'Product Pack not most recent. Ignoring");
 			}
 		} finally {
 			MDC.remove(LOGGING_FIELD_PACKID);

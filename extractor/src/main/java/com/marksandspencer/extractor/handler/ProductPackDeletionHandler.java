@@ -36,9 +36,9 @@ public class ProductPackDeletionHandler {
 		try {
 			deletionIds = i0016DeletionParser.parse(message);
 			MDC.put(LOGGING_FIELD_DELETIONIDS, Objects.toString(deletionIds));
-			logger.info("Successfully parsed records for deletion.");
+			logger.debug("Successfully parsed records for deletion.");
 		} catch (Exception e) {
-			logger.error("Unsuccessfully parsed records for deletion.", e);
+			logger.warn("Parsing records for deletion failed.", e);
 		} finally {
 			MDC.remove(LOGGING_FIELD_DELETIONIDS);
 		}

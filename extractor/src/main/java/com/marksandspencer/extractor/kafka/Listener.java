@@ -30,7 +30,7 @@ public class Listener {
             kafkaMessageHandler.process(record);
             latch.countDown();
         } catch (Exception e) {
-            logger.error("Listener could not process message.", e);
+            logger.warn("Listener could not process message.", e);
         } finally {
             MDC.clear();
             acknowledgment.acknowledge();

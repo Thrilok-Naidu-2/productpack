@@ -95,7 +95,7 @@ public class DataExtractServiceImpl implements DataExtractService {
     }
 
     private void triggerDataExtract(final ProductPackRequest productPackRequest, final DataExtractStatus dataExtractStatus) {
-        logger.info("Starting azure client");
+        logger.debug("Starting azure client");
         DataExtractVariables dataExtractVariables = dataExtractHelper.populateDataExtractVariables(productPackRequest, dataExtractStatus.getId(), dataExtractStatus.getTransactionId());
         kubernetesPodService.createKubernetesPod(dataExtractVariables, kubernetesParameters);
         executor.execute(() -> {

@@ -68,7 +68,7 @@ public class DataExtractServiceImpl implements DataExtractService {
                     dataExtractStatus = restartDataExtract(productPackRequest, dataExtractStatus);
                     dataExtractStatus.setExtractStatus(RESTARTED);
                 } else {
-                    logger.debug("Setting extract status to {}", IN_PROGRESS);
+                    logger.debug("Setting extract status to " + IN_PROGRESS);
                     dataExtractStatus.setExtractStatus(IN_PROGRESS);
                 }
             }
@@ -104,8 +104,7 @@ public class DataExtractServiceImpl implements DataExtractService {
                 TimeUnit.SECONDS.sleep(dataExtractStatusCheckInterval);
                 logger.info("AfterSleep DataExtractStatusURI " + dataExtractStatus.getExtractUrl() + ", time " + Instant.now());
             } catch (InterruptedException exception) {
-                logger.error("Exception while waiting for {}" , exception.getMessage(), exception);
-                Thread.currentThread().interrupt();
+                logger.error("Exception while waiting for " + exception.getMessage(), exception);                Thread.currentThread().interrupt();
             }
             DataExtractStatus newDataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(dataExtractStatus.getExtractUrl());
             if (statusHelper.isDataExtractionRunningOrRestarted(newDataExtractStatus) && statusHelper.isDataExtractFailed(newDataExtractStatus)) {

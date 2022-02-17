@@ -26,7 +26,7 @@ public class ProductPack {
     private String packID;
 
     @JsonProperty
-    @Indexed(name = "product_id_index", background = true)
+    @Indexed(name = "productId_1", background = true)
     private String productId;
 
     @JsonProperty

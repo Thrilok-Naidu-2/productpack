@@ -48,6 +48,7 @@ logging:
 logging.level.com.marksandspencer: info
 logging.level.productpack-service-extractor-aop: off
 kafka:
+  timeout: 10000
   topic: gts-es-ds-i0016-pvt
   group: gts-es-ds-productpack_ext_i0016-consumer
   handler:

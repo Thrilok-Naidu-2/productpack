@@ -102,35 +102,6 @@ spring:
 spring:
   config:
     activate:
-      on-profile: stage
-  data:
-    mongodb:
-      host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
-      username: esuser
-      database: stage-es-0001
-      authentication-database: admin
-      collectionName: ProductPack_01
-      replicaset: dev-es-azure-eun-0002-shard-0
-      port: 27017
-  kafka:
-    properties:
-      security:
-        protocol: SASL_SSL
-      sasl:
-        mechanism: PLAIN
-security:
-  azureConn: true
-
-kafka:
-  topic: gts-es-ds-i0016-pvt
-  group: gts-es-ds-productpack_ext_i0016-consumer
-  handler:
-    baseProductUrl: productpack-service-stage.dev.platform.mnscorp.net
-
----
-spring:
-  config:
-    activate:
       on-profile: dev
   data:
     mongodb:
@@ -159,33 +130,4 @@ kafka:
     baseProductUrl: productpack-service.dev.platform.mnscorp.net
 
 ---
-spring:
-  config:
-    activate:
-      on-profile: prod
-  data:
-    mongodb:
-      host: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
-      username: botman
-      database: prod-es-0001
-      authentication-database: admin
-      collectionName: ProductPack
-      replicaset: prod-es-azure-eun-0001-shard-0
-      port: 27017
-  kafka:
-    properties:
-      security:
-        protocol: SASL_SSL
-      sasl:
-        mechanism: PLAIN
 
-security:
-  azureConn: true
-
-kafka:
-  topic: gts-es-ds-i0016-pvt
-  group: gts-es-ds-productpack_ext_i0016-consumer
-  handler:
-    baseProductUrl: productpack-service.prod.services.mnscorp.net
-
----

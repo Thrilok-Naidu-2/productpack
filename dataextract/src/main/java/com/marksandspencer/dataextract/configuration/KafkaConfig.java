@@ -21,6 +21,15 @@ public class KafkaConfig {
     @Value("${kafka.events-topic}")
     private String eventsTopic;
 
+    @Value("${kafka.securityProtocol}")
+    private String securityProtocol;
+
+    @Value("${kafka.saslMechanism}")
+    private String saslMechanism;
+
+    @Value("${kafka.jaasConfig}")
+    private String jaasConfig;
+
 
     public String getEventsTopic() {
         return eventsTopic;
@@ -40,5 +49,17 @@ public class KafkaConfig {
 
     public String getBootstrapServer() {
         return bootstrapServer;
+    }
+
+    public String getSecurityProtocol() {
+        return securityProtocol;
+    }
+
+    public String getSaslMechanism() {
+        return saslMechanism;
+    }
+
+    public String getJaasConfig() {
+        return jaasConfig;
     }
 }

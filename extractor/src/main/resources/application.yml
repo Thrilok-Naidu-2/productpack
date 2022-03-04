@@ -2,6 +2,23 @@ product:
   apiKey: DummyKey
   endpoint: http://localhost
 spring:
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      heartbeat-interval: 10000
+      max-poll-records: 10
+      properties:
+        max.poll.interval.ms: 10000
+        session.timeout.ms: 45000
+    listener:
+      idle-event-interval: 5
+      concurrency: 2
+      ack-mode: MANUAL_IMMEDIATE
+      poll-timeout: 10000
   main:
     allow-bean-definition-overriding: true
   security:
@@ -31,11 +48,9 @@ logging:
 logging.level.com.marksandspencer: info
 logging.level.productpack-service-extractor-aop: off
 kafka:
-  bootstrap-server: localhost:9092
   timeout: 10000
-  topic: I0016
-  group: local_packsextractor_02
-  concurrency: 2
+  topic: gts-es-ds-i0016-pvt
+  group: gts-es-ds-productpack_ext_i0016-consumer
   handler:
     baseProductUrl: productpack-service-local.dev.platform.mnscorp.net
 
@@ -87,32 +102,6 @@ spring:
 spring:
   config:
     activate:
-      on-profile: stage
-  data:
-    mongodb:
-      host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
-      username: esuser
-      database: stage-es-0001
-      authentication-database: admin
-      collectionName: ProductPack_01
-      replicaset: dev-es-azure-eun-0002-shard-0
-      port: 27017
-security:
-  azureConn: true
-
-kafka:
-  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
-  timeout: 10000
-  topic: I0016
-  group: stage_packsextractor_04
-  concurrency: 2
-  handler:
-    baseProductUrl: productpack-service-stage.dev.platform.mnscorp.net
-
----
-spring:
-  config:
-    activate:
       on-profile: dev
   data:
     mongodb:
@@ -123,44 +112,22 @@ spring:
       collectionName: ProductPack_01
       replicaset: dev-es-azure-eun-0001-shard-0
       port: 27017
+  kafka:
+    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+    properties:
+      security:
+        protocol: SASL_SSL
+      sasl:
+        mechanism: PLAIN
 
 security:
   azureConn: true
 
 kafka:
-  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
-  timeout: 10000
-  topic: I0016_dev
-  group: dev_packsextractor_04
-  concurrency: 2
+  topic: gts-es-ds-i0016-pvt
+  group: gts-es-ds-productpack_ext_i0016-consumer
   handler:
     baseProductUrl: productpack-service.dev.platform.mnscorp.net
 
 ---
-spring:
-  config:
-    activate:
-      on-profile: prod
-  data:
-    mongodb:
-      host: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
-      username: botman
-      database: prod-es-0001
-      authentication-database: admin
-      collectionName: ProductPack
-      replicaset: prod-es-azure-eun-0001-shard-0
-      port: 27017
 
-security:
-  azureConn: true
-
-kafka:
-  bootstrap-server: prod-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092
-  timeout: 10000
-  topic: I0016
-  group: prod_packsextractor_03
-  concurrency: 2
-  handler:
-    baseProductUrl: productpack-service.prod.services.mnscorp.net
-
----

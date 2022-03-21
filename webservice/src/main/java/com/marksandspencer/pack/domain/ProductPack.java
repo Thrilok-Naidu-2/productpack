@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.marksandspencer.pack.domain.enums.AssortmentListType;
 import com.marksandspencer.pack.domain.enums.TradeItemFormat;
+import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
@@ -20,19 +21,25 @@ import java.util.List;
 public class ProductPack {
 
     @JsonProperty
+    @Schema(description = "Unique ID of the pack type which would be used for ordering and stock keeping. Suppliers with their own barcodes may deliver with a different STIG. "
+            + "Mapping  I0016/ArticleHeader/Article/ArticleNo concatenated with I0016/ArticleHeader/Article/UoM/UoM (e.g. 000000021200085001DIS) where UOM not equal to KG, EA or POR")
     @Id
     private String packID;
 
     @JsonProperty
+    @Schema(description = "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. Mapping I0016/ArticleHeader/Article/ArticleNo")
     private String productId;
 
     @JsonProperty
+    @Schema(description = "Display or replenishment pack as defined in source system.  Mapping I0016/ArticleHeader/Article/UoM/UoM, DIS is DisplayPack, O0* is Outerpack, I0* is inner pack. If value is POR, EA, KG then ignore, as this is portion within a consumable product")
     private TradeItemFormat tradeItemFormat;
 
     @JsonProperty
+    @Schema(description = "Number of consumer units in the pack. Depending on the  Pack type this could be  the consumable item or another pack. I0016/ArticleHeader/Article/UoM/UoMToBaseUoMNumerator")
     private int quantityUnits;
 
     @JsonProperty
+    @Schema(description = "AssortmentListType. A = C&H, B=Food, C=Outlet")
     private AssortmentListType assortmentListType;
 
     @JsonProperty
@@ -146,46 +153,58 @@ public class ProductPack {
     public static class PackVersion {
 
         @JsonProperty
+        @Schema(description = "Defines version of the pack in case multiple versions are available.")
         private int version;
 
         @JsonProperty
         @JsonInclude(JsonInclude.Include.NON_NULL)
+        @Schema(description = "The depth of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Length, where UOM.UoM = PackID")
         private String depth;
 
         @JsonProperty
         @JsonInclude(JsonInclude.Include.NON_NULL)
+        @Schema(description = "The height of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Height, where UOM.UoM = PackID")
         private String height;
 
         @JsonProperty
         @JsonInclude(JsonInclude.Include.NON_NULL)
+        @Schema(description = "The width of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Width, where UOM.UoM = PackID")
         private String width;
 
         @JsonProperty
         @JsonInclude(JsonInclude.Include.NON_NULL)
+        @Schema(description = "ISO 3 digit dimension code for height, width, depth. Mapped from I0016/ArticleHeader/Article/UoM/UoDISO")
         private String unitsOfDimension;
 
         @JsonProperty
         @JsonInclude(JsonInclude.Include.NON_NULL)
+        @Schema(description = "The weight of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/FoodsTrayWeight/VendorNetWeight, for the packID (UoM) defined by Article/POUoM and current date")
         private String netWeight;
 
         @JsonProperty
         @JsonInclude(JsonInclude.Include.NON_NULL)
+        @Schema(description = "The weight of a given product. This is used to determine how products are to be displayed. For foods: Mapped from I0016/ArticleHeader/Article/FoodsTrayWeight/VendorGrossWeight, "
+                + "for the packID (UoM) defined by Article/POUoM and current date. For CnH: Mapped from I0016/ArticleHeader/Article/UoM/GrossWeight, where UOM.UoM = PackID")
         private String grossWeight;
 
         @JsonProperty
         @JsonInclude(JsonInclude.Include.NON_NULL)
+        @Schema(description = "ISO 3 digit dimension code for height, width, depth. Mapped from I0016/ArticleHeader/Article/UoM/WeightUoMISO, where UOM.UoM = Article.BaseUoM")
         private String unitsOfWeight;
 
         @JsonProperty
         @JsonInclude(JsonInclude.Include.NON_NULL)
+        @Schema(description = "The volume of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Volume, where UOM.UoM = Article.BaseUoM")
         private String volume;
 
         @JsonProperty
         @JsonInclude(JsonInclude.Include.NON_NULL)
+        @Schema(description = "ISO 3 digit dimension code for height, width, depth. Mapped from I0016/ArticleHeader/Article/UoM/VolumeUOMISO, where UOM.UoM = Article.BaseUoM")
         private String unitsOfVolume;
 
         @JsonProperty
         @JsonInclude(JsonInclude.Include.NON_EMPTY)
+        @Schema(description = "Ideally STIG but any barcode on the packaging used to identify the product trade pack")
         private Barcodes barcodes;
 
         public int getVersion() {
@@ -342,10 +361,12 @@ public class ProductPack {
     public static class Barcodes {
 
         @JsonProperty
+        @Schema(description = "Defines the type of barcode - GTIN. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is UnitDef and ZW, ZX, ZY, ZZ, ZU are gTIN")
         private List<String> outerPackGtin;
 
         @JsonProperty
         @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+        @Schema(description = "Defines the barcode type and GTIN associated, based on the IntlArticleNoCat")
         private List<BarcodeByType> barcodeByType;
 
         public List<String> getOuterPackGtin() {

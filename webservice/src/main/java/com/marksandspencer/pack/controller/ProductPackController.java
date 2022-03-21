@@ -10,6 +10,7 @@ import com.marksandspencer.pack.service.ProductPackService;
 import com.marksandspencer.pack.validation.ValidationService;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
+import io.swagger.v3.oas.annotations.Operation;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -49,6 +50,7 @@ public class ProductPackController {
 	 * 		is a pack identifier.
 	 */
 
+	@Operation(summary = "This will return productPack details of a Product searching by productId. ")
 	@RequestMapping(value = "/v1/details", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<ProductPacksList> getPacksByProductId(@RequestParam(value = "productId") final String productId) {
 
@@ -60,6 +62,7 @@ public class ProductPackController {
 	 *
 	 * @PathParam packId is a pack identifier.
 	 */
+	@Operation(summary = "This will return productPacks searching by packId. ")
 	@RequestMapping(value = "/v1/id/{packId}", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<ProductPack> getPackByPackId(@PathVariable("packId") final String packId) {
 		ProductPack productPack = productPackService.getPackByPackID(packId);
@@ -72,6 +75,7 @@ public class ProductPackController {
 	 * @return {@link ProductPackList}
 	 */
 
+	@Operation(summary = "This will return a list of all the productPacks with some key attributes. ")
 	@RequestMapping(value = "/v1/listing", method = RequestMethod.GET, produces = "application/json")
 	@ApiImplicitParams( {
 			@ApiImplicitParam(name = "page", dataType = "integer", paramType = "query",
@@ -88,6 +92,7 @@ public class ProductPackController {
 		return new ResponseEntity(new ProductPackList((PageImpl<ProductPack>) productPackService.getProductPacksListing(pageable, updatedFromDate, updatedToDate)), HttpStatus.OK);
 	}
 
+	@Operation(summary = "This will return productPack details for each productId submitted. ")
 	@PostMapping("/v1/ids")
 	public ResponseEntity<ProductPackLists> getPacksByProductIds(@Valid @RequestBody final ProductPackIdsWrapper productIds, final @RequestParam(required = false, value = "tradeItemFormat") String tradeItemFormat) {
 		productPackServiceValidation.validateJsonRequest(productIds, REQUEST_VALIDATION_SCHEMA);

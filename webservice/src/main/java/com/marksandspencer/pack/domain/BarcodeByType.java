@@ -8,13 +8,11 @@ import org.apache.commons.lang3.builder.ToStringBuilder;
 
 public class BarcodeByType {
 
+	@Schema(description = "Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is UnitDef and ZW, ZX, ZY, ZZ, ZU are gTIN. If IntlArticleNoCat ZW,ZX,ZY,ZZ then barcodeType = brandedOuterPacks. If IntlArticleNoCat is ZU then barcodeType = mandsOuterPacks ")
 	private BarcodeType barcodeType;
 
-	@Schema(description = "Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is UnitDef and ZW, ZX, ZY, ZZ, ZU are gTIN. If IntlArticleNoCat ZW,ZX,ZY,ZZ then barcodeType = brandedOuterPacks. If IntlArticleNoCat is ZU then barcodeType = mandsOuterPacks ")
-
-	private String outerPackGtin;
-
 	@Schema(description = "Defines the type of barcode - GTIN. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is UnitDef and ZW, ZX, ZY, ZZ, ZU are gTIN ")
+	private String outerPackGtin;
 
 	public BarcodeType getBarcodeType() {
 		return barcodeType;

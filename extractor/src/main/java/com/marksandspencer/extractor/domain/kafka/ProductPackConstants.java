@@ -36,9 +36,9 @@ public class ProductPackConstants {
 
     public static final String UoM_DIS = "DIS";
 
-    public static final String UoM_OUTER = "O0(.*)";
+    public static final String UoM_OUTER = "O(.*)";
 
-    public static final String UoM_INNER = "I0(.*)";
+    public static final String UoM_INNER = "I(.*)";
 
     public static final List<String> INTL_ARTICLE_NO_CAT_LIST =  new ArrayList<>(Arrays.asList("ZW", "ZX", "ZY", "ZZ", "ZU"));  // Added for MFS-4130
 

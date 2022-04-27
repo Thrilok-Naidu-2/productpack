@@ -43,7 +43,7 @@ public class KafkaMessageHandler {
     private void logWithMessageId(final I0016Message i0016Message) {
         if (i0016Message != null && i0016Message.getHeader() != null) {
             String messageId = i0016Message.getHeader().getMessageId();
-            MDC.put("messageId", messageId);
+            MDC.put("sapMessageId", messageId);
         } else {
             logger.warn("No Message ID found for message");
         }

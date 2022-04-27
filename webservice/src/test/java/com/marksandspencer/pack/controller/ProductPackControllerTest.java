@@ -143,7 +143,7 @@ public class ProductPackControllerTest {
 				.accept(MediaType.APPLICATION_JSON_VALUE)
 				.body(FileUtils.getJsonFromFile(PRODUCT_PACKS_ID))
 				.contentType(MediaType.APPLICATION_JSON_VALUE)
-				.queryParam(PARAMETER_TRADE_ITEM_FORMAT, TradeItemFormat.OUTER_PACK)
+				.queryParam(PARAMETER_TRADE_ITEM_FORMAT, TradeItemFormat.OuterPack)
 				.when()
 				.post(PACK_FILTER_PATH)
 				.then()

@@ -238,12 +238,11 @@ public class ProductPackAcceptanceTest {
                 .config(validationConfig)
                 .contentType(ContentType.JSON)
                 .header(APPLICATION_NAME, TEST_HEADER)
-                .accept(ContentType.JSON)
                 .queryParams("tradeItemFormat", "invalid_tradeItem_Format")
                 .body(FileUtils.getJsonFromFile(PRODUCT_PACK_PRODUCT_ID_EXAMPLE))
                 .when()
                 .post(getPostProductPackPath())
-                .then().statusCode(SC_BAD_REQUEST).extract().response();
+                .then().statusCode(SC_NOT_FOUND).extract().response();
     }
 
     @Test

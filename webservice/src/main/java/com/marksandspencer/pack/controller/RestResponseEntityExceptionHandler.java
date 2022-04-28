@@ -22,7 +22,7 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	private static final String ERROR_LOG_FOR_INVALID_PACKID = " No enum constant com.marksandspencer.productpack.domain.enums.TradeItemFormat";
+	private static final String ERROR_LOG_FOR_INVALID_PACKID = " No enum constant com.marksandspencer.pack.domain.enums.TradeItemFormat";
 
 	private static final String COLON = "  :  ";
 
@@ -51,7 +51,7 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 		String invalidTypeInput = methodName.substring(methodName.indexOf("] for value ") + 12);
 		invalidTypeInput = invalidTypeInput.substring(0, invalidTypeInput.indexOf(";"));
 		if (methodName.contains(ERROR_LOG_FOR_INVALID_PACKID)) {
-			return noPackFoundExceptionHandler(new NoPackFoundException("Invalid Pack ID. No Product found with the entered id " + invalidTypeInput));
+			return noPackFoundExceptionHandler(new NoPackFoundException("Invalid TradeItemFormat. No Product found with the entered id " + invalidTypeInput));
 		} else {
 			return new ResponseEntity<>(new MessageResponse(HttpStatus.BAD_REQUEST.getReasonPhrase() + COLON + errorRef), HttpStatus.BAD_REQUEST);
 		}

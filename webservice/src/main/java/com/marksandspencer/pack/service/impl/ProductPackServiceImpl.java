@@ -8,7 +8,6 @@ import com.marksandspencer.pack.helper.DateTimeExtractUtils;
 import com.marksandspencer.pack.repository.ProductPackRepository;
 import com.marksandspencer.pack.service.ProductPackService;
 import com.marksandspencer.pack.validation.ValidationService;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -33,10 +32,9 @@ public class ProductPackServiceImpl implements ProductPackService {
     }
 
     @Override
-    public List<ProductPack> getPacksByProductIds(final List<String> productId, final String tradeItemFormat) {
-        if (StringUtils.isNotEmpty(tradeItemFormat)) {
-            productPackServiceValidation.validateTradeItemFormat(tradeItemFormat);
-            return getPacksByProductIdsInAndTradeItemFormat(productId, TradeItemFormat.fromValue(tradeItemFormat));
+    public List<ProductPack> getPacksByProductIds(final List<String> productId, final TradeItemFormat tradeItemFormat) {
+        if (tradeItemFormat != null ) {
+            return getPacksByProductIdsInAndTradeItemFormat(productId, tradeItemFormat);
         } else {
             return getPackByProductIds(productId);
         }

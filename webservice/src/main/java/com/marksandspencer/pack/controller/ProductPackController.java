@@ -2,6 +2,7 @@ package com.marksandspencer.pack.controller;
 
 
 import com.marksandspencer.pack.domain.ProductPack;
+import com.marksandspencer.pack.domain.enums.TradeItemFormat;
 import com.marksandspencer.pack.domain.wrappers.request.ProductPackIdsWrapper;
 import com.marksandspencer.pack.domain.wrappers.response.ProductPackList;
 import com.marksandspencer.pack.domain.wrappers.response.ProductPackLists;
@@ -94,7 +95,7 @@ public class ProductPackController {
 
 	@Operation(summary = "This will return productPack details for each productId submitted. ")
 	@PostMapping("/v1/ids")
-	public ResponseEntity<ProductPackLists> getPacksByProductIds(@Valid @RequestBody final ProductPackIdsWrapper productIds, final @RequestParam(required = false, value = "tradeItemFormat") String tradeItemFormat) {
+	public ResponseEntity<ProductPackLists> getPacksByProductIds(@Valid @RequestBody final ProductPackIdsWrapper productIds, final @RequestParam(required = false, value = "tradeItemFormat") TradeItemFormat tradeItemFormat) {
 		productPackServiceValidation.validateJsonRequest(productIds, REQUEST_VALIDATION_SCHEMA);
 		return new ResponseEntity<>(new ProductPackLists(productPackService.getPacksByProductIds(productIds.getProductIds(), tradeItemFormat)), HttpStatus.OK);
 	}

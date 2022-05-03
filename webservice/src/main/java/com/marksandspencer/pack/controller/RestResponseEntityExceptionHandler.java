@@ -12,6 +12,7 @@ import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.context.request.WebRequest;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
 import java.util.UUID;
@@ -20,6 +21,8 @@ import java.util.UUID;
 public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionHandler {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+	private static final String ERROR_LOG_FOR_INVALID_PACKID = " No enum constant com.marksandspencer.pack.domain.enums.TradeItemFormat";
 
 	private static final String COLON = "  :  ";
 
@@ -39,6 +42,19 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 	protected ResponseEntity<MessageResponse> handleSchemaValidationExceptions(ValidationException ex) {
 		String errorRef = logInfo(ex);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage()  + COLON + errorRef), HttpStatus.BAD_REQUEST);
+	}
+
+	@ExceptionHandler(MethodArgumentTypeMismatchException.class)
+	public ResponseEntity<MessageResponse> handleMethodArgumentTypeMismatchException(final Exception ex) {
+		String errorRef = "Error Reference: " + UUID.randomUUID();
+		String methodName = ex.getMessage();
+		String invalidTypeInput = methodName.substring(methodName.indexOf("] for value ") + 12);
+		invalidTypeInput = invalidTypeInput.substring(0, invalidTypeInput.indexOf(";"));
+		if (methodName.contains(ERROR_LOG_FOR_INVALID_PACKID)) {
+			return noPackFoundExceptionHandler(new NoPackFoundException("Invalid TradeItemFormat. No Product found with the entered id " + invalidTypeInput));
+		} else {
+			return new ResponseEntity<>(new MessageResponse(HttpStatus.BAD_REQUEST.getReasonPhrase() + COLON + errorRef), HttpStatus.BAD_REQUEST);
+		}
 	}
 
 	private String logError(Exception ex) {

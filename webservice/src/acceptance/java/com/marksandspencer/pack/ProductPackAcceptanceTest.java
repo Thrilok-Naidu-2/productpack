@@ -242,7 +242,7 @@ public class ProductPackAcceptanceTest {
                 .body(FileUtils.getJsonFromFile(PRODUCT_PACK_PRODUCT_ID_EXAMPLE))
                 .when()
                 .post(getPostProductPackPath())
-                .then().statusCode(SC_BAD_REQUEST).extract().response();
+                .then().statusCode(SC_NOT_FOUND).extract().response();
     }
 
     @Test

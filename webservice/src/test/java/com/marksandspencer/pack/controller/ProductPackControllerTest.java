@@ -52,6 +52,7 @@ public class ProductPackControllerTest {
 
     private static final String LISTING_PATH = PACK_SERVICE_PATH + "v1/listing";
 
+
     private static final String PARAMETER_PRODUCT_ID = "productId";
 
     private static final String PARAMETER_TRADE_ITEM_FORMAT = "tradeItemFormat";
@@ -180,7 +181,7 @@ public class ProductPackControllerTest {
 
     @Test
     public void shouldGetProductPackListingForJson() throws Exception {
-        when(productPackService.getProductPacksListing(any(Pageable.class), anyString(), anyString())).thenReturn(defaultProductList);
+        when(productPackService.getProductPacksListing(any(Pageable.class), anyString(), anyString(), anyString())).thenReturn(defaultProductList);
 
         given()
                 .accept(APPLICATION_JSON_VALUE)
@@ -194,13 +195,13 @@ public class ProductPackControllerTest {
                 .statusCode(SC_OK)
                 .body(matchesJsonSchemaInClasspath(PRODUCT_PACK_LISTING_200_SCHEMA_JSON));
 
-        verify(productPackService, times(1)).getProductPacksListing(any(Pageable.class), anyString(), anyString());
+        verify(productPackService, times(1)).getProductPacksListing(any(Pageable.class), anyString(), anyString(), anyString() );
     }
 
     @Test
     public void shouldGetGenericInternalServerErrorFromCustomExceptionHandler() {
         String errorMessage = "test error message that should be hidden from client but logged";
-        when(productPackService.getProductPacksListing(any(Pageable.class), anyString(), anyString())).thenThrow(new MongoException(errorMessage));
+        when(productPackService.getProductPacksListing(any(Pageable.class), anyString(), anyString(), anyString())).thenThrow(new MongoException(errorMessage));
 
 
         given()

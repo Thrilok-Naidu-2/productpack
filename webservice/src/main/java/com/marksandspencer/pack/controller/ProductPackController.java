@@ -88,9 +88,11 @@ public class ProductPackController {
 							+ "Default sort order is ascending. "
 							+ "Multiple sort criteria are supported.")})
 	public ResponseEntity<ProductPackList> getAllProductPacks(final Pageable pageable,
-															  @RequestParam(value = "updatedFromDate", required = false) final String updatedFromDate, @RequestParam(value = "updatedToDate", required = false) final String updatedToDate
+															  @RequestParam(value = "updatedFromDate", required = false) final String updatedFromDate,
+															  @RequestParam(value = "updatedToDate", required = false) final String updatedToDate,
+															  @RequestParam(value = "assortmentListType", required = false) final String assortmentListType
 	) {
-		return new ResponseEntity(new ProductPackList((PageImpl<ProductPack>) productPackService.getProductPacksListing(pageable, updatedFromDate, updatedToDate)), HttpStatus.OK);
+		return new ResponseEntity(new ProductPackList((PageImpl<ProductPack>) productPackService.getProductPacksListing(pageable, updatedFromDate, updatedToDate, assortmentListType)), HttpStatus.OK);
 	}
 
 	@Operation(summary = "This will return productPack details for each productId submitted. ")

@@ -1,6 +1,7 @@
 package com.marksandspencer.pack.service;
 
 import com.marksandspencer.pack.domain.ProductPack;
+import com.marksandspencer.pack.domain.enums.AssortmentListType;
 import com.marksandspencer.pack.exception.ValidationException;
 import com.marksandspencer.pack.factory.ProductPackFactory;
 import com.marksandspencer.pack.helper.DateTimeExtractUtils;
@@ -46,6 +47,8 @@ public class ProductPackServiceTest {
 
     private static final String UPDATED_TO_ISO_DATE = "2018-01-02";
 
+    private static final String ASSORTMENT_LIST_TYPE = "Outlet";
+
     private static final String UPDATED_FROM_ISO_DATE_INVALID = "INVALID";
 
     private static final String UPDATED_TO_ISO_DATE_INVALID = "INVALID";
@@ -88,13 +91,15 @@ public class ProductPackServiceTest {
     @Test
     public void shouldGetProductPackListingWhenUpdatedFromDateIsNull() {
         defaultProductPack.setLastUpdatedSource(DateTimeExtractUtils.getInstantFromParsedDate(LAST_UPDATED_SOURCE_ISO_DATE));
+        defaultProductPack.setAssortmentListType(AssortmentListType.OUTLET);
         final Page<ProductPack> pageProductPack = new PageImpl<>(Collections.singletonList(defaultProductPack));
-        when(productPackRepository.listProductPackByLastUpdatedSource(
+        when(productPackRepository.listProductPackByLastUpdatedSourceAndAssortmentListType(
                 Optional.empty(),
                 Optional.ofNullable(DateTimeExtractUtils.getInstantFromParsedDate(UPDATED_TO_ISO_DATE)),
+                Optional.ofNullable(ASSORTMENT_LIST_TYPE),
                 defaultPageRequest)).thenReturn(pageProductPack);
 
-        final Page<ProductPack> listing = productPackService.getProductPacksListing(defaultPageRequest, null, UPDATED_TO_ISO_DATE);
+        final Page<ProductPack> listing = productPackService.getProductPacksListing(defaultPageRequest, null, UPDATED_TO_ISO_DATE, ASSORTMENT_LIST_TYPE);
 
         assertThat(listing.getContent().size(), is(1));
         assertThat(listing.getContent().get(0).getPackID(), is(PACK_ID));
@@ -105,7 +110,7 @@ public class ProductPackServiceTest {
     @Test
     public void shouldThrowValidationExceptionForGetProductListingInvalidUpdatedFromDate() {
         Throwable exception = Assertions.assertThrows(ValidationException.class, () -> {
-            productPackService.getProductPacksListing(defaultPageRequest, UPDATED_FROM_ISO_DATE_INVALID, UPDATED_TO_ISO_DATE);
+            productPackService.getProductPacksListing(defaultPageRequest, UPDATED_FROM_ISO_DATE_INVALID, UPDATED_TO_ISO_DATE, ASSORTMENT_LIST_TYPE);
         } );
         Assertions.assertEquals(UPDATED_FROM_ISO_DATE_INVALID + " is an unsupported Date/DateTime Format. Only following ISO Formats are supported [yyyy-MM-dd, yyyy-MM-dd'T'HH:mm:ss.SSSZ].", exception.getMessage());
     }
@@ -113,13 +118,15 @@ public class ProductPackServiceTest {
     @Test
     public void shouldGetProductListingWhenUpdatedToDateIsNull() {
         defaultProductPack.setLastUpdatedSource(DateTimeExtractUtils.getInstantFromParsedDate(LAST_UPDATED_SOURCE_ISO_DATE));
+        defaultProductPack.setAssortmentListType(AssortmentListType.OUTLET);
         final Page<ProductPack> pageProductpack = new PageImpl<>(Collections.singletonList(defaultProductPack));
-        when(productPackRepository.listProductPackByLastUpdatedSource(
+        when(productPackRepository.listProductPackByLastUpdatedSourceAndAssortmentListType(
                 Optional.ofNullable(DateTimeExtractUtils.getInstantFromParsedDate(UPDATED_FROM_ISO_DATE)),
                 Optional.empty(),
+                Optional.ofNullable(ASSORTMENT_LIST_TYPE),
                 defaultPageRequest)).thenReturn(pageProductpack);
 
-        final Page<ProductPack> listing = productPackService.getProductPacksListing(defaultPageRequest, UPDATED_FROM_ISO_DATE, null);
+        final Page<ProductPack> listing = productPackService.getProductPacksListing(defaultPageRequest, UPDATED_FROM_ISO_DATE, null, ASSORTMENT_LIST_TYPE);
 
         assertThat(listing.getContent().size(), is(1));
         assertThat(listing.getContent().get(0).getPackID(), is(PACK_ID));
@@ -130,17 +137,36 @@ public class ProductPackServiceTest {
     @Test
     public void shouldThrowValidationExceptionForGetProductListingInvalidUpdatedToDate() {
         Throwable exception = Assertions.assertThrows(ValidationException.class, () -> {
-            productPackService.getProductPacksListing(defaultPageRequest, UPDATED_FROM_ISO_DATE, UPDATED_TO_ISO_DATE_INVALID);
+            productPackService.getProductPacksListing(defaultPageRequest, UPDATED_FROM_ISO_DATE, UPDATED_TO_ISO_DATE_INVALID, ASSORTMENT_LIST_TYPE);
         } );
         Assertions.assertEquals(UPDATED_TO_ISO_DATE_INVALID + " is an unsupported Date/DateTime Format. Only following ISO Formats are supported [yyyy-MM-dd, yyyy-MM-dd'T'HH:mm:ss.SSSZ].", exception.getMessage());
     }
+
+    @Test
+    public void shouldGetProductListingWhenAssortmentListTypeIsNull() {
+        defaultProductPack.setLastUpdatedSource(DateTimeExtractUtils.getInstantFromParsedDate(LAST_UPDATED_SOURCE_ISO_DATE));
+        final Page<ProductPack> pageProduct = new PageImpl<>(Collections.singletonList(defaultProductPack));
+        when(productPackRepository.listProductPackByLastUpdatedSourceAndAssortmentListType(
+                Optional.ofNullable(DateTimeExtractUtils.getInstantFromParsedDate(UPDATED_FROM_ISO_DATE)),
+                Optional.ofNullable(DateTimeExtractUtils.getInstantFromParsedDate(UPDATED_TO_ISO_DATE)),
+                Optional.empty(),
+                defaultPageRequest)).thenReturn(pageProduct);
+
+        final Page<ProductPack> listing = productPackService.getProductPacksListing(defaultPageRequest, UPDATED_FROM_ISO_DATE, UPDATED_TO_ISO_DATE, null);
+
+        assertThat(listing.getContent().size(), is(1));
+        assertThat(listing.getContent().get(0).getProductId(), is(PRODUCT_ID));
+        assertThat(listing.getContent().get(0).getLastUpdatedSource(), greaterThanOrEqualTo(DateTimeExtractUtils.getInstantFromParsedDate(UPDATED_FROM_ISO_DATE)));
+        assertThat(listing.getContent().get(0).getLastUpdatedSource(), lessThanOrEqualTo(DateTimeExtractUtils.getInstantFromParsedDate(UPDATED_TO_ISO_DATE)));
+    }
+
 
     @Test
     public void shouldGetProductListingWhenAllOptionalParametersAreNull() {
         final Page<ProductPack> pageProduct = new PageImpl<>(Collections.singletonList(defaultProductPack));
         when(productPackRepository.findAll(defaultPageRequest)).thenReturn(pageProduct);
 
-        final Page<ProductPack> listing = productPackService.getProductPacksListing(defaultPageRequest, null, null);
+        final Page<ProductPack> listing = productPackService.getProductPacksListing(defaultPageRequest, null, null, null);
 
         assertThat(listing.getContent().size(), is(1));
         assertThat(listing.getContent().get(0).getProductId(), is(DEFAULT_PRODUCT_ID));
@@ -150,13 +176,15 @@ public class ProductPackServiceTest {
     @Test
     public void shouldGetProductListingWhenAllOptionalParametersAreProvided() {
         defaultProductPack.setLastUpdatedSource(DateTimeExtractUtils.getInstantFromParsedDate(LAST_UPDATED_SOURCE_ISO_DATE));
+        defaultProductPack.setAssortmentListType(AssortmentListType.OUTLET);
         final Page<ProductPack> pageProduct = new PageImpl<>(Collections.singletonList(defaultProductPack));
-        when(productPackRepository.listProductPackByLastUpdatedSource(
+        when(productPackRepository.listProductPackByLastUpdatedSourceAndAssortmentListType(
                 Optional.ofNullable(DateTimeExtractUtils.getInstantFromParsedDate(UPDATED_FROM_ISO_DATE)),
                 Optional.ofNullable(DateTimeExtractUtils.getInstantFromParsedDate(UPDATED_TO_ISO_DATE)),
+                Optional.ofNullable(ASSORTMENT_LIST_TYPE),
                 defaultPageRequest)).thenReturn(pageProduct);
 
-        final Page<ProductPack> listing = productPackService.getProductPacksListing(defaultPageRequest, UPDATED_FROM_ISO_DATE, UPDATED_TO_ISO_DATE);
+        final Page<ProductPack> listing = productPackService.getProductPacksListing(defaultPageRequest, UPDATED_FROM_ISO_DATE, UPDATED_TO_ISO_DATE, ASSORTMENT_LIST_TYPE);
 
         assertThat(listing.getContent().size(), is(1));
         assertThat(listing.getContent().get(0).getProductId(), is(DEFAULT_PRODUCT_ID));
@@ -169,14 +197,16 @@ public class ProductPackServiceTest {
     public void shouldGetProductListingWhenDateTimeIsProvidedInLastUpdatedDate() {
 
         defaultProductPack.setLastUpdatedSource(DateTimeExtractUtils.getInstantFromParsedDate(LAST_UPDATED_SOURCE_ISO_DATE));
+        defaultProductPack.setAssortmentListType(AssortmentListType.OUTLET);
         final Page<ProductPack> pageProduct = new PageImpl<>(Collections.singletonList(defaultProductPack));
-        when(productPackRepository.listProductPackByLastUpdatedSource(
+        when(productPackRepository.listProductPackByLastUpdatedSourceAndAssortmentListType(
                 Optional.ofNullable(DateTimeExtractUtils.getInstantFromParsedDate(LAST_UPDATED_SOURCE_ISO_DATE)),
                 Optional.ofNullable(DateTimeExtractUtils.getInstantFromParsedDate(UPDATED_TO_ISO_DATE)),
+                Optional.ofNullable(ASSORTMENT_LIST_TYPE),
                 defaultPageRequest))
                 .thenReturn(pageProduct);
 
-        final Page<ProductPack> listing = productPackService.getProductPacksListing(defaultPageRequest, LAST_UPDATED_SOURCE_ISO_DATE, UPDATED_TO_ISO_DATE);
+        final Page<ProductPack> listing = productPackService.getProductPacksListing(defaultPageRequest, LAST_UPDATED_SOURCE_ISO_DATE, UPDATED_TO_ISO_DATE, ASSORTMENT_LIST_TYPE);
 
         assertThat(listing.getContent().size(), is(1));
         assertThat(listing.getContent().get(0).getProductId(), is(DEFAULT_PRODUCT_ID));

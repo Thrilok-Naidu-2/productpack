@@ -75,14 +75,16 @@ public class ProductPackServiceImpl implements ProductPackService {
     }
 
     @Override
-    public Page<ProductPack> getProductPacksListing(final Pageable pageable, final String updatedFromDate, String updatedToDate) {
+    public Page<ProductPack> getProductPacksListing(final Pageable pageable, final String updatedFromDate, String updatedToDate, String assortmentListType) {
 
         Page<ProductPack> pageProduct = null;
-        if (isNotEmpty(updatedFromDate) || isNotEmpty(updatedToDate)) {
+        if (isNotEmpty(updatedFromDate) || isNotEmpty(updatedToDate) || isNotEmpty(assortmentListType)) {
 
             final Optional<Instant> updatedFrom = Optional.ofNullable(DateTimeExtractUtils.getInstantFromParsedDate(updatedFromDate));
             final Optional<Instant> updatedTo = Optional.ofNullable(DateTimeExtractUtils.getInstantFromParsedDate(updatedToDate));
-            pageProduct = productPackRepository.listProductPackByLastUpdatedSource(updatedFrom, updatedTo, pageable);
+            final Optional<String> assortmentListTypeOptional = isNotEmpty(assortmentListType) ? Optional.ofNullable(assortmentListType) : Optional.empty();
+
+            pageProduct = productPackRepository.listProductPackByLastUpdatedSourceAndAssortmentListType(updatedFrom, updatedTo, assortmentListTypeOptional, pageable);
         } else {
             pageProduct = productPackRepository.findAll(pageable);
         }

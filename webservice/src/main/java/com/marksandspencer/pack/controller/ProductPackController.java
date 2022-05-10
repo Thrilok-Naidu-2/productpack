@@ -12,6 +12,7 @@ import com.marksandspencer.pack.validation.ValidationService;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -90,7 +91,7 @@ public class ProductPackController {
 	public ResponseEntity<ProductPackList> getAllProductPacks(final Pageable pageable,
 															  @RequestParam(value = "updatedFromDate", required = false) final String updatedFromDate,
 															  @RequestParam(value = "updatedToDate", required = false) final String updatedToDate,
-															  @RequestParam(value = "assortmentListType", required = false) final String assortmentListType
+															  @Parameter(description = "Available values : ClothingAndHome,Foods,Outlet")@RequestParam(value = "assortmentListType", required = false) final String assortmentListType
 	) {
 		return new ResponseEntity(new ProductPackList((PageImpl<ProductPack>) productPackService.getProductPacksListing(pageable, updatedFromDate, updatedToDate, assortmentListType)), HttpStatus.OK);
 	}

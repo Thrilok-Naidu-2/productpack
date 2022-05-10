@@ -155,7 +155,8 @@ public class ProductPackServiceTest {
         final Page<ProductPack> listing = productPackService.getProductPacksListing(defaultPageRequest, UPDATED_FROM_ISO_DATE, UPDATED_TO_ISO_DATE, null);
 
         assertThat(listing.getContent().size(), is(1));
-        assertThat(listing.getContent().get(0).getProductId(), is(PRODUCT_ID));
+        assertThat(listing.getContent().get(0).getProductId(), is(DEFAULT_PRODUCT_ID));
+        assertThat(listing.getContent().get(0).getPackID(), is(PACK_ID));
         assertThat(listing.getContent().get(0).getLastUpdatedSource(), greaterThanOrEqualTo(DateTimeExtractUtils.getInstantFromParsedDate(UPDATED_FROM_ISO_DATE)));
         assertThat(listing.getContent().get(0).getLastUpdatedSource(), lessThanOrEqualTo(DateTimeExtractUtils.getInstantFromParsedDate(UPDATED_TO_ISO_DATE)));
     }

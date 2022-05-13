@@ -16,6 +16,5 @@ public interface ProductPackService {
 
     ProductPack getPackByPackID(String packId);
 
-    Page<ProductPack> getProductPacksListing(final Pageable pageable, final String updatedFromDate, String updatedToDate);
-
+    Page<ProductPack> getProductPacksListing(final Pageable pageable, final String updatedFromDate, String updatedToDate, String assortmentListType);
 }

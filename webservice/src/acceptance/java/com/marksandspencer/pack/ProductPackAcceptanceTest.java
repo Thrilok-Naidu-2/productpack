@@ -1,6 +1,7 @@
 package com.marksandspencer.pack;
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.marksandspencer.pack.domain.enums.AssortmentListType;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.pack.configuration.ProductPackConfig;
 import com.marksandspencer.pack.domain.ProductPack;
@@ -136,6 +137,8 @@ public class ProductPackAcceptanceTest {
     private static final String UPDATED_FROM_ISO_DATE = "2018-01-01";
 
     private static final String UPDATED_TO_ISO_DATE = "2018-01-02";
+
+    private static final AssortmentListType ASSORTMENT_LIST_TYPE_1 = AssortmentListType.FOODS;
 
     @Value("${app.uuid.key}")
     private String appUuidKey;
@@ -314,6 +317,7 @@ public class ProductPackAcceptanceTest {
                 .queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
                 .queryParams("updatedFromDate", UPDATED_FROM_ISO_DATE)
                 .queryParams("updatedToDate", UPDATED_TO_ISO_DATE)
+                .queryParams("assortmentListType", ASSORTMENT_LIST_TYPE_1)
                 .when()
                 .get(getProductPackListingPath())
                 .then()

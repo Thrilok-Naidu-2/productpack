@@ -39,14 +39,16 @@ public class ProductPackRepositoryImpl implements ProductPackSearchRepository {
             criteria = criteria.and(FIELD_LAST_UPDATE_SOURCE).lte(Date.from(updatedTo.get()));
         }
         if (assortmentListType.isPresent()) {
-            criteria = criteria.and(FIELD_ASSORTMENT_LIST_TYPE).regex(assortmentListType.get());
+            criteria = criteria.and(FIELD_ASSORTMENT_LIST_TYPE).is(assortmentListType.get());
         }
 
         Query query = new Query().addCriteria(criteria).with(pageable);
 
         long total = mongoTemplate.count(query, ProductPack.class);
         List<ProductPack> productPacks = mongoTemplate.find(query, ProductPack.class);
-        return new PageImpl<>(productPacks, pageable, total);
+        return new PageImpl<ProductPack>(productPacks, pageable, total);
     }
+
+
 
 }

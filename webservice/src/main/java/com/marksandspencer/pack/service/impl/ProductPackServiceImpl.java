@@ -2,6 +2,7 @@ package com.marksandspencer.pack.service.impl;
 
 
 import com.marksandspencer.pack.domain.ProductPack;
+import com.marksandspencer.pack.domain.enums.AssortmentListType;
 import com.marksandspencer.pack.domain.enums.TradeItemFormat;
 import com.marksandspencer.pack.exception.NoPackFoundException;
 import com.marksandspencer.pack.helper.DateTimeExtractUtils;
@@ -17,6 +18,7 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
+import static org.apache.commons.lang3.StringUtils.isEmpty;
 import static org.apache.commons.lang3.StringUtils.isNotEmpty;
 
 @Service
@@ -26,6 +28,9 @@ public class ProductPackServiceImpl implements ProductPackService {
 
     private ValidationService productPackServiceValidation;
 
+    private static final String PUNCTUATIONS = ".*";
+
+
     public ProductPackServiceImpl(ProductPackRepository productPackRepository, ValidationService productPackServiceValidation) {
         this.productPackRepository = productPackRepository;
         this.productPackServiceValidation = productPackServiceValidation;
@@ -33,7 +38,7 @@ public class ProductPackServiceImpl implements ProductPackService {
 
     @Override
     public List<ProductPack> getPacksByProductIds(final List<String> productId, final TradeItemFormat tradeItemFormat) {
-        if (tradeItemFormat != null ) {
+        if (tradeItemFormat != null) {
             return getPacksByProductIdsInAndTradeItemFormat(productId, tradeItemFormat);
         } else {
             return getPackByProductIds(productId);
@@ -79,10 +84,11 @@ public class ProductPackServiceImpl implements ProductPackService {
 
         Page<ProductPack> pageProduct = null;
         if (isNotEmpty(updatedFromDate) || isNotEmpty(updatedToDate) || isNotEmpty(assortmentListType)) {
+            String assortmentListTypeValue = getAssortmentListTypeValue(assortmentListType);
 
             final Optional<Instant> updatedFrom = Optional.ofNullable(DateTimeExtractUtils.getInstantFromParsedDate(updatedFromDate));
             final Optional<Instant> updatedTo = Optional.ofNullable(DateTimeExtractUtils.getInstantFromParsedDate(updatedToDate));
-            final Optional<String> assortmentListTypeOptional = isNotEmpty(assortmentListType) ? Optional.ofNullable(assortmentListType) : Optional.empty();
+            final Optional<String> assortmentListTypeOptional = isNotEmpty(assortmentListTypeValue) ? Optional.ofNullable(assortmentListTypeValue) : Optional.empty();
 
             pageProduct = productPackRepository.listProductPackByLastUpdatedSourceAndAssortmentListType(updatedFrom, updatedTo, assortmentListTypeOptional, pageable);
         } else {
@@ -90,4 +96,30 @@ public class ProductPackServiceImpl implements ProductPackService {
         }
         return pageProduct;
     }
+
+    public String getAssortmentListTypeValue(String assortmentType) {
+        if (isEmpty(assortmentType)) {
+            return null;
+        } else if (AssortmentListType.C_AND_H.name().matches(PUNCTUATIONS + assortmentType.toUpperCase() + PUNCTUATIONS)) {
+            return AssortmentListType.C_AND_H.name();
+        } else if (AssortmentListType.OUTLET.name().matches(PUNCTUATIONS + assortmentType.toUpperCase() + PUNCTUATIONS)) {
+            return AssortmentListType.OUTLET.name();
+        } else if (AssortmentListType.FOODS.name().matches(PUNCTUATIONS + assortmentType.toUpperCase() + PUNCTUATIONS)) {
+            return AssortmentListType.FOODS.name();
+        } else if (AssortmentListType.NOT_DEFINED.name().matches(PUNCTUATIONS + assortmentType.toUpperCase() + PUNCTUATIONS)) {
+            return AssortmentListType.NOT_DEFINED.name();
+        } else if (AssortmentListType.C_AND_H.value().matches(PUNCTUATIONS + assortmentType + PUNCTUATIONS)) {
+            return AssortmentListType.C_AND_H.name();
+        } else if (AssortmentListType.FOODS.value().matches(PUNCTUATIONS + assortmentType + PUNCTUATIONS)) {
+            return AssortmentListType.FOODS.name();
+        } else if (AssortmentListType.OUTLET.value().matches(PUNCTUATIONS + assortmentType + PUNCTUATIONS)) {
+            return AssortmentListType.OUTLET.name();
+        } else if (AssortmentListType.NOT_DEFINED.value().matches(PUNCTUATIONS + assortmentType + PUNCTUATIONS)) {
+            return AssortmentListType.NOT_DEFINED.name();
+        } else {
+            return assortmentType;
+        }
+    }
 }
+
+

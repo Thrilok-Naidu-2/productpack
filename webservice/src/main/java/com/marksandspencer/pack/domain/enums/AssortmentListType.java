@@ -1,27 +1,20 @@
 package com.marksandspencer.pack.domain.enums;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonValue;
+import com.marksandspencer.utils.enumconverters.EnumCustomConvertable;
+import com.marksandspencer.utils.enumconverters.EnumMapping;
 import com.marksandspencer.utils.logging.LoggingConstants;
 
-import java.util.HashMap;
-import java.util.Map;
-
-public enum AssortmentListType {
+@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+public enum AssortmentListType implements EnumCustomConvertable {
 	C_AND_H("ClothingAndHome"),
 	FOODS("Foods"),
 	OUTLET("Outlet"),
 	NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
 
 	private String value;
-
-	private static final Map<String, AssortmentListType> CONSTANTS = new HashMap<String, AssortmentListType>(4);
-
-	static {
-		for (AssortmentListType c : values()) {
-			CONSTANTS.put(c.value, c);
-		}
-	}
 
 	AssortmentListType(final String value) {
 		this.value = value;
@@ -36,12 +29,7 @@ public enum AssortmentListType {
 	 */
 	@JsonCreator
 	public static AssortmentListType fromValue(final String value) {
-		final AssortmentListType constant = CONSTANTS.get(value);
-		if (constant == null) {
-			throw new IllegalArgumentException(value);
-		} else {
-			return constant;
-		}
+		return EnumMapping.getEnum(AssortmentListType.class, value);
 	}
 
 	@Override

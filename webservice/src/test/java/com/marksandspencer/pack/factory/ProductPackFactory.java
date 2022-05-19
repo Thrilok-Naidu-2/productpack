@@ -86,11 +86,11 @@ public class ProductPackFactory {
         List<BarcodeByType> barcodeByTypeList = new ArrayList<>();
 
         BarcodeByType barcodeByType = new BarcodeByType();
-        barcodeByType.setBarcodeType(BarcodeType.BRANDED_OUTER_PACKS);
+        barcodeByType.setBarcodeType(BarcodeType.brandedOuterPacks);
         barcodeByType.setOuterPackGtin("12312312312312");
 
         BarcodeByType barcodeByType1 = new BarcodeByType();
-        barcodeByType1.setBarcodeType(BarcodeType.MANDS_OUTER_PACKS);
+        barcodeByType1.setBarcodeType(BarcodeType.mandsOuterPacks);
         barcodeByType1.setOuterPackGtin("45645645645645");
 
         barcodeByTypeList.add(barcodeByType);

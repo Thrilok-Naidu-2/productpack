@@ -64,6 +64,10 @@ public class ProductPackControllerTest {
 
     private static final String PARAMETER_PAGE_SIZE = "size";
 
+    private static final String PARAMETER_ASSORTMENT_LIST_TYPE = "assortmentListType";
+
+    private static final String ASSORTMENT_LIST_TYPE = "dummyAssortmentType";
+
     private static final int PAGE_NO = 0;
 
     private static final int PAGE_SIZE = 2;
@@ -180,7 +184,7 @@ public class ProductPackControllerTest {
 
     @Test
     public void shouldGetProductPackListingForJson() throws Exception {
-        when(productPackService.getProductPacksListing(any(Pageable.class), anyString(), anyString())).thenReturn(defaultProductList);
+        when(productPackService.getProductPacksListing(any(Pageable.class), anyString(), anyString(), anyString())).thenReturn(defaultProductList);
 
         given()
                 .accept(APPLICATION_JSON_VALUE)
@@ -188,19 +192,20 @@ public class ProductPackControllerTest {
                 .queryParam(PARAMETER_PAGE_SIZE, PAGE_SIZE)
                 .queryParam("updatedFromDate", "18-18-2018")
                 .queryParam("updatedToDate", "18-19-2018")
+                .queryParam(PARAMETER_ASSORTMENT_LIST_TYPE, ASSORTMENT_LIST_TYPE)
                 .when()
                 .get(LISTING_PATH)
                 .then()
                 .statusCode(SC_OK)
                 .body(matchesJsonSchemaInClasspath(PRODUCT_PACK_LISTING_200_SCHEMA_JSON));
 
-        verify(productPackService, times(1)).getProductPacksListing(any(Pageable.class), anyString(), anyString());
+        verify(productPackService, times(1)).getProductPacksListing(any(Pageable.class), anyString(), anyString(), anyString());
     }
 
     @Test
     public void shouldGetGenericInternalServerErrorFromCustomExceptionHandler() {
         String errorMessage = "test error message that should be hidden from client but logged";
-        when(productPackService.getProductPacksListing(any(Pageable.class), anyString(), anyString())).thenThrow(new MongoException(errorMessage));
+        when(productPackService.getProductPacksListing(any(Pageable.class), anyString(), anyString(), anyString())).thenThrow(new MongoException(errorMessage));
 
 
         given()

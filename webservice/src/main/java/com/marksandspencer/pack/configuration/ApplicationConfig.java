@@ -29,6 +29,7 @@ import org.springframework.data.mongodb.MongoDatabaseFactory;
 import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.convert.DefaultDbRefResolver;
 import org.springframework.data.mongodb.core.convert.MappingMongoConverter;
+import org.springframework.data.mongodb.core.convert.MongoCustomConversions;
 import org.springframework.data.mongodb.core.mapping.MongoMappingContext;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.data.web.config.EnableSpringDataWebSupport;
@@ -128,15 +129,14 @@ public class ApplicationConfig implements WebMvcConfigurer {
         return new ProductPackServiceImpl(repo, validationService );
     }
 
-
     @Bean
     public MongoTemplate mongoTemplate(MongoDatabaseFactory mongoDbFactory, MongoMappingContext context,
                                        EnumToStringConverter enumToStringConverter,
-                                       ProductPackEnumMapping enumMap) {
+                                       EnumConverterFactory converterFactory, ProductPackEnumMapping enumMap) {
 
         enumMap.initializeEnumValues();
         MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDbFactory), context);
-        mappingMongoConverter.setCustomConversions(new CustomConversions(CustomConversions.StoreConversions.NONE, Arrays.asList(enumToStringConverter, new EnumConverterFactory())));
+
 
         MongoTemplate mongoTemplate = new MongoTemplate(mongoDbFactory, mappingMongoConverter);
         mappingMongoConverter.afterPropertiesSet();

@@ -10,6 +10,6 @@ import java.util.Optional;
 
 public interface ProductPackSearchRepository {
 
-    Page<ProductPack> listProductPackByLastUpdatedSource(Optional<Instant> updatedFrom, final Optional<Instant> updatedTo, final Pageable pageable);
+    Page<ProductPack> listProductPackByLastUpdatedSourceAndAssortmentListType(Optional<Instant> updatedFrom, final Optional<Instant> updatedTo, Optional<String> assortmentListType, final Pageable pageable);
 
 }

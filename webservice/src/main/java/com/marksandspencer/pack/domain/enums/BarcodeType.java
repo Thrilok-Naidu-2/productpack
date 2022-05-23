@@ -10,9 +10,9 @@ import com.marksandspencer.utils.logging.LoggingConstants;
 @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 public enum BarcodeType implements EnumCustomConvertable {
 
-	BRANDED_OUTER_PACKS("brandedOuterPacks"),
-	MANDS_OUTER_PACKS("mandsOuterPacks"),
-	NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
+	brandedOuterPacks("brandedOuterPacks"),
+	mandsOuterPacks("mandsOuterPacks"),
+	notDefined(LoggingConstants.STRING_NOT_DEFINED);
 
 	private String value;
 

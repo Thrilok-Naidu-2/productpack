@@ -58,7 +58,6 @@ management:
       exposure:
         include: prometheus, health
 
-
 springfox:
   documentation:
     swaggerUi:

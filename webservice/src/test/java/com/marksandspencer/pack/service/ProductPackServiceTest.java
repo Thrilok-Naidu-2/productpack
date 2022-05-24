@@ -47,7 +47,7 @@ public class ProductPackServiceTest {
 
     private static final String UPDATED_TO_ISO_DATE = "2018-01-02";
 
-    private static final String ASSORTMENT_LIST_TYPE = "Outlet";
+    private static final String ASSORTMENT_LIST_TYPE = "OUTLET";
 
     private static final String UPDATED_FROM_ISO_DATE_INVALID = "INVALID";
 

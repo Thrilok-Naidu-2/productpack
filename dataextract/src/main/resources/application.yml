@@ -62,7 +62,7 @@ eventhub:
 dataextract:
   kubernetes:
     podName: productpack-dataextract
-    image:  mnsesieunacr01.azurecr.io/services/dataextractfunction-dataextractfunction:2.0.73
+    image:  mnsesieunacr01.azurecr.io/services/dataextractfunction-dataextractfunction:2.0.99
     service:  productpack-service
     namespace:  esi-dev
     configFileLocation: /etc/kubeconfig/
@@ -73,7 +73,6 @@ management:
     prometheus:
       enabled: true
     health:
-      show-details: always
       enabled: true
   endpoints:
     enabled-by-default: false

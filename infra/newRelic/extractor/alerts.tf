@@ -15,6 +15,9 @@ locals {
       widget_type = "widget_line"
       query = "FROM Log SELECT count(*) WHERE ${local.filter_service} AND level='ERROR' SINCE 1 day ago TIMESERIES"
       threshold_duration = 600
+      channels = {
+        prod = "grp-esdataservcies@mnscorp.onmicrosoft.com"
+      }
     }
 
   }

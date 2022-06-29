@@ -44,8 +44,8 @@ public class ProductPackRepositoryImpl implements ProductPackSearchRepository {
 
         Query query = new Query().addCriteria(criteria).with(pageable);
 
-        long total = mongoTemplate.count(query, ProductPack.class);
         List<ProductPack> productPacks = mongoTemplate.find(query, ProductPack.class);
+        long total = mongoTemplate.count(query.skip(-1).limit(-1), ProductPack.class);
         return new PageImpl<ProductPack>(productPacks, pageable, total);
     }
 

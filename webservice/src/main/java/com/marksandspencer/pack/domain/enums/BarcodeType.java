@@ -12,7 +12,7 @@ public enum BarcodeType implements EnumCustomConvertable {
 
 	brandedOuterPacks("brandedOuterPacks"),
 	mandsOuterPacks("mandsOuterPacks"),
-	notDefined(LoggingConstants.STRING_NOT_DEFINED);
+	NotDefined(LoggingConstants.STRING_NOT_DEFINED);
 
 	private String value;
 

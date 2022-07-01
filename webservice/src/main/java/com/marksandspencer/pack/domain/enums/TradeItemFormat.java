@@ -12,7 +12,7 @@ public enum TradeItemFormat implements EnumCustomConvertable {
     InnerPack("InnerPack"),
     OuterPack("OuterPack"),
     DisplayPack("DisplayPack"),
-    notDefined(LoggingConstants.STRING_NOT_DEFINED);
+    NotDefined(LoggingConstants.STRING_NOT_DEFINED);
 
     private String value;
 

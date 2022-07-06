@@ -5,7 +5,7 @@ plugins {
     id "com.marksandspencer.integration-test" version "2.0.0"
     id "com.marksandspencer.backward-compatibility-test" version "2.0.0"
     id "java"
-    id "io.spring.dependency-management" version "1.0.10.RELEASE"
+    id "io.spring.dependency-management" version "1.0.11.RELEASE"
     id 'com.google.cloud.tools.jib' version '2.8.0'
     id "com.github.node-gradle.node" version "2.2.4"
     id "com.github.ManifestClasspath" version "0.1.0-RELEASE"
@@ -124,7 +124,7 @@ configure(subprojects.findAll {it.name in ["extractor","event-generator-all","da
         runtimeOnly "ch.qos.logback:logback-access"
         runtimeOnly "net.logstash.logback:logstash-logback-encoder:6.1"
 
-        acceptanceTestImplementation "com.marksandspencer:common-test-utils:1.2.1"
+        acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.0.2"
 
     }
 

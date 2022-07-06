@@ -24,7 +24,7 @@ dependencies {
 
     runtimeOnly "org.aspectj:aspectjweaver:1.9.2"
 
-    integrationTestImplementation "com.marksandspencer:common-test-utils:1.2.1"
+    integrationTestImplementation "com.marksandspencer:common-test-utils:2.0.2"
     integrationTestImplementation "io.rest-assured:json-schema-validator:3.3.0"
     integrationTestImplementation "io.rest-assured:rest-assured:3.3.0"
 

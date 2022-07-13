@@ -25,3 +25,4 @@
 - triggering new build
 - triggering new build
 - ESS-1354 Verifying dev deployment
+- ESS-1354 Verifying dev deployment

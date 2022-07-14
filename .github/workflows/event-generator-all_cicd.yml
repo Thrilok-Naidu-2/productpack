@@ -2,7 +2,7 @@ name: productpack-service-event-generator-all-cicd
 on:
   push:
     branches:
-      - MFS-6375
+      - master
     paths:
       - 'event-generator-all/**'
       - '!event-generator-all/deployed-versions/**'

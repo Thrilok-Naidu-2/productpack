@@ -2,7 +2,7 @@ name: productpack-service-dataextract-cicd
 on:
   push:
     branches:
-      - MFS-6375
+      - master
     paths:
       - 'dataextract/**'
       - '!dataextract/deployed-versions/**'

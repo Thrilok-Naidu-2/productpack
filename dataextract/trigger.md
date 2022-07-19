@@ -8,4 +8,3 @@ retriggering
 trigger build
 trigger build
 triggering new build
-triggering new build

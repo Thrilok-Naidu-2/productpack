@@ -16,7 +16,7 @@ spring:
       host: localhost:27017
       database: regDB
       collectionName: ProductPack
-      dataExtractStatusCollectionName: DataExtractStatus
+      dataExtractStatusCollectionName: DexFunctionDataExtractStatus
       maxConnectionIdleTimeInMs: 1740000
   # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
@@ -62,7 +62,7 @@ eventhub:
 dataextract:
   kubernetes:
     podName: productpack-dataextract
-    image:  mnsesieunacr01.azurecr.io/services/dataextractfunction-dataextractfunction:2.0.99
+    image:  ghcr.io/digitalinnovation/service-whisks/service-whisks-dataextractfunction:2.0.102
     service:  productpack-service
     namespace:  esi-dev
     configFileLocation: /etc/kubeconfig/

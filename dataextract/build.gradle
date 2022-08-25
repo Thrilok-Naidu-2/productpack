@@ -19,7 +19,7 @@ jar {
 dependencies {
 
     implementation "com.marksandspencer:blob-framework:1.0.8"
-    implementation "com.marksandspencer:common-utils:1.4.2"
+    implementation "com.marksandspencer:common-utils:1.6.2"
     implementation "io.kubernetes:client-java-api:11.0.0"
 
     runtimeOnly "org.aspectj:aspectjweaver:1.9.2"

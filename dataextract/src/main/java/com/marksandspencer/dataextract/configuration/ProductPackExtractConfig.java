@@ -15,10 +15,12 @@ import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
 import com.marksandspencer.utils.serverless.helper.KubernetesHelper;
 import com.marksandspencer.utils.serverless.service.KubernetesPodService;
 import io.kubernetes.client.openapi.models.V1PodSecurityContext;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.util.Arrays;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
 
@@ -89,10 +91,12 @@ public class ProductPackExtractConfig {
 
     @Bean
     public KubernetesParameters kubernetesParameters(@Value("${dataextract.kubernetes.configFileName}") final String configFileName, @Value("${dataextract.kubernetes.podName}") final String podName,
+                                                     @Value("${dataextract.kubernetes.imagePullSecrets}") final String imagePullSecrets,
                                                      @Value("${dataextract.kubernetes.namespace}") final String namespace, @Value("${dataextract.kubernetes.service}") final String service,
                                                      @Value("${dataextract.kubernetes.image}") final String image,  @Value("${dataextract.kubernetes.configFileLocation}") final String configFileLocation,
                                                      final ContainerResource resourceRequest, final ContainerResource resourceLimit, final V1PodSecurityContext securityContext) {
-        return new KubernetesParameters(configFileName, podName, namespace, service, image, configFileLocation, resourceRequest, resourceLimit, securityContext);
+        String[] imagePullSecretsArray = StringUtils.split(imagePullSecrets, ",");
+        return new KubernetesParameters(configFileName, podName, namespace, service, image, Arrays.asList(imagePullSecretsArray), configFileLocation, resourceRequest, resourceLimit, securityContext);
     }
 
     @Bean

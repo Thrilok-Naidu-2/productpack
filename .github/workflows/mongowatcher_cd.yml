@@ -2,7 +2,7 @@ name: productpack-service-mongowatcher-cd
 on:
   push:
     branches:
-      - MFS-6914
+      - MFS-6867
     paths:
       - 'mongowatcher/deployed-versions/dev.txt'
 

@@ -89,17 +89,6 @@
 						"description": "Ideally STIG but any barcode on the packaging used to identify the product trade pack",
 						"type": "object",
 						"properties": {
-							"upc": {
-								"description": "Defines the type of barcode - EAN8, EAN13, UPC. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is the baseUoM. Z1, Z2, Z9, ZA, ZF are UPC",
-								"type": "array",
-								"minItems": 1,
-								"items": {
-									"description": "The actual barcode. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM IntlArticleNo the barcode value",
-									"type": "string",
-									"minLength": 8,
-									"maxLength": 8
-								}
-							},
 							"outerPackGtin": {
 								"description": "Defines the type of barcode - GTIN. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is UnitDef and ZW, ZX, ZY, ZZ, ZU are gTIN",
 								"type": "array",

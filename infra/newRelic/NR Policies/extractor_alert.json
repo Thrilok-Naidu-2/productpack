@@ -1,0 +1,72 @@
+{
+  "nrql_conditions": [
+    {
+      "id": 20680905,
+      "entity_guid": "Mjk5MDk1OXxBSU9QU3xDT05ESVRJT058MjA2ODA5MDU",
+      "type": "static",
+      "name": "Commit Failed Exception",
+      "enabled": true,
+      "value_function": "single_value",
+      "violation_time_limit_seconds": 3600,
+      "terms": [
+        {
+          "duration": "5",
+          "operator": "above",
+          "threshold": "1.0",
+          "time_function": "any",
+          "priority": "critical"
+        }
+      ],
+      "nrql": {
+        "query": "FROM Log SELECT count(*) WHERE app='productpack-extractor-service' AND namespace_name='esi-prod' AND level='ERROR' AND message LIKE '%CommitFailedException%' ",
+        "since_value": "1"
+      },
+      "signal": {
+        "aggregation_window": "60",
+        "evaluation_offset": "1",
+        "fill_option": "static",
+        "fill_value": "1.0"
+      },
+      "expiration": {
+        "expiration_duration": 120,
+        "open_violation_on_expiration": false,
+        "close_violations_on_expiration": false
+      },
+      "description": "Commit Failed Exception"
+    },
+    {
+      "id": 20680906,
+      "entity_guid": "Mjk5MDk1OXxBSU9QU3xDT05ESVRJT058MjA2ODA5MDY",
+      "type": "static",
+      "name": "ERROR at Extractor",
+      "enabled": true,
+      "value_function": "single_value",
+      "violation_time_limit_seconds": 3600,
+      "terms": [
+        {
+          "duration": "10",
+          "operator": "above",
+          "threshold": "1.0",
+          "time_function": "any",
+          "priority": "critical"
+        }
+      ],
+      "nrql": {
+        "query": "FROM Log SELECT count(*) WHERE app='productpack-extractor-service' AND namespace_name='esi-prod' AND level='ERROR' ",
+        "since_value": "1"
+      },
+      "signal": {
+        "aggregation_window": "60",
+        "evaluation_offset": "1",
+        "fill_option": "static",
+        "fill_value": "1.0"
+      },
+      "expiration": {
+        "expiration_duration": 120,
+        "open_violation_on_expiration": false,
+        "close_violations_on_expiration": false
+      },
+      "description": "ERROR at Extractor"
+    }
+  ]
+}

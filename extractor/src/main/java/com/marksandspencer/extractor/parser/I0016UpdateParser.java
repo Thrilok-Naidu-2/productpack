@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.parser;
 
+import com.marksandspencer.extractor.domain.enums.BarcodeEnum;
 import com.marksandspencer.extractor.domain.enums.BarcodeType;
 import com.marksandspencer.extractor.domain.enums.TradeItemFormat;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
@@ -22,8 +23,12 @@ import org.springframework.stereotype.Component;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.stream.Collectors;
+
+import static com.marksandspencer.utils.xstream.CommonUtils.notEmptyCollection;
 
 
 @Component
@@ -119,6 +124,7 @@ public class I0016UpdateParser {
 				productPack.setQuantityUnits((Integer) commonUtils.requiredFieldConversion((uom.getUomToBaseUoMNumerator()), "quantityUnits", Integer.class));
 				productPack.setAssortmentListType(parseAssortmentListType(article.getAssortmentListType()));
 				productPack.setPackVersion(createPackVersions(uom, parseAssortmentListType(article.getAssortmentListType()), article.getFoodsTrayWeight(), article.getBaseUoM(), article.getPoUoM()));
+				productPack.setBarcodes(findBarcodes(article));
 				productPack.setLastUpdatedSource(getLastUpdatedSource(i0016Message));
 				productPack.setSourceTransactionId(getSourceTransactionId(i0016Message));
 				productPack.setMessageId(getMessageId(i0016Message));
@@ -128,6 +134,20 @@ public class I0016UpdateParser {
 			}
 		}
 		return productPacks;
+	}
+
+	private Map<BarcodeEnum, String> findBarcodes(final I0016Message.Article article) {
+		final Map<BarcodeEnum, String> barcodes = new HashMap<>();
+		if (notEmptyCollection(article.getUomList())) {
+			for (final I0016Message.Uom uom : article.getUomList()) {
+				if (StringUtils.equals(article.getBaseUoM(), uom.getUomName())) {
+					if (uom.getMainIntlArticleNo() != null) {
+						barcodes.put(BarcodeEnum.UPC, uom.getMainIntlArticleNo());
+					}
+				}
+			}
+		}
+		return barcodes;
 	}
 
 	private String getMessageId(final I0016Message i0016Message) {

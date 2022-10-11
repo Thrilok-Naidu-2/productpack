@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.domain.persistence;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.extractor.domain.enums.BarcodeEnum;
 import com.marksandspencer.extractor.domain.enums.TradeItemFormat;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import org.apache.commons.lang3.builder.EqualsBuilder;
@@ -16,6 +17,7 @@ import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Map;
 
 @Document(collection = "#{@applicationConfig.getCollectionName()}")
 public class ProductPack {
@@ -42,6 +44,9 @@ public class ProductPack {
 	@JsonProperty
 	@JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 	private List<PackVersion> packVersion;
+
+	@JsonProperty
+	private Map<BarcodeEnum, String> barcodes;
 
 	@JsonProperty
 	@JsonSerialize(using = CustomInstantIsoSerializer.class)
@@ -105,6 +110,10 @@ public class ProductPack {
 		this.packVersion = packVersion;
 	}
 
+	public Map<BarcodeEnum, String> getBarcodes() { return barcodes; }
+
+	public void setBarcodes(Map<BarcodeEnum, String> barcodes) { this.barcodes = barcodes; }
+
 	public Instant getLastUpdatedSource() {
 		return lastUpdatedSource;
 	}
@@ -139,6 +148,7 @@ public class ProductPack {
 				.append(tradeItemFormat, productPack.tradeItemFormat)
 				.append(quantityUnits, productPack.quantityUnits)
 				.append(packVersion, productPack.packVersion)
+				.append(barcodes,productPack.barcodes)
 				.append(assortmentListType, productPack.assortmentListType)
 				.isEquals();
 	}

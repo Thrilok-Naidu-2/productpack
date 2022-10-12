@@ -110,9 +110,13 @@ public class ProductPack {
 		this.packVersion = packVersion;
 	}
 
-	public Map<BarcodeEnum, String> getBarcodes() { return barcodes; }
+	public Map<BarcodeEnum, String> getBarcodes() {
+		return barcodes;
+	}
 
-	public void setBarcodes(Map<BarcodeEnum, String> barcodes) { this.barcodes = barcodes; }
+	public void setBarcodes(Map<BarcodeEnum, String> barcodes) {
+		this.barcodes = barcodes;
+	}
 
 	public Instant getLastUpdatedSource() {
 		return lastUpdatedSource;
@@ -148,7 +152,7 @@ public class ProductPack {
 				.append(tradeItemFormat, productPack.tradeItemFormat)
 				.append(quantityUnits, productPack.quantityUnits)
 				.append(packVersion, productPack.packVersion)
-				.append(barcodes,productPack.barcodes)
+				.append(barcodes, productPack.barcodes)
 				.append(assortmentListType, productPack.assortmentListType)
 				.isEquals();
 	}

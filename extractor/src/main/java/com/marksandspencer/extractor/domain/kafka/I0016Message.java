@@ -345,9 +345,13 @@ public class I0016Message {
             this.uomToBaseUoMNumerator = uomToBaseUoMNumerator;
         }
 
-        public String getMainIntlArticleNo() { return mainIntlArticleNo; }
+        public String getMainIntlArticleNo() {
+            return mainIntlArticleNo;
+        }
 
-        public void setMainIntlArticleNo(String mainIntlArticleNo) { this.mainIntlArticleNo = mainIntlArticleNo; }
+        public void setMainIntlArticleNo(String mainIntlArticleNo) {
+            this.mainIntlArticleNo = mainIntlArticleNo;
+        }
     }
 
     public static class FoodsTrayWeight {

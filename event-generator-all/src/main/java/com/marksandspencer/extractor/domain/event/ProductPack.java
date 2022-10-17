@@ -2,15 +2,16 @@ package com.marksandspencer.extractor.domain.event;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
-
 import com.marksandspencer.extractor.domain.PackVersion;
 import com.marksandspencer.extractor.domain.enums.AssortmentListType;
+import com.marksandspencer.extractor.domain.enums.BarcodeEnum;
 import com.marksandspencer.extractor.domain.enums.TradeItemFormat;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 
 import java.util.List;
+import java.util.Map;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class ProductPack {
@@ -33,6 +34,8 @@ public class ProductPack {
     @JsonProperty
     private List<PackVersion> packVersion;
 
+    @JsonProperty
+    private Map<BarcodeEnum, String> barcodes;
 
     public String getPackID() {
         return packID;
@@ -82,6 +85,13 @@ public class ProductPack {
         this.packVersion = packVersion;
     }
 
+    public Map<BarcodeEnum, String> getBarcodes() {
+        return barcodes;
+    }
+
+    public void setBarcodes(Map<BarcodeEnum, String> barcodes) {
+        this.barcodes = barcodes;
+    }
 
     @Override
     public boolean equals(final Object o) {
@@ -102,6 +112,7 @@ public class ProductPack {
                 .append(assortmentListType, productPack.assortmentListType)
                 .append(quantityUnits, productPack.quantityUnits)
                 .append(packVersion, productPack.packVersion)
+                .append(barcodes, productPack.barcodes)
                 .isEquals();
     }
 
@@ -115,6 +126,7 @@ public class ProductPack {
                 .append(assortmentListType)
                 .append(quantityUnits)
                 .append(packVersion)
+                .append(barcodes)
                 .toHashCode();
     }
 
@@ -127,6 +139,7 @@ public class ProductPack {
                 .append("assortmentListType", assortmentListType)
                 .append("quantityUnits", quantityUnits)
                 .append("packVersion", packVersion)
+                .append("barcodes", barcodes)
                 .toString();
     }
 

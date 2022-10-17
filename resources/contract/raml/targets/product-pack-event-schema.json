@@ -173,6 +173,22 @@
 							"version"
 						]
 					}
+				},
+				"barcodes": {
+					"description": "Defines the legacy barcode(to be removed). Please refer to version/barcodes. The length of the barcode is determined by the barcode category. Mapping is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM.",
+					"type": "object",
+					"properties": {
+						"upc": {
+							"description": "Defines the UPC. Mapping is from I0016/ArticleHeader/Article/UOM.MainIntlArticleNo when I0016/ArticleHeader/Article/BaseUoM matches I0016/ArticleHeader/Article/UOM/UoM",
+							"type": "array",
+							"minItems": 1,
+							"items": {
+								"type": "string",
+								"minLength": 8,
+								"maxLength": 8
+							}
+						}
+					}
 				}
 			},
 			"required": [

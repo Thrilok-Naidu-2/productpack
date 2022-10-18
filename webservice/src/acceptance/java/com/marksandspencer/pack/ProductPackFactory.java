@@ -2,12 +2,15 @@ package com.marksandspencer.pack;
 
 import com.marksandspencer.pack.domain.BarcodeByType;
 import com.marksandspencer.pack.domain.ProductPack;
+import com.marksandspencer.pack.domain.enums.BarcodeEnum;
 import com.marksandspencer.pack.domain.enums.BarcodeType;
 import com.marksandspencer.pack.domain.enums.TradeItemFormat;
 import org.springframework.data.domain.PageImpl;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class ProductPackFactory {
 
@@ -132,7 +135,9 @@ public class ProductPackFactory {
         packVersions.setBarCodes(barcodes);
         packVersion.add(packVersions);
         productPack.setPackVersion(packVersion);
-
+        Map<BarcodeEnum, String> barcodeEnumStringMap = new HashMap<>();
+        barcodeEnumStringMap.put(BarcodeEnum.UPC, "29333080");
+        productPack.setBarcodes(barcodeEnumStringMap);
         return productPack;
     }
 

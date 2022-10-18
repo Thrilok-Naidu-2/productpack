@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.marksandspencer.pack.domain.enums.AssortmentListType;
+import com.marksandspencer.pack.domain.enums.BarcodeEnum;
 import com.marksandspencer.pack.domain.enums.TradeItemFormat;
 import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
@@ -14,6 +15,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.Instant;
 import java.util.List;
+import java.util.Map;
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 @JsonIgnoreProperties(value = {"lastUpdatedSource"})
@@ -45,6 +47,10 @@ public class ProductPack {
     @JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<PackVersion> packVersion;
+
+    @JsonProperty
+    @Schema(description = "Defines the legacy barcode(to be removed). Please refer to version/barcodes. The length of the barcode is determined by the barcode category. Mapping is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM.")
+    private Map<BarcodeEnum, String> barcodes;
 
     private Instant lastUpdatedSource;
 
@@ -88,6 +94,14 @@ public class ProductPack {
         this.packVersion = packVersion;
     }
 
+    public Map<BarcodeEnum, String> getBarcodes() {
+        return barcodes;
+    }
+
+    public void setBarcodes(Map<BarcodeEnum, String> barcodes) {
+        this.barcodes = barcodes;
+    }
+
     public Instant getLastUpdatedSource() {
         return lastUpdatedSource;
     }
@@ -122,6 +136,7 @@ public class ProductPack {
                 .append(tradeItemFormat, productPack.tradeItemFormat)
                 .append(quantityUnits, productPack.quantityUnits)
                 .append(packVersion, productPack.packVersion)
+                .append(barcodes, productPack.barcodes)
                 .append(assortmentListType, productPack.assortmentListType)
                 .isEquals();
     }
@@ -133,6 +148,7 @@ public class ProductPack {
                 .append(productId)
                 .append(tradeItemFormat)
                 .append(packVersion)
+                .append(barcodes)
                 .append(assortmentListType)
                 .toHashCode();
 
@@ -145,6 +161,7 @@ public class ProductPack {
                 .append("productId", productId)
                 .append("tradeItemFormat", tradeItemFormat)
                 .append("packVersion", packVersion)
+                .append("barcodes", barcodes)
                 .append("assortmentListType", assortmentListType)
                 .toString();
 

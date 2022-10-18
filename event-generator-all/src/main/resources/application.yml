@@ -46,7 +46,7 @@ logging:
 kafka:
   timeout: 10000
   source-event-topic: gts-es-ds-pvt-a2030-product_pack-raw_events
-  group: local_packex_04
+  group: gts-es-ds-productpack_event-generator-consumer
   concurrency: 2
   acks: all
   maxrequest-size: "25000000"
@@ -103,7 +103,7 @@ spring:
 
 kafka:
   source-event-topic: gts-es-ds-pvt-a2030-product_pack-raw_events
-  group: dev_packex_04
+  group: gts-es-ds-productpack_event-generator-consumer
   dest-event-topic: gts-es-ds-a2030-product_pack-full_doc_events
 
 security:

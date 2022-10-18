@@ -51,7 +51,7 @@ public class ProductPackHandler {
             productPack.setTradeItemFormat(fullDocument.getTradeItemFormat());
             productPack.setProductId(fullDocument.getProductId());
             productPack.setAssortmentListType(parseAssortmentListType(fullDocument.getAssortmentListType()));
-            productPack.setBarcodes(fullDocument.getBarcodes());
+            productPack.setBarcodes(fullDocument.getBarcodes() != null ? fullDocument.getBarcodes() : null);
         }
         return productPack;
     }

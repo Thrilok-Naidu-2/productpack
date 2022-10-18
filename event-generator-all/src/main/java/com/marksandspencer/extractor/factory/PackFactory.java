@@ -39,7 +39,9 @@ public class PackFactory {
         version.setGrossWeight("0.000");
         versions.add(version);
         productPack.setPackVersion(versions);
-
+        Map<BarcodeEnum, String> barcodeEnumStringMap = new HashMap<>();
+        barcodeEnumStringMap.put(BarcodeEnum.UPC, "29333080");
+        productPack.setBarcodes(barcodeEnumStringMap);
         return productPack;
     }
 

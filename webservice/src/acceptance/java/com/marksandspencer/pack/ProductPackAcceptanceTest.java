@@ -2,6 +2,7 @@ package com.marksandspencer.pack;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.marksandspencer.pack.domain.enums.AssortmentListType;
+import com.marksandspencer.pack.domain.enums.BarcodeEnum;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.pack.configuration.ProductPackConfig;
 import com.marksandspencer.pack.domain.ProductPack;
@@ -110,7 +111,7 @@ public class ProductPackAcceptanceTest {
 
     private static final String QUANTITY_UNITS_PATH = "packs[0].quantityUnits";
 
-    private static final String BARCODES_PATH = "packs[0].barcodes";
+    private static final String BARCODES_PATH = "packs[0].barcodes.UPC";
 
     private static final String LIST_SIZE = "packs.size()";
 
@@ -384,7 +385,7 @@ public class ProductPackAcceptanceTest {
         response.body(PACK_VERSION_PATH, is(newlyCreatedProductPacks.get(0).getPackVersion().get(0).getVersion()));
         response.body(TRADE_ITEM_FORMAT_PATH, is(newlyCreatedProductPacks.get(0).getTradeItemFormat().value()));
         response.body(QUANTITY_UNITS_PATH, is(newlyCreatedProductPacks.get(0).getQuantityUnits()));
-        response.body(BARCODES_PATH, is(newlyCreatedProductPacks.get(0).getBarcodes()));
+        response.body(BARCODES_PATH, is(newlyCreatedProductPacks.get(0).getBarcodes().get(BarcodeEnum.UPC)));
 
     }
 

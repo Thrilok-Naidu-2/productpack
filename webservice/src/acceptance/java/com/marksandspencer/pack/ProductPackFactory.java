@@ -7,7 +7,6 @@ import com.marksandspencer.pack.domain.enums.TradeItemFormat;
 import org.springframework.data.domain.PageImpl;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 
 public class ProductPackFactory {
@@ -49,9 +48,9 @@ public class ProductPackFactory {
         packVersionOne.setBarCodes(barcodesOne);
         packVersionListOne.add(packVersionOne);
         list_one.setPackVersion(packVersionListOne);
-        ProductPack.BarcodesEnum barcodesEnum_1 = new ProductPack.BarcodesEnum();
-        barcodesEnum_1.setUpc("29333080");
-        list_one.setBarcodes(barcodesEnum_1);
+        ProductPack.BarcodesEnum barcodesEnumOne = new ProductPack.BarcodesEnum();
+        barcodesEnumOne.setUpc("29333080");
+        list_one.setBarcodes(barcodesEnumOne);
 
         final ProductPack list_two = new ProductPack();
 
@@ -81,9 +80,9 @@ public class ProductPackFactory {
         packVersionTwo.setBarCodes(barcodesTwo);
         packVersionListTwo.add(packVersionTwo);
         list_two.setPackVersion(packVersionListTwo);
-        ProductPack.BarcodesEnum barcodesEnum_2 = new ProductPack.BarcodesEnum();
-        barcodesEnum_2.setUpc("29333080");
-        list_two.setBarcodes(barcodesEnum_2);
+        ProductPack.BarcodesEnum barcodesEnumTwo = new ProductPack.BarcodesEnum();
+        barcodesEnumTwo.setUpc("29333080");
+        list_two.setBarcodes(barcodesEnumTwo);
 
         productPacks.add(list_one);
         productPacks.add(list_two);

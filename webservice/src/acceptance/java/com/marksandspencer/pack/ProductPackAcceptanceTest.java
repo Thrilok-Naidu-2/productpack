@@ -1,13 +1,13 @@
 package com.marksandspencer.pack;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.marksandspencer.pack.domain.enums.AssortmentListType;
-import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.pack.configuration.ProductPackConfig;
 import com.marksandspencer.pack.domain.ProductPack;
+import com.marksandspencer.pack.domain.enums.AssortmentListType;
 import com.marksandspencer.pack.repository.ProductPackRepository;
-import com.marksandspencer.utils.files.FileUtils;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.test.utils.raml.RamlValidator;
+import com.marksandspencer.utils.files.FileUtils;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
@@ -18,12 +18,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.http.HttpStatus;
 import org.hamcrest.core.StringContains;
 import org.json.JSONException;
-import org.junit.jupiter.api.AfterEach;
-
-import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.*;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.skyscreamer.jsonassert.JSONAssert;
@@ -37,11 +32,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
+import java.util.*;
 
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
@@ -449,7 +440,7 @@ public class ProductPackAcceptanceTest {
 
     @Test
     public void shouldThrowExceptionForMalformedJson() {
-        final String path = baseUrl + port + PATH + PRODUCT_PACK_FILTERING_TRADE_ITEM_FORMAT_PATH ;
+        final String path = baseUrl + port + PATH + PRODUCT_PACK_FILTERING_TRADE_ITEM_FORMAT_PATH;
         given().config(relaxedValidationConfig).contentType(ContentType.JSON)
                 .body(BODY_POST_MALFORMED_PRODUCTID_JSON)
                 .post(path).then().statusCode(HttpStatus.SC_BAD_REQUEST)

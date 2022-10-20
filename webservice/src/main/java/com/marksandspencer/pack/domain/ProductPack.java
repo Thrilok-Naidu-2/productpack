@@ -379,7 +379,7 @@ public class ProductPack {
         /**
          * The UPC is set with only 8 digits.
          */
-        @JsonProperty(value = "UPC")
+        @JsonProperty(value = "upc")
         @Schema(description = "Defines the UPC. Mapping is from I0016/ArticleHeader/Article/UOM/EAN.IntlArticleNo when I0016/ArticleHeader/Article/UOM/EAN. IntlArticleNoCat is one of Z1, Z2, Z9, ZA, ZF.")
         @Field(value = "UPC")
         private String upc;

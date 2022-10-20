@@ -48,7 +48,9 @@ public class ProductPackFactory {
         packVersionOne.setBarCodes(barcodesOne);
         packVersionListOne.add(packVersionOne);
         list_one.setPackVersion(packVersionListOne);
-
+        ProductPack.BarcodesEnum barcodesEnumOne = new ProductPack.BarcodesEnum();
+        barcodesEnumOne.setUpc("29333080");
+        list_one.setBarcodes(barcodesEnumOne);
 
         final ProductPack list_two = new ProductPack();
 
@@ -78,6 +80,9 @@ public class ProductPackFactory {
         packVersionTwo.setBarCodes(barcodesTwo);
         packVersionListTwo.add(packVersionTwo);
         list_two.setPackVersion(packVersionListTwo);
+        ProductPack.BarcodesEnum barcodesEnumTwo = new ProductPack.BarcodesEnum();
+        barcodesEnumTwo.setUpc("29333080");
+        list_two.setBarcodes(barcodesEnumTwo);
 
         productPacks.add(list_one);
         productPacks.add(list_two);
@@ -132,7 +137,9 @@ public class ProductPackFactory {
         packVersions.setBarCodes(barcodes);
         packVersion.add(packVersions);
         productPack.setPackVersion(packVersion);
-
+        ProductPack.BarcodesEnum barcodesEnum = new ProductPack.BarcodesEnum();
+        barcodesEnum.setUpc("29333080");
+        productPack.setBarcodes(barcodesEnum);
         return productPack;
     }
 

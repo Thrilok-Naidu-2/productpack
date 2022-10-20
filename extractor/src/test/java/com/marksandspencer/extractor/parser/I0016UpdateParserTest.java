@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.parser;
 
+import com.marksandspencer.extractor.domain.enums.BarcodeEnum;
 import com.marksandspencer.extractor.domain.enums.BarcodeType;
 import com.marksandspencer.extractor.domain.enums.TradeItemFormat;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
@@ -25,6 +26,8 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 public class I0016UpdateParserTest {
 
 	private static final String DIS = "DIS";
+
+	private static final String UPC = "12312312";
 
 	private final String barcodeLong1 = "12312312312312";
 
@@ -222,6 +225,17 @@ public class I0016UpdateParserTest {
 	@Test
 	public void shouldSetToNotDefinedIfLastUpdatedSourceIsMissing() {
 		parseAndAssertLastUpdatedSource(null, INSTANT_NOT_DEFINED);
+	}
+
+	@Test
+	public void shouldSetBarcodesUpc() {
+		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+
+		sapMessage.getPayload().getArticleHeader().getArticle().get(0).getUomList().get(0).setMainIntlArticleNo(UPC);
+		List<ProductPack> packs = i0016UpdateParser.parseMessageToProductPack(sapMessage);
+
+		assertEquals(1, packs.size());
+		assertEquals("12312312", packs.get(0).getBarcodes().get(BarcodeEnum.UPC));
 	}
 
 	private void parseAndAssertLastUpdatedSource(String receivedValue, Instant parsedValue) {

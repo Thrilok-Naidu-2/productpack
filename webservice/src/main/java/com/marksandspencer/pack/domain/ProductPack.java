@@ -11,6 +11,7 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.time.Instant;
 import java.util.List;
@@ -45,6 +46,10 @@ public class ProductPack {
     @JsonProperty
     @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
     private List<PackVersion> packVersion;
+
+    @JsonProperty
+    @Schema(description = "Defines the legacy barcode(to be removed). Please refer to version/barcodes. The length of the barcode is determined by the barcode category. Mapping is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM.")
+    private BarcodesEnum barcodes;
 
     private Instant lastUpdatedSource;
 
@@ -88,6 +93,14 @@ public class ProductPack {
         this.packVersion = packVersion;
     }
 
+    public BarcodesEnum getBarcodes() {
+        return barcodes;
+    }
+
+    public void setBarcodes(BarcodesEnum barcodes) {
+        this.barcodes = barcodes;
+    }
+
     public Instant getLastUpdatedSource() {
         return lastUpdatedSource;
     }
@@ -122,6 +135,7 @@ public class ProductPack {
                 .append(tradeItemFormat, productPack.tradeItemFormat)
                 .append(quantityUnits, productPack.quantityUnits)
                 .append(packVersion, productPack.packVersion)
+                .append(barcodes, productPack.barcodes)
                 .append(assortmentListType, productPack.assortmentListType)
                 .isEquals();
     }
@@ -133,6 +147,7 @@ public class ProductPack {
                 .append(productId)
                 .append(tradeItemFormat)
                 .append(packVersion)
+                .append(barcodes)
                 .append(assortmentListType)
                 .toHashCode();
 
@@ -145,6 +160,7 @@ public class ProductPack {
                 .append("productId", productId)
                 .append("tradeItemFormat", tradeItemFormat)
                 .append("packVersion", packVersion)
+                .append("barcodes", barcodes)
                 .append("assortmentListType", assortmentListType)
                 .toString();
 
@@ -353,6 +369,57 @@ public class ProductPack {
                     .append("volume", volume)
                     .append("unitsOfVolume", unitsOfVolume)
                     .append("barCodes", barcodes)
+                    .toString();
+        }
+    }
+
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+    public static class BarcodesEnum {
+
+        /**
+         * The UPC is set with only 8 digits.
+         */
+        @JsonProperty(value = "upc")
+        @Schema(description = "Defines the UPC. Mapping is from I0016/ArticleHeader/Article/UOM/EAN.IntlArticleNo when I0016/ArticleHeader/Article/UOM/EAN. IntlArticleNoCat is one of Z1, Z2, Z9, ZA, ZF.")
+        @Field(value = "UPC")
+        private String upc;
+
+        public String getUpc() {
+            return upc;
+        }
+
+        public void setUpc(String upc) {
+            this.upc = upc;
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) {
+                return true;
+            }
+
+            if (!(o instanceof BarcodesEnum)) {
+                return false;
+            }
+
+            final BarcodesEnum barcodesEnum = (BarcodesEnum) o;
+
+            return new EqualsBuilder()
+                    .append(getUpc(), barcodesEnum.getUpc())
+                    .isEquals();
+        }
+
+        @Override
+        public int hashCode() {
+            return new HashCodeBuilder(17, 37)
+                    .append(getUpc())
+                    .toHashCode();
+        }
+
+        @Override
+        public String toString() {
+            return new ToStringBuilder(this)
+                    .append("upc", upc)
                     .toString();
         }
     }

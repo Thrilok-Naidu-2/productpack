@@ -1,7 +1,209 @@
 {
   "$schema": "http://json-schema.org/draft-06/schema#",
   "type": "array",
+  "definitions": {
+    "packID": {
+      "description": "Unique ID of the pack type which would be used for ordering and stock keeping. Suppliers with their own barcodes may deliver with a different STIG. Mapping  I0016/ArticleHeader/Article/ArticleNo concatenated with I0016/ArticleHeader/Article/UoM/UoM (e.g. 000000021200085001DIS) where UOM not equal to KG, EA or POR",
+      "type": "string",
+      "minLength": 18,
+      "maxLength": 128
+    },
+    "productId": {
+      "description": "Unique identifier of the physical product in the units that stock is accounted for and demand calculated. Mapping I0016/ArticleHeader/Article/ArticleNo",
+      "type": "string",
+      "maxLength": 18
+    },
+    "tradeItemFormat": {
+      "description": "Display or replenishment pack as defined in source system.  Mapping I0016/ArticleHeader/Article/UoM/UoM, DIS is DisplayPack, O0* is Outerpack, I0* is inner pack. If value is POR, EA, KG then ignore, as this is portion within a consumable product",
+      "type": "string",
+      "enum": [
+        "InnerPack",
+        "OuterPack",
+        "DisplayPack",
+        "NotDefined"
+      ]
+    },
+    "assortmentListType": {
+      "description": "AssortmentListType. A = C&H, B=Food, C=Outlet",
+      "type": "string"
+    },
+    "quantityUnits": {
+      "description": "Number of consumer units in the pack. Depending on the  Pack type this could be  the consumable item or another pack. I0016/ArticleHeader/Article/UoM/UoMToBaseUoMNumerator",
+      "type": "number"
+    },
+    "packVersion": {
+      "description": "defines consumable product dimensions, packaging and version",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/packVer"
+      }
+    },
+    "packVer": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "$ref": "#/definitions/version"
+        },
+        "depth": {
+          "$ref": "#/definitions/depth"
+        },
+        "height": {
+          "$ref": "#/definitions/height"
+        },
+        "width": {
+          "$ref": "#/definitions/width"
+        },
+        "unitsOfDimension": {
+          "$ref": "#/definitions/unitsOfDimension"
+        },
+        "netWeight": {
+          "$ref": "#/definitions/netWeight"
+        },
+        "grossWeight": {
+          "$ref": "#/definitions/grossWeight"
+        },
+        "unitsOfWeight": {
+          "$ref": "#/definitions/unitsOfWeight"
+        },
+        "volume": {
+          "$ref": "#/definitions/volume"
+        },
+        "unitsOfVolume": {
+          "$ref": "#/definitions/unitsOfVolume"
+        },
+        "barcodes": {
+          "$ref": "#/definitions/barcodes"
+        }
+      },
+      "required": [
+        "version"
+      ]
+    },
+    "version": {
+      "description": "Defines version of the pack incase multiple versions are available. ",
+      "type": "number",
+      "default": 0
+    },
+    "depth": {
+      "description": "The depth of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Length, where UOM.UoM = PackID",
+      "type": "string",
+      "maxLength": 17
+    },
+    "height": {
+      "description": "The height of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Height, where UOM.UoM = PackID",
+      "type": "string",
+      "maxLength": 17
+    },
+    "width": {
+      "description": "The width of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Width, where UOM.UoM = PackID",
+      "type": "string",
+      "maxLength": 17
+    },
+    "unitsOfDimension": {
+      "description": "ISO 3 digit dimension code for height, width, depth. Mapped from I0016/ArticleHeader/Article/UoM/UoDISO",
+      "type": "string",
+      "maxLength": 3
+    },
+    "netWeight": {
+      "description": "The weight of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/Article.FoodsTrayWeight/VendorNetWeight, where UOM.UoM = PackID and current date",
+      "type": "string",
+      "maxLength": 15
+    },
+    "grossWeight": {
+      "description": "The weight of a given product. This is used to determine how products are to be displayed. For foods: Mapped from I0016/ArticleHeader/Article/UoM/Article.FoodsTrayWeight/VendorGrossWeight, where UOM.UoM = PackID and current date. For CnH: Mapped from I0016/ArticleHeader/Article/UoM/GrossWeight, where UOM.UoM = PackID",
+      "type": "string",
+      "maxLength": 15
+    },
+    "unitsOfWeight": {
+      "description": "ISO 3 digit dimension code for height, width, depth. Mapped from I0016/ArticleHeader/Article/UoM/WeightUoMISO, where UOM.UoM = Article.BaseUoM",
+      "type": "string",
+      "maxLength": 3
+    },
+    "volume": {
+      "description": "The weight of a given product. This is used to determine how products are to be displayed. Mapped from I0016/ArticleHeader/Article/UoM/volume, where UOM.UoM = Article.BaseUoM",
+      "type": "string",
+      "maxLength": 15
+    },
+    "unitsOfVolume": {
+      "description": "ISO 3 digit dimension code for height, width, depth. Mapped from I0016/ArticleHeader/Article/UoM/VolumeUoMISO, where UOM.UoM = Article.BaseUoM",
+      "type": "string",
+      "maxLength": 3
+    },
+    "barcodes": {
+      "description": "Ideally STIG but any barcode on the packaging used to identify the product trade pack",
+      "type": "object",
+      "properties": {
+        "outerPackGtin": {
+          "$ref": "#/definitions/outerPackGtin"
+        },
+        "barcodeByType": {
+          "$ref": "#/definitions/barcodeByType"
+        }
+      }
+    },
+    "outerPackGtin": {
+      "description": "Defines the type of barcode - GTIN. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is UnitDef and ZW, ZX, ZY, ZZ, ZU are gTIN \n\nMinimum characters: 8 \n\nMaximum characters: 14",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "description": "The actual barcode. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo  and I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat",
+        "type": "string",
+        "minLength": 8,
+        "maxLength": 14
+      }
+    },
+    "barcodeByType": {
+      "description": "Defines the barcode type and GTIN associated, based on the IntlArticleNoCat",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "properties": {
+          "barcodeType": {
+            "description": "Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is UnitDef and ZW, ZX, ZY, ZZ, ZU are gTIN. If IntlArticleNoCat ZW,ZX,ZY,ZZ then barcodeType = brandedOuterPacks. If IntlArticleNoCat is ZU then barcodeType = mandsOuterPacks ",
+            "type": "string",
+            "enum": [
+              "brandedOuterPacks",
+              "mandsOuterPacks",
+              "NotDefined"
+            ]
+          },
+          "outerPackGtin" : {
+            "description": "Defines the type of barcode - GTIN. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is UnitDef and ZW, ZX, ZY, ZZ, ZU are gTIN ",
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 14
+          }
+        }
+      }
+    }
+  },
   "items": {
-    "$ref": "../responses/product-pack.schema.json#/properties/productpack"
+    "type": "object",
+    "properties": {
+      "packID": {
+        "$ref": "#/definitions/packID"
+      },
+      "productId": {
+        "$ref": "#/definitions/productId"
+      },
+      "tradeItemFormat": {
+        "$ref": "#/definitions/tradeItemFormat"
+      },
+      "quantityUnits": {
+        "$ref": "#/definitions/quantityUnits"
+      },
+      "packVersion": {
+        "$ref": "#/definitions/packVersion"
+      }
+    },
+    "required": [
+      "packID",
+      "productId",
+      "tradeItemFormat",
+      "quantityUnits",
+      "packVersion"
+    ]
   }
 }

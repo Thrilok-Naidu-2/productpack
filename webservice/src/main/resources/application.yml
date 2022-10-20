@@ -107,7 +107,7 @@ spring:
       username: esdevuser
       database: dev-es-0001
       authentication-database: admin
-      packCollectionName: ProductPack_01
+      packCollectionName: product-pack-v5
       replicaset: dev-es-azure-eun-0001-shard-0
       port: 27017
 

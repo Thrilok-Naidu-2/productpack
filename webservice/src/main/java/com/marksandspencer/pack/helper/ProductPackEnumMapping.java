@@ -19,6 +19,5 @@ public class ProductPackEnumMapping implements EnumMapping {
 
         putEnumValues(AssortmentListType.values());
 
-
     }
 }

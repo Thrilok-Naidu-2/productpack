@@ -25,6 +25,9 @@
         "grossWeight":"0.000"
       }
     ],
+    "barcodes": {
+      "UPC": "29333080"
+    },
     "lastUpdatedSource":"2020-09-08T15:32:14Z",
     "messageId":"23e127c2f1e011eab24000001a80b5bf",
     "offset":"13874",

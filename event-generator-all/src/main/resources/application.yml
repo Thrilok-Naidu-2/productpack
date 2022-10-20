@@ -2,10 +2,31 @@ product:
   apiKey: DummyKey
   endpoint: http://localhost
 spring:
-  security:
-    user:
-      name: mfs
-      roles: USER
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      heartbeat-interval: 10000
+      max-poll-records: 10
+      properties:
+        max.poll.interval.ms: 10000
+        session.timeout.ms: 45000
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      acks: all
+      max-request-size: 25000000
+      properties:
+        spring.json.add.type.headers: false
+
+    listener:
+      idle-event-interval: 5
+      concurrency: 2
+      ack-mode: MANUAL_IMMEDIATE
+      poll-timeout: 10000
   main:
     allow-bean-definition-overriding: true
   config:
@@ -23,15 +44,14 @@ logging:
     com.marksandspencer: debug
     productpack-service-event-generator-all-aop: off
 kafka:
-  bootstrap-server: localhost:9092
   timeout: 10000
-  source-event-topic: es_raw_events_productpack_all_v1x00
-  group: local_packex_04
+  source-event-topic: gts-es-ds-pvt-a2030-product_pack-raw_events
+  group: gts-es-ds-productpack_event-generator-consumer
   concurrency: 2
   acks: all
   maxrequest-size: "25000000"
   sendEvents: true
-  dest-event-topic: es_events_productpack_all_v1x00
+  dest-event-topic: gts-es-ds-a2030-product_pack-full_doc_events
 
 
 
@@ -69,18 +89,25 @@ spring:
   config:
     activate:
       on-profile: dev
+  kafka:
+    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+    producer:
+      buffer-memory: 33554432
+      compression-type: gzip
+      retries: 3
+    properties:
+      security:
+        protocol: SASL_SSL
+      sasl:
+        mechanism: PLAIN
+
+kafka:
+  source-event-topic: gts-es-ds-pvt-a2030-product_pack-raw_events
+  group: gts-es-ds-productpack_event-generator-consumer
+  dest-event-topic: gts-es-ds-a2030-product_pack-full_doc_events
 
 security:
   azureConn: true
-
-kafka:
-  bootstrap-server: dev-eun-kafka-pip-0001.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0002.northeurope.cloudapp.azure.com:9092, dev-eun-kafka-pip-0003.northeurope.cloudapp.azure.com:9092
-  timeout: 10000
-  source-event-topic: es_raw_events_productpack_all_v1x00_dev
-  group: dev_packex_04
-  concurrency: 2
-  dest-event-topic: es_events_productpack_all_v1x00_dev
-
 
 baseProductUrl: productpack-service.dev.platform.mnscorp.net
 

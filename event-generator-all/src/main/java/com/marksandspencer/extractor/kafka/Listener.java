@@ -26,7 +26,7 @@ public class Listener {
 
     private CountDownLatch latch = new CountDownLatch(1);
 
-    @KafkaListener(topics = "${kafka.source-event-topic}")
+    @KafkaListener(id = "${kafka.group}", topics = "${kafka.source-event-topic}")
     public void listen(final ConsumerRecord<?, ?> record, Acknowledgment acknowledgment) {
         try {
             kafkaMessageHandler.process(record);

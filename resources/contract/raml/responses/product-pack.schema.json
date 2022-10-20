@@ -145,6 +145,21 @@
             }
           }
         },
+        "barcodesEnum": {
+          "description": "Ideally STIG but any barcode on the packaging used to identify the product trade pack",
+          "type": "object",
+          "properties": {
+            "upc": {
+              "$ref": "#/definitions/productpack/definitions/upc"
+            }
+          }
+        },
+        "upc": {
+          "description": "Defines the type of barcode - GTIN. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is UnitDef and ZW, ZX, ZY, ZZ, ZU are gTIN \n\nMinimum characters: 8 \n\nMaximum characters: 14",
+          "type": "string" ,
+          "minLength": 8 ,
+          "maxLength": 14
+        },
         "outerPackGtin": {
           "description": "Defines the type of barcode - GTIN. Mapping  is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNoCat where UoM is UnitDef and ZW, ZX, ZY, ZZ, ZU are gTIN \n\nMinimum characters: 8 \n\nMaximum characters: 14",
           "type": "array",
@@ -202,6 +217,9 @@
         },
         "packVersion": {
           "$ref": "#/definitions/productpack/definitions/packVersion"
+        },
+        "barcodes": {
+          "$ref": "#/definitions/productpack/definitions/barcodesEnum"
         }
       },
       "required": [

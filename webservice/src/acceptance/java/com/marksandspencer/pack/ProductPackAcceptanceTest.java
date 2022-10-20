@@ -100,7 +100,7 @@ public class ProductPackAcceptanceTest {
 
     private static final String QUANTITY_UNITS_PATH = "packs[0].quantityUnits";
 
-    private static final String BARCODES_PATH = "packs[0].barcodes.UPC";
+    private static final String BARCODES_PATH = "packs[0].barcodes.upc";
 
     private static final String LIST_SIZE = "packs.size()";
 

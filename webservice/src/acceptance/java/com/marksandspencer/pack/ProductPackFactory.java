@@ -2,7 +2,6 @@ package com.marksandspencer.pack;
 
 import com.marksandspencer.pack.domain.BarcodeByType;
 import com.marksandspencer.pack.domain.ProductPack;
-import com.marksandspencer.pack.domain.enums.BarcodeEnum;
 import com.marksandspencer.pack.domain.enums.BarcodeType;
 import com.marksandspencer.pack.domain.enums.TradeItemFormat;
 import org.springframework.data.domain.PageImpl;
@@ -10,7 +9,6 @@ import org.springframework.data.domain.PageImpl;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 
 public class ProductPackFactory {
 
@@ -51,7 +49,9 @@ public class ProductPackFactory {
         packVersionOne.setBarCodes(barcodesOne);
         packVersionListOne.add(packVersionOne);
         list_one.setPackVersion(packVersionListOne);
-
+        ProductPack.BarcodesEnum barcodesEnum_1 = new ProductPack.BarcodesEnum();
+        barcodesEnum_1.setUpc("29333080");
+        list_one.setBarcodes(barcodesEnum_1);
 
         final ProductPack list_two = new ProductPack();
 
@@ -81,6 +81,9 @@ public class ProductPackFactory {
         packVersionTwo.setBarCodes(barcodesTwo);
         packVersionListTwo.add(packVersionTwo);
         list_two.setPackVersion(packVersionListTwo);
+        ProductPack.BarcodesEnum barcodesEnum_2 = new ProductPack.BarcodesEnum();
+        barcodesEnum_2.setUpc("29333080");
+        list_two.setBarcodes(barcodesEnum_2);
 
         productPacks.add(list_one);
         productPacks.add(list_two);
@@ -135,9 +138,9 @@ public class ProductPackFactory {
         packVersions.setBarCodes(barcodes);
         packVersion.add(packVersions);
         productPack.setPackVersion(packVersion);
-        Map<BarcodeEnum, String> barcodeEnumStringMap = new HashMap<>();
-        barcodeEnumStringMap.put(BarcodeEnum.UPC, "29333080");
-        productPack.setBarcodes(barcodeEnumStringMap);
+        ProductPack.BarcodesEnum barcodesEnum = new ProductPack.BarcodesEnum();
+        barcodesEnum.setUpc("29333080");
+        productPack.setBarcodes(barcodesEnum);
         return productPack;
     }
 

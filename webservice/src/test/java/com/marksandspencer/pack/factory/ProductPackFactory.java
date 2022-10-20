@@ -2,7 +2,6 @@ package com.marksandspencer.pack.factory;
 
 import com.marksandspencer.pack.domain.BarcodeByType;
 import com.marksandspencer.pack.domain.ProductPack;
-import com.marksandspencer.pack.domain.enums.BarcodeEnum;
 import com.marksandspencer.pack.domain.enums.BarcodeType;
 import com.marksandspencer.pack.domain.enums.TradeItemFormat;
 import org.springframework.data.domain.PageImpl;
@@ -50,9 +49,9 @@ public class ProductPackFactory {
         packVersionOne.setBarCodes(barcodesOne);
         packVersionListOne.add(packVersionOne);
         list_one.setPackVersion(packVersionListOne);
-        Map<BarcodeEnum, String> barcodeEnumStringMap = new HashMap<>();
-        barcodeEnumStringMap.put(BarcodeEnum.UPC, "29333080");
-        list_one.setBarcodes(barcodeEnumStringMap);
+        ProductPack.BarcodesEnum barcodesEnum_1 = new ProductPack.BarcodesEnum();
+        barcodesEnum_1.setUpc("29333080");
+        list_one.setBarcodes(barcodesEnum_1);
 
 
         final ProductPack list_two = new ProductPack();
@@ -81,9 +80,9 @@ public class ProductPackFactory {
         packVersionTwo.setBarCodes(barcodesTwo);
         packVersionListTwo.add(packVersionTwo);
         list_two.setPackVersion(packVersionListTwo);
-        Map<BarcodeEnum, String> barcodeEnumStringMap2 = new HashMap<>();
-        barcodeEnumStringMap2.put(BarcodeEnum.UPC, "29333080");
-        list_two.setBarcodes(barcodeEnumStringMap2);
+        ProductPack.BarcodesEnum barcodesEnum_2 = new ProductPack.BarcodesEnum();
+        barcodesEnum_2.setUpc("29333080");
+        list_two.setBarcodes(barcodesEnum_2);
 
         productPacks.add(list_one);
         productPacks.add(list_two);
@@ -153,9 +152,9 @@ public class ProductPackFactory {
         packVersions.setBarCodes(barcodes);
         packVersion.add(packVersions);
         productPack.setPackVersion(packVersion);
-        Map<BarcodeEnum, String> barcodeEnumStringMap = new HashMap<>();
-        barcodeEnumStringMap.put(BarcodeEnum.UPC, "29333080");
-        productPack.setBarcodes(barcodeEnumStringMap);
+        ProductPack.BarcodesEnum barcodesEnum = new ProductPack.BarcodesEnum();
+        barcodesEnum.setUpc("29333080");
+        productPack.setBarcodes(barcodesEnum);
 
         return productPack;
     }

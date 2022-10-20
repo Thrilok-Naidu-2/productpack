@@ -4,7 +4,6 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.marksandspencer.pack.domain.enums.AssortmentListType;
-import com.marksandspencer.pack.domain.enums.BarcodeEnum;
 import com.marksandspencer.pack.domain.enums.TradeItemFormat;
 import io.swagger.v3.oas.annotations.media.Schema;
 import org.apache.commons.lang3.builder.EqualsBuilder;
@@ -12,10 +11,10 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 import org.apache.commons.lang3.builder.ToStringBuilder;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
 
 import java.time.Instant;
 import java.util.List;
-import java.util.Map;
 
 @JsonInclude(JsonInclude.Include.NON_EMPTY)
 @JsonIgnoreProperties(value = {"lastUpdatedSource"})
@@ -50,7 +49,7 @@ public class ProductPack {
 
     @JsonProperty
     @Schema(description = "Defines the legacy barcode(to be removed). Please refer to version/barcodes. The length of the barcode is determined by the barcode category. Mapping is from I0016/ArticleHeader/Article/UoM/EAN/IntlArticleNo where UoM is the baseUoM.")
-    private Map<BarcodeEnum, String> barcodes;
+    private BarcodesEnum barcodes;
 
     private Instant lastUpdatedSource;
 
@@ -94,11 +93,11 @@ public class ProductPack {
         this.packVersion = packVersion;
     }
 
-    public Map<BarcodeEnum, String> getBarcodes() {
+    public BarcodesEnum getBarcodes() {
         return barcodes;
     }
 
-    public void setBarcodes(Map<BarcodeEnum, String> barcodes) {
+    public void setBarcodes(BarcodesEnum barcodes) {
         this.barcodes = barcodes;
     }
 
@@ -370,6 +369,57 @@ public class ProductPack {
                     .append("volume", volume)
                     .append("unitsOfVolume", unitsOfVolume)
                     .append("barCodes", barcodes)
+                    .toString();
+        }
+    }
+
+    @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
+    public static class BarcodesEnum {
+
+        /**
+         * The UPC is set with only 8 digits.
+         */
+        @JsonProperty(value = "UPC")
+        @Schema(description = "Defines the UPC. Mapping is from I0016/ArticleHeader/Article/UOM/EAN.IntlArticleNo when I0016/ArticleHeader/Article/UOM/EAN. IntlArticleNoCat is one of Z1, Z2, Z9, ZA, ZF.")
+        @Field(value = "UPC")
+        private String upc;
+
+        public String getUpc() {
+            return upc;
+        }
+
+        public void setUpc(String upc) {
+            this.upc = upc;
+        }
+
+        @Override
+        public boolean equals(final Object o) {
+            if (this == o) {
+                return true;
+            }
+
+            if (!(o instanceof BarcodesEnum)) {
+                return false;
+            }
+
+            final BarcodesEnum barcodesEnum = (BarcodesEnum) o;
+
+            return new EqualsBuilder()
+                    .append(getUpc(), barcodesEnum.getUpc())
+                    .isEquals();
+        }
+
+        @Override
+        public int hashCode() {
+            return new HashCodeBuilder(17, 37)
+                    .append(getUpc())
+                    .toHashCode();
+        }
+
+        @Override
+        public String toString() {
+            return new ToStringBuilder(this)
+                    .append("upc", upc)
                     .toString();
         }
     }

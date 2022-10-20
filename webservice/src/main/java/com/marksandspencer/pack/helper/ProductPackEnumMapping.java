@@ -1,7 +1,6 @@
 package com.marksandspencer.pack.helper;
 
 import com.marksandspencer.pack.domain.enums.AssortmentListType;
-import com.marksandspencer.pack.domain.enums.BarcodeEnum;
 import com.marksandspencer.pack.domain.enums.BarcodeType;
 import com.marksandspencer.pack.domain.enums.TradeItemFormat;
 import com.marksandspencer.utils.enumconverters.EnumMapping;
@@ -19,8 +18,6 @@ public class ProductPackEnumMapping implements EnumMapping {
         putEnumValues(BarcodeType.values());
 
         putEnumValues(AssortmentListType.values());
-
-        putEnumValues(BarcodeEnum.values());
 
     }
 }

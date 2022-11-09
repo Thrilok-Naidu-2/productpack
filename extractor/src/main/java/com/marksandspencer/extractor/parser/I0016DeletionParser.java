@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.parser;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
+import com.marksandspencer.extractor.domain.persistence.FilteredProductPack;
 import com.marksandspencer.helper.product.ParserUtils;
 import org.springframework.stereotype.Component;
 
@@ -9,6 +10,8 @@ import java.util.stream.Collectors;
 
 @Component
 public class I0016DeletionParser {
+
+
 
     public List<String> parse(final I0016Message i0016Message) {
         final List<I0016Message.Article> messageArticles = ParserUtils.getArticlesFromI0016Message(i0016Message);
@@ -23,7 +26,8 @@ public class I0016DeletionParser {
     }
 
     private boolean isArticleToDelete(final I0016Message.Article article) {
-        return ParserUtils.articleShouldBeDeleted(article);
+        FilteredProductPack.FilteredIdWithReason filteredIdWithReason = new FilteredProductPack.FilteredIdWithReason();
+        return ParserUtils.articleShouldBeDeleted(article, filteredIdWithReason);
     }
 
 }

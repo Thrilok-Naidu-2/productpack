@@ -2,6 +2,7 @@ package com.marksandspencer.helper.product;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductPackConstants;
+import com.marksandspencer.extractor.domain.persistence.FilteredProductPack;
 import org.apache.commons.lang3.StringUtils;
 
 import static org.apache.commons.lang3.StringUtils.isNotBlank;
@@ -15,6 +16,14 @@ import static com.marksandspencer.utils.xstream.CommonUtils.notEmptyCollection;
  * Utility File to hold all common business methods
  */
 public class ParserUtils {
+
+    private static final String BARCODE_NOT_FOUND = "Article has no barcode.";
+
+    private static final String NOT_VALID_ARTICLE = "Article number is not valid.";
+
+    private static final String CATEGORY_MISMATCH = "Article category mismatch.";
+
+    private static final String STATUS_CODE = "Article status code is 08.";
 
     public static List<I0016Message.Article> getArticlesFromI0016Message(final I0016Message message) {
         List<I0016Message.Article> articles = Collections.emptyList();
@@ -44,22 +53,34 @@ public class ParserUtils {
                 || StringUtils.equals(articleCategory, "10");
     }
 
-    public static boolean articleShouldBeSaved(final I0016Message.Article article) {
-        return articleShouldBeSavedByCreationStatus(article) && articleHasUpcBarcode(article)
-                && articleWithValidArticleNoShouldBeSaved(article);
+    public static boolean articleShouldBeSaved(final I0016Message.Article article, final FilteredProductPack.FilteredIdWithReason filteredIdWithReason) {
+        return articleShouldBeSavedByCreationStatus(article, filteredIdWithReason) && articleHasUpcBarcode(article, filteredIdWithReason)
+                && articleWithValidArticleNoShouldBeSaved(article, filteredIdWithReason);
     }
 
-    public static boolean articleShouldBeDeleted(final I0016Message.Article article) {
-        return articleShouldBeDeletedByCreationStatus(article) || !articleHasUpcBarcode(article);
+    public static boolean articleShouldBeDeleted(final I0016Message.Article article, final FilteredProductPack.FilteredIdWithReason filteredIdWithReason) {
+        return articleShouldBeDeletedByCreationStatus(article, filteredIdWithReason) || !articleHasUpcBarcode(article, filteredIdWithReason);
     }
 
-    private static boolean articleShouldBeDeletedByCreationStatus(final I0016Message.Article article) {
-        return ProductPackConstants.STATUS_CODES_DELETE.contains(article.getCreationStatus());
+    private static boolean articleShouldBeDeletedByCreationStatus(final I0016Message.Article article, final FilteredProductPack.FilteredIdWithReason filteredIdWithReason) {
+        if (ProductPackConstants.STATUS_CODES_DELETE.contains(article.getCreationStatus())) {
+            filteredIdWithReason.setProductId(article.getArticleNo());
+            filteredIdWithReason.setReason(STATUS_CODE);
+            return true;
+        } else {
+            return false;
+        }
     }
 
-    private static boolean articleHasUpcBarcode(final I0016Message.Article article) {
+    private static boolean articleHasUpcBarcode(final I0016Message.Article article, final FilteredProductPack.FilteredIdWithReason filteredIdWithReason) {
         final List<I0016Message.Uom> uomList = article.getUomList();
-        return uomList != null && uomList.stream().anyMatch(ParserUtils::uomHasUpcBarcode);
+        if (uomList != null && uomList.stream().anyMatch(ParserUtils::uomHasUpcBarcode)) {
+            return true;
+        } else {
+            filteredIdWithReason.setProductId(article.getArticleNo());
+            filteredIdWithReason.setReason(BARCODE_NOT_FOUND);
+            return false;
+        }
     }
 
     private static boolean uomHasUpcBarcode(final I0016Message.Uom uom) {
@@ -67,12 +88,24 @@ public class ParserUtils {
         return eanList != null && eanList.stream().anyMatch(ean -> isNotBlank(ean.getIntlArticleNo()) && ProductPackConstants.UPC_BARCODE_INTL_ARTICLE_NOCAT_LIST.contains(ean.getIntlArticleNoCat()));
     }
 
-    private static boolean articleWithValidArticleNoShouldBeSaved(final I0016Message.Article article) {
-        return article.getArticleNo() != null && article.getArticleNo().matches("\\d+");
+    private static boolean articleWithValidArticleNoShouldBeSaved(final I0016Message.Article article, final FilteredProductPack.FilteredIdWithReason filteredIdWithReason) {
+        if (article.getArticleNo() != null && article.getArticleNo().matches("\\d+")) {
+            return true;
+        } else {
+            filteredIdWithReason.setProductId(article.getArticleNo());
+            filteredIdWithReason.setReason(NOT_VALID_ARTICLE);
+            return false;
+        }
     }
 
-    private static boolean articleShouldBeSavedByCreationStatus(final I0016Message.Article article) {
-        return ProductPackConstants.STATUS_CODES_AVAILABLE.contains(article.getCreationStatus());
+    private static boolean articleShouldBeSavedByCreationStatus(final I0016Message.Article article, final FilteredProductPack.FilteredIdWithReason filteredIdWithReason) {
+        if (ProductPackConstants.STATUS_CODES_AVAILABLE.contains(article.getCreationStatus())) {
+            return true;
+        } else {
+            filteredIdWithReason.setProductId(article.getArticleNo());
+            filteredIdWithReason.setReason(STATUS_CODE);
+            return false;
+        }
     }
 
     private static boolean articleShouldBeSavedByInternationalArticleNumber(final I0016Message.Article article) {

@@ -47,6 +47,9 @@ public class ApplicationConfig implements WebMvcConfigurer  {
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
 
+	@Value("${spring.data.mongodb.filteredProductPackCollectionName}")
+	private String filteredProductPackCollectionName;
+
 	@Bean
 	public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {
 		return MongoClientSettings
@@ -68,6 +71,14 @@ public class ApplicationConfig implements WebMvcConfigurer  {
 
 	public void setCollectionName(final String collectionName) {
 		this.collectionName = collectionName;
+	}
+
+	public String getFilteredProductPackCollectionName() {
+		return filteredProductPackCollectionName;
+	}
+
+	public void setFilteredProductPackCollectionName(String filteredProductPackCollectionName) {
+		this.filteredProductPackCollectionName = filteredProductPackCollectionName;
 	}
 
 	@Bean

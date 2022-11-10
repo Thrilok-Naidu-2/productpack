@@ -90,6 +90,11 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String STATUS_CODE = "Article status code is 08.";
 
+    private static final String BARCODE_NOT_FOUND = "Article has no barcode.";
+
+    private static final String NOT_VALID_ARTICLE = "Article number is not valid.";
+
+
 
     @BeforeAll
     public static void beforeAll() {
@@ -185,11 +190,21 @@ public class MessageProcessingAcceptanceTest {
     @Test
     public void shouldAddInFilteredCollectionWhenStatusIsDeleted() throws InterruptedException {
 
-        I0016Message.Article article = buildArticleFromFile();
+        I0016Message.Article article = buildArticleFromFile(FILE_NAME_PRODUCT_08_STATUS);
 
         assertFalse(ParserUtils.articleShouldBeSaved(article, filteredIdWithReason));
 
         assertEquals(STATUS_CODE, filteredIdWithReason.getReason());
+    }
+
+    @Test
+    public void shouldAddInFilteredCollectionWhenNoUpcBarcode() throws InterruptedException {
+
+        I0016Message.Article article = buildArticleFromFile(FILE_NAME_PRODUCT_DELETE_UPC);
+
+        assertFalse(ParserUtils.articleShouldBeSaved(article, filteredIdWithReason));
+
+        assertEquals(BARCODE_NOT_FOUND, filteredIdWithReason.getReason());
     }
 
     private void assertNumberOfRepositoryUpdatesForPack(final int expectedUpdates) throws InterruptedException {
@@ -264,8 +279,8 @@ public class MessageProcessingAcceptanceTest {
         return ids;
     }
 
-    private I0016Message.Article buildArticleFromFile() {
-        final String fileContents = FileUtils.readFile(MessageProcessingAcceptanceTest.FILE_NAME_PRODUCT_08_STATUS);
+    private I0016Message.Article buildArticleFromFile(final String fileName) {
+        final String fileContents = FileUtils.readFile(fileName);
         final I0016Message i0016Message = getI0016FromMessage(fileContents);
         return i0016Message.getPayload().getArticleHeader().getArticle().get(0);
     }

@@ -224,8 +224,6 @@ public class MessageProcessingAcceptanceTest {
         I0016Message.Article article = buildArticleFromFile(4);
 
         assertFalse(ParserUtils.isArticleCategoryToProcess(article.getArticleCategory()));
-
-        assertEquals(CATEGORY_MISMATCH, filteredIdWithReason.getReason());
     }
 
     private void assertNumberOfRepositoryUpdatesForPack(final int expectedUpdates) throws InterruptedException {

@@ -55,6 +55,7 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_PRODUCT_BARCODE_TYPE_ZF = "sample-product-barcodeType-zf.xml";
 
+    private static final String FILE_NAME_SAMPLE_FILTERED_ARTICLE = "sample-product-filtered-collection.xml";
 
     @RegisterExtension
     public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
@@ -94,7 +95,7 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String NOT_VALID_ARTICLE = "Article number is not valid.";
 
-
+    private static final String CATEGORY_MISMATCH = "Article category mismatch.";
 
     @BeforeAll
     public static void beforeAll() {
@@ -190,11 +191,41 @@ public class MessageProcessingAcceptanceTest {
     @Test
     public void shouldAddInFilteredCollectionWhenStatusIsDeleted() throws InterruptedException {
 
-        I0016Message.Article article = buildArticleFromFile(FILE_NAME_PRODUCT_08_STATUS);
+        I0016Message.Article article = buildArticleFromFile(1);
 
         assertFalse(ParserUtils.articleShouldBeSaved(article, filteredIdWithReason));
 
         assertEquals(STATUS_CODE, filteredIdWithReason.getReason());
+    }
+
+    @Test
+    public void shouldAddInFilteredCollectionWhenNoUpcBarcode() throws InterruptedException {
+
+        I0016Message.Article article = buildArticleFromFile(2);
+
+        assertFalse(ParserUtils.articleShouldBeSaved(article, filteredIdWithReason));
+
+        assertEquals(BARCODE_NOT_FOUND, filteredIdWithReason.getReason());
+    }
+
+    @Test
+    public void shouldAddInFilteredCollectionWhenArticleNoNotValid() throws InterruptedException {
+
+        I0016Message.Article article = buildArticleFromFile(3);
+
+        assertFalse(ParserUtils.articleShouldBeSaved(article, filteredIdWithReason));
+
+        assertEquals(NOT_VALID_ARTICLE, filteredIdWithReason.getReason());
+    }
+
+    @Test
+    public void shouldAddInFilteredCollectionWhenArticleCategoryIsNotValid() throws InterruptedException {
+
+        I0016Message.Article article = buildArticleFromFile(4);
+
+        assertFalse(ParserUtils.articleShouldBeSaved(article, filteredIdWithReason));
+
+        assertEquals(CATEGORY_MISMATCH, filteredIdWithReason.getReason());
     }
 
     private void assertNumberOfRepositoryUpdatesForPack(final int expectedUpdates) throws InterruptedException {
@@ -269,10 +300,10 @@ public class MessageProcessingAcceptanceTest {
         return ids;
     }
 
-    private I0016Message.Article buildArticleFromFile(final String fileName) {
-        final String fileContents = FileUtils.readFile(fileName);
+    private I0016Message.Article buildArticleFromFile(final int position) {
+        final String fileContents = FileUtils.readFile(FILE_NAME_SAMPLE_FILTERED_ARTICLE);
         final I0016Message i0016Message = getI0016FromMessage(fileContents);
-        return i0016Message.getPayload().getArticleHeader().getArticle().get(0);
+        return i0016Message.getPayload().getArticleHeader().getArticle().get(position);
     }
 
     private void assertTimeBetween(Instant time, Instant startTime, Instant endTime) {

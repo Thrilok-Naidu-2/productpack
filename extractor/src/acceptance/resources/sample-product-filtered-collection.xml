@@ -1,0 +1,3117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ns0:MnSDocument xmlns:ns0="marksspencer.com/is/2009/schemas/envelope/">
+    <ns0:Header>
+        <MessageId>58C5FE66B1B62510E10080000A9020E8</MessageId>
+        <CorrelationId>0000000011600593</CorrelationId>
+        <CreatedTimestamp>2017-03-14T13:23:03           </CreatedTimestamp>
+        <SourceApplicationName>SAP</SourceApplicationName>
+        <InterfaceId>I016</InterfaceId>
+        <InterfaceName>Article Master Distribution</InterfaceName>
+        <PayloadName>Article Update</PayloadName>
+        <BatchMessageCount>1</BatchMessageCount>
+        <BatchRecordCount>1</BatchRecordCount>
+        <ns0:IntegrationExtension>
+            <Extension name="" />
+            <TableName>EDI_DC40</TableName>
+            <Client>400</Client>
+            <IDocNum>0000000011600593</IDocNum>
+            <SAPIDocRel>731</SAPIDocRel>
+            <IDocStatus>30</IDocStatus>
+            <Direction>1</Direction>
+            <OutputMode>4</OutputMode>
+            <BasicTypeName>ZMDB_ARTMAS05</BasicTypeName>
+            <MessageType>ARTMAS</MessageType>
+            <SenderPort>SAPFCI</SenderPort>
+            <SenderPartnerType>LS</SenderPartnerType>
+            <SenderPartnerNum>FCICLNT400</SenderPartnerNum>
+            <ReceiverPort>FXICLNT470</ReceiverPort>
+            <ReceiverPartnerType>LS</ReceiverPartnerType>
+            <ReceiverPartnerNum>FXICLNT470</ReceiverPartnerNum>
+            <CreationDate>20170314</CreationDate>
+            <CreationTime>132303</CreationTime>
+            <Serialization>20170314132303</Serialization>
+            <MessageID>0000000011600593</MessageID>
+        </ns0:IntegrationExtension>
+    </ns0:Header>
+    <ns0:Payload>
+        <ns0:ArticleHeader>
+            <ParentArticleNo>000000000021200085</ParentArticleNo>
+            <ArticleType>Z002</ArticleType>
+            <MerchandiseCat>A51020102</MerchandiseCat>
+            <ArticleCategory>01</ArticleCategory>
+            <CharProf>ZSDIML</CharProf>
+            <BasicViewInd>X</BasicViewInd>
+            <ListingViewInd>X</ListingViewInd>
+            <SalesViewInd>X</SalesViewInd>
+            <LogisticsDCViewInd>X</LogisticsDCViewInd>
+            <LogisticsStoreViewInd>X</LogisticsStoreViewInd>
+            <POSViewInd>X</POSViewInd>
+            <Article>
+                <Function>005</Function>
+                <ArticleNo>000000021200085999</ArticleNo>
+                <ArticleCategory>02</ArticleCategory>
+                <CreatedOn>20110217</CreatedOn>
+                <CreatedBy>P1190726</CreatedBy>
+                <CommodityCode>1904101000</CommodityCode>
+                <LastChange>20170314</LastChange>
+                <ChangedBy>P9122786</ChangedBy>
+                <BaseUoM>EA</BaseUoM>
+                <BaseUoMISO>EA</BaseUoMISO>
+                <DocSheetsNo>000</DocSheetsNo>
+                <PurchValueKey>3</PurchValueKey>
+                <NetWeight>0.000</NetWeight>
+                <TransportationGroup>Z001</TransportationGroup>
+                <QtyGRSlips>0.000</QtyGRSlips>
+                <Season>SP10</Season>
+                <AllowedPackWeight>0.000</AllowedPackWeight>
+                <AllowedPackVol>0.000</AllowedPackVol>
+                <HUExWgtTolLimit>0.0</HUExWgtTolLimit>
+                <HUExVolTolLimit>0.0</HUExVolTolLimit>
+                <PackMatMaxFillPerc>0</PackMatMaxFillPerc>
+                <StackingFactor>0</StackingFactor>
+                <AuthGroup>T04</AuthGroup>
+                <MinRemainShelfLife>0</MinRemainShelfLife>
+                <TotalShelfLife>0</TotalShelfLife>
+                <StoragePercent>0</StoragePercent>
+                <ValidFrom>20110217</ValidFrom>
+                <DeletionDate>99991231</DeletionDate>
+                <SeasonYear>2010</SeasonYear>
+                <PriceBandCat>Z2</PriceBandCat>
+                <ExtMerchCat>2001</ExtMerchCat>
+                <ConfigurableArticle>000000000021200085</ConfigurableArticle>
+                <PricingRefArticle>000000000021200085</PricingRefArticle>
+                <CrossSiteArtStatusValidFrom>00000000</CrossSiteArtStatusValidFrom>
+                <ChainArtStatusValidFrom>00000000</ChainArtStatusValidFrom>
+                <NetContents>0.000</NetContents>
+                <CompPriceUnit>0</CompPriceUnit>
+                <GrossContents>0.000</GrossContents>
+                <PricingProfile>1</PricingProfile>
+                <GenItemCategoryGroup>NORM</GenItemCategoryGroup>
+                <AssortmentListType>A</AssortmentListType>
+                <PurchasingGroup>T04</PurchasingGroup>
+                <LoadingGroup>0001</LoadingGroup>
+                <ListedFromDateStore>00000000</ListedFromDateStore>
+                <ListedToDateStore>00000000</ListedToDateStore>
+                <ListedFromDateDC>00000000</ListedFromDateDC>
+                <ListedToDateDC>00000000</ListedToDateDC>
+                <SellFromDateStore>00000000</SellFromDateStore>
+                <SellToDateStore>00000000</SellToDateStore>
+                <SellFromDateDC>00000000</SellFromDateDC>
+                <SellToDateDC>00000000</SellToDateDC>
+                <ValuationClass>Z002</ValuationClass>
+                <ValuationMargin>0.00</ValuationMargin>
+                <CreationStatus>05</CreationStatus>
+                <BrandId>000</BrandId>
+                <FiberCode1Pct>000</FiberCode1Pct>
+                <FiberCode2Pct>000</FiberCode2Pct>
+                <FiberCode3Pct>000</FiberCode3Pct>
+                <FiberCode4Pct>000</FiberCode4Pct>
+                <FiberCode5Pct>000</FiberCode5Pct>
+                <PackMatMaxCapacity>0.000</PackMatMaxCapacity>
+                <HUOvercapacityTolerance>0.0</HUOvercapacityTolerance>
+                <PackMatMaxLength>0.000</PackMatMaxLength>
+                <PackMatMaxWidth>0.000</PackMatMaxWidth>
+                <PackMatMaxHeight>0.000</PackMatMaxHeight>
+                <QuarantinePeriod>0</QuarantinePeriod>
+                <SegregationCode>00</SegregationCode>
+                <OrderType>D </OrderType>
+                <AlcoholPercentage>0.0</AlcoholPercentage>
+                <Facing>00</Facing>
+                <Front>0</Front>
+                <BarcodeReqInd />
+                <DisplayMethod>S</DisplayMethod>
+                <DisplayOrientation />
+                <SuspRevDate>00000000</SuspRevDate>
+                <DeliveryMethod />
+                <DeliveryMethodStartDate />
+                <SubDept />
+                <Stroke>1136</Stroke>
+                <ColourCode>Y0</ColourCode>
+                <ReprocesComplexInd />
+                <PrimSizeRange>R2</PrimSizeRange>
+                <PrimSizeIndex>01</PrimSizeIndex>
+                <SecSizeRange />
+                <SecSizeIndex />
+                <BuyingRatio>1</BuyingRatio>
+                <CoreNewness>02</CoreNewness>
+                <TillCardInd></TillCardInd>
+                <LicensedCharacter>00</LicensedCharacter>
+                <CustomsDutyPrefInd>N</CustomsDutyPrefInd>
+                <MASRange>000</MASRange>
+                <CustomMadeInd />
+                <DesignRefNo />
+                <FlowLineInd>X</FlowLineInd>
+                <CustomsDutyGrp>0.0</CustomsDutyGrp>
+                <LaunchPackId />
+                <PartPackNo>00000000</PartPackNo>
+                <PartPackMasterComponent />
+                <PrimSizeDesc>1SIZE</PrimSizeDesc>
+                <SecSizeDesc />
+                <TransGroupDesc>Boxed</TransGroupDesc>
+                <PriceBandCatDesc>Better</PriceBandCatDesc>
+                <ColourGrpCode>000008</ColourGrpCode>
+                <CoreNewnessDesc>OLD NEWNESS(DO NOT USE)</CoreNewnessDesc>
+                <BrandDesc>M&amp;S Brand</BrandDesc>
+                <MerchandiseCatDesc>TECH-HOME VIDEO/DVD</MerchandiseCatDesc>
+                <ARMethodNonOutlets />
+                <ARMethodNonOutletsDesc />
+                <ARMethodOutlets />
+                <ARMethodOutletsDesc />
+                <POApproval />
+                <POApprovalDesc />
+                <SupplyChainType />
+                <ExtMerchandiseCatDesc>Home Product</ExtMerchandiseCatDesc>
+                <MasterDisplayGrpCode />
+                <MasterDisplayGrpDesc />
+                <PartSetQty>00</PartSetQty>
+                <ColourDesc>BLACK</ColourDesc>
+                <EcomExclDesc />
+                <StrokeCategory />
+                <KwInd />
+                <HazChemInd />
+                <Characteristic>
+                    <Function>005</Function>
+                    <CharacteristicName>PSIZEL</CharacteristicName>
+                    <CharacteristicValue>R201</CharacteristicValue>
+                </Characteristic>
+                <Characteristic>
+                    <Function>005</Function>
+                    <CharacteristicName>ZCOLOUR</CharacteristicName>
+                    <CharacteristicValue>Y0</CharacteristicValue>
+                </Characteristic>
+                <ArticleDescription>
+                    <Function>005</Function>
+                    <LangKey>E</LangKey>
+                    <LangKeyISO>EN</LangKeyISO>
+                    <ArticleDesc>1136  PANA PTX60 H/THEA  Y0, 1SIZE</ArticleDesc>
+                </ArticleDescription>
+                <UOM>
+                    <Function>005</Function>
+                    <UoM>DIS</UoM>
+                    <UoMISO>DIS</UoMISO>
+                    <UoMToBaseUoMNumerator>1</UoMToBaseUoMNumerator>
+                    <UoMToBaseUoMDenominator>1</UoMToBaseUoMDenominator>
+                    <Length>0.000</Length>
+                    <Width>0.000</Width>
+                    <Height>0.000</Height>
+                    <UoD>MM</UoD>
+                    <UoDISO>MMT</UoDISO>
+                    <Volume>0.000</Volume>
+                    <VolumeUOM>MMQ</VolumeUOM>
+                    <VolumeUOMISO>MMQ</VolumeUOMISO>
+                    <GrossWeight>0.000</GrossWeight>
+                    <WeightUoM>KG</WeightUoM>
+                    <WeightUoMISO>KGM</WeightUoMISO>
+                    <DisplayUoM>DIS</DisplayUoM>
+                    <DisplayUoMISO>DIS</DisplayUoMISO>
+                    <NestingFactor>0</NestingFactor>
+                    <MaxStackingFactor>0</MaxStackingFactor>
+                    <CapacityUsage>0.000</CapacityUsage>
+                </UOM>
+                <UOM>
+                    <Function>005</Function>
+                    <UoM>EA</UoM>
+                    <UoMISO>EA</UoMISO>
+                    <UoMToBaseUoMNumerator>1</UoMToBaseUoMNumerator>
+                    <UoMToBaseUoMDenominator>1</UoMToBaseUoMDenominator>
+                    <MainIntlArticleNo>06478636</MainIntlArticleNo>
+                    <MainIntlArticleNoCat>Z1</MainIntlArticleNoCat>
+                    <Length>0.000</Length>
+                    <Width>0.000</Width>
+                    <Height>0.000</Height>
+                    <UoD>MM</UoD>
+                    <UoDISO>MMT</UoDISO>
+                    <Volume>0.000</Volume>
+                    <VolumeUOM>MMQ</VolumeUOM>
+                    <VolumeUOMISO>MMQ</VolumeUOMISO>
+                    <GrossWeight>0.000</GrossWeight>
+                    <WeightUoM>KG</WeightUoM>
+                    <WeightUoMISO>KGM</WeightUoMISO>
+                    <DisplayUoM>EA</DisplayUoM>
+                    <DisplayUoMISO>EA</DisplayUoMISO>
+                    <NestingFactor>0</NestingFactor>
+                    <MaxStackingFactor>0</MaxStackingFactor>
+                    <CapacityUsage>0.000</CapacityUsage>
+                    <EAN>
+                        <Function>005</Function>
+                        <IntlArticleNo>06478636</IntlArticleNo>
+                        <IntlArticleNoCat>Z1</IntlArticleNoCat>
+                    </EAN>
+                    <UoMArtText>
+                        <ArticleNo>000000021200085999</ArticleNo>
+                        <Function>005</Function>
+                        <LangKey>E</LangKey>
+                        <LangKeyISO>FR</LangKeyISO>
+                        <TextID>02</TextID>
+                        <ConsecutiveNo>01</ConsecutiveNo>
+                        <UoMArticleDesc>PANA PTX60 H/THEA</UoMArticleDesc>
+                        <GenAltUOM>EA</GenAltUOM>
+                    </UoMArtText>
+                </UOM>
+                <UOM>
+                    <Function>005</Function>
+                    <UoM>I01</UoM>
+                    <UoMISO>I01</UoMISO>
+                    <UoMToBaseUoMNumerator>2</UoMToBaseUoMNumerator>
+                    <UoMToBaseUoMDenominator>1</UoMToBaseUoMDenominator>
+                    <Length>360.000</Length>
+                    <Width>640.000</Width>
+                    <Height>320.000</Height>
+                    <UoD>MM</UoD>
+                    <UoDISO>MMT</UoDISO>
+                    <Volume>73728000.000</Volume>
+                    <VolumeUOM>MMQ</VolumeUOM>
+                    <VolumeUOMISO>MMQ</VolumeUOMISO>
+                    <GrossWeight>0.000</GrossWeight>
+                    <WeightUoM>KG</WeightUoM>
+                    <WeightUoMISO>KGM</WeightUoMISO>
+                    <DisplayUoM>I01</DisplayUoM>
+                    <DisplayUoMISO>I01</DisplayUoMISO>
+                    <NestingFactor>0</NestingFactor>
+                    <MaxStackingFactor>0</MaxStackingFactor>
+                    <CapacityUsage>0.000</CapacityUsage>
+                </UOM>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>CN</DepCtry>
+                    <DepCtryISO>CN</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>1</OutputTaxClass1>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>GB</DepCtry>
+                    <DepCtryISO>GB</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>1</OutputTaxClass1>
+                    <InputTaxInd>1</InputTaxInd>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>GG</DepCtry>
+                    <DepCtryISO>GG</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>1</OutputTaxClass1>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>HK</DepCtry>
+                    <DepCtryISO>HK</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>0</OutputTaxClass1>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>IE</DepCtry>
+                    <DepCtryISO>IE</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>1</OutputTaxClass1>
+                    <InputTaxInd>1</InputTaxInd>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>IN</DepCtry>
+                    <DepCtryISO>IN</DepCtryISO>
+                    <OutputTaxCat1>JTX1</OutputTaxCat1>
+                    <OutputTaxClass1>1</OutputTaxClass1>
+                    <OutputTaxCat2>JTX2</OutputTaxCat2>
+                    <OutputTaxClass2>1</OutputTaxClass2>
+                    <OutputTaxCat3>JTX3</OutputTaxCat3>
+                    <OutputTaxClass3>1</OutputTaxClass3>
+                    <OutputTaxCat4>JTX4</OutputTaxCat4>
+                    <OutputTaxClass4>1</OutputTaxClass4>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>JE</DepCtry>
+                    <DepCtryISO>JE</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>1</OutputTaxClass1>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>LK</DepCtry>
+                    <DepCtryISO>LK</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>0</OutputTaxClass1>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>SG</DepCtry>
+                    <DepCtryISO>SG</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>0</OutputTaxClass1>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>TR</DepCtry>
+                    <DepCtryISO>TR</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>0</OutputTaxClass1>
+                </Tax>
+                <Sales>
+                    <Function>005</Function>
+                    <SalesOrg>1000</SalesOrg>
+                    <DistributionChannel>01</DistributionChannel>
+                    <CashDiscInd>X</CashDiscInd>
+                    <DChainArtStatusValidFrom>00000000</DChainArtStatusValidFrom>
+                    <MinOrderQuantity>0.000</MinOrderQuantity>
+                    <MinDelQuantity>0.000</MinDelQuantity>
+                    <MinMTOQuantity>0.000</MinMTOQuantity>
+                    <DeliveryUnitQuantity>0.000</DeliveryUnitQuantity>
+                    <ItemCatGroup>NORM</ItemCatGroup>
+                    <PricingRefArt>000000000021200085</PricingRefArt>
+                    <ListedFromDateStore>00000000</ListedFromDateStore>
+                    <ListedToDateStore>00000000</ListedToDateStore>
+                    <ListedFromDateDC>00000000</ListedFromDateDC>
+                    <ListedToDateDC>00000000</ListedToDateDC>
+                    <SellFromDateStore>20110217</SellFromDateStore>
+                    <SellToDateStore>99991231</SellToDateStore>
+                    <SellFromDateDC>20110217</SellFromDateDC>
+                    <SellToDateDC>99991231</SellToDateDC>
+                    <MaxDelQuantity>0.000</MaxDelQuantity>
+                    <PriceBandCat>Z2</PriceBandCat>
+                    <VatablePercentage>0.00</VatablePercentage>
+                    <WEEE1 />
+                    <WEEE2 />
+                </Sales>
+                <Sales>
+                    <Function>005</Function>
+                    <SalesOrg>3000</SalesOrg>
+                    <DistributionChannel>01</DistributionChannel>
+                    <CashDiscInd>X</CashDiscInd>
+                    <DChainArtStatusValidFrom>00000000</DChainArtStatusValidFrom>
+                    <MinOrderQuantity>0.000</MinOrderQuantity>
+                    <MinDelQuantity>0.000</MinDelQuantity>
+                    <MinMTOQuantity>0.000</MinMTOQuantity>
+                    <DeliveryUnitQuantity>0.000</DeliveryUnitQuantity>
+                    <ItemCatGroup>NORM</ItemCatGroup>
+                    <PricingRefArt>000000000021200085</PricingRefArt>
+                    <ListedFromDateStore>00000000</ListedFromDateStore>
+                    <ListedToDateStore>00000000</ListedToDateStore>
+                    <ListedFromDateDC>00000000</ListedFromDateDC>
+                    <ListedToDateDC>00000000</ListedToDateDC>
+                    <SellFromDateStore>20110217</SellFromDateStore>
+                    <SellToDateStore>99991231</SellToDateStore>
+                    <SellFromDateDC>20110217</SellFromDateDC>
+                    <SellToDateDC>99991231</SellToDateDC>
+                    <MaxDelQuantity>0.000</MaxDelQuantity>
+                    <PriceBandCat>Z2</PriceBandCat>
+                    <VatablePercentage>0.00</VatablePercentage>
+                    <WEEE1 />
+                    <WEEE2 />
+                </Sales>
+                <POS>
+                    <Function>005</Function>
+                    <SalesOrg>1000</SalesOrg>
+                    <DistrributionChannel>01</DistrributionChannel>
+                    <SellFromDateStore>20110217</SellFromDateStore>
+                    <SellToDateStore>99991231</SellToDateStore>
+                    <DChainArtStatusValidFrom>00000000</DChainArtStatusValidFrom>
+                    <CustNightsLife>0</CustNightsLife>
+                    <UnitType>LI</UnitType>
+                    <TVLicenseRqd />
+                    <CouponAcceptInd>00</CouponAcceptInd>
+                    <ServiceWarranty>01</ServiceWarranty>
+                    <EatInInd />
+                    <QtyRepeatLmt />
+                    <ScalesGroup>2</ScalesGroup>
+                </POS>
+                <POS>
+                    <Function>005</Function>
+                    <SalesOrg>3000</SalesOrg>
+                    <DistrributionChannel>01</DistrributionChannel>
+                    <SellFromDateStore>20110217</SellFromDateStore>
+                    <SellToDateStore>99991231</SellToDateStore>
+                    <DChainArtStatusValidFrom>00000000</DChainArtStatusValidFrom>
+                    <CustNightsLife>0</CustNightsLife>
+                    <UnitType />
+                    <TVLicenseRqd />
+                    <CouponAcceptInd>00</CouponAcceptInd>
+                    <ServiceWarranty>01</ServiceWarranty>
+                    <EatInInd />
+                    <QtyRepeatLmt />
+                </POS>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>08</HierarchyLevel>
+                    <HierarchyNode>G8-T0441V</HierarchyNode>
+                    <HierarchyNodeDesc>PANASONIC</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>07</HierarchyLevel>
+                    <HierarchyNode>G7-T0456</HierarchyNode>
+                    <HierarchyNodeDesc>HOME THEATRE</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>06</HierarchyLevel>
+                    <HierarchyNode>G6-T048</HierarchyNode>
+                    <HierarchyNodeDesc>HOME VIDEO</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>05</HierarchyLevel>
+                    <HierarchyNode>G5-T04</HierarchyNode>
+                    <HierarchyNodeDesc>TECHNOLOGY</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>04</HierarchyLevel>
+                    <HierarchyNode>G4-30</HierarchyNode>
+                    <HierarchyNodeDesc>Gifting</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>03</HierarchyLevel>
+                    <HierarchyNode>G3-05</HierarchyNode>
+                    <HierarchyNodeDesc>HOME FURNISHINGS</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>02</HierarchyLevel>
+                    <HierarchyNode>G2-GM</HierarchyNode>
+                    <HierarchyNodeDesc>GM1</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>01</HierarchyLevel>
+                    <HierarchyNode>MS</HierarchyNode>
+                    <HierarchyNodeDesc>M&amp;S Active Hierarchy</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <Season>
+                    <Function>005</Function>
+                    <Season>AU10</Season>
+                    <SeasonYear>2010</SeasonYear>
+                </Season>
+                <Season>
+                    <Function>005</Function>
+                    <Season>SP10</Season>
+                    <SeasonYear>2010</SeasonYear>
+                </Season>
+                <Season>
+                    <Function>005</Function>
+                    <Season>SP14</Season>
+                    <SeasonYear>2014</SeasonYear>
+                </Season>
+                <Site>
+                    <Function>005</Function>
+                    <Site>Z101</Site>
+                    <PurchasingGroup>T04</PurchasingGroup>
+                    <RPType>ND</RPType>
+                    <PlannedDelTime>0</PlannedDelTime>
+                    <GRProcessingTime>0</GRProcessingTime>
+                    <PeriodInd>W</PeriodInd>
+                    <AssemblyScrapPerc>0.00</AssemblyScrapPerc>
+                    <ProcType>X</ProcType>
+                    <ReorderPoint>0.000</ReorderPoint>
+                    <SafetyStock>0.000</SafetyStock>
+                    <MinLotSize>0.000</MinLotSize>
+                    <MaxLotSize>0.000</MaxLotSize>
+                    <FixedLotSize>0.000</FixedLotSize>
+                    <RoundingValue>0.000</RoundingValue>
+                    <MaxStockLevel>0.000</MaxStockLevel>
+                    <OrderingCosts>0.0000</OrderingCosts>
+                    <EffectiveOutDate>00000000</EffectiveOutDate>
+                    <InHouseProductionTime>0</InHouseProductionTime>
+                    <MaxStoragePeriod>0</MaxStoragePeriod>
+                    <ReplenLeadTime>0</ReplenLeadTime>
+                    <LoadingGroup>0001</LoadingGroup>
+                    <ServiceLevel>0.0</ServiceLevel>
+                    <AvailabilityCheck>KP</AvailabilityCheck>
+                    <ShippingSetupTime>0.00</ShippingSetupTime>
+                    <ShippingBaseQuantity>0.000</ShippingBaseQuantity>
+                    <ShippingProcessingTime>0.00</ShippingProcessingTime>
+                    <ProfitCentre>DUMMY</ProfitCentre>
+                    <PlanningTimeFence>000</PlanningTimeFence>
+                    <ConsumpPdBackward>000</ConsumpPdBackward>
+                    <ConsumpPdForward>000</ConsumpPdForward>
+                    <CompScrapPerc>0.00</CompScrapPerc>
+                    <TaktTime>0</TaktTime>
+                    <RefArtConsToDate>00000000</RefArtConsToDate>
+                    <RefArtConsMultiplier>0.00</RefArtConsMultiplier>
+                    <ForecastAutoReset>X</ForecastAutoReset>
+                    <ExemCertificateNo>00000000</ExemCertificateNo>
+                    <ExemCertificateIssDate>00000000</ExemCertificateIssDate>
+                    <InspectionInterval>0</InspectionInterval>
+                    <DefaultSLoc>0001</DefaultSLoc>
+                    <SafetyTime>00</SafetyTime>
+                    <SSArtStatusValidFrom>00000000</SSArtStatusValidFrom>
+                    <DistributionProfile>001</DistributionProfile>
+                    <UnderdeliveryTolLimit>0.0</UnderdeliveryTolLimit>
+                    <OverdeliveryTolLimit>0.0</OverdeliveryTolLimit>
+                    <ProcSetupTime>0.00</ProcSetupTime>
+                    <ProcessingTime>0.00</ProcessingTime>
+                    <ProcBaseQuantity>0.000</ProcBaseQuantity>
+                    <InteroperationTime>0.00</InteroperationTime>
+                    <LotSizeProductCosting>1.000</LotSizeProductCosting>
+                    <MinSafetyStock>0.000</MinSafetyStock>
+                    <GIProcessingTime>0</GIProcessingTime>
+                    <MinTargetRoC>000</MinTargetRoC>
+                    <MaxTargetRoC>000</MaxTargetRoC>
+                    <TargetStock>0.000</TargetStock>
+                    <OrderEndDate>00000000</OrderEndDate>
+                    <OrderStartDate>00000000</OrderStartDate>
+                    <AgeRestrictionCode />
+                    <CountLineInd />
+                    <TradingPattern />
+                    <SalesProfile >2590</SalesProfile>
+                    <TradingPatternDesc />
+                    <SalesProfileDesc >MEALS</SalesProfileDesc>
+                    <WharehousingData1 />
+                    <WharehousingData2 />
+                    <WharehousingData3 />
+                    <WharehousingData4 />
+                    <WharehousingData5 />
+                    <WharehousingData6 />
+                    <PackagingGrp />
+                    <CatalogueGrp />
+                    <EstimationDate>20171203</EstimationDate>
+                </Site>
+                <Site>
+                    <Function>005</Function>
+                    <Site>Z102</Site>
+                    <PurchasingGroup>T04</PurchasingGroup>
+                    <RPType>ND</RPType>
+                    <PlannedDelTime>0</PlannedDelTime>
+                    <GRProcessingTime>0</GRProcessingTime>
+                    <PeriodInd>W</PeriodInd>
+                    <AssemblyScrapPerc>0.00</AssemblyScrapPerc>
+                    <ProcType>X</ProcType>
+                    <ReorderPoint>0.000</ReorderPoint>
+                    <SafetyStock>0.000</SafetyStock>
+                    <MinLotSize>0.000</MinLotSize>
+                    <MaxLotSize>0.000</MaxLotSize>
+                    <FixedLotSize>0.000</FixedLotSize>
+                    <RoundingValue>0.000</RoundingValue>
+                    <MaxStockLevel>0.000</MaxStockLevel>
+                    <OrderingCosts>0.0000</OrderingCosts>
+                    <EffectiveOutDate>00000000</EffectiveOutDate>
+                    <InHouseProductionTime>0</InHouseProductionTime>
+                    <MaxStoragePeriod>0</MaxStoragePeriod>
+                    <ReplenLeadTime>0</ReplenLeadTime>
+                    <LoadingGroup>0001</LoadingGroup>
+                    <ServiceLevel>0.0</ServiceLevel>
+                    <AvailabilityCheck>KP</AvailabilityCheck>
+                    <ShippingSetupTime>0.00</ShippingSetupTime>
+                    <ShippingBaseQuantity>0.000</ShippingBaseQuantity>
+                    <ShippingProcessingTime>0.00</ShippingProcessingTime>
+                    <ProfitCentre>DUMMY</ProfitCentre>
+                    <PlanningTimeFence>000</PlanningTimeFence>
+                    <ConsumpPdBackward>000</ConsumpPdBackward>
+                    <ConsumpPdForward>000</ConsumpPdForward>
+                    <CompScrapPerc>0.00</CompScrapPerc>
+                    <TaktTime>0</TaktTime>
+                    <NegativeStocksInd>X</NegativeStocksInd>
+                    <RefArtConsToDate>00000000</RefArtConsToDate>
+                    <RefArtConsMultiplier>0.00</RefArtConsMultiplier>
+                    <ForecastAutoReset>X</ForecastAutoReset>
+                    <ExemCertificateNo>00000000</ExemCertificateNo>
+                    <ExemCertificateIssDate>00000000</ExemCertificateIssDate>
+                    <InspectionInterval>0</InspectionInterval>
+                    <DefaultSLoc>0001</DefaultSLoc>
+                    <SafetyTime>00</SafetyTime>
+                    <SSArtStatusValidFrom>00000000</SSArtStatusValidFrom>
+                    <UnderdeliveryTolLimit>0.0</UnderdeliveryTolLimit>
+                    <OverdeliveryTolLimit>0.0</OverdeliveryTolLimit>
+                    <ProcSetupTime>0.00</ProcSetupTime>
+                    <ProcessingTime>0.00</ProcessingTime>
+                    <ProcBaseQuantity>0.000</ProcBaseQuantity>
+                    <InteroperationTime>0.00</InteroperationTime>
+                    <LotSizeProductCosting>1.000</LotSizeProductCosting>
+                    <MinSafetyStock>0.000</MinSafetyStock>
+                    <GIProcessingTime>0</GIProcessingTime>
+                    <MinTargetRoC>000</MinTargetRoC>
+                    <MaxTargetRoC>000</MaxTargetRoC>
+                    <TargetStock>0.000</TargetStock>
+                    <OrderEndDate>00000000</OrderEndDate>
+                    <OrderStartDate>00000000</OrderStartDate>
+                    <AgeRestrictionCode />
+                    <CountLineInd />
+                    <TradingPattern />
+                    <SalesProfile >2519</SalesProfile>
+                    <TradingPatternDesc />
+                    <SalesProfileDesc >WINES &amp; DRINKS</SalesProfileDesc>
+                    <WharehousingData1 />
+                    <WharehousingData2 />
+                    <WharehousingData3 />
+                    <WharehousingData4 />
+                    <WharehousingData5 />
+                    <WharehousingData6 />
+                    <PackagingGrp />
+                    <CatalogueGrp />
+                    <EstimationDate>20171203</EstimationDate>
+                </Site>
+            </Article>
+            <Article>
+                <Function>005</Function>
+                <ArticleNo>000000021200085999</ArticleNo>
+                <ArticleCategory>05</ArticleCategory>
+                <CreatedOn>20110217</CreatedOn>
+                <CreatedBy>P1190726</CreatedBy>
+                <CommodityCode>1904101000</CommodityCode>
+                <LastChange>20170314</LastChange>
+                <ChangedBy>P9122786</ChangedBy>
+                <BaseUoM>EA</BaseUoM>
+                <BaseUoMISO>EA</BaseUoMISO>
+                <DocSheetsNo>000</DocSheetsNo>
+                <PurchValueKey>3</PurchValueKey>
+                <NetWeight>0.000</NetWeight>
+                <TransportationGroup>Z001</TransportationGroup>
+                <QtyGRSlips>0.000</QtyGRSlips>
+                <Season>SP10</Season>
+                <AllowedPackWeight>0.000</AllowedPackWeight>
+                <AllowedPackVol>0.000</AllowedPackVol>
+                <HUExWgtTolLimit>0.0</HUExWgtTolLimit>
+                <HUExVolTolLimit>0.0</HUExVolTolLimit>
+                <PackMatMaxFillPerc>0</PackMatMaxFillPerc>
+                <StackingFactor>0</StackingFactor>
+                <AuthGroup>T04</AuthGroup>
+                <MinRemainShelfLife>0</MinRemainShelfLife>
+                <TotalShelfLife>0</TotalShelfLife>
+                <StoragePercent>0</StoragePercent>
+                <ValidFrom>20110217</ValidFrom>
+                <DeletionDate>99991231</DeletionDate>
+                <SeasonYear>2010</SeasonYear>
+                <PriceBandCat>Z2</PriceBandCat>
+                <ExtMerchCat>2001</ExtMerchCat>
+                <ConfigurableArticle>000000000021200085</ConfigurableArticle>
+                <PricingRefArticle>000000000021200085</PricingRefArticle>
+                <CrossSiteArtStatusValidFrom>00000000</CrossSiteArtStatusValidFrom>
+                <ChainArtStatusValidFrom>00000000</ChainArtStatusValidFrom>
+                <NetContents>0.000</NetContents>
+                <CompPriceUnit>0</CompPriceUnit>
+                <GrossContents>0.000</GrossContents>
+                <PricingProfile>1</PricingProfile>
+                <GenItemCategoryGroup>NORM</GenItemCategoryGroup>
+                <AssortmentListType>A</AssortmentListType>
+                <PurchasingGroup>T04</PurchasingGroup>
+                <LoadingGroup>0001</LoadingGroup>
+                <ListedFromDateStore>00000000</ListedFromDateStore>
+                <ListedToDateStore>00000000</ListedToDateStore>
+                <ListedFromDateDC>00000000</ListedFromDateDC>
+                <ListedToDateDC>00000000</ListedToDateDC>
+                <SellFromDateStore>00000000</SellFromDateStore>
+                <SellToDateStore>00000000</SellToDateStore>
+                <SellFromDateDC>00000000</SellFromDateDC>
+                <SellToDateDC>00000000</SellToDateDC>
+                <ValuationClass>Z002</ValuationClass>
+                <ValuationMargin>0.00</ValuationMargin>
+                <CreationStatus>08</CreationStatus>
+                <BrandId>000</BrandId>
+                <FiberCode1Pct>000</FiberCode1Pct>
+                <FiberCode2Pct>000</FiberCode2Pct>
+                <FiberCode3Pct>000</FiberCode3Pct>
+                <FiberCode4Pct>000</FiberCode4Pct>
+                <FiberCode5Pct>000</FiberCode5Pct>
+                <PackMatMaxCapacity>0.000</PackMatMaxCapacity>
+                <HUOvercapacityTolerance>0.0</HUOvercapacityTolerance>
+                <PackMatMaxLength>0.000</PackMatMaxLength>
+                <PackMatMaxWidth>0.000</PackMatMaxWidth>
+                <PackMatMaxHeight>0.000</PackMatMaxHeight>
+                <QuarantinePeriod>0</QuarantinePeriod>
+                <SegregationCode>00</SegregationCode>
+                <OrderType>D </OrderType>
+                <AlcoholPercentage>0.0</AlcoholPercentage>
+                <Facing>00</Facing>
+                <Front>0</Front>
+                <BarcodeReqInd />
+                <DisplayMethod>S</DisplayMethod>
+                <DisplayOrientation />
+                <SuspRevDate>00000000</SuspRevDate>
+                <DeliveryMethod />
+                <DeliveryMethodStartDate />
+                <SubDept />
+                <Stroke>1136</Stroke>
+                <ColourCode>Y0</ColourCode>
+                <ReprocesComplexInd />
+                <PrimSizeRange>R2</PrimSizeRange>
+                <PrimSizeIndex>01</PrimSizeIndex>
+                <SecSizeRange />
+                <SecSizeIndex />
+                <BuyingRatio>1</BuyingRatio>
+                <CoreNewness>02</CoreNewness>
+                <TillCardInd></TillCardInd>
+                <LicensedCharacter>00</LicensedCharacter>
+                <CustomsDutyPrefInd>N</CustomsDutyPrefInd>
+                <MASRange>000</MASRange>
+                <CustomMadeInd />
+                <DesignRefNo />
+                <FlowLineInd>X</FlowLineInd>
+                <CustomsDutyGrp>0.0</CustomsDutyGrp>
+                <LaunchPackId />
+                <PartPackNo>00000000</PartPackNo>
+                <PartPackMasterComponent />
+                <PrimSizeDesc>1SIZE</PrimSizeDesc>
+                <SecSizeDesc />
+                <TransGroupDesc>Boxed</TransGroupDesc>
+                <PriceBandCatDesc>Better</PriceBandCatDesc>
+                <ColourGrpCode>000008</ColourGrpCode>
+                <CoreNewnessDesc>OLD NEWNESS(DO NOT USE)</CoreNewnessDesc>
+                <BrandDesc>M&amp;S Brand</BrandDesc>
+                <MerchandiseCatDesc>TECH-HOME VIDEO/DVD</MerchandiseCatDesc>
+                <ARMethodNonOutlets />
+                <ARMethodNonOutletsDesc />
+                <ARMethodOutlets />
+                <ARMethodOutletsDesc />
+                <POApproval />
+                <POApprovalDesc />
+                <SupplyChainType />
+                <ExtMerchandiseCatDesc>Home Product</ExtMerchandiseCatDesc>
+                <MasterDisplayGrpCode />
+                <MasterDisplayGrpDesc />
+                <PartSetQty>00</PartSetQty>
+                <ColourDesc>BLACK</ColourDesc>
+                <EcomExclDesc />
+                <StrokeCategory />
+                <KwInd />
+                <HazChemInd />
+                <Characteristic>
+                    <Function>005</Function>
+                    <CharacteristicName>PSIZEL</CharacteristicName>
+                    <CharacteristicValue>R201</CharacteristicValue>
+                </Characteristic>
+                <Characteristic>
+                    <Function>005</Function>
+                    <CharacteristicName>ZCOLOUR</CharacteristicName>
+                    <CharacteristicValue>Y0</CharacteristicValue>
+                </Characteristic>
+                <ArticleDescription>
+                    <Function>005</Function>
+                    <LangKey>E</LangKey>
+                    <LangKeyISO>EN</LangKeyISO>
+                    <ArticleDesc>1136  PANA PTX60 H/THEA  Y0, 1SIZE</ArticleDesc>
+                </ArticleDescription>
+                <UOM>
+                    <Function>005</Function>
+                    <UoM>DIS</UoM>
+                    <UoMISO>DIS</UoMISO>
+                    <UoMToBaseUoMNumerator>1</UoMToBaseUoMNumerator>
+                    <UoMToBaseUoMDenominator>1</UoMToBaseUoMDenominator>
+                    <Length>0.000</Length>
+                    <Width>0.000</Width>
+                    <Height>0.000</Height>
+                    <UoD>MM</UoD>
+                    <UoDISO>MMT</UoDISO>
+                    <Volume>0.000</Volume>
+                    <VolumeUOM>MMQ</VolumeUOM>
+                    <VolumeUOMISO>MMQ</VolumeUOMISO>
+                    <GrossWeight>0.000</GrossWeight>
+                    <WeightUoM>KG</WeightUoM>
+                    <WeightUoMISO>KGM</WeightUoMISO>
+                    <DisplayUoM>DIS</DisplayUoM>
+                    <DisplayUoMISO>DIS</DisplayUoMISO>
+                    <NestingFactor>0</NestingFactor>
+                    <MaxStackingFactor>0</MaxStackingFactor>
+                    <CapacityUsage>0.000</CapacityUsage>
+                </UOM>
+                <UOM>
+                    <Function>005</Function>
+                    <UoM>EA</UoM>
+                    <UoMISO>EA</UoMISO>
+                    <UoMToBaseUoMNumerator>1</UoMToBaseUoMNumerator>
+                    <UoMToBaseUoMDenominator>1</UoMToBaseUoMDenominator>
+                    <MainIntlArticleNo>06478636</MainIntlArticleNo>
+                    <MainIntlArticleNoCat>Z1</MainIntlArticleNoCat>
+                    <Length>0.000</Length>
+                    <Width>0.000</Width>
+                    <Height>0.000</Height>
+                    <UoD>MM</UoD>
+                    <UoDISO>MMT</UoDISO>
+                    <Volume>0.000</Volume>
+                    <VolumeUOM>MMQ</VolumeUOM>
+                    <VolumeUOMISO>MMQ</VolumeUOMISO>
+                    <GrossWeight>0.000</GrossWeight>
+                    <WeightUoM>KG</WeightUoM>
+                    <WeightUoMISO>KGM</WeightUoMISO>
+                    <DisplayUoM>EA</DisplayUoM>
+                    <DisplayUoMISO>EA</DisplayUoMISO>
+                    <NestingFactor>0</NestingFactor>
+                    <MaxStackingFactor>0</MaxStackingFactor>
+                    <CapacityUsage>0.000</CapacityUsage>
+                    <EAN>
+                        <Function>005</Function>
+                        <IntlArticleNo>06478636</IntlArticleNo>
+                        <IntlArticleNoCat>Z1</IntlArticleNoCat>
+                    </EAN>
+                    <UoMArtText>
+                        <ArticleNo>000000021200085999</ArticleNo>
+                        <Function>005</Function>
+                        <LangKey>E</LangKey>
+                        <LangKeyISO>FR</LangKeyISO>
+                        <TextID>02</TextID>
+                        <ConsecutiveNo>01</ConsecutiveNo>
+                        <UoMArticleDesc>PANA PTX60 H/THEA</UoMArticleDesc>
+                        <GenAltUOM>EA</GenAltUOM>
+                    </UoMArtText>
+                </UOM>
+                <UOM>
+                    <Function>005</Function>
+                    <UoM>I01</UoM>
+                    <UoMISO>I01</UoMISO>
+                    <UoMToBaseUoMNumerator>2</UoMToBaseUoMNumerator>
+                    <UoMToBaseUoMDenominator>1</UoMToBaseUoMDenominator>
+                    <Length>360.000</Length>
+                    <Width>640.000</Width>
+                    <Height>320.000</Height>
+                    <UoD>MM</UoD>
+                    <UoDISO>MMT</UoDISO>
+                    <Volume>73728000.000</Volume>
+                    <VolumeUOM>MMQ</VolumeUOM>
+                    <VolumeUOMISO>MMQ</VolumeUOMISO>
+                    <GrossWeight>0.000</GrossWeight>
+                    <WeightUoM>KG</WeightUoM>
+                    <WeightUoMISO>KGM</WeightUoMISO>
+                    <DisplayUoM>I01</DisplayUoM>
+                    <DisplayUoMISO>I01</DisplayUoMISO>
+                    <NestingFactor>0</NestingFactor>
+                    <MaxStackingFactor>0</MaxStackingFactor>
+                    <CapacityUsage>0.000</CapacityUsage>
+                </UOM>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>CN</DepCtry>
+                    <DepCtryISO>CN</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>1</OutputTaxClass1>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>GB</DepCtry>
+                    <DepCtryISO>GB</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>1</OutputTaxClass1>
+                    <InputTaxInd>1</InputTaxInd>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>GG</DepCtry>
+                    <DepCtryISO>GG</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>1</OutputTaxClass1>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>HK</DepCtry>
+                    <DepCtryISO>HK</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>0</OutputTaxClass1>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>IE</DepCtry>
+                    <DepCtryISO>IE</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>1</OutputTaxClass1>
+                    <InputTaxInd>1</InputTaxInd>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>IN</DepCtry>
+                    <DepCtryISO>IN</DepCtryISO>
+                    <OutputTaxCat1>JTX1</OutputTaxCat1>
+                    <OutputTaxClass1>1</OutputTaxClass1>
+                    <OutputTaxCat2>JTX2</OutputTaxCat2>
+                    <OutputTaxClass2>1</OutputTaxClass2>
+                    <OutputTaxCat3>JTX3</OutputTaxCat3>
+                    <OutputTaxClass3>1</OutputTaxClass3>
+                    <OutputTaxCat4>JTX4</OutputTaxCat4>
+                    <OutputTaxClass4>1</OutputTaxClass4>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>JE</DepCtry>
+                    <DepCtryISO>JE</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>1</OutputTaxClass1>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>LK</DepCtry>
+                    <DepCtryISO>LK</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>0</OutputTaxClass1>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>SG</DepCtry>
+                    <DepCtryISO>SG</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>0</OutputTaxClass1>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>TR</DepCtry>
+                    <DepCtryISO>TR</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>0</OutputTaxClass1>
+                </Tax>
+                <Sales>
+                    <Function>005</Function>
+                    <SalesOrg>1000</SalesOrg>
+                    <DistributionChannel>01</DistributionChannel>
+                    <CashDiscInd>X</CashDiscInd>
+                    <DChainArtStatusValidFrom>00000000</DChainArtStatusValidFrom>
+                    <MinOrderQuantity>0.000</MinOrderQuantity>
+                    <MinDelQuantity>0.000</MinDelQuantity>
+                    <MinMTOQuantity>0.000</MinMTOQuantity>
+                    <DeliveryUnitQuantity>0.000</DeliveryUnitQuantity>
+                    <ItemCatGroup>NORM</ItemCatGroup>
+                    <PricingRefArt>000000000021200085</PricingRefArt>
+                    <ListedFromDateStore>00000000</ListedFromDateStore>
+                    <ListedToDateStore>00000000</ListedToDateStore>
+                    <ListedFromDateDC>00000000</ListedFromDateDC>
+                    <ListedToDateDC>00000000</ListedToDateDC>
+                    <SellFromDateStore>20110217</SellFromDateStore>
+                    <SellToDateStore>99991231</SellToDateStore>
+                    <SellFromDateDC>20110217</SellFromDateDC>
+                    <SellToDateDC>99991231</SellToDateDC>
+                    <MaxDelQuantity>0.000</MaxDelQuantity>
+                    <PriceBandCat>Z2</PriceBandCat>
+                    <VatablePercentage>0.00</VatablePercentage>
+                    <WEEE1 />
+                    <WEEE2 />
+                </Sales>
+                <Sales>
+                    <Function>005</Function>
+                    <SalesOrg>3000</SalesOrg>
+                    <DistributionChannel>01</DistributionChannel>
+                    <CashDiscInd>X</CashDiscInd>
+                    <DChainArtStatusValidFrom>00000000</DChainArtStatusValidFrom>
+                    <MinOrderQuantity>0.000</MinOrderQuantity>
+                    <MinDelQuantity>0.000</MinDelQuantity>
+                    <MinMTOQuantity>0.000</MinMTOQuantity>
+                    <DeliveryUnitQuantity>0.000</DeliveryUnitQuantity>
+                    <ItemCatGroup>NORM</ItemCatGroup>
+                    <PricingRefArt>000000000021200085</PricingRefArt>
+                    <ListedFromDateStore>00000000</ListedFromDateStore>
+                    <ListedToDateStore>00000000</ListedToDateStore>
+                    <ListedFromDateDC>00000000</ListedFromDateDC>
+                    <ListedToDateDC>00000000</ListedToDateDC>
+                    <SellFromDateStore>20110217</SellFromDateStore>
+                    <SellToDateStore>99991231</SellToDateStore>
+                    <SellFromDateDC>20110217</SellFromDateDC>
+                    <SellToDateDC>99991231</SellToDateDC>
+                    <MaxDelQuantity>0.000</MaxDelQuantity>
+                    <PriceBandCat>Z2</PriceBandCat>
+                    <VatablePercentage>0.00</VatablePercentage>
+                    <WEEE1 />
+                    <WEEE2 />
+                </Sales>
+                <POS>
+                    <Function>005</Function>
+                    <SalesOrg>1000</SalesOrg>
+                    <DistrributionChannel>01</DistrributionChannel>
+                    <SellFromDateStore>20110217</SellFromDateStore>
+                    <SellToDateStore>99991231</SellToDateStore>
+                    <DChainArtStatusValidFrom>00000000</DChainArtStatusValidFrom>
+                    <CustNightsLife>0</CustNightsLife>
+                    <UnitType>LI</UnitType>
+                    <TVLicenseRqd />
+                    <CouponAcceptInd>00</CouponAcceptInd>
+                    <ServiceWarranty>01</ServiceWarranty>
+                    <EatInInd />
+                    <QtyRepeatLmt />
+                    <ScalesGroup>2</ScalesGroup>
+                </POS>
+                <POS>
+                    <Function>005</Function>
+                    <SalesOrg>3000</SalesOrg>
+                    <DistrributionChannel>01</DistrributionChannel>
+                    <SellFromDateStore>20110217</SellFromDateStore>
+                    <SellToDateStore>99991231</SellToDateStore>
+                    <DChainArtStatusValidFrom>00000000</DChainArtStatusValidFrom>
+                    <CustNightsLife>0</CustNightsLife>
+                    <UnitType />
+                    <TVLicenseRqd />
+                    <CouponAcceptInd>00</CouponAcceptInd>
+                    <ServiceWarranty>01</ServiceWarranty>
+                    <EatInInd />
+                    <QtyRepeatLmt />
+                </POS>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>08</HierarchyLevel>
+                    <HierarchyNode>G8-T0441V</HierarchyNode>
+                    <HierarchyNodeDesc>PANASONIC</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>07</HierarchyLevel>
+                    <HierarchyNode>G7-T0456</HierarchyNode>
+                    <HierarchyNodeDesc>HOME THEATRE</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>06</HierarchyLevel>
+                    <HierarchyNode>G6-T048</HierarchyNode>
+                    <HierarchyNodeDesc>HOME VIDEO</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>05</HierarchyLevel>
+                    <HierarchyNode>G5-T04</HierarchyNode>
+                    <HierarchyNodeDesc>TECHNOLOGY</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>04</HierarchyLevel>
+                    <HierarchyNode>G4-30</HierarchyNode>
+                    <HierarchyNodeDesc>Gifting</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>03</HierarchyLevel>
+                    <HierarchyNode>G3-05</HierarchyNode>
+                    <HierarchyNodeDesc>HOME FURNISHINGS</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>02</HierarchyLevel>
+                    <HierarchyNode>G2-GM</HierarchyNode>
+                    <HierarchyNodeDesc>GM1</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>01</HierarchyLevel>
+                    <HierarchyNode>MS</HierarchyNode>
+                    <HierarchyNodeDesc>M&amp;S Active Hierarchy</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <Season>
+                    <Function>005</Function>
+                    <Season>AU10</Season>
+                    <SeasonYear>2010</SeasonYear>
+                </Season>
+                <Season>
+                    <Function>005</Function>
+                    <Season>SP10</Season>
+                    <SeasonYear>2010</SeasonYear>
+                </Season>
+                <Season>
+                    <Function>005</Function>
+                    <Season>SP14</Season>
+                    <SeasonYear>2014</SeasonYear>
+                </Season>
+                <Site>
+                    <Function>005</Function>
+                    <Site>Z101</Site>
+                    <PurchasingGroup>T04</PurchasingGroup>
+                    <RPType>ND</RPType>
+                    <PlannedDelTime>0</PlannedDelTime>
+                    <GRProcessingTime>0</GRProcessingTime>
+                    <PeriodInd>W</PeriodInd>
+                    <AssemblyScrapPerc>0.00</AssemblyScrapPerc>
+                    <ProcType>X</ProcType>
+                    <ReorderPoint>0.000</ReorderPoint>
+                    <SafetyStock>0.000</SafetyStock>
+                    <MinLotSize>0.000</MinLotSize>
+                    <MaxLotSize>0.000</MaxLotSize>
+                    <FixedLotSize>0.000</FixedLotSize>
+                    <RoundingValue>0.000</RoundingValue>
+                    <MaxStockLevel>0.000</MaxStockLevel>
+                    <OrderingCosts>0.0000</OrderingCosts>
+                    <EffectiveOutDate>00000000</EffectiveOutDate>
+                    <InHouseProductionTime>0</InHouseProductionTime>
+                    <MaxStoragePeriod>0</MaxStoragePeriod>
+                    <ReplenLeadTime>0</ReplenLeadTime>
+                    <LoadingGroup>0001</LoadingGroup>
+                    <ServiceLevel>0.0</ServiceLevel>
+                    <AvailabilityCheck>KP</AvailabilityCheck>
+                    <ShippingSetupTime>0.00</ShippingSetupTime>
+                    <ShippingBaseQuantity>0.000</ShippingBaseQuantity>
+                    <ShippingProcessingTime>0.00</ShippingProcessingTime>
+                    <ProfitCentre>DUMMY</ProfitCentre>
+                    <PlanningTimeFence>000</PlanningTimeFence>
+                    <ConsumpPdBackward>000</ConsumpPdBackward>
+                    <ConsumpPdForward>000</ConsumpPdForward>
+                    <CompScrapPerc>0.00</CompScrapPerc>
+                    <TaktTime>0</TaktTime>
+                    <RefArtConsToDate>00000000</RefArtConsToDate>
+                    <RefArtConsMultiplier>0.00</RefArtConsMultiplier>
+                    <ForecastAutoReset>X</ForecastAutoReset>
+                    <ExemCertificateNo>00000000</ExemCertificateNo>
+                    <ExemCertificateIssDate>00000000</ExemCertificateIssDate>
+                    <InspectionInterval>0</InspectionInterval>
+                    <DefaultSLoc>0001</DefaultSLoc>
+                    <SafetyTime>00</SafetyTime>
+                    <SSArtStatusValidFrom>00000000</SSArtStatusValidFrom>
+                    <DistributionProfile>001</DistributionProfile>
+                    <UnderdeliveryTolLimit>0.0</UnderdeliveryTolLimit>
+                    <OverdeliveryTolLimit>0.0</OverdeliveryTolLimit>
+                    <ProcSetupTime>0.00</ProcSetupTime>
+                    <ProcessingTime>0.00</ProcessingTime>
+                    <ProcBaseQuantity>0.000</ProcBaseQuantity>
+                    <InteroperationTime>0.00</InteroperationTime>
+                    <LotSizeProductCosting>1.000</LotSizeProductCosting>
+                    <MinSafetyStock>0.000</MinSafetyStock>
+                    <GIProcessingTime>0</GIProcessingTime>
+                    <MinTargetRoC>000</MinTargetRoC>
+                    <MaxTargetRoC>000</MaxTargetRoC>
+                    <TargetStock>0.000</TargetStock>
+                    <OrderEndDate>00000000</OrderEndDate>
+                    <OrderStartDate>00000000</OrderStartDate>
+                    <AgeRestrictionCode />
+                    <CountLineInd />
+                    <TradingPattern />
+                    <SalesProfile >2590</SalesProfile>
+                    <TradingPatternDesc />
+                    <SalesProfileDesc >MEALS</SalesProfileDesc>
+                    <WharehousingData1 />
+                    <WharehousingData2 />
+                    <WharehousingData3 />
+                    <WharehousingData4 />
+                    <WharehousingData5 />
+                    <WharehousingData6 />
+                    <PackagingGrp />
+                    <CatalogueGrp />
+                    <EstimationDate>20171203</EstimationDate>
+                </Site>
+                <Site>
+                    <Function>005</Function>
+                    <Site>Z102</Site>
+                    <PurchasingGroup>T04</PurchasingGroup>
+                    <RPType>ND</RPType>
+                    <PlannedDelTime>0</PlannedDelTime>
+                    <GRProcessingTime>0</GRProcessingTime>
+                    <PeriodInd>W</PeriodInd>
+                    <AssemblyScrapPerc>0.00</AssemblyScrapPerc>
+                    <ProcType>X</ProcType>
+                    <ReorderPoint>0.000</ReorderPoint>
+                    <SafetyStock>0.000</SafetyStock>
+                    <MinLotSize>0.000</MinLotSize>
+                    <MaxLotSize>0.000</MaxLotSize>
+                    <FixedLotSize>0.000</FixedLotSize>
+                    <RoundingValue>0.000</RoundingValue>
+                    <MaxStockLevel>0.000</MaxStockLevel>
+                    <OrderingCosts>0.0000</OrderingCosts>
+                    <EffectiveOutDate>00000000</EffectiveOutDate>
+                    <InHouseProductionTime>0</InHouseProductionTime>
+                    <MaxStoragePeriod>0</MaxStoragePeriod>
+                    <ReplenLeadTime>0</ReplenLeadTime>
+                    <LoadingGroup>0001</LoadingGroup>
+                    <ServiceLevel>0.0</ServiceLevel>
+                    <AvailabilityCheck>KP</AvailabilityCheck>
+                    <ShippingSetupTime>0.00</ShippingSetupTime>
+                    <ShippingBaseQuantity>0.000</ShippingBaseQuantity>
+                    <ShippingProcessingTime>0.00</ShippingProcessingTime>
+                    <ProfitCentre>DUMMY</ProfitCentre>
+                    <PlanningTimeFence>000</PlanningTimeFence>
+                    <ConsumpPdBackward>000</ConsumpPdBackward>
+                    <ConsumpPdForward>000</ConsumpPdForward>
+                    <CompScrapPerc>0.00</CompScrapPerc>
+                    <TaktTime>0</TaktTime>
+                    <NegativeStocksInd>X</NegativeStocksInd>
+                    <RefArtConsToDate>00000000</RefArtConsToDate>
+                    <RefArtConsMultiplier>0.00</RefArtConsMultiplier>
+                    <ForecastAutoReset>X</ForecastAutoReset>
+                    <ExemCertificateNo>00000000</ExemCertificateNo>
+                    <ExemCertificateIssDate>00000000</ExemCertificateIssDate>
+                    <InspectionInterval>0</InspectionInterval>
+                    <DefaultSLoc>0001</DefaultSLoc>
+                    <SafetyTime>00</SafetyTime>
+                    <SSArtStatusValidFrom>00000000</SSArtStatusValidFrom>
+                    <UnderdeliveryTolLimit>0.0</UnderdeliveryTolLimit>
+                    <OverdeliveryTolLimit>0.0</OverdeliveryTolLimit>
+                    <ProcSetupTime>0.00</ProcSetupTime>
+                    <ProcessingTime>0.00</ProcessingTime>
+                    <ProcBaseQuantity>0.000</ProcBaseQuantity>
+                    <InteroperationTime>0.00</InteroperationTime>
+                    <LotSizeProductCosting>1.000</LotSizeProductCosting>
+                    <MinSafetyStock>0.000</MinSafetyStock>
+                    <GIProcessingTime>0</GIProcessingTime>
+                    <MinTargetRoC>000</MinTargetRoC>
+                    <MaxTargetRoC>000</MaxTargetRoC>
+                    <TargetStock>0.000</TargetStock>
+                    <OrderEndDate>00000000</OrderEndDate>
+                    <OrderStartDate>00000000</OrderStartDate>
+                    <AgeRestrictionCode />
+                    <CountLineInd />
+                    <TradingPattern />
+                    <SalesProfile >2519</SalesProfile>
+                    <TradingPatternDesc />
+                    <SalesProfileDesc >WINES &amp; DRINKS</SalesProfileDesc>
+                    <WharehousingData1 />
+                    <WharehousingData2 />
+                    <WharehousingData3 />
+                    <WharehousingData4 />
+                    <WharehousingData5 />
+                    <WharehousingData6 />
+                    <PackagingGrp />
+                    <CatalogueGrp />
+                    <EstimationDate>20171203</EstimationDate>
+                </Site>
+            </Article>
+            <Article>
+                <Function>005</Function>
+                <ArticleNo>000000021200085999</ArticleNo>
+                <ArticleCategory>02</ArticleCategory>
+                <CreatedOn>20110217</CreatedOn>
+                <CreatedBy>P1190726</CreatedBy>
+                <CommodityCode>1904101000</CommodityCode>
+                <LastChange>20170314</LastChange>
+                <ChangedBy>P9122786</ChangedBy>
+                <BaseUoM>EA</BaseUoM>
+                <BaseUoMISO>EA</BaseUoMISO>
+                <DocSheetsNo>000</DocSheetsNo>
+                <PurchValueKey>3</PurchValueKey>
+                <NetWeight>0.000</NetWeight>
+                <TransportationGroup>Z001</TransportationGroup>
+                <QtyGRSlips>0.000</QtyGRSlips>
+                <Season>SP10</Season>
+                <AllowedPackWeight>0.000</AllowedPackWeight>
+                <AllowedPackVol>0.000</AllowedPackVol>
+                <HUExWgtTolLimit>0.0</HUExWgtTolLimit>
+                <HUExVolTolLimit>0.0</HUExVolTolLimit>
+                <PackMatMaxFillPerc>0</PackMatMaxFillPerc>
+                <StackingFactor>0</StackingFactor>
+                <AuthGroup>T04</AuthGroup>
+                <MinRemainShelfLife>0</MinRemainShelfLife>
+                <TotalShelfLife>0</TotalShelfLife>
+                <StoragePercent>0</StoragePercent>
+                <ValidFrom>20110217</ValidFrom>
+                <DeletionDate>99991231</DeletionDate>
+                <SeasonYear>2010</SeasonYear>
+                <PriceBandCat>Z2</PriceBandCat>
+                <ExtMerchCat>2001</ExtMerchCat>
+                <ConfigurableArticle>000000000021200085</ConfigurableArticle>
+                <PricingRefArticle>000000000021200085</PricingRefArticle>
+                <CrossSiteArtStatusValidFrom>00000000</CrossSiteArtStatusValidFrom>
+                <ChainArtStatusValidFrom>00000000</ChainArtStatusValidFrom>
+                <NetContents>0.000</NetContents>
+                <CompPriceUnit>0</CompPriceUnit>
+                <GrossContents>0.000</GrossContents>
+                <PricingProfile>1</PricingProfile>
+                <GenItemCategoryGroup>NORM</GenItemCategoryGroup>
+                <AssortmentListType>A</AssortmentListType>
+                <PurchasingGroup>T04</PurchasingGroup>
+                <LoadingGroup>0001</LoadingGroup>
+                <ListedFromDateStore>00000000</ListedFromDateStore>
+                <ListedToDateStore>00000000</ListedToDateStore>
+                <ListedFromDateDC>00000000</ListedFromDateDC>
+                <ListedToDateDC>00000000</ListedToDateDC>
+                <SellFromDateStore>00000000</SellFromDateStore>
+                <SellToDateStore>00000000</SellToDateStore>
+                <SellFromDateDC>00000000</SellFromDateDC>
+                <SellToDateDC>00000000</SellToDateDC>
+                <ValuationClass>Z002</ValuationClass>
+                <ValuationMargin>0.00</ValuationMargin>
+                <CreationStatus>05</CreationStatus>
+                <BrandId>000</BrandId>
+                <FiberCode1Pct>000</FiberCode1Pct>
+                <FiberCode2Pct>000</FiberCode2Pct>
+                <FiberCode3Pct>000</FiberCode3Pct>
+                <FiberCode4Pct>000</FiberCode4Pct>
+                <FiberCode5Pct>000</FiberCode5Pct>
+                <PackMatMaxCapacity>0.000</PackMatMaxCapacity>
+                <HUOvercapacityTolerance>0.0</HUOvercapacityTolerance>
+                <PackMatMaxLength>0.000</PackMatMaxLength>
+                <PackMatMaxWidth>0.000</PackMatMaxWidth>
+                <PackMatMaxHeight>0.000</PackMatMaxHeight>
+                <QuarantinePeriod>0</QuarantinePeriod>
+                <SegregationCode>00</SegregationCode>
+                <OrderType>D </OrderType>
+                <AlcoholPercentage>0.0</AlcoholPercentage>
+                <Facing>00</Facing>
+                <Front>0</Front>
+                <BarcodeReqInd />
+                <DisplayMethod>S</DisplayMethod>
+                <DisplayOrientation />
+                <SuspRevDate>00000000</SuspRevDate>
+                <DeliveryMethod />
+                <DeliveryMethodStartDate />
+                <SubDept />
+                <Stroke>1136</Stroke>
+                <ColourCode>Y0</ColourCode>
+                <ReprocesComplexInd />
+                <PrimSizeRange>R2</PrimSizeRange>
+                <PrimSizeIndex>01</PrimSizeIndex>
+                <SecSizeRange />
+                <SecSizeIndex />
+                <BuyingRatio>1</BuyingRatio>
+                <CoreNewness>02</CoreNewness>
+                <TillCardInd></TillCardInd>
+                <LicensedCharacter>00</LicensedCharacter>
+                <CustomsDutyPrefInd>N</CustomsDutyPrefInd>
+                <MASRange>000</MASRange>
+                <CustomMadeInd />
+                <DesignRefNo />
+                <FlowLineInd>X</FlowLineInd>
+                <CustomsDutyGrp>0.0</CustomsDutyGrp>
+                <LaunchPackId />
+                <PartPackNo>00000000</PartPackNo>
+                <PartPackMasterComponent />
+                <PrimSizeDesc>1SIZE</PrimSizeDesc>
+                <SecSizeDesc />
+                <TransGroupDesc>Boxed</TransGroupDesc>
+                <PriceBandCatDesc>Better</PriceBandCatDesc>
+                <ColourGrpCode>000008</ColourGrpCode>
+                <CoreNewnessDesc>OLD NEWNESS(DO NOT USE)</CoreNewnessDesc>
+                <BrandDesc>M&amp;S Brand</BrandDesc>
+                <MerchandiseCatDesc>TECH-HOME VIDEO/DVD</MerchandiseCatDesc>
+                <ARMethodNonOutlets />
+                <ARMethodNonOutletsDesc />
+                <ARMethodOutlets />
+                <ARMethodOutletsDesc />
+                <POApproval />
+                <POApprovalDesc />
+                <SupplyChainType />
+                <ExtMerchandiseCatDesc>Home Product</ExtMerchandiseCatDesc>
+                <MasterDisplayGrpCode />
+                <MasterDisplayGrpDesc />
+                <PartSetQty>00</PartSetQty>
+                <ColourDesc>BLACK</ColourDesc>
+                <EcomExclDesc />
+                <StrokeCategory />
+                <KwInd />
+                <HazChemInd />
+                <Characteristic>
+                    <Function>005</Function>
+                    <CharacteristicName>PSIZEL</CharacteristicName>
+                    <CharacteristicValue>R201</CharacteristicValue>
+                </Characteristic>
+                <Characteristic>
+                    <Function>005</Function>
+                    <CharacteristicName>ZCOLOUR</CharacteristicName>
+                    <CharacteristicValue>Y0</CharacteristicValue>
+                </Characteristic>
+                <ArticleDescription>
+                    <Function>005</Function>
+                    <LangKey>E</LangKey>
+                    <LangKeyISO>EN</LangKeyISO>
+                    <ArticleDesc>1136  PANA PTX60 H/THEA  Y0, 1SIZE</ArticleDesc>
+                </ArticleDescription>
+                <UOM>
+                    <Function>005</Function>
+                    <UoM>DIS</UoM>
+                    <UoMISO>DIS</UoMISO>
+                    <UoMToBaseUoMNumerator>1</UoMToBaseUoMNumerator>
+                    <UoMToBaseUoMDenominator>1</UoMToBaseUoMDenominator>
+                    <Length>0.000</Length>
+                    <Width>0.000</Width>
+                    <Height>0.000</Height>
+                    <UoD>MM</UoD>
+                    <UoDISO>MMT</UoDISO>
+                    <Volume>0.000</Volume>
+                    <VolumeUOM>MMQ</VolumeUOM>
+                    <VolumeUOMISO>MMQ</VolumeUOMISO>
+                    <GrossWeight>0.000</GrossWeight>
+                    <WeightUoM>KG</WeightUoM>
+                    <WeightUoMISO>KGM</WeightUoMISO>
+                    <DisplayUoM>DIS</DisplayUoM>
+                    <DisplayUoMISO>DIS</DisplayUoMISO>
+                    <NestingFactor>0</NestingFactor>
+                    <MaxStackingFactor>0</MaxStackingFactor>
+                    <CapacityUsage>0.000</CapacityUsage>
+                </UOM>
+                <UOM>
+                    <Function>005</Function>
+                    <UoM>EA</UoM>
+                    <UoMISO>EA</UoMISO>
+                    <UoMToBaseUoMNumerator>1</UoMToBaseUoMNumerator>
+                    <UoMToBaseUoMDenominator>1</UoMToBaseUoMDenominator>
+                    <MainIntlArticleNo>06478636</MainIntlArticleNo>
+                    <MainIntlArticleNoCat>Z1</MainIntlArticleNoCat>
+                    <Length>0.000</Length>
+                    <Width>0.000</Width>
+                    <Height>0.000</Height>
+                    <UoD>MM</UoD>
+                    <UoDISO>MMT</UoDISO>
+                    <Volume>0.000</Volume>
+                    <VolumeUOM>MMQ</VolumeUOM>
+                    <VolumeUOMISO>MMQ</VolumeUOMISO>
+                    <GrossWeight>0.000</GrossWeight>
+                    <WeightUoM>KG</WeightUoM>
+                    <WeightUoMISO>KGM</WeightUoMISO>
+                    <DisplayUoM>EA</DisplayUoM>
+                    <DisplayUoMISO>EA</DisplayUoMISO>
+                    <NestingFactor>0</NestingFactor>
+                    <MaxStackingFactor>0</MaxStackingFactor>
+                    <CapacityUsage>0.000</CapacityUsage>
+                    <UoMArtText>
+                        <ArticleNo>000000021200085999</ArticleNo>
+                        <Function>005</Function>
+                        <LangKey>E</LangKey>
+                        <LangKeyISO>FR</LangKeyISO>
+                        <TextID>02</TextID>
+                        <ConsecutiveNo>01</ConsecutiveNo>
+                        <UoMArticleDesc>PANA PTX60 H/THEA</UoMArticleDesc>
+                        <GenAltUOM>EA</GenAltUOM>
+                    </UoMArtText>
+                </UOM>
+                <UOM>
+                    <Function>005</Function>
+                    <UoM>I01</UoM>
+                    <UoMISO>I01</UoMISO>
+                    <UoMToBaseUoMNumerator>2</UoMToBaseUoMNumerator>
+                    <UoMToBaseUoMDenominator>1</UoMToBaseUoMDenominator>
+                    <Length>360.000</Length>
+                    <Width>640.000</Width>
+                    <Height>320.000</Height>
+                    <UoD>MM</UoD>
+                    <UoDISO>MMT</UoDISO>
+                    <Volume>73728000.000</Volume>
+                    <VolumeUOM>MMQ</VolumeUOM>
+                    <VolumeUOMISO>MMQ</VolumeUOMISO>
+                    <GrossWeight>0.000</GrossWeight>
+                    <WeightUoM>KG</WeightUoM>
+                    <WeightUoMISO>KGM</WeightUoMISO>
+                    <DisplayUoM>I01</DisplayUoM>
+                    <DisplayUoMISO>I01</DisplayUoMISO>
+                    <NestingFactor>0</NestingFactor>
+                    <MaxStackingFactor>0</MaxStackingFactor>
+                    <CapacityUsage>0.000</CapacityUsage>
+                </UOM>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>CN</DepCtry>
+                    <DepCtryISO>CN</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>1</OutputTaxClass1>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>GB</DepCtry>
+                    <DepCtryISO>GB</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>1</OutputTaxClass1>
+                    <InputTaxInd>1</InputTaxInd>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>GG</DepCtry>
+                    <DepCtryISO>GG</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>1</OutputTaxClass1>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>HK</DepCtry>
+                    <DepCtryISO>HK</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>0</OutputTaxClass1>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>IE</DepCtry>
+                    <DepCtryISO>IE</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>1</OutputTaxClass1>
+                    <InputTaxInd>1</InputTaxInd>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>IN</DepCtry>
+                    <DepCtryISO>IN</DepCtryISO>
+                    <OutputTaxCat1>JTX1</OutputTaxCat1>
+                    <OutputTaxClass1>1</OutputTaxClass1>
+                    <OutputTaxCat2>JTX2</OutputTaxCat2>
+                    <OutputTaxClass2>1</OutputTaxClass2>
+                    <OutputTaxCat3>JTX3</OutputTaxCat3>
+                    <OutputTaxClass3>1</OutputTaxClass3>
+                    <OutputTaxCat4>JTX4</OutputTaxCat4>
+                    <OutputTaxClass4>1</OutputTaxClass4>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>JE</DepCtry>
+                    <DepCtryISO>JE</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>1</OutputTaxClass1>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>LK</DepCtry>
+                    <DepCtryISO>LK</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>0</OutputTaxClass1>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>SG</DepCtry>
+                    <DepCtryISO>SG</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>0</OutputTaxClass1>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>TR</DepCtry>
+                    <DepCtryISO>TR</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>0</OutputTaxClass1>
+                </Tax>
+                <Sales>
+                    <Function>005</Function>
+                    <SalesOrg>1000</SalesOrg>
+                    <DistributionChannel>01</DistributionChannel>
+                    <CashDiscInd>X</CashDiscInd>
+                    <DChainArtStatusValidFrom>00000000</DChainArtStatusValidFrom>
+                    <MinOrderQuantity>0.000</MinOrderQuantity>
+                    <MinDelQuantity>0.000</MinDelQuantity>
+                    <MinMTOQuantity>0.000</MinMTOQuantity>
+                    <DeliveryUnitQuantity>0.000</DeliveryUnitQuantity>
+                    <ItemCatGroup>NORM</ItemCatGroup>
+                    <PricingRefArt>000000000021200085</PricingRefArt>
+                    <ListedFromDateStore>00000000</ListedFromDateStore>
+                    <ListedToDateStore>00000000</ListedToDateStore>
+                    <ListedFromDateDC>00000000</ListedFromDateDC>
+                    <ListedToDateDC>00000000</ListedToDateDC>
+                    <SellFromDateStore>20110217</SellFromDateStore>
+                    <SellToDateStore>99991231</SellToDateStore>
+                    <SellFromDateDC>20110217</SellFromDateDC>
+                    <SellToDateDC>99991231</SellToDateDC>
+                    <MaxDelQuantity>0.000</MaxDelQuantity>
+                    <PriceBandCat>Z2</PriceBandCat>
+                    <VatablePercentage>0.00</VatablePercentage>
+                    <WEEE1 />
+                    <WEEE2 />
+                </Sales>
+                <Sales>
+                    <Function>005</Function>
+                    <SalesOrg>3000</SalesOrg>
+                    <DistributionChannel>01</DistributionChannel>
+                    <CashDiscInd>X</CashDiscInd>
+                    <DChainArtStatusValidFrom>00000000</DChainArtStatusValidFrom>
+                    <MinOrderQuantity>0.000</MinOrderQuantity>
+                    <MinDelQuantity>0.000</MinDelQuantity>
+                    <MinMTOQuantity>0.000</MinMTOQuantity>
+                    <DeliveryUnitQuantity>0.000</DeliveryUnitQuantity>
+                    <ItemCatGroup>NORM</ItemCatGroup>
+                    <PricingRefArt>000000000021200085</PricingRefArt>
+                    <ListedFromDateStore>00000000</ListedFromDateStore>
+                    <ListedToDateStore>00000000</ListedToDateStore>
+                    <ListedFromDateDC>00000000</ListedFromDateDC>
+                    <ListedToDateDC>00000000</ListedToDateDC>
+                    <SellFromDateStore>20110217</SellFromDateStore>
+                    <SellToDateStore>99991231</SellToDateStore>
+                    <SellFromDateDC>20110217</SellFromDateDC>
+                    <SellToDateDC>99991231</SellToDateDC>
+                    <MaxDelQuantity>0.000</MaxDelQuantity>
+                    <PriceBandCat>Z2</PriceBandCat>
+                    <VatablePercentage>0.00</VatablePercentage>
+                    <WEEE1 />
+                    <WEEE2 />
+                </Sales>
+                <POS>
+                    <Function>005</Function>
+                    <SalesOrg>1000</SalesOrg>
+                    <DistrributionChannel>01</DistrributionChannel>
+                    <SellFromDateStore>20110217</SellFromDateStore>
+                    <SellToDateStore>99991231</SellToDateStore>
+                    <DChainArtStatusValidFrom>00000000</DChainArtStatusValidFrom>
+                    <CustNightsLife>0</CustNightsLife>
+                    <UnitType>LI</UnitType>
+                    <TVLicenseRqd />
+                    <CouponAcceptInd>00</CouponAcceptInd>
+                    <ServiceWarranty>01</ServiceWarranty>
+                    <EatInInd />
+                    <QtyRepeatLmt />
+                    <ScalesGroup>2</ScalesGroup>
+                </POS>
+                <POS>
+                    <Function>005</Function>
+                    <SalesOrg>3000</SalesOrg>
+                    <DistrributionChannel>01</DistrributionChannel>
+                    <SellFromDateStore>20110217</SellFromDateStore>
+                    <SellToDateStore>99991231</SellToDateStore>
+                    <DChainArtStatusValidFrom>00000000</DChainArtStatusValidFrom>
+                    <CustNightsLife>0</CustNightsLife>
+                    <UnitType />
+                    <TVLicenseRqd />
+                    <CouponAcceptInd>00</CouponAcceptInd>
+                    <ServiceWarranty>01</ServiceWarranty>
+                    <EatInInd />
+                    <QtyRepeatLmt />
+                </POS>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>08</HierarchyLevel>
+                    <HierarchyNode>G8-T0441V</HierarchyNode>
+                    <HierarchyNodeDesc>PANASONIC</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>07</HierarchyLevel>
+                    <HierarchyNode>G7-T0456</HierarchyNode>
+                    <HierarchyNodeDesc>HOME THEATRE</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>06</HierarchyLevel>
+                    <HierarchyNode>G6-T048</HierarchyNode>
+                    <HierarchyNodeDesc>HOME VIDEO</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>05</HierarchyLevel>
+                    <HierarchyNode>G5-T04</HierarchyNode>
+                    <HierarchyNodeDesc>TECHNOLOGY</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>04</HierarchyLevel>
+                    <HierarchyNode>G4-30</HierarchyNode>
+                    <HierarchyNodeDesc>Gifting</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>03</HierarchyLevel>
+                    <HierarchyNode>G3-05</HierarchyNode>
+                    <HierarchyNodeDesc>HOME FURNISHINGS</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>02</HierarchyLevel>
+                    <HierarchyNode>G2-GM</HierarchyNode>
+                    <HierarchyNodeDesc>GM1</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>01</HierarchyLevel>
+                    <HierarchyNode>MS</HierarchyNode>
+                    <HierarchyNodeDesc>M&amp;S Active Hierarchy</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <Season>
+                    <Function>005</Function>
+                    <Season>AU10</Season>
+                    <SeasonYear>2010</SeasonYear>
+                </Season>
+                <Season>
+                    <Function>005</Function>
+                    <Season>SP10</Season>
+                    <SeasonYear>2010</SeasonYear>
+                </Season>
+                <Season>
+                    <Function>005</Function>
+                    <Season>SP14</Season>
+                    <SeasonYear>2014</SeasonYear>
+                </Season>
+                <Site>
+                    <Function>005</Function>
+                    <Site>Z101</Site>
+                    <PurchasingGroup>T04</PurchasingGroup>
+                    <RPType>ND</RPType>
+                    <PlannedDelTime>0</PlannedDelTime>
+                    <GRProcessingTime>0</GRProcessingTime>
+                    <PeriodInd>W</PeriodInd>
+                    <AssemblyScrapPerc>0.00</AssemblyScrapPerc>
+                    <ProcType>X</ProcType>
+                    <ReorderPoint>0.000</ReorderPoint>
+                    <SafetyStock>0.000</SafetyStock>
+                    <MinLotSize>0.000</MinLotSize>
+                    <MaxLotSize>0.000</MaxLotSize>
+                    <FixedLotSize>0.000</FixedLotSize>
+                    <RoundingValue>0.000</RoundingValue>
+                    <MaxStockLevel>0.000</MaxStockLevel>
+                    <OrderingCosts>0.0000</OrderingCosts>
+                    <EffectiveOutDate>00000000</EffectiveOutDate>
+                    <InHouseProductionTime>0</InHouseProductionTime>
+                    <MaxStoragePeriod>0</MaxStoragePeriod>
+                    <ReplenLeadTime>0</ReplenLeadTime>
+                    <LoadingGroup>0001</LoadingGroup>
+                    <ServiceLevel>0.0</ServiceLevel>
+                    <AvailabilityCheck>KP</AvailabilityCheck>
+                    <ShippingSetupTime>0.00</ShippingSetupTime>
+                    <ShippingBaseQuantity>0.000</ShippingBaseQuantity>
+                    <ShippingProcessingTime>0.00</ShippingProcessingTime>
+                    <ProfitCentre>DUMMY</ProfitCentre>
+                    <PlanningTimeFence>000</PlanningTimeFence>
+                    <ConsumpPdBackward>000</ConsumpPdBackward>
+                    <ConsumpPdForward>000</ConsumpPdForward>
+                    <CompScrapPerc>0.00</CompScrapPerc>
+                    <TaktTime>0</TaktTime>
+                    <RefArtConsToDate>00000000</RefArtConsToDate>
+                    <RefArtConsMultiplier>0.00</RefArtConsMultiplier>
+                    <ForecastAutoReset>X</ForecastAutoReset>
+                    <ExemCertificateNo>00000000</ExemCertificateNo>
+                    <ExemCertificateIssDate>00000000</ExemCertificateIssDate>
+                    <InspectionInterval>0</InspectionInterval>
+                    <DefaultSLoc>0001</DefaultSLoc>
+                    <SafetyTime>00</SafetyTime>
+                    <SSArtStatusValidFrom>00000000</SSArtStatusValidFrom>
+                    <DistributionProfile>001</DistributionProfile>
+                    <UnderdeliveryTolLimit>0.0</UnderdeliveryTolLimit>
+                    <OverdeliveryTolLimit>0.0</OverdeliveryTolLimit>
+                    <ProcSetupTime>0.00</ProcSetupTime>
+                    <ProcessingTime>0.00</ProcessingTime>
+                    <ProcBaseQuantity>0.000</ProcBaseQuantity>
+                    <InteroperationTime>0.00</InteroperationTime>
+                    <LotSizeProductCosting>1.000</LotSizeProductCosting>
+                    <MinSafetyStock>0.000</MinSafetyStock>
+                    <GIProcessingTime>0</GIProcessingTime>
+                    <MinTargetRoC>000</MinTargetRoC>
+                    <MaxTargetRoC>000</MaxTargetRoC>
+                    <TargetStock>0.000</TargetStock>
+                    <OrderEndDate>00000000</OrderEndDate>
+                    <OrderStartDate>00000000</OrderStartDate>
+                    <AgeRestrictionCode />
+                    <CountLineInd />
+                    <TradingPattern />
+                    <SalesProfile >2590</SalesProfile>
+                    <TradingPatternDesc />
+                    <SalesProfileDesc >MEALS</SalesProfileDesc>
+                    <WharehousingData1 />
+                    <WharehousingData2 />
+                    <WharehousingData3 />
+                    <WharehousingData4 />
+                    <WharehousingData5 />
+                    <WharehousingData6 />
+                    <PackagingGrp />
+                    <CatalogueGrp />
+                    <EstimationDate>20171203</EstimationDate>
+                </Site>
+                <Site>
+                    <Function>005</Function>
+                    <Site>Z102</Site>
+                    <PurchasingGroup>T04</PurchasingGroup>
+                    <RPType>ND</RPType>
+                    <PlannedDelTime>0</PlannedDelTime>
+                    <GRProcessingTime>0</GRProcessingTime>
+                    <PeriodInd>W</PeriodInd>
+                    <AssemblyScrapPerc>0.00</AssemblyScrapPerc>
+                    <ProcType>X</ProcType>
+                    <ReorderPoint>0.000</ReorderPoint>
+                    <SafetyStock>0.000</SafetyStock>
+                    <MinLotSize>0.000</MinLotSize>
+                    <MaxLotSize>0.000</MaxLotSize>
+                    <FixedLotSize>0.000</FixedLotSize>
+                    <RoundingValue>0.000</RoundingValue>
+                    <MaxStockLevel>0.000</MaxStockLevel>
+                    <OrderingCosts>0.0000</OrderingCosts>
+                    <EffectiveOutDate>00000000</EffectiveOutDate>
+                    <InHouseProductionTime>0</InHouseProductionTime>
+                    <MaxStoragePeriod>0</MaxStoragePeriod>
+                    <ReplenLeadTime>0</ReplenLeadTime>
+                    <LoadingGroup>0001</LoadingGroup>
+                    <ServiceLevel>0.0</ServiceLevel>
+                    <AvailabilityCheck>KP</AvailabilityCheck>
+                    <ShippingSetupTime>0.00</ShippingSetupTime>
+                    <ShippingBaseQuantity>0.000</ShippingBaseQuantity>
+                    <ShippingProcessingTime>0.00</ShippingProcessingTime>
+                    <ProfitCentre>DUMMY</ProfitCentre>
+                    <PlanningTimeFence>000</PlanningTimeFence>
+                    <ConsumpPdBackward>000</ConsumpPdBackward>
+                    <ConsumpPdForward>000</ConsumpPdForward>
+                    <CompScrapPerc>0.00</CompScrapPerc>
+                    <TaktTime>0</TaktTime>
+                    <NegativeStocksInd>X</NegativeStocksInd>
+                    <RefArtConsToDate>00000000</RefArtConsToDate>
+                    <RefArtConsMultiplier>0.00</RefArtConsMultiplier>
+                    <ForecastAutoReset>X</ForecastAutoReset>
+                    <ExemCertificateNo>00000000</ExemCertificateNo>
+                    <ExemCertificateIssDate>00000000</ExemCertificateIssDate>
+                    <InspectionInterval>0</InspectionInterval>
+                    <DefaultSLoc>0001</DefaultSLoc>
+                    <SafetyTime>00</SafetyTime>
+                    <SSArtStatusValidFrom>00000000</SSArtStatusValidFrom>
+                    <UnderdeliveryTolLimit>0.0</UnderdeliveryTolLimit>
+                    <OverdeliveryTolLimit>0.0</OverdeliveryTolLimit>
+                    <ProcSetupTime>0.00</ProcSetupTime>
+                    <ProcessingTime>0.00</ProcessingTime>
+                    <ProcBaseQuantity>0.000</ProcBaseQuantity>
+                    <InteroperationTime>0.00</InteroperationTime>
+                    <LotSizeProductCosting>1.000</LotSizeProductCosting>
+                    <MinSafetyStock>0.000</MinSafetyStock>
+                    <GIProcessingTime>0</GIProcessingTime>
+                    <MinTargetRoC>000</MinTargetRoC>
+                    <MaxTargetRoC>000</MaxTargetRoC>
+                    <TargetStock>0.000</TargetStock>
+                    <OrderEndDate>00000000</OrderEndDate>
+                    <OrderStartDate>00000000</OrderStartDate>
+                    <AgeRestrictionCode />
+                    <CountLineInd />
+                    <TradingPattern />
+                    <SalesProfile >2519</SalesProfile>
+                    <TradingPatternDesc />
+                    <SalesProfileDesc >WINES &amp; DRINKS</SalesProfileDesc>
+                    <WharehousingData1 />
+                    <WharehousingData2 />
+                    <WharehousingData3 />
+                    <WharehousingData4 />
+                    <WharehousingData5 />
+                    <WharehousingData6 />
+                    <PackagingGrp />
+                    <CatalogueGrp />
+                    <EstimationDate>20171203</EstimationDate>
+                </Site>
+            </Article>
+            <Article>
+                <Function>005</Function>
+                <ArticleNo>asdrf567</ArticleNo>
+                <ArticleCategory>02</ArticleCategory>
+                <CreatedOn>20110217</CreatedOn>
+                <CreatedBy>P1190726</CreatedBy>
+                <CommodityCode>1904101000</CommodityCode>
+                <LastChange>20170314</LastChange>
+                <ChangedBy>P9122786</ChangedBy>
+                <BaseUoM>EA</BaseUoM>
+                <BaseUoMISO>EA</BaseUoMISO>
+                <DocSheetsNo>000</DocSheetsNo>
+                <PurchValueKey>3</PurchValueKey>
+                <NetWeight>0.000</NetWeight>
+                <TransportationGroup>Z001</TransportationGroup>
+                <QtyGRSlips>0.000</QtyGRSlips>
+                <Season>SP10</Season>
+                <AllowedPackWeight>0.000</AllowedPackWeight>
+                <AllowedPackVol>0.000</AllowedPackVol>
+                <HUExWgtTolLimit>0.0</HUExWgtTolLimit>
+                <HUExVolTolLimit>0.0</HUExVolTolLimit>
+                <PackMatMaxFillPerc>0</PackMatMaxFillPerc>
+                <StackingFactor>0</StackingFactor>
+                <AuthGroup>T04</AuthGroup>
+                <MinRemainShelfLife>0</MinRemainShelfLife>
+                <TotalShelfLife>0</TotalShelfLife>
+                <StoragePercent>0</StoragePercent>
+                <ValidFrom>20110217</ValidFrom>
+                <DeletionDate>99991231</DeletionDate>
+                <SeasonYear>2010</SeasonYear>
+                <PriceBandCat>Z2</PriceBandCat>
+                <ExtMerchCat>2001</ExtMerchCat>
+                <ConfigurableArticle>000000000021200085</ConfigurableArticle>
+                <PricingRefArticle>000000000021200085</PricingRefArticle>
+                <CrossSiteArtStatusValidFrom>00000000</CrossSiteArtStatusValidFrom>
+                <ChainArtStatusValidFrom>00000000</ChainArtStatusValidFrom>
+                <NetContents>0.000</NetContents>
+                <CompPriceUnit>0</CompPriceUnit>
+                <GrossContents>0.000</GrossContents>
+                <PricingProfile>1</PricingProfile>
+                <GenItemCategoryGroup>NORM</GenItemCategoryGroup>
+                <AssortmentListType>A</AssortmentListType>
+                <PurchasingGroup>T04</PurchasingGroup>
+                <LoadingGroup>0001</LoadingGroup>
+                <ListedFromDateStore>00000000</ListedFromDateStore>
+                <ListedToDateStore>00000000</ListedToDateStore>
+                <ListedFromDateDC>00000000</ListedFromDateDC>
+                <ListedToDateDC>00000000</ListedToDateDC>
+                <SellFromDateStore>00000000</SellFromDateStore>
+                <SellToDateStore>00000000</SellToDateStore>
+                <SellFromDateDC>00000000</SellFromDateDC>
+                <SellToDateDC>00000000</SellToDateDC>
+                <ValuationClass>Z002</ValuationClass>
+                <ValuationMargin>0.00</ValuationMargin>
+                <CreationStatus>05</CreationStatus>
+                <BrandId>000</BrandId>
+                <FiberCode1Pct>000</FiberCode1Pct>
+                <FiberCode2Pct>000</FiberCode2Pct>
+                <FiberCode3Pct>000</FiberCode3Pct>
+                <FiberCode4Pct>000</FiberCode4Pct>
+                <FiberCode5Pct>000</FiberCode5Pct>
+                <PackMatMaxCapacity>0.000</PackMatMaxCapacity>
+                <HUOvercapacityTolerance>0.0</HUOvercapacityTolerance>
+                <PackMatMaxLength>0.000</PackMatMaxLength>
+                <PackMatMaxWidth>0.000</PackMatMaxWidth>
+                <PackMatMaxHeight>0.000</PackMatMaxHeight>
+                <QuarantinePeriod>0</QuarantinePeriod>
+                <SegregationCode>00</SegregationCode>
+                <OrderType>D </OrderType>
+                <AlcoholPercentage>0.0</AlcoholPercentage>
+                <Facing>00</Facing>
+                <Front>0</Front>
+                <BarcodeReqInd />
+                <DisplayMethod>S</DisplayMethod>
+                <DisplayOrientation />
+                <SuspRevDate>00000000</SuspRevDate>
+                <DeliveryMethod />
+                <DeliveryMethodStartDate />
+                <SubDept />
+                <Stroke>1136</Stroke>
+                <ColourCode>Y0</ColourCode>
+                <ReprocesComplexInd />
+                <PrimSizeRange>R2</PrimSizeRange>
+                <PrimSizeIndex>01</PrimSizeIndex>
+                <SecSizeRange />
+                <SecSizeIndex />
+                <BuyingRatio>1</BuyingRatio>
+                <CoreNewness>02</CoreNewness>
+                <TillCardInd></TillCardInd>
+                <LicensedCharacter>00</LicensedCharacter>
+                <CustomsDutyPrefInd>N</CustomsDutyPrefInd>
+                <MASRange>000</MASRange>
+                <CustomMadeInd />
+                <DesignRefNo />
+                <FlowLineInd>X</FlowLineInd>
+                <CustomsDutyGrp>0.0</CustomsDutyGrp>
+                <LaunchPackId />
+                <PartPackNo>00000000</PartPackNo>
+                <PartPackMasterComponent />
+                <PrimSizeDesc>1SIZE</PrimSizeDesc>
+                <SecSizeDesc />
+                <TransGroupDesc>Boxed</TransGroupDesc>
+                <PriceBandCatDesc>Better</PriceBandCatDesc>
+                <ColourGrpCode>000008</ColourGrpCode>
+                <CoreNewnessDesc>OLD NEWNESS(DO NOT USE)</CoreNewnessDesc>
+                <BrandDesc>M&amp;S Brand</BrandDesc>
+                <MerchandiseCatDesc>TECH-HOME VIDEO/DVD</MerchandiseCatDesc>
+                <ARMethodNonOutlets />
+                <ARMethodNonOutletsDesc />
+                <ARMethodOutlets />
+                <ARMethodOutletsDesc />
+                <POApproval />
+                <POApprovalDesc />
+                <SupplyChainType />
+                <ExtMerchandiseCatDesc>Home Product</ExtMerchandiseCatDesc>
+                <MasterDisplayGrpCode />
+                <MasterDisplayGrpDesc />
+                <PartSetQty>00</PartSetQty>
+                <ColourDesc>BLACK</ColourDesc>
+                <EcomExclDesc />
+                <StrokeCategory />
+                <KwInd />
+                <HazChemInd />
+                <Characteristic>
+                    <Function>005</Function>
+                    <CharacteristicName>PSIZEL</CharacteristicName>
+                    <CharacteristicValue>R201</CharacteristicValue>
+                </Characteristic>
+                <Characteristic>
+                    <Function>005</Function>
+                    <CharacteristicName>ZCOLOUR</CharacteristicName>
+                    <CharacteristicValue>Y0</CharacteristicValue>
+                </Characteristic>
+                <ArticleDescription>
+                    <Function>005</Function>
+                    <LangKey>E</LangKey>
+                    <LangKeyISO>EN</LangKeyISO>
+                    <ArticleDesc>1136  PANA PTX60 H/THEA  Y0, 1SIZE</ArticleDesc>
+                </ArticleDescription>
+                <UOM>
+                    <Function>005</Function>
+                    <UoM>DIS</UoM>
+                    <UoMISO>DIS</UoMISO>
+                    <UoMToBaseUoMNumerator>1</UoMToBaseUoMNumerator>
+                    <UoMToBaseUoMDenominator>1</UoMToBaseUoMDenominator>
+                    <Length>0.000</Length>
+                    <Width>0.000</Width>
+                    <Height>0.000</Height>
+                    <UoD>MM</UoD>
+                    <UoDISO>MMT</UoDISO>
+                    <Volume>0.000</Volume>
+                    <VolumeUOM>MMQ</VolumeUOM>
+                    <VolumeUOMISO>MMQ</VolumeUOMISO>
+                    <GrossWeight>0.000</GrossWeight>
+                    <WeightUoM>KG</WeightUoM>
+                    <WeightUoMISO>KGM</WeightUoMISO>
+                    <DisplayUoM>DIS</DisplayUoM>
+                    <DisplayUoMISO>DIS</DisplayUoMISO>
+                    <NestingFactor>0</NestingFactor>
+                    <MaxStackingFactor>0</MaxStackingFactor>
+                    <CapacityUsage>0.000</CapacityUsage>
+                </UOM>
+                <UOM>
+                    <Function>005</Function>
+                    <UoM>EA</UoM>
+                    <UoMISO>EA</UoMISO>
+                    <UoMToBaseUoMNumerator>1</UoMToBaseUoMNumerator>
+                    <UoMToBaseUoMDenominator>1</UoMToBaseUoMDenominator>
+                    <MainIntlArticleNo>06478636</MainIntlArticleNo>
+                    <MainIntlArticleNoCat>Z1</MainIntlArticleNoCat>
+                    <Length>0.000</Length>
+                    <Width>0.000</Width>
+                    <Height>0.000</Height>
+                    <UoD>MM</UoD>
+                    <UoDISO>MMT</UoDISO>
+                    <Volume>0.000</Volume>
+                    <VolumeUOM>MMQ</VolumeUOM>
+                    <VolumeUOMISO>MMQ</VolumeUOMISO>
+                    <GrossWeight>0.000</GrossWeight>
+                    <WeightUoM>KG</WeightUoM>
+                    <WeightUoMISO>KGM</WeightUoMISO>
+                    <DisplayUoM>EA</DisplayUoM>
+                    <DisplayUoMISO>EA</DisplayUoMISO>
+                    <NestingFactor>0</NestingFactor>
+                    <MaxStackingFactor>0</MaxStackingFactor>
+                    <CapacityUsage>0.000</CapacityUsage>
+                    <EAN>
+                        <Function>005</Function>
+                        <IntlArticleNo>06478636</IntlArticleNo>
+                        <IntlArticleNoCat>Z1</IntlArticleNoCat>
+                    </EAN>
+                    <UoMArtText>
+                        <ArticleNo>000000021200085999</ArticleNo>
+                        <Function>005</Function>
+                        <LangKey>E</LangKey>
+                        <LangKeyISO>FR</LangKeyISO>
+                        <TextID>02</TextID>
+                        <ConsecutiveNo>01</ConsecutiveNo>
+                        <UoMArticleDesc>PANA PTX60 H/THEA</UoMArticleDesc>
+                        <GenAltUOM>EA</GenAltUOM>
+                    </UoMArtText>
+                </UOM>
+                <UOM>
+                    <Function>005</Function>
+                    <UoM>I01</UoM>
+                    <UoMISO>I01</UoMISO>
+                    <UoMToBaseUoMNumerator>2</UoMToBaseUoMNumerator>
+                    <UoMToBaseUoMDenominator>1</UoMToBaseUoMDenominator>
+                    <Length>360.000</Length>
+                    <Width>640.000</Width>
+                    <Height>320.000</Height>
+                    <UoD>MM</UoD>
+                    <UoDISO>MMT</UoDISO>
+                    <Volume>73728000.000</Volume>
+                    <VolumeUOM>MMQ</VolumeUOM>
+                    <VolumeUOMISO>MMQ</VolumeUOMISO>
+                    <GrossWeight>0.000</GrossWeight>
+                    <WeightUoM>KG</WeightUoM>
+                    <WeightUoMISO>KGM</WeightUoMISO>
+                    <DisplayUoM>I01</DisplayUoM>
+                    <DisplayUoMISO>I01</DisplayUoMISO>
+                    <NestingFactor>0</NestingFactor>
+                    <MaxStackingFactor>0</MaxStackingFactor>
+                    <CapacityUsage>0.000</CapacityUsage>
+                </UOM>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>CN</DepCtry>
+                    <DepCtryISO>CN</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>1</OutputTaxClass1>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>GB</DepCtry>
+                    <DepCtryISO>GB</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>1</OutputTaxClass1>
+                    <InputTaxInd>1</InputTaxInd>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>GG</DepCtry>
+                    <DepCtryISO>GG</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>1</OutputTaxClass1>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>HK</DepCtry>
+                    <DepCtryISO>HK</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>0</OutputTaxClass1>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>IE</DepCtry>
+                    <DepCtryISO>IE</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>1</OutputTaxClass1>
+                    <InputTaxInd>1</InputTaxInd>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>IN</DepCtry>
+                    <DepCtryISO>IN</DepCtryISO>
+                    <OutputTaxCat1>JTX1</OutputTaxCat1>
+                    <OutputTaxClass1>1</OutputTaxClass1>
+                    <OutputTaxCat2>JTX2</OutputTaxCat2>
+                    <OutputTaxClass2>1</OutputTaxClass2>
+                    <OutputTaxCat3>JTX3</OutputTaxCat3>
+                    <OutputTaxClass3>1</OutputTaxClass3>
+                    <OutputTaxCat4>JTX4</OutputTaxCat4>
+                    <OutputTaxClass4>1</OutputTaxClass4>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>JE</DepCtry>
+                    <DepCtryISO>JE</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>1</OutputTaxClass1>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>LK</DepCtry>
+                    <DepCtryISO>LK</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>0</OutputTaxClass1>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>SG</DepCtry>
+                    <DepCtryISO>SG</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>0</OutputTaxClass1>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>TR</DepCtry>
+                    <DepCtryISO>TR</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>0</OutputTaxClass1>
+                </Tax>
+                <Sales>
+                    <Function>005</Function>
+                    <SalesOrg>1000</SalesOrg>
+                    <DistributionChannel>01</DistributionChannel>
+                    <CashDiscInd>X</CashDiscInd>
+                    <DChainArtStatusValidFrom>00000000</DChainArtStatusValidFrom>
+                    <MinOrderQuantity>0.000</MinOrderQuantity>
+                    <MinDelQuantity>0.000</MinDelQuantity>
+                    <MinMTOQuantity>0.000</MinMTOQuantity>
+                    <DeliveryUnitQuantity>0.000</DeliveryUnitQuantity>
+                    <ItemCatGroup>NORM</ItemCatGroup>
+                    <PricingRefArt>000000000021200085</PricingRefArt>
+                    <ListedFromDateStore>00000000</ListedFromDateStore>
+                    <ListedToDateStore>00000000</ListedToDateStore>
+                    <ListedFromDateDC>00000000</ListedFromDateDC>
+                    <ListedToDateDC>00000000</ListedToDateDC>
+                    <SellFromDateStore>20110217</SellFromDateStore>
+                    <SellToDateStore>99991231</SellToDateStore>
+                    <SellFromDateDC>20110217</SellFromDateDC>
+                    <SellToDateDC>99991231</SellToDateDC>
+                    <MaxDelQuantity>0.000</MaxDelQuantity>
+                    <PriceBandCat>Z2</PriceBandCat>
+                    <VatablePercentage>0.00</VatablePercentage>
+                    <WEEE1 />
+                    <WEEE2 />
+                </Sales>
+                <Sales>
+                    <Function>005</Function>
+                    <SalesOrg>3000</SalesOrg>
+                    <DistributionChannel>01</DistributionChannel>
+                    <CashDiscInd>X</CashDiscInd>
+                    <DChainArtStatusValidFrom>00000000</DChainArtStatusValidFrom>
+                    <MinOrderQuantity>0.000</MinOrderQuantity>
+                    <MinDelQuantity>0.000</MinDelQuantity>
+                    <MinMTOQuantity>0.000</MinMTOQuantity>
+                    <DeliveryUnitQuantity>0.000</DeliveryUnitQuantity>
+                    <ItemCatGroup>NORM</ItemCatGroup>
+                    <PricingRefArt>000000000021200085</PricingRefArt>
+                    <ListedFromDateStore>00000000</ListedFromDateStore>
+                    <ListedToDateStore>00000000</ListedToDateStore>
+                    <ListedFromDateDC>00000000</ListedFromDateDC>
+                    <ListedToDateDC>00000000</ListedToDateDC>
+                    <SellFromDateStore>20110217</SellFromDateStore>
+                    <SellToDateStore>99991231</SellToDateStore>
+                    <SellFromDateDC>20110217</SellFromDateDC>
+                    <SellToDateDC>99991231</SellToDateDC>
+                    <MaxDelQuantity>0.000</MaxDelQuantity>
+                    <PriceBandCat>Z2</PriceBandCat>
+                    <VatablePercentage>0.00</VatablePercentage>
+                    <WEEE1 />
+                    <WEEE2 />
+                </Sales>
+                <POS>
+                    <Function>005</Function>
+                    <SalesOrg>1000</SalesOrg>
+                    <DistrributionChannel>01</DistrributionChannel>
+                    <SellFromDateStore>20110217</SellFromDateStore>
+                    <SellToDateStore>99991231</SellToDateStore>
+                    <DChainArtStatusValidFrom>00000000</DChainArtStatusValidFrom>
+                    <CustNightsLife>0</CustNightsLife>
+                    <UnitType>LI</UnitType>
+                    <TVLicenseRqd />
+                    <CouponAcceptInd>00</CouponAcceptInd>
+                    <ServiceWarranty>01</ServiceWarranty>
+                    <EatInInd />
+                    <QtyRepeatLmt />
+                    <ScalesGroup>2</ScalesGroup>
+                </POS>
+                <POS>
+                    <Function>005</Function>
+                    <SalesOrg>3000</SalesOrg>
+                    <DistrributionChannel>01</DistrributionChannel>
+                    <SellFromDateStore>20110217</SellFromDateStore>
+                    <SellToDateStore>99991231</SellToDateStore>
+                    <DChainArtStatusValidFrom>00000000</DChainArtStatusValidFrom>
+                    <CustNightsLife>0</CustNightsLife>
+                    <UnitType />
+                    <TVLicenseRqd />
+                    <CouponAcceptInd>00</CouponAcceptInd>
+                    <ServiceWarranty>01</ServiceWarranty>
+                    <EatInInd />
+                    <QtyRepeatLmt />
+                </POS>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>08</HierarchyLevel>
+                    <HierarchyNode>G8-T0441V</HierarchyNode>
+                    <HierarchyNodeDesc>PANASONIC</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>07</HierarchyLevel>
+                    <HierarchyNode>G7-T0456</HierarchyNode>
+                    <HierarchyNodeDesc>HOME THEATRE</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>06</HierarchyLevel>
+                    <HierarchyNode>G6-T048</HierarchyNode>
+                    <HierarchyNodeDesc>HOME VIDEO</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>05</HierarchyLevel>
+                    <HierarchyNode>G5-T04</HierarchyNode>
+                    <HierarchyNodeDesc>TECHNOLOGY</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>04</HierarchyLevel>
+                    <HierarchyNode>G4-30</HierarchyNode>
+                    <HierarchyNodeDesc>Gifting</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>03</HierarchyLevel>
+                    <HierarchyNode>G3-05</HierarchyNode>
+                    <HierarchyNodeDesc>HOME FURNISHINGS</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>02</HierarchyLevel>
+                    <HierarchyNode>G2-GM</HierarchyNode>
+                    <HierarchyNodeDesc>GM1</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>01</HierarchyLevel>
+                    <HierarchyNode>MS</HierarchyNode>
+                    <HierarchyNodeDesc>M&amp;S Active Hierarchy</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <Season>
+                    <Function>005</Function>
+                    <Season>AU10</Season>
+                    <SeasonYear>2010</SeasonYear>
+                </Season>
+                <Season>
+                    <Function>005</Function>
+                    <Season>SP10</Season>
+                    <SeasonYear>2010</SeasonYear>
+                </Season>
+                <Season>
+                    <Function>005</Function>
+                    <Season>SP14</Season>
+                    <SeasonYear>2014</SeasonYear>
+                </Season>
+                <Site>
+                    <Function>005</Function>
+                    <Site>Z101</Site>
+                    <PurchasingGroup>T04</PurchasingGroup>
+                    <RPType>ND</RPType>
+                    <PlannedDelTime>0</PlannedDelTime>
+                    <GRProcessingTime>0</GRProcessingTime>
+                    <PeriodInd>W</PeriodInd>
+                    <AssemblyScrapPerc>0.00</AssemblyScrapPerc>
+                    <ProcType>X</ProcType>
+                    <ReorderPoint>0.000</ReorderPoint>
+                    <SafetyStock>0.000</SafetyStock>
+                    <MinLotSize>0.000</MinLotSize>
+                    <MaxLotSize>0.000</MaxLotSize>
+                    <FixedLotSize>0.000</FixedLotSize>
+                    <RoundingValue>0.000</RoundingValue>
+                    <MaxStockLevel>0.000</MaxStockLevel>
+                    <OrderingCosts>0.0000</OrderingCosts>
+                    <EffectiveOutDate>00000000</EffectiveOutDate>
+                    <InHouseProductionTime>0</InHouseProductionTime>
+                    <MaxStoragePeriod>0</MaxStoragePeriod>
+                    <ReplenLeadTime>0</ReplenLeadTime>
+                    <LoadingGroup>0001</LoadingGroup>
+                    <ServiceLevel>0.0</ServiceLevel>
+                    <AvailabilityCheck>KP</AvailabilityCheck>
+                    <ShippingSetupTime>0.00</ShippingSetupTime>
+                    <ShippingBaseQuantity>0.000</ShippingBaseQuantity>
+                    <ShippingProcessingTime>0.00</ShippingProcessingTime>
+                    <ProfitCentre>DUMMY</ProfitCentre>
+                    <PlanningTimeFence>000</PlanningTimeFence>
+                    <ConsumpPdBackward>000</ConsumpPdBackward>
+                    <ConsumpPdForward>000</ConsumpPdForward>
+                    <CompScrapPerc>0.00</CompScrapPerc>
+                    <TaktTime>0</TaktTime>
+                    <RefArtConsToDate>00000000</RefArtConsToDate>
+                    <RefArtConsMultiplier>0.00</RefArtConsMultiplier>
+                    <ForecastAutoReset>X</ForecastAutoReset>
+                    <ExemCertificateNo>00000000</ExemCertificateNo>
+                    <ExemCertificateIssDate>00000000</ExemCertificateIssDate>
+                    <InspectionInterval>0</InspectionInterval>
+                    <DefaultSLoc>0001</DefaultSLoc>
+                    <SafetyTime>00</SafetyTime>
+                    <SSArtStatusValidFrom>00000000</SSArtStatusValidFrom>
+                    <DistributionProfile>001</DistributionProfile>
+                    <UnderdeliveryTolLimit>0.0</UnderdeliveryTolLimit>
+                    <OverdeliveryTolLimit>0.0</OverdeliveryTolLimit>
+                    <ProcSetupTime>0.00</ProcSetupTime>
+                    <ProcessingTime>0.00</ProcessingTime>
+                    <ProcBaseQuantity>0.000</ProcBaseQuantity>
+                    <InteroperationTime>0.00</InteroperationTime>
+                    <LotSizeProductCosting>1.000</LotSizeProductCosting>
+                    <MinSafetyStock>0.000</MinSafetyStock>
+                    <GIProcessingTime>0</GIProcessingTime>
+                    <MinTargetRoC>000</MinTargetRoC>
+                    <MaxTargetRoC>000</MaxTargetRoC>
+                    <TargetStock>0.000</TargetStock>
+                    <OrderEndDate>00000000</OrderEndDate>
+                    <OrderStartDate>00000000</OrderStartDate>
+                    <AgeRestrictionCode />
+                    <CountLineInd />
+                    <TradingPattern />
+                    <SalesProfile >2590</SalesProfile>
+                    <TradingPatternDesc />
+                    <SalesProfileDesc >MEALS</SalesProfileDesc>
+                    <WharehousingData1 />
+                    <WharehousingData2 />
+                    <WharehousingData3 />
+                    <WharehousingData4 />
+                    <WharehousingData5 />
+                    <WharehousingData6 />
+                    <PackagingGrp />
+                    <CatalogueGrp />
+                    <EstimationDate>20171203</EstimationDate>
+                </Site>
+                <Site>
+                    <Function>005</Function>
+                    <Site>Z102</Site>
+                    <PurchasingGroup>T04</PurchasingGroup>
+                    <RPType>ND</RPType>
+                    <PlannedDelTime>0</PlannedDelTime>
+                    <GRProcessingTime>0</GRProcessingTime>
+                    <PeriodInd>W</PeriodInd>
+                    <AssemblyScrapPerc>0.00</AssemblyScrapPerc>
+                    <ProcType>X</ProcType>
+                    <ReorderPoint>0.000</ReorderPoint>
+                    <SafetyStock>0.000</SafetyStock>
+                    <MinLotSize>0.000</MinLotSize>
+                    <MaxLotSize>0.000</MaxLotSize>
+                    <FixedLotSize>0.000</FixedLotSize>
+                    <RoundingValue>0.000</RoundingValue>
+                    <MaxStockLevel>0.000</MaxStockLevel>
+                    <OrderingCosts>0.0000</OrderingCosts>
+                    <EffectiveOutDate>00000000</EffectiveOutDate>
+                    <InHouseProductionTime>0</InHouseProductionTime>
+                    <MaxStoragePeriod>0</MaxStoragePeriod>
+                    <ReplenLeadTime>0</ReplenLeadTime>
+                    <LoadingGroup>0001</LoadingGroup>
+                    <ServiceLevel>0.0</ServiceLevel>
+                    <AvailabilityCheck>KP</AvailabilityCheck>
+                    <ShippingSetupTime>0.00</ShippingSetupTime>
+                    <ShippingBaseQuantity>0.000</ShippingBaseQuantity>
+                    <ShippingProcessingTime>0.00</ShippingProcessingTime>
+                    <ProfitCentre>DUMMY</ProfitCentre>
+                    <PlanningTimeFence>000</PlanningTimeFence>
+                    <ConsumpPdBackward>000</ConsumpPdBackward>
+                    <ConsumpPdForward>000</ConsumpPdForward>
+                    <CompScrapPerc>0.00</CompScrapPerc>
+                    <TaktTime>0</TaktTime>
+                    <NegativeStocksInd>X</NegativeStocksInd>
+                    <RefArtConsToDate>00000000</RefArtConsToDate>
+                    <RefArtConsMultiplier>0.00</RefArtConsMultiplier>
+                    <ForecastAutoReset>X</ForecastAutoReset>
+                    <ExemCertificateNo>00000000</ExemCertificateNo>
+                    <ExemCertificateIssDate>00000000</ExemCertificateIssDate>
+                    <InspectionInterval>0</InspectionInterval>
+                    <DefaultSLoc>0001</DefaultSLoc>
+                    <SafetyTime>00</SafetyTime>
+                    <SSArtStatusValidFrom>00000000</SSArtStatusValidFrom>
+                    <UnderdeliveryTolLimit>0.0</UnderdeliveryTolLimit>
+                    <OverdeliveryTolLimit>0.0</OverdeliveryTolLimit>
+                    <ProcSetupTime>0.00</ProcSetupTime>
+                    <ProcessingTime>0.00</ProcessingTime>
+                    <ProcBaseQuantity>0.000</ProcBaseQuantity>
+                    <InteroperationTime>0.00</InteroperationTime>
+                    <LotSizeProductCosting>1.000</LotSizeProductCosting>
+                    <MinSafetyStock>0.000</MinSafetyStock>
+                    <GIProcessingTime>0</GIProcessingTime>
+                    <MinTargetRoC>000</MinTargetRoC>
+                    <MaxTargetRoC>000</MaxTargetRoC>
+                    <TargetStock>0.000</TargetStock>
+                    <OrderEndDate>00000000</OrderEndDate>
+                    <OrderStartDate>00000000</OrderStartDate>
+                    <AgeRestrictionCode />
+                    <CountLineInd />
+                    <TradingPattern />
+                    <SalesProfile >2519</SalesProfile>
+                    <TradingPatternDesc />
+                    <SalesProfileDesc >WINES &amp; DRINKS</SalesProfileDesc>
+                    <WharehousingData1 />
+                    <WharehousingData2 />
+                    <WharehousingData3 />
+                    <WharehousingData4 />
+                    <WharehousingData5 />
+                    <WharehousingData6 />
+                    <PackagingGrp />
+                    <CatalogueGrp />
+                    <EstimationDate>20171203</EstimationDate>
+                </Site>
+            </Article>
+            <Article>
+                <Function>005</Function>
+                <ArticleNo>000000021200085999</ArticleNo>
+                <ArticleCategory>05</ArticleCategory>
+                <CreatedOn>20110217</CreatedOn>
+                <CreatedBy>P1190726</CreatedBy>
+                <CommodityCode>1904101000</CommodityCode>
+                <LastChange>20170314</LastChange>
+                <ChangedBy>P9122786</ChangedBy>
+                <BaseUoM>EA</BaseUoM>
+                <BaseUoMISO>EA</BaseUoMISO>
+                <DocSheetsNo>000</DocSheetsNo>
+                <PurchValueKey>3</PurchValueKey>
+                <NetWeight>0.000</NetWeight>
+                <TransportationGroup>Z001</TransportationGroup>
+                <QtyGRSlips>0.000</QtyGRSlips>
+                <Season>SP10</Season>
+                <AllowedPackWeight>0.000</AllowedPackWeight>
+                <AllowedPackVol>0.000</AllowedPackVol>
+                <HUExWgtTolLimit>0.0</HUExWgtTolLimit>
+                <HUExVolTolLimit>0.0</HUExVolTolLimit>
+                <PackMatMaxFillPerc>0</PackMatMaxFillPerc>
+                <StackingFactor>0</StackingFactor>
+                <AuthGroup>T04</AuthGroup>
+                <MinRemainShelfLife>0</MinRemainShelfLife>
+                <TotalShelfLife>0</TotalShelfLife>
+                <StoragePercent>0</StoragePercent>
+                <ValidFrom>20110217</ValidFrom>
+                <DeletionDate>99991231</DeletionDate>
+                <SeasonYear>2010</SeasonYear>
+                <PriceBandCat>Z2</PriceBandCat>
+                <ExtMerchCat>2001</ExtMerchCat>
+                <ConfigurableArticle>000000000021200085</ConfigurableArticle>
+                <PricingRefArticle>000000000021200085</PricingRefArticle>
+                <CrossSiteArtStatusValidFrom>00000000</CrossSiteArtStatusValidFrom>
+                <ChainArtStatusValidFrom>00000000</ChainArtStatusValidFrom>
+                <NetContents>0.000</NetContents>
+                <CompPriceUnit>0</CompPriceUnit>
+                <GrossContents>0.000</GrossContents>
+                <PricingProfile>1</PricingProfile>
+                <GenItemCategoryGroup>NORM</GenItemCategoryGroup>
+                <AssortmentListType>A</AssortmentListType>
+                <PurchasingGroup>T04</PurchasingGroup>
+                <LoadingGroup>0001</LoadingGroup>
+                <ListedFromDateStore>00000000</ListedFromDateStore>
+                <ListedToDateStore>00000000</ListedToDateStore>
+                <ListedFromDateDC>00000000</ListedFromDateDC>
+                <ListedToDateDC>00000000</ListedToDateDC>
+                <SellFromDateStore>00000000</SellFromDateStore>
+                <SellToDateStore>00000000</SellToDateStore>
+                <SellFromDateDC>00000000</SellFromDateDC>
+                <SellToDateDC>00000000</SellToDateDC>
+                <ValuationClass>Z002</ValuationClass>
+                <ValuationMargin>0.00</ValuationMargin>
+                <CreationStatus>05</CreationStatus>
+                <BrandId>000</BrandId>
+                <FiberCode1Pct>000</FiberCode1Pct>
+                <FiberCode2Pct>000</FiberCode2Pct>
+                <FiberCode3Pct>000</FiberCode3Pct>
+                <FiberCode4Pct>000</FiberCode4Pct>
+                <FiberCode5Pct>000</FiberCode5Pct>
+                <PackMatMaxCapacity>0.000</PackMatMaxCapacity>
+                <HUOvercapacityTolerance>0.0</HUOvercapacityTolerance>
+                <PackMatMaxLength>0.000</PackMatMaxLength>
+                <PackMatMaxWidth>0.000</PackMatMaxWidth>
+                <PackMatMaxHeight>0.000</PackMatMaxHeight>
+                <QuarantinePeriod>0</QuarantinePeriod>
+                <SegregationCode>00</SegregationCode>
+                <OrderType>D </OrderType>
+                <AlcoholPercentage>0.0</AlcoholPercentage>
+                <Facing>00</Facing>
+                <Front>0</Front>
+                <BarcodeReqInd />
+                <DisplayMethod>S</DisplayMethod>
+                <DisplayOrientation />
+                <SuspRevDate>00000000</SuspRevDate>
+                <DeliveryMethod />
+                <DeliveryMethodStartDate />
+                <SubDept />
+                <Stroke>1136</Stroke>
+                <ColourCode>Y0</ColourCode>
+                <ReprocesComplexInd />
+                <PrimSizeRange>R2</PrimSizeRange>
+                <PrimSizeIndex>01</PrimSizeIndex>
+                <SecSizeRange />
+                <SecSizeIndex />
+                <BuyingRatio>1</BuyingRatio>
+                <CoreNewness>02</CoreNewness>
+                <TillCardInd></TillCardInd>
+                <LicensedCharacter>00</LicensedCharacter>
+                <CustomsDutyPrefInd>N</CustomsDutyPrefInd>
+                <MASRange>000</MASRange>
+                <CustomMadeInd />
+                <DesignRefNo />
+                <FlowLineInd>X</FlowLineInd>
+                <CustomsDutyGrp>0.0</CustomsDutyGrp>
+                <LaunchPackId />
+                <PartPackNo>00000000</PartPackNo>
+                <PartPackMasterComponent />
+                <PrimSizeDesc>1SIZE</PrimSizeDesc>
+                <SecSizeDesc />
+                <TransGroupDesc>Boxed</TransGroupDesc>
+                <PriceBandCatDesc>Better</PriceBandCatDesc>
+                <ColourGrpCode>000008</ColourGrpCode>
+                <CoreNewnessDesc>OLD NEWNESS(DO NOT USE)</CoreNewnessDesc>
+                <BrandDesc>M&amp;S Brand</BrandDesc>
+                <MerchandiseCatDesc>TECH-HOME VIDEO/DVD</MerchandiseCatDesc>
+                <ARMethodNonOutlets />
+                <ARMethodNonOutletsDesc />
+                <ARMethodOutlets />
+                <ARMethodOutletsDesc />
+                <POApproval />
+                <POApprovalDesc />
+                <SupplyChainType />
+                <ExtMerchandiseCatDesc>Home Product</ExtMerchandiseCatDesc>
+                <MasterDisplayGrpCode />
+                <MasterDisplayGrpDesc />
+                <PartSetQty>00</PartSetQty>
+                <ColourDesc>BLACK</ColourDesc>
+                <EcomExclDesc />
+                <StrokeCategory />
+                <KwInd />
+                <HazChemInd />
+                <Characteristic>
+                    <Function>005</Function>
+                    <CharacteristicName>PSIZEL</CharacteristicName>
+                    <CharacteristicValue>R201</CharacteristicValue>
+                </Characteristic>
+                <Characteristic>
+                    <Function>005</Function>
+                    <CharacteristicName>ZCOLOUR</CharacteristicName>
+                    <CharacteristicValue>Y0</CharacteristicValue>
+                </Characteristic>
+                <ArticleDescription>
+                    <Function>005</Function>
+                    <LangKey>E</LangKey>
+                    <LangKeyISO>EN</LangKeyISO>
+                    <ArticleDesc>1136  PANA PTX60 H/THEA  Y0, 1SIZE</ArticleDesc>
+                </ArticleDescription>
+                <UOM>
+                    <Function>005</Function>
+                    <UoM>DIS</UoM>
+                    <UoMISO>DIS</UoMISO>
+                    <UoMToBaseUoMNumerator>1</UoMToBaseUoMNumerator>
+                    <UoMToBaseUoMDenominator>1</UoMToBaseUoMDenominator>
+                    <Length>0.000</Length>
+                    <Width>0.000</Width>
+                    <Height>0.000</Height>
+                    <UoD>MM</UoD>
+                    <UoDISO>MMT</UoDISO>
+                    <Volume>0.000</Volume>
+                    <VolumeUOM>MMQ</VolumeUOM>
+                    <VolumeUOMISO>MMQ</VolumeUOMISO>
+                    <GrossWeight>0.000</GrossWeight>
+                    <WeightUoM>KG</WeightUoM>
+                    <WeightUoMISO>KGM</WeightUoMISO>
+                    <DisplayUoM>DIS</DisplayUoM>
+                    <DisplayUoMISO>DIS</DisplayUoMISO>
+                    <NestingFactor>0</NestingFactor>
+                    <MaxStackingFactor>0</MaxStackingFactor>
+                    <CapacityUsage>0.000</CapacityUsage>
+                </UOM>
+                <UOM>
+                    <Function>005</Function>
+                    <UoM>EA</UoM>
+                    <UoMISO>EA</UoMISO>
+                    <UoMToBaseUoMNumerator>1</UoMToBaseUoMNumerator>
+                    <UoMToBaseUoMDenominator>1</UoMToBaseUoMDenominator>
+                    <MainIntlArticleNo>06478636</MainIntlArticleNo>
+                    <MainIntlArticleNoCat>Z1</MainIntlArticleNoCat>
+                    <Length>0.000</Length>
+                    <Width>0.000</Width>
+                    <Height>0.000</Height>
+                    <UoD>MM</UoD>
+                    <UoDISO>MMT</UoDISO>
+                    <Volume>0.000</Volume>
+                    <VolumeUOM>MMQ</VolumeUOM>
+                    <VolumeUOMISO>MMQ</VolumeUOMISO>
+                    <GrossWeight>0.000</GrossWeight>
+                    <WeightUoM>KG</WeightUoM>
+                    <WeightUoMISO>KGM</WeightUoMISO>
+                    <DisplayUoM>EA</DisplayUoM>
+                    <DisplayUoMISO>EA</DisplayUoMISO>
+                    <NestingFactor>0</NestingFactor>
+                    <MaxStackingFactor>0</MaxStackingFactor>
+                    <CapacityUsage>0.000</CapacityUsage>
+                    <EAN>
+                        <Function>005</Function>
+                        <IntlArticleNo>06478636</IntlArticleNo>
+                        <IntlArticleNoCat>Z1</IntlArticleNoCat>
+                    </EAN>
+                    <UoMArtText>
+                        <ArticleNo>000000021200085999</ArticleNo>
+                        <Function>005</Function>
+                        <LangKey>E</LangKey>
+                        <LangKeyISO>FR</LangKeyISO>
+                        <TextID>02</TextID>
+                        <ConsecutiveNo>01</ConsecutiveNo>
+                        <UoMArticleDesc>PANA PTX60 H/THEA</UoMArticleDesc>
+                        <GenAltUOM>EA</GenAltUOM>
+                    </UoMArtText>
+                </UOM>
+                <UOM>
+                    <Function>005</Function>
+                    <UoM>I01</UoM>
+                    <UoMISO>I01</UoMISO>
+                    <UoMToBaseUoMNumerator>2</UoMToBaseUoMNumerator>
+                    <UoMToBaseUoMDenominator>1</UoMToBaseUoMDenominator>
+                    <Length>360.000</Length>
+                    <Width>640.000</Width>
+                    <Height>320.000</Height>
+                    <UoD>MM</UoD>
+                    <UoDISO>MMT</UoDISO>
+                    <Volume>73728000.000</Volume>
+                    <VolumeUOM>MMQ</VolumeUOM>
+                    <VolumeUOMISO>MMQ</VolumeUOMISO>
+                    <GrossWeight>0.000</GrossWeight>
+                    <WeightUoM>KG</WeightUoM>
+                    <WeightUoMISO>KGM</WeightUoMISO>
+                    <DisplayUoM>I01</DisplayUoM>
+                    <DisplayUoMISO>I01</DisplayUoMISO>
+                    <NestingFactor>0</NestingFactor>
+                    <MaxStackingFactor>0</MaxStackingFactor>
+                    <CapacityUsage>0.000</CapacityUsage>
+                </UOM>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>CN</DepCtry>
+                    <DepCtryISO>CN</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>1</OutputTaxClass1>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>GB</DepCtry>
+                    <DepCtryISO>GB</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>1</OutputTaxClass1>
+                    <InputTaxInd>1</InputTaxInd>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>GG</DepCtry>
+                    <DepCtryISO>GG</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>1</OutputTaxClass1>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>HK</DepCtry>
+                    <DepCtryISO>HK</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>0</OutputTaxClass1>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>IE</DepCtry>
+                    <DepCtryISO>IE</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>1</OutputTaxClass1>
+                    <InputTaxInd>1</InputTaxInd>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>IN</DepCtry>
+                    <DepCtryISO>IN</DepCtryISO>
+                    <OutputTaxCat1>JTX1</OutputTaxCat1>
+                    <OutputTaxClass1>1</OutputTaxClass1>
+                    <OutputTaxCat2>JTX2</OutputTaxCat2>
+                    <OutputTaxClass2>1</OutputTaxClass2>
+                    <OutputTaxCat3>JTX3</OutputTaxCat3>
+                    <OutputTaxClass3>1</OutputTaxClass3>
+                    <OutputTaxCat4>JTX4</OutputTaxCat4>
+                    <OutputTaxClass4>1</OutputTaxClass4>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>JE</DepCtry>
+                    <DepCtryISO>JE</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>1</OutputTaxClass1>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>LK</DepCtry>
+                    <DepCtryISO>LK</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>0</OutputTaxClass1>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>SG</DepCtry>
+                    <DepCtryISO>SG</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>0</OutputTaxClass1>
+                </Tax>
+                <Tax>
+                    <Function>005</Function>
+                    <DepCtry>TR</DepCtry>
+                    <DepCtryISO>TR</DepCtryISO>
+                    <OutputTaxCat1>MWST</OutputTaxCat1>
+                    <OutputTaxClass1>0</OutputTaxClass1>
+                </Tax>
+                <Sales>
+                    <Function>005</Function>
+                    <SalesOrg>1000</SalesOrg>
+                    <DistributionChannel>01</DistributionChannel>
+                    <CashDiscInd>X</CashDiscInd>
+                    <DChainArtStatusValidFrom>00000000</DChainArtStatusValidFrom>
+                    <MinOrderQuantity>0.000</MinOrderQuantity>
+                    <MinDelQuantity>0.000</MinDelQuantity>
+                    <MinMTOQuantity>0.000</MinMTOQuantity>
+                    <DeliveryUnitQuantity>0.000</DeliveryUnitQuantity>
+                    <ItemCatGroup>NORM</ItemCatGroup>
+                    <PricingRefArt>000000000021200085</PricingRefArt>
+                    <ListedFromDateStore>00000000</ListedFromDateStore>
+                    <ListedToDateStore>00000000</ListedToDateStore>
+                    <ListedFromDateDC>00000000</ListedFromDateDC>
+                    <ListedToDateDC>00000000</ListedToDateDC>
+                    <SellFromDateStore>20110217</SellFromDateStore>
+                    <SellToDateStore>99991231</SellToDateStore>
+                    <SellFromDateDC>20110217</SellFromDateDC>
+                    <SellToDateDC>99991231</SellToDateDC>
+                    <MaxDelQuantity>0.000</MaxDelQuantity>
+                    <PriceBandCat>Z2</PriceBandCat>
+                    <VatablePercentage>0.00</VatablePercentage>
+                    <WEEE1 />
+                    <WEEE2 />
+                </Sales>
+                <Sales>
+                    <Function>005</Function>
+                    <SalesOrg>3000</SalesOrg>
+                    <DistributionChannel>01</DistributionChannel>
+                    <CashDiscInd>X</CashDiscInd>
+                    <DChainArtStatusValidFrom>00000000</DChainArtStatusValidFrom>
+                    <MinOrderQuantity>0.000</MinOrderQuantity>
+                    <MinDelQuantity>0.000</MinDelQuantity>
+                    <MinMTOQuantity>0.000</MinMTOQuantity>
+                    <DeliveryUnitQuantity>0.000</DeliveryUnitQuantity>
+                    <ItemCatGroup>NORM</ItemCatGroup>
+                    <PricingRefArt>000000000021200085</PricingRefArt>
+                    <ListedFromDateStore>00000000</ListedFromDateStore>
+                    <ListedToDateStore>00000000</ListedToDateStore>
+                    <ListedFromDateDC>00000000</ListedFromDateDC>
+                    <ListedToDateDC>00000000</ListedToDateDC>
+                    <SellFromDateStore>20110217</SellFromDateStore>
+                    <SellToDateStore>99991231</SellToDateStore>
+                    <SellFromDateDC>20110217</SellFromDateDC>
+                    <SellToDateDC>99991231</SellToDateDC>
+                    <MaxDelQuantity>0.000</MaxDelQuantity>
+                    <PriceBandCat>Z2</PriceBandCat>
+                    <VatablePercentage>0.00</VatablePercentage>
+                    <WEEE1 />
+                    <WEEE2 />
+                </Sales>
+                <POS>
+                    <Function>005</Function>
+                    <SalesOrg>1000</SalesOrg>
+                    <DistrributionChannel>01</DistrributionChannel>
+                    <SellFromDateStore>20110217</SellFromDateStore>
+                    <SellToDateStore>99991231</SellToDateStore>
+                    <DChainArtStatusValidFrom>00000000</DChainArtStatusValidFrom>
+                    <CustNightsLife>0</CustNightsLife>
+                    <UnitType>LI</UnitType>
+                    <TVLicenseRqd />
+                    <CouponAcceptInd>00</CouponAcceptInd>
+                    <ServiceWarranty>01</ServiceWarranty>
+                    <EatInInd />
+                    <QtyRepeatLmt />
+                    <ScalesGroup>2</ScalesGroup>
+                </POS>
+                <POS>
+                    <Function>005</Function>
+                    <SalesOrg>3000</SalesOrg>
+                    <DistrributionChannel>01</DistrributionChannel>
+                    <SellFromDateStore>20110217</SellFromDateStore>
+                    <SellToDateStore>99991231</SellToDateStore>
+                    <DChainArtStatusValidFrom>00000000</DChainArtStatusValidFrom>
+                    <CustNightsLife>0</CustNightsLife>
+                    <UnitType />
+                    <TVLicenseRqd />
+                    <CouponAcceptInd>00</CouponAcceptInd>
+                    <ServiceWarranty>01</ServiceWarranty>
+                    <EatInInd />
+                    <QtyRepeatLmt />
+                </POS>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>08</HierarchyLevel>
+                    <HierarchyNode>G8-T0441V</HierarchyNode>
+                    <HierarchyNodeDesc>PANASONIC</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>07</HierarchyLevel>
+                    <HierarchyNode>G7-T0456</HierarchyNode>
+                    <HierarchyNodeDesc>HOME THEATRE</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>06</HierarchyLevel>
+                    <HierarchyNode>G6-T048</HierarchyNode>
+                    <HierarchyNodeDesc>HOME VIDEO</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>05</HierarchyLevel>
+                    <HierarchyNode>G5-T04</HierarchyNode>
+                    <HierarchyNodeDesc>TECHNOLOGY</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>04</HierarchyLevel>
+                    <HierarchyNode>G4-30</HierarchyNode>
+                    <HierarchyNodeDesc>Gifting</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>03</HierarchyLevel>
+                    <HierarchyNode>G3-05</HierarchyNode>
+                    <HierarchyNodeDesc>HOME FURNISHINGS</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>02</HierarchyLevel>
+                    <HierarchyNode>G2-GM</HierarchyNode>
+                    <HierarchyNodeDesc>GM1</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <HierarchyLevel>
+                    <HierarchyID>MS</HierarchyID>
+                    <HierarchyStatus>02</HierarchyStatus>
+                    <HierarchyLevel>01</HierarchyLevel>
+                    <HierarchyNode>MS</HierarchyNode>
+                    <HierarchyNodeDesc>M&amp;S Active Hierarchy</HierarchyNodeDesc>
+                    <ReportingSeqNo>00</ReportingSeqNo>
+                </HierarchyLevel>
+                <Season>
+                    <Function>005</Function>
+                    <Season>AU10</Season>
+                    <SeasonYear>2010</SeasonYear>
+                </Season>
+                <Season>
+                    <Function>005</Function>
+                    <Season>SP10</Season>
+                    <SeasonYear>2010</SeasonYear>
+                </Season>
+                <Season>
+                    <Function>005</Function>
+                    <Season>SP14</Season>
+                    <SeasonYear>2014</SeasonYear>
+                </Season>
+                <Site>
+                    <Function>005</Function>
+                    <Site>Z101</Site>
+                    <PurchasingGroup>T04</PurchasingGroup>
+                    <RPType>ND</RPType>
+                    <PlannedDelTime>0</PlannedDelTime>
+                    <GRProcessingTime>0</GRProcessingTime>
+                    <PeriodInd>W</PeriodInd>
+                    <AssemblyScrapPerc>0.00</AssemblyScrapPerc>
+                    <ProcType>X</ProcType>
+                    <ReorderPoint>0.000</ReorderPoint>
+                    <SafetyStock>0.000</SafetyStock>
+                    <MinLotSize>0.000</MinLotSize>
+                    <MaxLotSize>0.000</MaxLotSize>
+                    <FixedLotSize>0.000</FixedLotSize>
+                    <RoundingValue>0.000</RoundingValue>
+                    <MaxStockLevel>0.000</MaxStockLevel>
+                    <OrderingCosts>0.0000</OrderingCosts>
+                    <EffectiveOutDate>00000000</EffectiveOutDate>
+                    <InHouseProductionTime>0</InHouseProductionTime>
+                    <MaxStoragePeriod>0</MaxStoragePeriod>
+                    <ReplenLeadTime>0</ReplenLeadTime>
+                    <LoadingGroup>0001</LoadingGroup>
+                    <ServiceLevel>0.0</ServiceLevel>
+                    <AvailabilityCheck>KP</AvailabilityCheck>
+                    <ShippingSetupTime>0.00</ShippingSetupTime>
+                    <ShippingBaseQuantity>0.000</ShippingBaseQuantity>
+                    <ShippingProcessingTime>0.00</ShippingProcessingTime>
+                    <ProfitCentre>DUMMY</ProfitCentre>
+                    <PlanningTimeFence>000</PlanningTimeFence>
+                    <ConsumpPdBackward>000</ConsumpPdBackward>
+                    <ConsumpPdForward>000</ConsumpPdForward>
+                    <CompScrapPerc>0.00</CompScrapPerc>
+                    <TaktTime>0</TaktTime>
+                    <RefArtConsToDate>00000000</RefArtConsToDate>
+                    <RefArtConsMultiplier>0.00</RefArtConsMultiplier>
+                    <ForecastAutoReset>X</ForecastAutoReset>
+                    <ExemCertificateNo>00000000</ExemCertificateNo>
+                    <ExemCertificateIssDate>00000000</ExemCertificateIssDate>
+                    <InspectionInterval>0</InspectionInterval>
+                    <DefaultSLoc>0001</DefaultSLoc>
+                    <SafetyTime>00</SafetyTime>
+                    <SSArtStatusValidFrom>00000000</SSArtStatusValidFrom>
+                    <DistributionProfile>001</DistributionProfile>
+                    <UnderdeliveryTolLimit>0.0</UnderdeliveryTolLimit>
+                    <OverdeliveryTolLimit>0.0</OverdeliveryTolLimit>
+                    <ProcSetupTime>0.00</ProcSetupTime>
+                    <ProcessingTime>0.00</ProcessingTime>
+                    <ProcBaseQuantity>0.000</ProcBaseQuantity>
+                    <InteroperationTime>0.00</InteroperationTime>
+                    <LotSizeProductCosting>1.000</LotSizeProductCosting>
+                    <MinSafetyStock>0.000</MinSafetyStock>
+                    <GIProcessingTime>0</GIProcessingTime>
+                    <MinTargetRoC>000</MinTargetRoC>
+                    <MaxTargetRoC>000</MaxTargetRoC>
+                    <TargetStock>0.000</TargetStock>
+                    <OrderEndDate>00000000</OrderEndDate>
+                    <OrderStartDate>00000000</OrderStartDate>
+                    <AgeRestrictionCode />
+                    <CountLineInd />
+                    <TradingPattern />
+                    <SalesProfile >2590</SalesProfile>
+                    <TradingPatternDesc />
+                    <SalesProfileDesc >MEALS</SalesProfileDesc>
+                    <WharehousingData1 />
+                    <WharehousingData2 />
+                    <WharehousingData3 />
+                    <WharehousingData4 />
+                    <WharehousingData5 />
+                    <WharehousingData6 />
+                    <PackagingGrp />
+                    <CatalogueGrp />
+                    <EstimationDate>20171203</EstimationDate>
+                </Site>
+                <Site>
+                    <Function>005</Function>
+                    <Site>Z102</Site>
+                    <PurchasingGroup>T04</PurchasingGroup>
+                    <RPType>ND</RPType>
+                    <PlannedDelTime>0</PlannedDelTime>
+                    <GRProcessingTime>0</GRProcessingTime>
+                    <PeriodInd>W</PeriodInd>
+                    <AssemblyScrapPerc>0.00</AssemblyScrapPerc>
+                    <ProcType>X</ProcType>
+                    <ReorderPoint>0.000</ReorderPoint>
+                    <SafetyStock>0.000</SafetyStock>
+                    <MinLotSize>0.000</MinLotSize>
+                    <MaxLotSize>0.000</MaxLotSize>
+                    <FixedLotSize>0.000</FixedLotSize>
+                    <RoundingValue>0.000</RoundingValue>
+                    <MaxStockLevel>0.000</MaxStockLevel>
+                    <OrderingCosts>0.0000</OrderingCosts>
+                    <EffectiveOutDate>00000000</EffectiveOutDate>
+                    <InHouseProductionTime>0</InHouseProductionTime>
+                    <MaxStoragePeriod>0</MaxStoragePeriod>
+                    <ReplenLeadTime>0</ReplenLeadTime>
+                    <LoadingGroup>0001</LoadingGroup>
+                    <ServiceLevel>0.0</ServiceLevel>
+                    <AvailabilityCheck>KP</AvailabilityCheck>
+                    <ShippingSetupTime>0.00</ShippingSetupTime>
+                    <ShippingBaseQuantity>0.000</ShippingBaseQuantity>
+                    <ShippingProcessingTime>0.00</ShippingProcessingTime>
+                    <ProfitCentre>DUMMY</ProfitCentre>
+                    <PlanningTimeFence>000</PlanningTimeFence>
+                    <ConsumpPdBackward>000</ConsumpPdBackward>
+                    <ConsumpPdForward>000</ConsumpPdForward>
+                    <CompScrapPerc>0.00</CompScrapPerc>
+                    <TaktTime>0</TaktTime>
+                    <NegativeStocksInd>X</NegativeStocksInd>
+                    <RefArtConsToDate>00000000</RefArtConsToDate>
+                    <RefArtConsMultiplier>0.00</RefArtConsMultiplier>
+                    <ForecastAutoReset>X</ForecastAutoReset>
+                    <ExemCertificateNo>00000000</ExemCertificateNo>
+                    <ExemCertificateIssDate>00000000</ExemCertificateIssDate>
+                    <InspectionInterval>0</InspectionInterval>
+                    <DefaultSLoc>0001</DefaultSLoc>
+                    <SafetyTime>00</SafetyTime>
+                    <SSArtStatusValidFrom>00000000</SSArtStatusValidFrom>
+                    <UnderdeliveryTolLimit>0.0</UnderdeliveryTolLimit>
+                    <OverdeliveryTolLimit>0.0</OverdeliveryTolLimit>
+                    <ProcSetupTime>0.00</ProcSetupTime>
+                    <ProcessingTime>0.00</ProcessingTime>
+                    <ProcBaseQuantity>0.000</ProcBaseQuantity>
+                    <InteroperationTime>0.00</InteroperationTime>
+                    <LotSizeProductCosting>1.000</LotSizeProductCosting>
+                    <MinSafetyStock>0.000</MinSafetyStock>
+                    <GIProcessingTime>0</GIProcessingTime>
+                    <MinTargetRoC>000</MinTargetRoC>
+                    <MaxTargetRoC>000</MaxTargetRoC>
+                    <TargetStock>0.000</TargetStock>
+                    <OrderEndDate>00000000</OrderEndDate>
+                    <OrderStartDate>00000000</OrderStartDate>
+                    <AgeRestrictionCode />
+                    <CountLineInd />
+                    <TradingPattern />
+                    <SalesProfile >2519</SalesProfile>
+                    <TradingPatternDesc />
+                    <SalesProfileDesc >WINES &amp; DRINKS</SalesProfileDesc>
+                    <WharehousingData1 />
+                    <WharehousingData2 />
+                    <WharehousingData3 />
+                    <WharehousingData4 />
+                    <WharehousingData5 />
+                    <WharehousingData6 />
+                    <PackagingGrp />
+                    <CatalogueGrp />
+                    <EstimationDate>20171203</EstimationDate>
+                </Site>
+            </Article>
+
+        </ns0:ArticleHeader>
+    </ns0:Payload>
+</ns0:MnSDocument>

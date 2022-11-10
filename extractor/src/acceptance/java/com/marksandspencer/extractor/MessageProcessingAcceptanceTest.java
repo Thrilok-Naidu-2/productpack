@@ -1,5 +1,8 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.extractor.domain.persistence.FilteredProductPack;
+import com.marksandspencer.extractor.repository.FilteredProductPackRepository;
+import com.marksandspencer.helper.product.ParserUtils;
 import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
@@ -74,12 +77,18 @@ public class MessageProcessingAcceptanceTest {
     @Autowired
     private Listener productExtractor;
 
+    @Autowired
+    FilteredProductPackRepository filteredProductPackRepository;
+
+    private final FilteredProductPack.FilteredIdWithReason filteredIdWithReason = new FilteredProductPack.FilteredIdWithReason();
 
     private final List<ProductMessage> messages = new ArrayList<>();
 
     private final List<ProductMessage> messagesPack = new ArrayList<>();
 
     private final List<ProductPack> productPacks = new ArrayList<>();
+
+    private static final String STATUS_CODE = "Article status code is 08.";
 
 
     @BeforeAll
@@ -173,6 +182,16 @@ public class MessageProcessingAcceptanceTest {
         assertNumberOfRepositoryUpdatesForPack(1);
     }
 
+    @Test
+    public void shouldAddInFilteredCollectionWhenStatusIsDeleted() throws InterruptedException {
+
+        I0016Message.Article article = buildArticleFromFile();
+
+        assertFalse(ParserUtils.articleShouldBeSaved(article, filteredIdWithReason));
+
+        assertEquals(STATUS_CODE, filteredIdWithReason.getReason());
+    }
+
     private void assertNumberOfRepositoryUpdatesForPack(final int expectedUpdates) throws InterruptedException {
         final Set<Integer> differingAttributes = getDifferingAttributeInProductPacks();
         assertEquals(expectedUpdates, differingAttributes.size());
@@ -243,6 +262,12 @@ public class MessageProcessingAcceptanceTest {
             ids.addAll(message.getProductIds());
         }
         return ids;
+    }
+
+    private I0016Message.Article buildArticleFromFile() {
+        final String fileContents = FileUtils.readFile(MessageProcessingAcceptanceTest.FILE_NAME_PRODUCT_08_STATUS);
+        final I0016Message i0016Message = getI0016FromMessage(fileContents);
+        return i0016Message.getPayload().getArticleHeader().getArticle().get(0);
     }
 
     private void assertTimeBetween(Instant time, Instant startTime, Instant endTime) {

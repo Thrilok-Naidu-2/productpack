@@ -43,7 +43,7 @@ public class I0016UpdateParser {
 
 	private List<FilteredProductPack.FilteredIdWithReason> filteredIdWithReasonList = new ArrayList<>();
 
-	private static final String STATUS_CODE = "Article status code is 08.";
+	private static final String CATEGORY_MISMATCH = "Article category mismatch.";
 
 	@Autowired
 	private FilteredProductPackRepository filteredProductPackRepository;
@@ -110,7 +110,7 @@ public class I0016UpdateParser {
 				return true;
 			} else {
 				filteredIdWithReason.setProductId(article.getArticleNo());
-				filteredIdWithReason.setReason(STATUS_CODE);
+				filteredIdWithReason.setReason(CATEGORY_MISMATCH);
 				return false;
 			}
 		} else {

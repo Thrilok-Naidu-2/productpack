@@ -21,8 +21,6 @@ public class ParserUtils {
 
     private static final String NOT_VALID_ARTICLE = "Article number is not valid.";
 
-    private static final String CATEGORY_MISMATCH = "Article category mismatch.";
-
     private static final String STATUS_CODE = "Article status code is 08.";
 
     public static List<I0016Message.Article> getArticlesFromI0016Message(final I0016Message message) {

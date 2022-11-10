@@ -223,7 +223,7 @@ public class MessageProcessingAcceptanceTest {
 
         I0016Message.Article article = buildArticleFromFile(4);
 
-        assertFalse(ParserUtils.articleShouldBeSaved(article, filteredIdWithReason));
+        assertFalse(ParserUtils.isArticleCategoryToProcess(article.getArticleCategory()));
 
         assertEquals(CATEGORY_MISMATCH, filteredIdWithReason.getReason());
     }

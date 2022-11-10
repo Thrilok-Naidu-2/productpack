@@ -197,16 +197,6 @@ public class MessageProcessingAcceptanceTest {
         assertEquals(STATUS_CODE, filteredIdWithReason.getReason());
     }
 
-    @Test
-    public void shouldAddInFilteredCollectionWhenNoUpcBarcode() throws InterruptedException {
-
-        I0016Message.Article article = buildArticleFromFile(FILE_NAME_PRODUCT_DELETE_UPC);
-
-        assertFalse(ParserUtils.articleShouldBeSaved(article, filteredIdWithReason));
-
-        assertEquals(BARCODE_NOT_FOUND, filteredIdWithReason.getReason());
-    }
-
     private void assertNumberOfRepositoryUpdatesForPack(final int expectedUpdates) throws InterruptedException {
         final Set<Integer> differingAttributes = getDifferingAttributeInProductPacks();
         assertEquals(expectedUpdates, differingAttributes.size());

@@ -7,8 +7,10 @@ import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.kafka.ProductPackConstants;
 import com.marksandspencer.extractor.domain.persistence.AssortmentListType;
 import com.marksandspencer.extractor.domain.persistence.BarcodeByType;
+import com.marksandspencer.extractor.domain.persistence.FilteredProductPack;
 import com.marksandspencer.extractor.domain.persistence.ProductPack;
 import com.marksandspencer.extractor.logging.ProductLoggingConstants;
+import com.marksandspencer.extractor.repository.FilteredProductPackRepository;
 import com.marksandspencer.helper.product.ParserUtils;
 import com.marksandspencer.utils.datetime.DateUtils;
 import com.marksandspencer.utils.logging.LoggingConstants;
@@ -39,10 +41,27 @@ public class I0016UpdateParser {
 	@Autowired
 	private CommonUtils commonUtils;
 
+	private List<FilteredProductPack.FilteredIdWithReason> filteredIdWithReasonList = new ArrayList<>();
+
+	private static final String CATEGORY_MISMATCH = "Article category mismatch.";
+
+	@Autowired
+	private FilteredProductPackRepository filteredProductPackRepository;
+
 	public List<ProductPack> parseMessageToProductPack(final I0016Message i0016Message) {
 		try {
+			FilteredProductPack filteredProductPack = new FilteredProductPack();
+
 			final List<I0016Message.Article> articles = ParserUtils.getArticlesFromI0016Message(i0016Message);
-			final List<ProductPack> productPacks = articles.stream().filter(this::isArticleToUpdate).map(article -> parseArticleToProductPack(i0016Message, article)).flatMap(List::stream).collect(Collectors.toList());
+			final List<ProductPack> productPacks = articles.stream().filter(article -> isArticleToUpdate(article)).map(article -> parseArticleToProductPack(i0016Message, article)).flatMap(List::stream).collect(Collectors.toList());
+
+			if (filteredIdWithReasonList.size() >= 1) {
+				filteredProductPack.setIdocNo(getSourceTransactionId(i0016Message));
+				filteredProductPack.setFilteredIdWithReasons(filteredIdWithReasonList);
+				filteredProductPackRepository.save(filteredProductPack);
+				filteredIdWithReasonList.clear();
+			}
+
 			return productPacks;
 		} catch (Exception e) {
 			logger.warn("Articles could not be parsed", e);
@@ -84,10 +103,19 @@ public class I0016UpdateParser {
 	}
 
 	private boolean isArticleToUpdate(final I0016Message.Article article) {
+		FilteredProductPack.FilteredIdWithReason filteredIdWithReason = new FilteredProductPack.FilteredIdWithReason();
 		MDC.put(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID, article.getArticleNo());
-		if (ParserUtils.articleShouldBeSaved(article) && ParserUtils.isArticleCategoryToProcess(article.getArticleCategory())) {
-			return true;
+		if (ParserUtils.articleShouldBeSaved(article, filteredIdWithReason)) {
+			if (ParserUtils.isArticleCategoryToProcess(article.getArticleCategory())) {
+				return true;
+			} else {
+				filteredIdWithReason.setProductId(article.getArticleNo());
+				filteredIdWithReason.setReason(CATEGORY_MISMATCH);
+				filteredIdWithReasonList.add(filteredIdWithReason);
+				return false;
+			}
 		} else {
+			filteredIdWithReasonList.add(filteredIdWithReason);
 			logger.info("Product Pack should not be saved due to filters.");
 			MDC.remove(ProductLoggingConstants.LOGGING_FIELD_PRODUCTID);
 			return false;

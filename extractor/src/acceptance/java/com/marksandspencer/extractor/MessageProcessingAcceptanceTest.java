@@ -1,5 +1,8 @@
 package com.marksandspencer.extractor;
 
+import com.marksandspencer.extractor.domain.persistence.FilteredProductPack;
+import com.marksandspencer.extractor.repository.FilteredProductPackRepository;
+import com.marksandspencer.helper.product.ParserUtils;
 import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
@@ -52,6 +55,7 @@ public class MessageProcessingAcceptanceTest {
 
     private static final String FILE_NAME_PRODUCT_BARCODE_TYPE_ZF = "sample-product-barcodeType-zf.xml";
 
+    private static final String FILE_NAME_SAMPLE_FILTERED_ARTICLE = "sample-product-filtered-collection.xml";
 
     @RegisterExtension
     public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
@@ -74,6 +78,10 @@ public class MessageProcessingAcceptanceTest {
     @Autowired
     private Listener productExtractor;
 
+    @Autowired
+    FilteredProductPackRepository filteredProductPackRepository;
+
+    private final FilteredProductPack.FilteredIdWithReason filteredIdWithReason = new FilteredProductPack.FilteredIdWithReason();
 
     private final List<ProductMessage> messages = new ArrayList<>();
 
@@ -81,6 +89,13 @@ public class MessageProcessingAcceptanceTest {
 
     private final List<ProductPack> productPacks = new ArrayList<>();
 
+    private static final String STATUS_CODE = "Article status code is 08.";
+
+    private static final String BARCODE_NOT_FOUND = "Article has no barcode.";
+
+    private static final String NOT_VALID_ARTICLE = "Article number is not valid.";
+
+    private static final String CATEGORY_MISMATCH = "Article category mismatch.";
 
     @BeforeAll
     public static void beforeAll() {
@@ -173,6 +188,44 @@ public class MessageProcessingAcceptanceTest {
         assertNumberOfRepositoryUpdatesForPack(1);
     }
 
+    @Test
+    public void shouldAddInFilteredCollectionWhenStatusIsDeleted() throws InterruptedException {
+
+        I0016Message.Article article = buildArticleFromFile(1);
+
+        assertFalse(ParserUtils.articleShouldBeSaved(article, filteredIdWithReason));
+
+        assertEquals(STATUS_CODE, filteredIdWithReason.getReason());
+    }
+
+    @Test
+    public void shouldAddInFilteredCollectionWhenNoUpcBarcode() throws InterruptedException {
+
+        I0016Message.Article article = buildArticleFromFile(2);
+
+        assertFalse(ParserUtils.articleShouldBeSaved(article, filteredIdWithReason));
+
+        assertEquals(BARCODE_NOT_FOUND, filteredIdWithReason.getReason());
+    }
+
+    @Test
+    public void shouldAddInFilteredCollectionWhenArticleNoNotValid() throws InterruptedException {
+
+        I0016Message.Article article = buildArticleFromFile(3);
+
+        assertFalse(ParserUtils.articleShouldBeSaved(article, filteredIdWithReason));
+
+        assertEquals(NOT_VALID_ARTICLE, filteredIdWithReason.getReason());
+    }
+
+    @Test
+    public void shouldAddInFilteredCollectionWhenArticleCategoryIsNotValid() throws InterruptedException {
+
+        I0016Message.Article article = buildArticleFromFile(4);
+
+        assertFalse(ParserUtils.isArticleCategoryToProcess(article.getArticleCategory()));
+    }
+
     private void assertNumberOfRepositoryUpdatesForPack(final int expectedUpdates) throws InterruptedException {
         final Set<Integer> differingAttributes = getDifferingAttributeInProductPacks();
         assertEquals(expectedUpdates, differingAttributes.size());
@@ -243,6 +296,12 @@ public class MessageProcessingAcceptanceTest {
             ids.addAll(message.getProductIds());
         }
         return ids;
+    }
+
+    private I0016Message.Article buildArticleFromFile(final int position) {
+        final String fileContents = FileUtils.readFile(FILE_NAME_SAMPLE_FILTERED_ARTICLE);
+        final I0016Message i0016Message = getI0016FromMessage(fileContents);
+        return i0016Message.getPayload().getArticleHeader().getArticle().get(position);
     }
 
     private void assertTimeBetween(Instant time, Instant startTime, Instant endTime) {

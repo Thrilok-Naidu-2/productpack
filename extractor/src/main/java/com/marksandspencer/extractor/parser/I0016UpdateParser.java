@@ -111,6 +111,7 @@ public class I0016UpdateParser {
 			} else {
 				filteredIdWithReason.setProductId(article.getArticleNo());
 				filteredIdWithReason.setReason(CATEGORY_MISMATCH);
+				filteredIdWithReasonList.add(filteredIdWithReason);
 				return false;
 			}
 		} else {

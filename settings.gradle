@@ -28,10 +28,10 @@ pluginManagement {
 }
 include 'extractor'
 include 'event-generator-all'
+include 'extractor-data-integrity'
 include 'dataextract'
 include 'stackTest'
 include 'webservice'
 include 'webservice-meta'
 rootProject.name = "productpack-service"
-
 

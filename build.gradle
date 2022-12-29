@@ -38,7 +38,7 @@ subprojects {
 
 def newrelicVersion = '7.7.0'
 // These are all java code applications
-configure(subprojects.findAll {it.name in ["extractor","event-generator-all","dataextract","webservice","webservice-meta","stackTest"]}){
+configure(subprojects.findAll {it.name in ["extractor","event-generator-all","extractor-data-integrity","dataextract","webservice","webservice-meta","stackTest"]}){
     // all java
     apply plugin: "application"
     apply plugin: "java"
@@ -100,7 +100,7 @@ configure(subprojects.findAll {it.name in ["extractor","event-generator-all","da
 // These are all exposed java modules now
 // we use allprojects because we are already in a loop, they are no longer subprojects but each actual project
 //configure(allprojects.findAll {it.name != "stackTest"}) {
-configure(subprojects.findAll {it.name in ["extractor","event-generator-all","dataextract","webservice","webservice-meta"]}){
+configure(subprojects.findAll {it.name in ["extractor","event-generator-all","extractor-data-integrity","dataextract","webservice","webservice-meta"]}){
     // not stack
     apply plugin: "com.google.cloud.tools.jib"
     // these are across all the java apps since concourse will call the tests even if there are none in the project

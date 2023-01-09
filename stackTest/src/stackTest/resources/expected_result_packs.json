@@ -5,6 +5,7 @@
       "productId": "111111111100011111",
       "tradeItemFormat": "DisplayPack",
       "quantityUnits": 1,
+      "assortmentListType": "ClothingAndHome",
       "packVersion": [
         {
           "version": 0,
@@ -14,13 +15,17 @@
           "unitsOfDimension": "MMT",
           "grossWeight": "0.000"
         }
-      ]
+      ],
+      "barcodes": {
+        "upc": "06478636"
+      }
     },
     {
       "packID": "111111111100011111I01",
       "productId": "111111111100011111",
       "tradeItemFormat": "InnerPack",
       "quantityUnits": 1,
+      "assortmentListType": "ClothingAndHome",
       "packVersion": [
         {
           "version": 0,
@@ -30,7 +35,10 @@
           "unitsOfDimension": "MMT",
           "grossWeight": "0.000"
         }
-      ]
+      ],
+      "barcodes": {
+        "upc": "06478636"
+      }
     }
   ]
 }

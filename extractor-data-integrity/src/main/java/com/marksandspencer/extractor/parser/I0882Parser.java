@@ -104,7 +104,7 @@ public class I0882Parser {
 				dataIntegrityResult.setOffset(MDC.get("offset"));
 				logger.info("DataIntegrityResult Created");
 
-				if (!CollectionUtils.isEmpty(dataIntegrityResult.getMissingProductPackEvents())){
+				if (!CollectionUtils.isEmpty(dataIntegrityResult.getMissingProductPackEvents())) {
 					logger.warn("Missing ProductPack Events: {}", dataIntegrityResult.getSourceTransactionId());
 				}
 			} else {

@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.extractor.domain.enums.ProductCategory;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;
 import org.springframework.data.annotation.Id;
@@ -51,6 +52,13 @@ public class ProductPack {
 
     @JsonProperty
     private String sourceTransactionId;
+
+    @JsonProperty
+    private String status;
+
+    @JsonProperty
+    private ProductCategory productCategory;
+
 
     public String getMessageId() {
         return messageId;
@@ -108,6 +116,22 @@ public class ProductPack {
         this.lastUpdatedSource = lastUpdatedSource;
     }
 
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public ProductCategory getProductCategory() {
+        return productCategory;
+    }
+
+    public void setProductCategory(ProductCategory productCategory) {
+        this.productCategory = productCategory;
+    }
+
     @Override
     public String toString() {
         return "ProductPack {"
@@ -117,9 +141,12 @@ public class ProductPack {
                 + ", packId='" + packId + '\''
                 + ", sourceTransactionId=" + sourceTransactionId + '\''
                 + ", productId='" + productId + '\''
+                + ", status='" + status + '\''
+                + ", productCategory='" + productCategory + '\''
                 + ", lastUpdatedSource=" + lastUpdatedSource
                 + '}';
     }
+
 
     @Override
     public boolean equals(Object o) {
@@ -140,7 +167,7 @@ public class ProductPack {
         if (!packId.equals(productPack.packId)) {
             return false;
         }
-        if(!sourceTransactionId.equals(productPack.sourceTransactionId)) {
+        if (!sourceTransactionId.equals(productPack.sourceTransactionId)) {
             return false;
         }
         if (!lastUpdatedSource.equals(productPack.lastUpdatedSource)) {

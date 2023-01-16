@@ -8,11 +8,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-import java.util.Map;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
-import java.util.ArrayList;
-import java.util.Collections;
+import java.util.Map;
 import java.util.stream.Collectors;
 
 @Component
@@ -23,7 +22,7 @@ public class ProductPackValidEventPullQuery {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public  final String pullQuerySql1 = "SELECT PRODUCTID, IDOC FROM";
+    public  final String pullQuerySql1 = "SELECT PRODUCTID, IDOC FROM ";
 
     public  final String pullQuerySql2 = " WHERE ROWTIME > ";
 

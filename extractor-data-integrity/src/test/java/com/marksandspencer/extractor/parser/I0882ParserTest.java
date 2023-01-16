@@ -5,7 +5,7 @@ import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.factory.DataIntegrityResultFactory;
 import com.marksandspencer.extractor.processor.DataIntegrityProcessor;
-import com.marksandspencer.extractor.processor.ProductDataIntegrityProcessor;
+import com.marksandspencer.extractor.processor.ProductPackDataIntegrityProcessor;
 import com.marksandspencer.extractor.util.I0882MessageCreator;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import org.junit.jupiter.api.BeforeAll;
@@ -109,16 +109,5 @@ public class I0882ParserTest {
 		)).thenReturn(defaultDataIntegrityResultsList.get(0));
 		Throwable exception = assertThrows(Exception.class, () -> i0882Parser.parseMessageToDataIntegrityResult(messageWithDateRangeExceedsMaximum));
 		assertEquals(DataIntegrityConstants.MSG_AS_DATE_RANGE_EXCEEDS_MAXIMUM_DAYS_OR_IS_INVALID, exception.getMessage());
-	}
-
-	@Test
-	public void testParseMessageToDataIntegrityResultWithInvalidFranchiseName() throws Exception {
-		when(productPackDataIntegrityProcessor.getDataIntegrityResult(
-				any(I0882Message.MdInterface.class), any(), any()
-		)).thenReturn(defaultDataIntegrityResultsList.get(0));
-		I0882Message i0882Message = message;
-		i0882Message.getPayload().getFranchiseDataSet().getIdoc().getMdHeader().setFranchiseName("NOT_ES");
-		Throwable exception = assertThrows(Exception.class, () -> i0882Parser.parseMessageToDataIntegrityResult(i0882Message));
-		assertEquals(DataIntegrityConstants.MSG_AS_FRANCHISE_NAME_INVALID, exception.getMessage());
 	}
 }

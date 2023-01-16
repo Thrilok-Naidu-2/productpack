@@ -6,17 +6,20 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.mongodb.core.mapping.Document;
 import org.springframework.data.mongodb.core.mapping.Field;
 
-import java.time.Instant;
+import java.util.List;
 
-@Document(collection = "#{@applicationConfig.getFilteredProductPackEventCollectionName()}")
-public class FilteredProductPackEvent {
+@Document(collection = "#{@applicationConfig.getFilteredProductPackCollectionName()}")
+public class FilteredProductPack {
 
     @JsonProperty
     @Id
     @Field(value = "_id")
     private String idocNo;
 
-    private FilteredIdWithReason filteredIdWithReason;
+    private List<FilteredIdWithReason> filteredIdWithReason;
+
+    @JsonProperty
+    private String status;
 
     public String getIdocNo() {
         return idocNo;
@@ -26,12 +29,20 @@ public class FilteredProductPackEvent {
         this.idocNo = idocNo;
     }
 
-    public FilteredIdWithReason getFilteredIdWithReason() {
+    public List<FilteredIdWithReason> getFilteredIdWithReason() {
         return filteredIdWithReason;
     }
 
-    public void setFilteredIdWithReasons(FilteredIdWithReason filteredIdWithReason) {
+    public void setFilteredIdWithReason(List<FilteredIdWithReason> filteredIdWithReason) {
         this.filteredIdWithReason = filteredIdWithReason;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
     }
 
     @JsonInclude(JsonInclude.Include.NON_EMPTY)

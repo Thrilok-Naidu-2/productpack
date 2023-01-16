@@ -1,13 +1,11 @@
 package com.marksandspencer.extractor.repository;
 
-import com.marksandspencer.extractor.domain.persistence.FilteredProductPackEvent;
+import com.marksandspencer.extractor.domain.persistence.FilteredProductPack;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
 
-import java.time.Instant;
-import java.util.List;
 
 @Repository
-public interface FilteredProductPackEventRepository extends MongoRepository<FilteredProductPackEvent, String> {
-    List<FilteredProductPackEvent> findProductPackByLastUpdatedBetween(Instant startTime, Instant endTime);
+public interface FilteredProductPackEventRepository extends MongoRepository<FilteredProductPack, String> {
+    FilteredProductPack findByIdocNo(String idocNo);
 }

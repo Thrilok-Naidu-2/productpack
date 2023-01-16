@@ -1,4 +1,4 @@
-productPack:
+productpack:
   apiKey: DummyKey
   endpoint: http://localhost
   dataintegrity:
@@ -139,7 +139,7 @@ kafka:
   topic: gts-es-ds-i0882-pvt
   group: gts-es-ds-productpack_data_integrity-consumer
   handler:
-     baseProductUrl: productpack-service.dev.platform.mnscorp.net
+    baseProductUrl: productpack-service.dev.platform.mnscorp.net
 
 ---
 

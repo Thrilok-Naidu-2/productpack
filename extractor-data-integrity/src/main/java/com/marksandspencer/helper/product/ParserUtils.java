@@ -11,6 +11,11 @@ public class ParserUtils {
 
 	public static final String SINGLE_ARTICLE = "00-Single article";
 
+	public static final String VARIANT_ARTICLE = "02-Variant";
+
+	public static final String GENERIC_ARTICLE = "01-Generic article";
+
+	public static final String PREPACK_ARTICLE = "11-Prepack";
 
 
 	private static boolean mdHeaderNotEmpty(final I0882Message message) {
@@ -29,7 +34,7 @@ public class ParserUtils {
 	}
 
 	public static boolean isArticleCategoryValidToProcess(String articleCategory) {
-		return SALES_SET.equals(articleCategory) || SINGLE_ARTICLE.equals(articleCategory) || ;
+		return SALES_SET.equals(articleCategory) || SINGLE_ARTICLE.equals(articleCategory) || VARIANT_ARTICLE.equals(articleCategory) || GENERIC_ARTICLE.equals(articleCategory) || PREPACK_ARTICLE.equals(articleCategory);
 	}
 
 	public static String getMessageIDocNumber(final I0882Message message) {

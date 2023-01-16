@@ -15,7 +15,6 @@ import org.springframework.data.mongodb.core.mapping.Document;
 
 import java.time.Instant;
 import java.util.List;
-import java.util.Map;
 
 @Document(collection = "#{@applicationConfig.getProductPackDataIntegrityResultCollectionName()}")
 @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
@@ -40,6 +39,9 @@ public class DataIntegrityResult {
 
 	@JsonProperty
 	private List<String> missingProductPackEvents;
+
+	@JsonProperty
+	private int missingArticleCount;
 
 	@JsonProperty
 	@Indexed(name = "lastUpdated_1", background = true)
@@ -110,6 +112,14 @@ public class DataIntegrityResult {
 		this.missingProductPackEvents = missingProductPackEvents;
 	}
 
+	public int getMissingArticleCount() {
+		return missingArticleCount;
+	}
+
+	public void setMissingArticleCount(int missingArticleCount) {
+		this.missingArticleCount = missingArticleCount;
+	}
+
 	@Override
 	public String toString() {
 		return "DataIntegrityResult{"
@@ -118,6 +128,7 @@ public class DataIntegrityResult {
 				+ ", sourceTransactionId='" + sourceTransactionId + '\''
 				+ ", offset='" + offset + '\''
 				+ ", missingProductPackEvents='" + missingProductPackEvents + '\''
+				+ ", missingArticleCount='" + missingArticleCount + '\''
 				+ ", lastUpdated=" + lastUpdated
 				+ ", lastUpdatedSource=" + lastUpdatedSource
 				+ '}';

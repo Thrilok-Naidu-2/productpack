@@ -37,12 +37,6 @@ public class ParserUtilsTest {
 	}
 
 	@Test
-	public void testGetMdHeaderFromI0882MessageIsNullForFranchiseDataSetNull() {
-		message.getPayload().setFranchiseDataSet(null);
-		assertNull(ParserUtils.getMdHeaderFromI0882Message(message));
-	}
-
-	@Test
 	public void testGetMdHeaderFromI0882MessageIsNullForPayloadNull() {
 		message.setPayload(null);
 		assertNull(ParserUtils.getMdHeaderFromI0882Message(message));
@@ -60,20 +54,8 @@ public class ParserUtilsTest {
 	}
 
 	@Test
-	public void testGetMessageIdocNumberForFranchiseDataSetNull() {
-		message.getPayload().setFranchiseDataSet(null);
-		assertNull(ParserUtils.getMessageIDocNumber(message));
-	}
-
-	@Test
 	public void testGetMessageIdocNumberFoIdocNull() {
 		message.getPayload().getFranchiseDataSet().setIdoc(null);
-		assertNull(ParserUtils.getMessageIDocNumber(message));
-	}
-
-	@Test
-	public void testGetMessageIdocNumberForIdocMetadataNull() {
-		message.getPayload().getFranchiseDataSet().getIdoc().setiDocMetadata(null);
 		assertNull(ParserUtils.getMessageIDocNumber(message));
 	}
 

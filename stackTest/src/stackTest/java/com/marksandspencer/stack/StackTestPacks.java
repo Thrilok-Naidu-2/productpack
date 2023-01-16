@@ -2,10 +2,10 @@ package com.marksandspencer.stack;
 
 
 import com.fasterxml.jackson.databind.JsonNode;
+import com.ibm.mq.jms.MQQueueConnectionFactory;
 import com.marksandspencer.stack.configuration.ApplicationConfig;
 import com.marksandspencer.stack.configuration.DatabaseConfig;
-import com.marksandspencer.stack.configuration.MongoConfig;
-import com.marksandspencer.stack.configuration.SecurityConfig;
+import com.marksandspencer.stack.configuration.MqPrimaryConfig;
 import com.marksandspencer.stack.domain.ProductPackPlaceholder;
 import com.marksandspencer.stack.helper.HttpUtils;
 import com.marksandspencer.stack.repository.ProductPackRepository;
@@ -22,12 +22,16 @@ import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.jms.core.JmsTemplate;
+import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
 import org.json.JSONException;
+import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
+
 
 import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.transform.TransformerException;
@@ -40,9 +44,11 @@ import static com.marksandspencer.stack.helper.FileUtils.getJsonFromFile;
 import static com.marksandspencer.stack.helper.FileUtils.getDocumentFromFile;
 import static com.marksandspencer.stack.helper.FileUtils.serialize;
 import static com.marksandspencer.stack.helper.JsonUtil.getJsonFromHttpResponse;
+import static org.hamcrest.MatcherAssert.assertThat;
 
 @ExtendWith(SpringExtension.class)
-@SpringBootTest(classes = {ApplicationConfig.class, SecurityConfig.class, MongoConfig.class, DatabaseConfig.class})
+@DirtiesContext
+@SpringBootTest(classes = {ApplicationConfig.class, DatabaseConfig.class, MqPrimaryConfig.class})
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class StackTestPacks {
 
@@ -62,6 +68,8 @@ public class StackTestPacks {
 
     private static final int POLLING_INTERVAL_MS = 1000;
 
+    private static final String OUTPUT_SCHEMA = "contract/raml/responses/get-product-packs-200.schema.json";
+
     @Value("${wait.time}")
     private int waitTime;
 
@@ -77,6 +85,9 @@ public class StackTestPacks {
     @Autowired
     private HttpUtils httpUtils;
 
+    @Autowired
+    private MQQueueConnectionFactory mqQueueConnectionFactory;
+
     private String baseApiPath;
 
     private JsonNode expected;
@@ -86,6 +97,8 @@ public class StackTestPacks {
     private Document document;
 
     private HttpResponse response;
+
+    private static final String SCHEMA_ERROR = "Response Schema mismatch";
 
     @BeforeEach
     public void setup() {
@@ -171,6 +184,7 @@ public class StackTestPacks {
         final JsonNode json = getJsonFromHttpResponse(response);
         //  No extra attributes, and non-strict array ordering
         JSONAssert.assertEquals(expected.toString(), json.toString(), JSONCompareMode.NON_EXTENSIBLE);
+        assertThat(SCHEMA_ERROR, json.toString(), matchesJsonSchemaInClasspath(OUTPUT_SCHEMA));
     }
 
     private boolean isResponseStatusSuccess() {

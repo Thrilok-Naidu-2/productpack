@@ -28,49 +28,49 @@ import static org.mockito.Mockito.when;
 @ExtendWith(SpringExtension.class)
 public class ProductDataIntegrityProcessorTest {
 
-	private final ProductPackRepository productPackRepository = mock(ProductPackRepository.class);
+    private final ProductPackRepository productPackRepository = mock(ProductPackRepository.class);
 
- 	private final ApplicationConfig applicationConfig = mock(ApplicationConfig.class);
+    private final ApplicationConfig applicationConfig = mock(ApplicationConfig.class);
 
- 	private final ProductPackValidEventPullQuery productPackValidEventPullQuery = mock(ProductPackValidEventPullQuery.class);
+    private final ProductPackValidEventPullQuery productPackValidEventPullQuery = mock(ProductPackValidEventPullQuery.class);
 
- 	private final FilteredProductPackEventRepository filteredProductPackEventRepository = mock(FilteredProductPackEventRepository.class);
+    private final FilteredProductPackEventRepository filteredProductPackEventRepository = mock(FilteredProductPackEventRepository.class);
 
-	DataIntegrityProcessor productPackDataIntegrityProcessor = new ProductPackDataIntegrityProcessor(productPackRepository, productPackValidEventPullQuery, filteredProductPackEventRepository, applicationConfig);
+    DataIntegrityProcessor productPackDataIntegrityProcessor = new ProductPackDataIntegrityProcessor(productPackRepository, productPackValidEventPullQuery, filteredProductPackEventRepository, applicationConfig);
 
-	final List<ProductPack> productPackList = DataIntegrityResultFactory.createProductPackData();
+    final List<ProductPack> productPackList = DataIntegrityResultFactory.createProductPackData();
 
-	final FilteredProductPack filteredProductPack = DataIntegrityResultFactory.createProductPactFilteredData();
+    final FilteredProductPack filteredProductPack = DataIntegrityResultFactory.createProductPactFilteredData();
 
-	public static I0882Message productMessage;
+    public static I0882Message productMessage;
 
-	public static I0882Message locationMessage;
+    public static I0882Message locationMessage;
 
-	public static I0882Message.MdInterface mdInterface;
+    public static I0882Message.MdInterface mdInterface;
 
-	public static final Instant startTime = DataReconciliationHelper.getInstantForDateTime("12.09.2018 00:00:00", "dd.MM.yyyy HH:mm:ss");
+    public static final Instant startTime = DataReconciliationHelper.getInstantForDateTime("12.09.2018 00:00:00", "dd.MM.yyyy HH:mm:ss");
 
-	public static final Instant endTime = DataReconciliationHelper.getInstantForDateTime("13.09.2018 01:00:00", "dd.MM.yyyy HH:mm:ss");
+    public static final Instant endTime = DataReconciliationHelper.getInstantForDateTime("13.09.2018 01:00:00", "dd.MM.yyyy HH:mm:ss");
 
-	@BeforeAll
-	public static void getMessage() {
-		productMessage = I0882MessageCreator.createBareMinimumI0882MessageForI0016();
-		locationMessage = I0882MessageCreator.createBareMinimumI0882MessageForI0006();
-		mdInterface = I0882MessageCreator.getMdInterface(productMessage, 0);
-	}
+    @BeforeAll
+    public static void getMessage() {
+        productMessage = I0882MessageCreator.createBareMinimumI0882MessageForI0016();
+        locationMessage = I0882MessageCreator.createBareMinimumI0882MessageForI0006();
+        mdInterface = I0882MessageCreator.getMdInterface(productMessage, 0);
+    }
 
-	@Test
-	public void testGetDataIntegrityResult() throws Exception {
+    @Test
+    public void testGetDataIntegrityResult() throws Exception {
 
-		when(productPackRepository.findAllBySourceTransactionId(any())).thenReturn(productPackList);
+        when(productPackRepository.findAllBySourceTransactionId(any())).thenReturn(productPackList);
 
-		when(filteredProductPackEventRepository.findByIdocNo(any())).thenReturn(filteredProductPack);
+        when(filteredProductPackEventRepository.findByIdocNo(any())).thenReturn(filteredProductPack);
 
-		when((applicationConfig.isShouldEnableEventStreamRecon())).thenReturn(true);
+        when((applicationConfig.isShouldEnableEventStreamRecon())).thenReturn(true);
 
-		DataIntegrityResult dataIntegrityResult = productPackDataIntegrityProcessor.getDataIntegrityResult(mdInterface, startTime, endTime);
+        DataIntegrityResult dataIntegrityResult = productPackDataIntegrityProcessor.getDataIntegrityResult(mdInterface, startTime, endTime);
 
-		assertEquals(50, dataIntegrityResult.getMissingArticleCount());
+        assertEquals(50, dataIntegrityResult.getMissingArticleCount());
 
-	}
+    }
 }

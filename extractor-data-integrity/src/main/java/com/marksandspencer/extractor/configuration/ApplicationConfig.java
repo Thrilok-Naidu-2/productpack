@@ -35,8 +35,8 @@ public class ApplicationConfig implements WebMvcConfigurer {
     @Value("${spring.data.mongodb.productPackDataIntegrityResultCollectionName}")
     private String productPackDataIntegrityResultCollectionName;
 
-	@Value("${productpack.dataintegrity.shouldEnableEventStreamRecon}")
-	private boolean shouldEnableEventStreamRecon;
+    @Value("${productpack.dataintegrity.shouldEnableEventStreamRecon}")
+    private boolean shouldEnableEventStreamRecon;
 
     @Bean
     public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {

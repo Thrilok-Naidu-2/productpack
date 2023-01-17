@@ -22,18 +22,17 @@ public class ProductPackValidEventPullQuery {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public  final String pullQuerySql1 = "SELECT PRODUCTID, IDOC FROM ";
+    public final String pullQuerySql1 = "SELECT PRODUCTID, IDOC FROM ";
 
-    public  final String pullQuerySql2 = " WHERE ROWTIME > ";
+    public final String pullQuerySql2 = " WHERE ROWTIME > ";
 
-    public  final String pullQuerySql3 = " AND ROWTIME < ";
+    public final String pullQuerySql3 = " AND ROWTIME < ";
 
-    public  final String pullQuerySql4 = ";";
+    public final String pullQuerySql4 = ";";
 
-    public  final String productId = "PRODUCTID";
+    public final String productId = "PRODUCTID";
 
     public final String idoc = "IDOC";
-
 
 
     @Autowired

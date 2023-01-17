@@ -15,43 +15,43 @@ import java.util.List;
 @Component
 public class DataIntegrityHandler {
 
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	@Autowired
-	private DataIntegrityRepository dataIntegrityRepository;
+    @Autowired
+    private DataIntegrityRepository dataIntegrityRepository;
 
-	@Autowired
-	private I0882Parser i0882Parser;
+    @Autowired
+    private I0882Parser i0882Parser;
 
-	public void processMessage(final I0882Message message) {
-		final List<DataIntegrityResult> results = getDataIntegrityResultsFromMessage(message);
-		results.forEach(result -> processDataIntegrityResult(result));
-	}
+    public void processMessage(final I0882Message message) {
+        final List<DataIntegrityResult> results = getDataIntegrityResultsFromMessage(message);
+        results.forEach(result -> processDataIntegrityResult(result));
+    }
 
-	public List<DataIntegrityResult> getDataIntegrityResultsFromMessage(final I0882Message message) {
-		List<DataIntegrityResult> dataIntegrityResults = new ArrayList<>();
-		try {
-			dataIntegrityResults = i0882Parser.parseMessageToDataIntegrityResult(message);
-			logger.info("Successfully parsed record for saving");
-		} catch (Exception e) {
-			logger.error("Unsuccessfully parsed record for saving", e);
-		}
-		return dataIntegrityResults;
-	}
+    public List<DataIntegrityResult> getDataIntegrityResultsFromMessage(final I0882Message message) {
+        List<DataIntegrityResult> dataIntegrityResults = new ArrayList<>();
+        try {
+            dataIntegrityResults = i0882Parser.parseMessageToDataIntegrityResult(message);
+            logger.info("Successfully parsed record for saving");
+        } catch (Exception e) {
+            logger.error("Unsuccessfully parsed record for saving", e);
+        }
+        return dataIntegrityResults;
+    }
 
-	private void processDataIntegrityResult(final DataIntegrityResult result) {
-		try {
-			//Add warn log before saving to list missing events in logs - alerts are set based on it
-			dataIntegrityRepository.save(result);
-			logger.info("Successfully saved record");
-		} catch (Exception e) {
-			logger.error("Save Failed", e);
-		}
-	}
+    private void processDataIntegrityResult(final DataIntegrityResult result) {
+        try {
+            //Add warn log before saving to list missing events in logs - alerts are set based on it
+            dataIntegrityRepository.save(result);
+            logger.info("Successfully saved record");
+        } catch (Exception e) {
+            logger.error("Save Failed", e);
+        }
+    }
 
-	public DataIntegrityHandler(final DataIntegrityRepository dataIntegrityRepository, final I0882Parser i0882Parser) {
-		this.dataIntegrityRepository = dataIntegrityRepository;
-		this.i0882Parser = i0882Parser;
-	}
+    public DataIntegrityHandler(final DataIntegrityRepository dataIntegrityRepository, final I0882Parser i0882Parser) {
+        this.dataIntegrityRepository = dataIntegrityRepository;
+        this.i0882Parser = i0882Parser;
+    }
 }
 

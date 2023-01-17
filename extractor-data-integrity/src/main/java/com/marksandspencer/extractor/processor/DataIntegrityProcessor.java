@@ -6,5 +6,5 @@ import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import java.time.Instant;
 
 public interface DataIntegrityProcessor {
-	DataIntegrityResult getDataIntegrityResult(final I0882Message.MdInterface mdInterface, Instant startTime, Instant endTime);
+    DataIntegrityResult getDataIntegrityResult(final I0882Message.MdInterface mdInterface, Instant startTime, Instant endTime);
 }

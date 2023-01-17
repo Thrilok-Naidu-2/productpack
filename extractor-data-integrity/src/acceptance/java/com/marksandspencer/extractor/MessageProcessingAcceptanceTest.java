@@ -170,7 +170,7 @@ public class MessageProcessingAcceptanceTest {
 
         assertNumberOfRepositoryEntries(0);
 
-        assertLocationData();
+        assertEquals(0, dataIntegrityResults.size());
     }
 
 
@@ -196,11 +196,6 @@ public class MessageProcessingAcceptanceTest {
     private void getDataIntegrityResultsList() {
         dataIntegrityResults = dataIntegrityRepository.findAll();
     }
-
-    private void assertLocationData() {
-        assertEquals(0, dataIntegrityResults.size());
-    }
-
 
     private void assertNumberOfRepositoryEntries(final int expectedEntries) throws InterruptedException {
         assertThat(dataIntegrityResults.size()).isEqualTo(expectedEntries);

@@ -11,5 +11,5 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface DataIntegrityRepository extends MongoRepository<DataIntegrityResult, String> {
 
-	DataIntegrityResult findBySourceTransactionId(String sourceTransactionId);
+    DataIntegrityResult findBySourceTransactionId(String sourceTransactionId);
 }

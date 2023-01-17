@@ -170,10 +170,6 @@ spring:
 security:
   azureConn: true
 
-productpack:
-  dataintegrity:
-    shouldEnableEventStreamRecon: true
-
 kafka:
   topic: gts-es-ds-i0882-pvt
   group: gts-es-ds-productpack_data_integrity-consumer

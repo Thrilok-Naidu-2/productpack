@@ -142,7 +142,7 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
 
         dataIntegrityResult.setMissingProductPackEvents(missingProductPackEvents);
         if (!CollectionUtils.isEmpty(missingProductPackEvents)) {
-            dataIntegrityResult.setMissingArticleCount(missingProductPackEvents.size());
+            dataIntegrityResult.setMissingProductPackEventsCount(missingProductPackEvents.size());
         }
     }
 

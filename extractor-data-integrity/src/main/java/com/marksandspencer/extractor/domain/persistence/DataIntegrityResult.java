@@ -41,7 +41,7 @@ public class DataIntegrityResult {
 	private List<String> missingProductPackEvents;
 
 	@JsonProperty
-	private int missingArticleCount;
+	private int missingProductPackEventsCount;
 
 	@JsonProperty
 	@Indexed(name = "lastUpdated_1", background = true)
@@ -112,12 +112,12 @@ public class DataIntegrityResult {
 		this.missingProductPackEvents = missingProductPackEvents;
 	}
 
-	public int getMissingArticleCount() {
-		return missingArticleCount;
+	public int getMissingProductPackEventsCount() {
+		return missingProductPackEventsCount;
 	}
 
-	public void setMissingArticleCount(int missingArticleCount) {
-		this.missingArticleCount = missingArticleCount;
+	public void setMissingProductPackEventsCount(int missingProductPackEventsCount) {
+		this.missingProductPackEventsCount = missingProductPackEventsCount;
 	}
 
 	@Override
@@ -128,7 +128,7 @@ public class DataIntegrityResult {
 				+ ", sourceTransactionId='" + sourceTransactionId + '\''
 				+ ", offset='" + offset + '\''
 				+ ", missingProductPackEvents='" + missingProductPackEvents + '\''
-				+ ", missingArticleCount='" + missingArticleCount + '\''
+				+ ", missingProductPackEventsCount='" + missingProductPackEventsCount + '\''
 				+ ", lastUpdated=" + lastUpdated
 				+ ", lastUpdatedSource=" + lastUpdatedSource
 				+ '}';

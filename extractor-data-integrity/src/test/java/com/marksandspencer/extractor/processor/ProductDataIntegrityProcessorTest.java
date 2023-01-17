@@ -70,7 +70,7 @@ public class ProductDataIntegrityProcessorTest {
 
         DataIntegrityResult dataIntegrityResult = productPackDataIntegrityProcessor.getDataIntegrityResult(mdInterface, startTime, endTime);
 
-        assertEquals(50, dataIntegrityResult.getMissingArticleCount());
+        assertEquals(50, dataIntegrityResult.getMissingProductPackEventsCount());
 
     }
 }

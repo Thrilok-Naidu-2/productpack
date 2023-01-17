@@ -108,7 +108,7 @@ public class I0882Parser {
                     logger.warn("Missing ProductPack Events: {}", dataIntegrityResult.getSourceTransactionId());
                 }
             } else {
-                //do not save if interfacetype is not I0016
+                //do not save if interface type is not I0016
                 logger.warn("Ignoring message as interface type is not valid for product {} ", mdInterface.getInterfaceName());
             }
         } catch (Exception e) {

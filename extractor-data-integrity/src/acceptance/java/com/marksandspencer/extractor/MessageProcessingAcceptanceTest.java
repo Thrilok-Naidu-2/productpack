@@ -48,8 +48,6 @@ public class MessageProcessingAcceptanceTest {
 
 	public static final String FILE_NAME_PRODUCT_PACK_DATE_RANGE_EXCEEDS_MAXIMUM = "sample-I0016-daterange-exceeds-maximum.xml";
 
-	public static final String FILE_NAME_PRODUCT_PACK_INVALID_FRANCHISE_NAME = "sample-I0020-invalid-franchise.xml";
-
 	@Value("${kafka.topic}")
 	private String topic;
 

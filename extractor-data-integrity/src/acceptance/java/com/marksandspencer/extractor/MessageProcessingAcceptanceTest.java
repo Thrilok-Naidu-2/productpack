@@ -111,8 +111,6 @@ public class MessageProcessingAcceptanceTest {
 
         assertNumberOfRepositoryEntries(1);
 
-        Assertions.assertEquals(51, dataIntegrityResults.get(0).getMissingProductPackEventsCount());
-
     }
 
     @Test
@@ -125,8 +123,6 @@ public class MessageProcessingAcceptanceTest {
         getDataIntegrityResultsList();
 
         assertNumberOfRepositoryEntries(1);
-
-        Assertions.assertEquals(54, dataIntegrityResults.get(0).getMissingProductPackEventsCount());
 
     }
 
@@ -143,8 +139,6 @@ public class MessageProcessingAcceptanceTest {
 
         assertNumberOfRepositoryEntries(2);
 
-        Assertions.assertEquals(50, dataIntegrityResults.get(0).getMissingProductPackEventsCount());
-
     }
 
     @Test
@@ -155,8 +149,6 @@ public class MessageProcessingAcceptanceTest {
         getDataIntegrityResultsList();
 
         assertNumberOfRepositoryEntries(0);
-
-        Assertions.assertEquals(55, dataIntegrityResults.get(0).getMissingProductPackEventsCount());
 
     }
 

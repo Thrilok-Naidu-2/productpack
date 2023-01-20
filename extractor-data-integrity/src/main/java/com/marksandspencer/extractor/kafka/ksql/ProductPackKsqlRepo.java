@@ -15,32 +15,32 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 @Component
-public class ProductPackValidEventPullQuery {
+public class ProductPackKsqlRepo {
 
     @Value("${ksqlDB.productPackFullDocumentEventStream}")
     private String productPackFullDocumentEventStream;
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public final String pullQuerySql1 = "SELECT PRODUCTID, IDOC FROM ";
+    public static final String PULL_QUERY_SQL_1 = "SELECT PRODUCTID, IDOC FROM ";
 
-    public final String pullQuerySql2 = " WHERE ROWTIME > ";
+    public static final String PULL_QUERY_SQL_2 = " WHERE ROWTIME > ";
 
-    public final String pullQuerySql3 = " AND ROWTIME < ";
+    public static final String PULL_QUERY_SQL_3 = " AND ROWTIME < ";
 
-    public final String pullQuerySql4 = ";";
+    public static final String PULL_QUERY_SQL_4 = ";";
 
-    public final String productId = "PRODUCTID";
+    public static final String PRODUCT_ID = "PRODUCTID";
 
-    public final String idoc = "IDOC";
+    public static final String IDOC = "IDOC";
 
 
     @Autowired
     public Client client;
 
     public Map<String, List<String>> getValidProductPackEvents(long startTime, long endTime) {
-        String pullQuerySql = new StringBuilder(pullQuerySql1).append(productPackFullDocumentEventStream).append(pullQuerySql2).append(startTime)
-                .append(pullQuerySql3).append(endTime).append(pullQuerySql4).toString();
+        String pullQuerySql = new StringBuilder(PULL_QUERY_SQL_1).append(productPackFullDocumentEventStream).append(PULL_QUERY_SQL_2).append(startTime)
+                .append(PULL_QUERY_SQL_3).append(endTime).append(PULL_QUERY_SQL_4).toString();
 
         Map<String, List<String>> streamDataMap1 = new HashMap<>();
 
@@ -50,10 +50,10 @@ public class ProductPackValidEventPullQuery {
             streamDataMap1 = streamData.stream().map(row -> row.asObject()).collect(
                     Collectors
                             .groupingBy(
-                                    obj -> obj.getString(idoc),
+                                    obj -> obj.getString(IDOC),
                                     Collectors
                                             .mapping(
-                                                    obj1 -> obj1.getString(productId),
+                                                    obj1 -> obj1.getString(PRODUCT_ID),
                                                     Collectors
                                                             .toList())));
 

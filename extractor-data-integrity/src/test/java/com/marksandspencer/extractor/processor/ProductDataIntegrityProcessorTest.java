@@ -6,7 +6,7 @@ import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.persistence.FilteredProductPack;
 import com.marksandspencer.extractor.domain.persistence.ProductPack;
 import com.marksandspencer.extractor.factory.DataIntegrityResultFactory;
-import com.marksandspencer.extractor.kafka.ksql.ProductPackValidEventPullQuery;
+import com.marksandspencer.extractor.kafka.ksql.ProductPackKsqlRepo;
 import com.marksandspencer.extractor.repository.FilteredProductPackEventRepository;
 import com.marksandspencer.extractor.repository.ProductPackRepository;
 import com.marksandspencer.extractor.util.I0882MessageCreator;
@@ -32,11 +32,11 @@ public class ProductDataIntegrityProcessorTest {
 
     private final ApplicationConfig applicationConfig = mock(ApplicationConfig.class);
 
-    private final ProductPackValidEventPullQuery productPackValidEventPullQuery = mock(ProductPackValidEventPullQuery.class);
+    private final ProductPackKsqlRepo productPackKsqlRepo = mock(ProductPackKsqlRepo.class);
 
     private final FilteredProductPackEventRepository filteredProductPackEventRepository = mock(FilteredProductPackEventRepository.class);
 
-    DataIntegrityProcessor productPackDataIntegrityProcessor = new ProductPackDataIntegrityProcessor(productPackRepository, productPackValidEventPullQuery, filteredProductPackEventRepository, applicationConfig);
+    DataIntegrityProcessor productPackDataIntegrityProcessor = new ProductPackDataIntegrityProcessor(productPackRepository, productPackKsqlRepo, filteredProductPackEventRepository, applicationConfig);
 
     final List<ProductPack> productPackList = DataIntegrityResultFactory.createProductPackData();
 

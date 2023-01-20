@@ -6,7 +6,7 @@ import com.marksandspencer.extractor.domain.persistence.ArticleFromSap;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.persistence.FilteredProductPack;
 import com.marksandspencer.extractor.domain.persistence.ProductPack;
-import com.marksandspencer.extractor.kafka.ksql.ProductPackValidEventPullQuery;
+import com.marksandspencer.extractor.kafka.ksql.ProductPackKsqlRepo;
 import com.marksandspencer.extractor.repository.FilteredProductPackEventRepository;
 import com.marksandspencer.extractor.repository.ProductPackRepository;
 import com.marksandspencer.helper.product.DataReconciliationHelper;
@@ -41,16 +41,16 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
     FilteredProductPackEventRepository filteredProductPackEventRepository;
 
     @Autowired
-    private ProductPackValidEventPullQuery productPackValidEventPullQuery;
+    private ProductPackKsqlRepo productPackKsqlRepo;
 
     public static String dateFormat = "yyyyMMddHHmmss";
 
     public static final List<String> STATUS_CODES_AVAILABLE = new ArrayList<>(Arrays.asList("03", "04", "05", "06", "07", "08"));
 
 
-    public ProductPackDataIntegrityProcessor(ProductPackRepository productPackRepository, ProductPackValidEventPullQuery productPackValidEventPullQuery, FilteredProductPackEventRepository filteredProductPackEventRepository, ApplicationConfig applicationConfig) {
+    public ProductPackDataIntegrityProcessor(ProductPackRepository productPackRepository, ProductPackKsqlRepo productPackKsqlRepo, FilteredProductPackEventRepository filteredProductPackEventRepository, ApplicationConfig applicationConfig) {
         this.productPackRepository = productPackRepository;
-        this.productPackValidEventPullQuery = productPackValidEventPullQuery;
+        this.productPackKsqlRepo = productPackKsqlRepo;
         this.filteredProductPackEventRepository = filteredProductPackEventRepository;
         this.applicationConfig = applicationConfig;
     }
@@ -100,7 +100,7 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
 
         long windowStart = startTime.toEpochMilli();
         long windowEnd = endTime.toEpochMilli();
-        Map<String, List<String>> streamData = productPackValidEventPullQuery.getValidProductPackEvents(windowStart, windowEnd);
+        Map<String, List<String>> streamData = productPackKsqlRepo.getValidProductPackEvents(windowStart, windowEnd);
         logger.debug("streamData:: " + streamData);
 
         List<ArticleFromSap> fullArticleListFromSap = mdInterface.getMdInterfaceItems().stream().map(ProductPackDataIntegrityProcessor::getArticles).collect(Collectors.toList());

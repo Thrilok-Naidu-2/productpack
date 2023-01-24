@@ -1,0 +1,77 @@
+plugins {
+    id "org.sonarqube" version "3.0"
+}
+
+mainClassName = "com.marksandspencer.extractor.DataIntegrityExtractorApplication"
+
+jar {
+    enabled = true
+    archiveBaseName = 'productpack-service-extractor-data-integrity'
+    archiveVersion = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
+    manifest {
+        attributes 'Implementation-Title': 'Productpack-Service-Extractor-Data-Integrity',
+                'Implementation-Version': archiveVersion
+    }
+}
+
+repositories {
+    jcenter()
+    maven() {
+        url "https://ksqldb-maven.s3.amazonaws.com/maven/"
+    }
+    maven() {
+        url "https://packages.confluent.io/maven/"
+    }
+}
+
+dependencies {
+
+    implementation "org.springframework.boot:spring-boot-starter"
+
+    implementation "org.springframework.boot:spring-boot-starter-validation"
+    implementation "org.springframework.boot:spring-boot-starter-web"
+    implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
+    implementation "ch.qos.logback:logback-access"
+    implementation "com.google.guava:guava:31.1-jre"
+    implementation "org.apache.commons:commons-lang3"
+    implementation "org.springframework.kafka:spring-kafka"
+    implementation "com.marksandspencer:common-utils:1.3.2"
+    implementation "io.springfox:springfox-boot-starter:3.0.0"
+    implementation "org.apache.commons:commons-collections4:4.4"
+    implementation "com.thoughtworks.xstream:xstream:1.4.15"
+    implementation ("io.confluent.ksql:ksqldb-api-client:0.26.0") {
+        exclude group: 'org.slf4j', module: 'slf4j-api'
+        exclude group: 'org.slf4j', module: 'slf4j-log4j12' }
+    implementation ("io.confluent.ksql:ksqldb-udf:0.26.0") {
+        exclude group: 'org.slf4j', module: 'slf4j-api'
+        exclude group: 'org.slf4j', module: 'slf4j-log4j12' }
+
+    testImplementation "org.springframework.kafka:spring-kafka-test"
+
+    runtimeOnly "com.fasterxml.jackson.core:jackson-core"
+    runtimeOnly "org.aspectj:aspectjweaver:1.9.2"
+    runtimeOnly "org.codehaus.janino:janino:3.1.1"
+    runtimeOnly "org.springframework.boot:spring-boot-starter-actuator"
+    runtimeOnly "net.logstash.logback:logstash-logback-encoder:6.1"
+
+
+    testImplementation "org.springframework.boot:spring-boot-starter-test"
+    testImplementation "io.rest-assured:json-schema-validator"
+}
+
+bootRun {
+    // This line loads all command line arguments into gradle
+    systemProperties = System.properties
+}
+
+bootJar {
+    enabled = false
+}
+
+test {
+    useJUnitPlatform()
+}
+
+integrationTest {
+    useJUnitPlatform()
+}

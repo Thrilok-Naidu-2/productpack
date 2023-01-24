@@ -1,0 +1,16 @@
+//DDL for streams that were created for Product Pack event recon
+CREATE STREAM PRODUCTPACK_EVENTS (
+    id VARCHAR,
+    idoc VARCHAR,
+        data STRUCT<packId VARCHAR,
+            productId VARCHAR>)
+ WITH (kafka_topic='gts-es-ds-a2030-product_pack-full_doc_events', value_format='JSON');
+
+CREATE STREAM PRODUCTPACK_FULL_DOC_EVENTS_STREAM AS SELECT
+   PE.ID ID,
+   PE.IDOC IDOC,
+   PE.DATA->PACKID PACKID,
+   PE.DATA->PRODUCTID PRODUCTID
+FROM PRODUCTPACK_EVENTS PE
+EMIT CHANGES;
+

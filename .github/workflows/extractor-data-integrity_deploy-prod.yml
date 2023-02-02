@@ -93,7 +93,7 @@ jobs:
       - name: Get Application ID
         id: get_nr_app_id
         run: |
-          appId=$(curl -s -X GET 'https://api.newrelic.com/v2/applications.json' -H "Api-Key:${{secrets.NEWRELIC_API_KEY}}" -d "filter[name]=productpack-service-extractor-data-integrity-n-prod" | jq '.applications[0].id')
+          appId=$(curl -s -X GET 'https://api.newrelic.com/v2/applications.json' -H "Api-Key:${{secrets.NEWRELIC_API_KEY}}" -d "filter[name]=${{env.NEWRELIC_APP_NAME}}" | jq '.applications[0].id')
           echo  "App Id:"$appId
           echo "::set-output name=nr_app_id::$appId"
       - name: New Relic deployment marker

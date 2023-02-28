@@ -22,4 +22,5 @@
 - Triggering concourse-load-testing (31/dec/2019)
 - triggering new build
 - Trigger for testing vault migration change
+- Trigger for testing vault migration change
 

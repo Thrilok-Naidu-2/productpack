@@ -26,7 +26,6 @@ import static java.util.concurrent.TimeUnit.MILLISECONDS;
 @Configuration
 public class ApplicationConfig {
 
-
 	@Value("${spring.data.mongodb.collectionName}")
 	private String collectionName;
 

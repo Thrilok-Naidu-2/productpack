@@ -13,3 +13,4 @@
 * triggering new build
 * triggering new build
 * Trigger for testing vault migration change
+* Trigger for new build

@@ -150,7 +150,7 @@ jobs:
           settings_file_path: .
           settings_file_name: settings.gradle
           build_phases: integrationTest
-          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml -Ddataextract.kubernetes.configFileLocation=/tmp/kubeconfig/
+          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml -Ddataextract.kubernetes.configFileLocation=/tmp/kubeconfig/ -Dprocessing.productpackextract.estimatedTimeToCreateInSec=30
         env:
           GRADLE_USER_HOME: ../git-repo/.gradle
           REPO_MANAGER_SECRET: ${{steps.azurekeyvault-common-secrets.outputs.pat-github}}

@@ -1,16 +1,16 @@
 package com.marksandspencer.dataextract.configuration;
 
-import org.springframework.boot.context.properties.ConfigurationProperties;
-import org.springframework.context.annotation.Configuration;
-
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotNull;
-import java.net.URI;
-
-@Configuration
-@ConfigurationProperties(prefix = "product")
+//import org.springframework.boot.context.properties.ConfigurationProperties;
+//import org.springframework.context.annotation.Configuration;
+//
+//import javax.validation.constraints.NotBlank;
+//import javax.validation.constraints.NotNull;
+//import java.net.URI;
+//
+//@Configuration
+//@ConfigurationProperties(prefix = "product")
 public class ProductConfig {
-    @NotNull
+    /* @NotNull
     private String endpoint;
 
     @NotBlank
@@ -32,4 +32,5 @@ public class ProductConfig {
         return apiKey;
     }
 
+}*/
 }

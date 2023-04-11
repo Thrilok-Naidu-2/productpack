@@ -23,6 +23,9 @@ public class ApplicationConfig {
     @Value("${product.uuid.key:x-transaction-id}")
     private String appUuidKey;
 
+    @Value("${spring.kafka.events-topic}")
+    private String eventsTopic;
+
     public String getCollectionName() {
         return collectionName;
     }
@@ -35,11 +38,14 @@ public class ApplicationConfig {
         return dataExtractStatusCollectionName;
     }
 
+    public String getEventsTopic() {
+        return eventsTopic;
+    }
 
     @Bean
     public FilterRegistrationBean filterBean() {
         final FilterRegistrationBean filterRegBean = new FilterRegistrationBean();
-        filterRegBean.setFilter(new LoggingFilter(appUuidKey));
+        filterRegBean.setFilter(new LoggingFilter(appUuidKey, true));
         filterRegBean.addUrlPatterns("/api/packs/v1/*");
         filterRegBean.setEnabled(Boolean.TRUE);
         filterRegBean.setName("Requestloggingfilter");

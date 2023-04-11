@@ -15,6 +15,7 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
@@ -47,7 +48,7 @@ public abstract class AbstractExtractControllerTest {
 
 	protected static final String TEST_EXCEPTION_MESSAGE = "TestException";
 
-    private static final String TRANSACTION_ID = "1a32f58930o";
+	private static final String TRANSACTION_ID = "1a32f58930o";
 
 	protected static final OngoingResponse DUMMY_RESPONSE = new OngoingResponse(STARTED, SAS_TEST_URL, SAS_TEST_ZIP_URL, CURRENT_TIME, EXPECTED_AT, TRANSACTION_ID);
 
@@ -64,8 +65,8 @@ public abstract class AbstractExtractControllerTest {
 	@Mock
 	protected DataExtractStatus dataExtractStatus;
 
-    @Mock
-    protected ProductPackRequest productPackRequest;
+	@Mock
+	protected ProductPackRequest productPackRequest;
 
 	protected abstract AbstractExtractController getController();
 
@@ -84,7 +85,7 @@ public abstract class AbstractExtractControllerTest {
 		when(responseBuilder.selectStatusCode(dataExtractStatus)).thenReturn(ANY_STATUS_CODE);
 
 		mockMvc
-				.perform(get(getPath()))
+				.perform(get(getPath()).accept(MediaType.APPLICATION_JSON))
 				.andExpect(status().is(ANY_STATUS_CODE.value()))
 				.andExpect(content().json(asJson(DUMMY_RESPONSE)));
 	}
@@ -96,7 +97,7 @@ public abstract class AbstractExtractControllerTest {
 		when(responseBuilder.createErrorResponse(anyString())).thenReturn(ERROR_RESPONSE);
 
 		mockMvc
-				.perform(get(getPath()))
+				.perform(get(getPath()).accept(MediaType.APPLICATION_JSON))
 				.andExpect(status().is(HTTP_CODE_INTERNAL_SERVER_ERROR))
 				.andExpect(content().json(asJson(ERROR_RESPONSE)));
 

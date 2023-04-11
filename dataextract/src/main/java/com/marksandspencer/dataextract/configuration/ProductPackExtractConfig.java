@@ -14,11 +14,11 @@ import com.marksandspencer.utils.serverless.domain.ContainerResource;
 import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
 import com.marksandspencer.utils.serverless.helper.KubernetesHelper;
 import com.marksandspencer.utils.serverless.service.KubernetesPodService;
-import io.kubernetes.client.openapi.models.V1PodSecurityContext;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import com.marksandspencer.utils.serverless.domain.SecurityContext;
 
 import java.util.Arrays;
 import java.util.concurrent.Executor;
@@ -27,8 +27,8 @@ import java.util.concurrent.Executors;
 @Configuration
 public class ProductPackExtractConfig {
 
-	//This is a global name that needs to be unique across all services.
-	public static final String EXTRACT_STATUS_NAME = "productpack";
+    //This is a global name that needs to be unique across all services.
+    public static final String EXTRACT_STATUS_NAME = "productpack";
 
     @Value("${product.numberOfThreads}")
     private int numberOfThreads;
@@ -47,7 +47,7 @@ public class ProductPackExtractConfig {
 
     @Bean
     public ResponseBuilder productPackExtractResponseBuilder(DataExtractTimeUtils productPackExtractDataExtractTimeUtils,
-                                                                     DataExtractUtils dataExtractUtils) {
+                                                             DataExtractUtils dataExtractUtils) {
         return new ResponseBuilder(productPackExtractDataExtractTimeUtils, dataExtractUtils);
     }
 
@@ -82,11 +82,11 @@ public class ProductPackExtractConfig {
     }
 
     @Bean
-    public V1PodSecurityContext securityContext(@Value("${dataextract.kubernetes.setSecurityContext.runAsNonRoot:true}") final boolean runAsNonRoot, @Value("${dataextract.kubernetes.setSecurityContext.runAsUser:5128}") final Long runAsUser ) {
-        V1PodSecurityContext v1PodSecurityContext = new V1PodSecurityContext();
-        v1PodSecurityContext.setRunAsNonRoot(runAsNonRoot);
-        v1PodSecurityContext.setRunAsUser(runAsUser);
-        return v1PodSecurityContext;
+    public SecurityContext securityContext(@Value("${dataextract.kubernetes.setSecurityContext.runAsNonRoot:true}") final boolean runAsNonRoot, @Value("${dataextract.kubernetes.setSecurityContext.runAsUser:5128}") final Long runAsUser ) {
+        SecurityContext securityContext = new SecurityContext();
+        securityContext.setRunAsNonRoot(runAsNonRoot);
+        securityContext.setRunAsUser(runAsUser);
+        return securityContext;
     }
 
     @Bean
@@ -94,7 +94,7 @@ public class ProductPackExtractConfig {
                                                      @Value("${dataextract.kubernetes.imagePullSecrets}") final String imagePullSecrets,
                                                      @Value("${dataextract.kubernetes.namespace}") final String namespace, @Value("${dataextract.kubernetes.service}") final String service,
                                                      @Value("${dataextract.kubernetes.image}") final String image,  @Value("${dataextract.kubernetes.configFileLocation}") final String configFileLocation,
-                                                     final ContainerResource resourceRequest, final ContainerResource resourceLimit, final V1PodSecurityContext securityContext) {
+                                                     final ContainerResource resourceRequest, final ContainerResource resourceLimit, final SecurityContext securityContext) {
         String[] imagePullSecretsArray = StringUtils.split(imagePullSecrets, ",");
         return new KubernetesParameters(configFileName, podName, namespace, service, image, Arrays.asList(imagePullSecretsArray), configFileLocation, resourceRequest, resourceLimit, securityContext);
     }
@@ -119,10 +119,9 @@ public class ProductPackExtractConfig {
 
     @Bean
     public DataExtractHelper productPackExtractDataExtractStatusHelper(final DataExtractStatusHelper dataExtractStatusHelper,
-                                               final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,
-                                               final EventHubConfig eventHubConfig,
-                                               final DataExtractUtils dataExtractUtils, KafkaConfig kafkaConfig) {
-        return new DataExtractHelper(dataExtractStatusHelper, blobAccountConfig, databaseConfig, eventHubConfig, dataExtractUtils, kafkaConfig);
+                                                                       final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,
+                                                                       final DataExtractUtils dataExtractUtils, KafkaConfig kafkaConfig) {
+        return new DataExtractHelper(dataExtractStatusHelper, blobAccountConfig, databaseConfig, dataExtractUtils, kafkaConfig);
     }
 
 }

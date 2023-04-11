@@ -1,9 +1,10 @@
 plugins {
-    id "org.sonarqube" version "3.0"
+    id "com.marksandspencer.integration-test"
 }
 
-mainClassName = "com.marksandspencer.dataextract.DataextractApplication"
-
+application {
+    mainClass = "com.marksandspencer.dataextract.DataextractApplication"
+}
 
 
 jar {
@@ -18,15 +19,17 @@ jar {
 
 dependencies {
 
+    implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
+    implementation "org.springframework.boot:spring-boot-starter-web"
+
+    implementation "com.marksandspencer:common-utils:2.7.9"
     implementation "com.marksandspencer:blob-framework:1.0.8"
-    implementation "com.marksandspencer:common-utils:1.6.2"
-    implementation "io.kubernetes:client-java-api:11.0.0"
 
-    runtimeOnly "org.aspectj:aspectjweaver:1.9.2"
+    integrationTestImplementation "io.rest-assured:json-schema-validator"
+    integrationTestImplementation "io.rest-assured:rest-assured"
 
-    integrationTestImplementation "com.marksandspencer:common-test-utils:2.0.2"
-    integrationTestImplementation "io.rest-assured:json-schema-validator:3.3.0"
-    integrationTestImplementation "io.rest-assured:rest-assured:3.3.0"
+    integrationTestImplementation "com.marksandspencer:common-test-utils:2.7.9"
+    integrationTestImplementation "org.apache.commons:commons-collections4:4.4"
 
 }
 
@@ -38,10 +41,10 @@ bootJar {
     enabled = false
 }
 
-test {
-    useJUnitPlatform()
-}
-
 integrationTest {
+    systemProperties = System.properties
     useJUnitPlatform()
+    checkstyleIntegrationTest.enabled = true
+    check.dependsOn checkstyleMain, checkstyleTest, checkstyleIntegrationTest
+    integrationTest.dependsOn checkstyleMain, checkstyleTest, checkstyleIntegrationTest
 }

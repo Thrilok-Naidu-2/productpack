@@ -3,9 +3,7 @@ package com.marksandspencer.dataextract;
 import ch.qos.logback.classic.Level;
 import ch.qos.logback.classic.spi.ILoggingEvent;
 import ch.qos.logback.core.Appender;
-import com.marksandspencer.dataextract.configuration.ProductConfig;
 import com.marksandspencer.dataextract.configuration.ProductPackExtractProcessingConfig;
-import com.marksandspencer.dataextract.configuration.UserConfig;
 import com.marksandspencer.dataextract.domain.ProductPack;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
@@ -13,7 +11,6 @@ import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.ProductPackRepository;
 import com.marksandspencer.dataextract.testutils.ProductPackFactory;
 import com.marksandspencer.test.utils.raml.RamlValidator;
-import io.restassured.RestAssured;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.parsing.Parser;
 import io.restassured.response.ValidatableResponse;
@@ -29,7 +26,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.web.server.LocalServerPort;
+import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
@@ -48,7 +45,6 @@ import java.util.concurrent.TimeUnit;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.COMPLETED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.FAILED;
 import static com.marksandspencer.dataextract.domain.status.ExtractStatus.STARTED;
-import static io.restassured.RestAssured.basic;
 import static io.restassured.RestAssured.given;
 import static java.time.temporal.ChronoUnit.HOURS;
 import static java.util.Arrays.asList;
@@ -117,20 +113,16 @@ public abstract class AbstractProductPackExtractIntegrationTest {
 
     private static final String zippedBlobName = "productpack.json.gz";
 
+    private String baseUrl = "http://localhost:";
+
     @LocalServerPort
     protected int port;
-
-    @Autowired
-    protected ProductConfig productConfig;
 
     @Autowired
     protected DataExtractStatusRepository dataExtractStatusRepository;
 
     @Autowired
     protected ProductPackRepository productPackRepository;
-
-    @Autowired
-    protected UserConfig userConfig;
 
     protected List<ProductPack> productPacks = new ArrayList<>(NUM_OF_PRODUCT_PACKS);
 
@@ -151,7 +143,6 @@ public abstract class AbstractProductPackExtractIntegrationTest {
 
     @BeforeEach
     public void setup() {
-        setAuthentication();
         clearUpTestFixure();
         assertEmptyCollection();
         buildTestFixture();
@@ -310,14 +301,9 @@ public abstract class AbstractProductPackExtractIntegrationTest {
         return completedMessage;
     }
 
-    protected void setAuthentication() {
-        final UserConfig.User user = userConfig.getUser();
-        RestAssured.authentication = basic(user.getName(), user.getPassword());
-    }
-
 
     private String getPath() {
-        return productConfig.getEndpoint() + ":" + port + getRequestPath();
+        return baseUrl + port + getRequestPath();
     }
 
     private String getSasUri(ValidatableResponse body) throws UnsupportedEncodingException {
@@ -445,4 +431,3 @@ public abstract class AbstractProductPackExtractIntegrationTest {
     }
 
 }
-

@@ -4,7 +4,8 @@ import com.marksandspencer.dataextract.domain.ProductPackRequest;
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.domain.status.ExtractStatus;
 import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
-import com.marksandspencer.utils.serverless.domain.DataExtractVariables;
+import com.marksandspencer.utils.serverless.domain.DynamicPodAppProperties;
+import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
 import com.marksandspencer.utils.serverless.service.KubernetesPodService;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -29,7 +30,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.never;
 
 @ExtendWith(MockitoExtension.class)
-@MockitoSettings(strictness = Strictness.LENIENT)
+@MockitoSettings(strictness = Strictness.WARN)
 public class DataExtractServiceTest {
 
     @Mock
@@ -40,6 +41,9 @@ public class DataExtractServiceTest {
 
     @Mock
     private KubernetesPodService kubernetesPodService;
+
+    @Mock
+    private KubernetesParameters kubernetesParameters;
 
     @InjectMocks
     private DataExtractServiceImpl dataExtractService;
@@ -137,7 +141,7 @@ public class DataExtractServiceTest {
         when(statusHelper.getDataExtractStatusByRequestUrl(URL)).thenReturn(dataExtractStatus);
         when(statusHelper.setExtractionStatusByUrl(any() , any(), any())).thenReturn(dataExtractStatus);
         when(statusHelper.setExtractionStatusByUrl(any() , any(), any(), any())).thenReturn(dataExtractStatus);
-        when(dataExtractHelper.populateDataExtractVariables(productPackRequest , dataExtractStatus.getId(), null)).thenReturn(new DataExtractVariables());
+        when(dataExtractHelper.populateDataExtractVariables(productPackRequest , dataExtractStatus.getId(), "x-transaction-id", null)).thenReturn(new DynamicPodAppProperties());
     }
 
     private void mockNeedNewExtractTrue() {
@@ -160,24 +164,24 @@ public class DataExtractServiceTest {
 
     private void thenAssertNewExtractIsStartedAndAciContainerIsInvoked() {
         verify(statusHelper , times(1) ).setExtractionStatusByUrl(any() , any(), any());
-        verify(kubernetesPodService , times(1)).createKubernetesPod( any() , any());
+        verify(kubernetesPodService , times(1)).createKubernetesPod( any() , any(), any(), any());
     }
 
     private void thenAssertAciContainerIsNotInvoked() {
         verify(statusHelper , never()).setExtractionStatusByUrl(ExtractStatus.STARTED , productPackRequest.getUrl(), null);
-        verify(kubernetesPodService , never() ).createKubernetesPod( any() , any());
+        verify(kubernetesPodService , never() ).createKubernetesPod( any() , any(), any(), any());
         Assertions.assertEquals(dataExtractStatus.getExtractStatus() , IN_PROGRESS);
     }
 
     private void thenAssertExtractIsInProgress() {
         verify(statusHelper , never()).setExtractionStatusByUrl(ExtractStatus.STARTED , productPackRequest.getUrl(), null);
-        verify(kubernetesPodService , never() ).createKubernetesPod( any() , any());
+        verify(kubernetesPodService , never() ).createKubernetesPod( any() , any(), any(), any());
         Assertions.assertEquals(dataExtractStatus.getExtractStatus() , IN_PROGRESS);
     }
 
     private void thenAssertExtractIsRestarted() {
         verify(statusHelper , times(1) ).setExtractionStatusByUrl(any() , any(), any() , any());
-        verify(kubernetesPodService , times(1)).createKubernetesPod( any() , any());
+        verify(kubernetesPodService , times(1)).createKubernetesPod( any() , any(), any(), any());
         Assertions.assertEquals(dataExtractStatus.getExtractStatus() , RESTARTED);
     }
 

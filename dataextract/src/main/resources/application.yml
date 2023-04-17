@@ -62,7 +62,7 @@ eventhub:
 dataextract:
   kubernetes:
     podName: productpack-dataextract
-    image:  ghcr.io/digitalinnovation/service-whisks/service-whisks-dataextractfunction:2.0.102
+    image:  ghcr.io/digitalinnovation/service-whisks/service-whisks-dataextractfunction:2.0.104
     service:  productpack-service
     namespace:  esi-dev
     configFileLocation: /etc/kubeconfig/

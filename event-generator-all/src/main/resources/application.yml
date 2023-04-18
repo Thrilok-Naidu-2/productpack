@@ -79,8 +79,6 @@ management:
       exposure:
         include: prometheus, health
 
-security:
-  azureConn: false
 
 baseProductUrl: productpack-service-local.dev.platform.mnscorp.net
 
@@ -106,8 +104,6 @@ kafka:
   group: gts-es-ds-productpack_event-generator-consumer
   dest-event-topic: gts-es-ds-a2030-product_pack-full_doc_events
 
-security:
-  azureConn: true
 
 baseProductUrl: productpack-service.dev.platform.mnscorp.net
 

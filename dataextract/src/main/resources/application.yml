@@ -37,9 +37,10 @@ spring:
     serialization:
       write-dates-as-timestamps: false
 logging:
-  level.root: ERROR
-logging.level.com.marksandspencer: INFO
-logging.level.productpack-service-dataextract-aop: off
+  level:
+    root: ERROR
+    com.marksandspencer: INFO
+    productpack-service-dataextract-aop: off
 
 processing:
   productpackextract:

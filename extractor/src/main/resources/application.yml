@@ -29,11 +29,7 @@ spring:
     import: optional:classpath:application-credentials.yml
   data:
     mongodb:
-      host: localhost:27017
-      database: regDB
       collectionName: ProductPack
-      maxConnectionIdleTimeInMs: 1740000
-      auto-index-creation: true
       filteredProductPackCollectionName: productpack-filtered-events-v1
   # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
@@ -45,9 +41,10 @@ spring:
     serialization:
       write-dates-as-timestamps: false
 logging:
-  level.root: ERROR
-logging.level.com.marksandspencer: info
-logging.level.productpack-service-extractor-aop: off
+  level:
+    root: ERROR
+    com.marksandspencer: info
+    productpack-service-extractor-aop: off
 kafka:
   timeout: 10000
   topic: gts-es-ds-i0016-pvt
@@ -105,13 +102,7 @@ spring:
       on-profile: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      username: esdevuser
-      database: dev-es-0001
-      authentication-database: admin
       collectionName: product-pack-v5
-      replicaset: dev-es-azure-eun-0001-shard-0
-      port: 27017
   kafka:
     bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
     properties:

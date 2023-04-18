@@ -26,7 +26,7 @@ pluginManagement {
         }
     }
 }
-//include 'extractor'
+include 'extractor'
 include 'event-generator-all'
 //include 'extractor-data-integrity'
 include 'dataextract'

@@ -3,3 +3,4 @@
 * trigger for MFS-7230
 * Trigger for testing vault migration change
 * Trigger for new build
+* Jib-Plugin version

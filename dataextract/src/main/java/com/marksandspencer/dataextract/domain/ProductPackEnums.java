@@ -1,6 +1,6 @@
 package com.marksandspencer.dataextract.domain;
 
-import com.fasterxml.jackson.annotation.JsonCreator;
+
 import com.fasterxml.jackson.annotation.JsonValue;
 import com.marksandspencer.utils.enumconverters.EnumCustomConvertable;
 import com.marksandspencer.utils.enumconverters.EnumMapping;
@@ -27,7 +27,7 @@ public class ProductPackEnums {
 		 * 		string name of the tradeItemFormat
 		 * @return enum matching the TradeItemFormat tradeItemFormat
 		 */
-		@JsonCreator
+		//@JsonCreator
 		public static TradeItemFormat fromValue(final String value) {
 			return EnumMapping.getEnum(TradeItemFormat.class, value);
 		}
@@ -55,7 +55,7 @@ public class ProductPackEnums {
 			this.value = value;
 		}
 
-		@JsonCreator
+		//@JsonCreator
 		public static BarcodeType fromValue(final String value) {
 			return EnumMapping.getEnum(BarcodeType.class, value);
 		}

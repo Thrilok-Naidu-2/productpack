@@ -15,12 +15,9 @@ spring:
     import: optional:classpath:application-credentials.yml
   data:
     mongodb:
-      host: localhost:27017
-      database: regDB
       productPackCollectionName: ProductPack
       filteredProductPackCollectionName: productpack-filtered-events-v1
       productPackDataIntegrityResultCollectionName: productpack-data-integrity-result
-      maxConnectionIdleTimeInMs: 1740000
   kafka:
     bootstrap-servers: localhost:9092
     consumer:
@@ -66,7 +63,9 @@ ksqlDB:
   productPackFullDocumentEventStream: PRODUCTPACK_FULL_DOC_EVENTS_STREAM
 
 server:
-  port: 8080
+  port: 8081
+
+
 
 management:
   endpoint:
@@ -93,24 +92,6 @@ security:
   azureConn: false
 
 ---
-spring:
-  config:
-    activate:
-      on-profile: acceptanceTest
-  data:
-    mongodb:
-      host: localhost
-      port: 27077
-  artemis:
-    mode: embedded
-  mongodb:
-    embedded:
-      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-      version: 4.0.2
-
-productpack.dataintegrity.shouldEnableEventStreamRecon: true
-
----
 
 spring:
   config:
@@ -118,14 +99,9 @@ spring:
       on-profile: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      username: esdevuser
-      database: dev-es-0001
-      authentication-database: admin
       productPackCollectionName: product-pack-v5
       filteredProductPackCollectionName: productpack-filtered-events-v1
       productPackDataIntegrityResultCollectionName: productpack-data-integrity-result
-      replicaset: dev-es-azure-eun-0001-shard-0
   kafka:
     bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
     properties:
@@ -151,12 +127,7 @@ spring:
       on-profile: integrationTest
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      username: esdevuser
-      database: dev-es-0001-test
       productPackDataIntegrityResultCollectionName: productpack-data-integrity-test
-      authentication-database: admin
-      replicaset: dev-es-azure-eun-0001-shard-0
   kafka:
     bootstrap-servers: localhost:9092
     consumer:

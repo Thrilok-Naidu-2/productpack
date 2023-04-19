@@ -1,20 +1,7 @@
 package com.marksandspencer.pack.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
-import com.marksandspencer.pack.helper.ProductPackEnumMapping;
-import com.marksandspencer.pack.repository.ProductPackRepository;
-import com.marksandspencer.pack.service.ProductPackService;
-import com.marksandspencer.pack.service.impl.ProductPackServiceImpl;
-import com.marksandspencer.pack.validation.ValidationService;
-import com.marksandspencer.utils.enumconverters.EnumConverterFactory;
-import com.marksandspencer.utils.enumconverters.EnumToStringConverter;
 import com.marksandspencer.utils.logging.LoggingFilter;
-import com.mongodb.ConnectionString;
-import com.mongodb.MongoClientSettings;
-import com.mongodb.ReadConcern;
-import com.mongodb.ReadPreference;
-import com.mongodb.client.MongoClient;
-import com.mongodb.client.MongoClients;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
@@ -24,11 +11,6 @@ import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.data.mongodb.MongoDatabaseFactory;
-import org.springframework.data.mongodb.core.MongoTemplate;
-import org.springframework.data.mongodb.core.convert.DefaultDbRefResolver;
-import org.springframework.data.mongodb.core.convert.MappingMongoConverter;
-import org.springframework.data.mongodb.core.mapping.MongoMappingContext;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.data.web.config.EnableSpringDataWebSupport;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
@@ -38,7 +20,6 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 import java.util.List;
 
-import static java.util.concurrent.TimeUnit.MILLISECONDS;
 
 @Configuration
 @EnableWebMvc
@@ -86,26 +67,9 @@ public class ApplicationConfig implements WebMvcConfigurer {
     }
 
     @Bean
-    public MongoClientSettings mongoClientSettings(final DatabaseConfig databaseConfig) {
-        return MongoClientSettings.builder()
-                .applyConnectionString(new ConnectionString(databaseConfig.getUri()))
-                .applyToSslSettings(builder -> builder.enabled(databaseConfig.isAzureConn()))
-                .applyToConnectionPoolSettings(builder -> builder.maxConnectionIdleTime(
-                        databaseConfig.getMaxConnectionIdleTimeInMs(), MILLISECONDS))
-                .readPreference(ReadPreference.secondaryPreferred())
-                .readConcern(ReadConcern.MAJORITY)
-                .build();
-    }
-
-    @Bean
-    public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
-        return MongoClients.create(mongoClientSettings(databaseConfig));
-    }
-
-    @Bean
     public FilterRegistrationBean<LoggingFilter> filterBean() {
         final FilterRegistrationBean<LoggingFilter> filterRegBean = new FilterRegistrationBean<>();
-        filterRegBean.setFilter(new LoggingFilter(appUuidKey));
+        filterRegBean.setFilter(new LoggingFilter(appUuidKey, true));
         filterRegBean.addUrlPatterns("/api/packs/v1/*");
         filterRegBean.setEnabled(Boolean.TRUE);
         filterRegBean.setName("Requestloggingfilter");
@@ -121,24 +85,5 @@ public class ApplicationConfig implements WebMvcConfigurer {
         return tomcat;
     }
 
-    @Bean
-    public ProductPackService productPackService(final ProductPackRepository repo, final ValidationService validationService) {
-        return new ProductPackServiceImpl(repo, validationService );
-    }
-
-    @Bean
-    public MongoTemplate mongoTemplate(MongoDatabaseFactory mongoDbFactory, MongoMappingContext context,
-                                       EnumToStringConverter enumToStringConverter,
-                                       EnumConverterFactory converterFactory, ProductPackEnumMapping enumMap) {
-
-        enumMap.initializeEnumValues();
-        MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDbFactory), context);
-
-
-        MongoTemplate mongoTemplate = new MongoTemplate(mongoDbFactory, mappingMongoConverter);
-        mappingMongoConverter.afterPropertiesSet();
-
-        return mongoTemplate;
-    }
 
 }

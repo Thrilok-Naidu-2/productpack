@@ -1,28 +1,16 @@
 package com.marksandspencer.pack.configuration;
 
-
+import io.swagger.v3.oas.models.parameters.HeaderParameter;
+import org.springdoc.core.customizers.GlobalOpenApiCustomizer;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.servlet.config.annotation.EnableWebMvc;
-import springfox.documentation.builders.PathSelectors;
-import springfox.documentation.builders.RequestHandlerSelectors;
-import springfox.documentation.builders.RequestParameterBuilder;
-import springfox.documentation.service.RequestParameter;
-import springfox.documentation.spi.DocumentationType;
-import springfox.documentation.spring.web.plugins.Docket;
-import springfox.documentation.swagger2.annotations.EnableSwagger2;
 
-import java.util.ArrayList;
-import java.util.List;
 
 @Configuration
-@EnableWebMvc
-@EnableSwagger2
 public class SwaggerConfig {
 
-    @Value("${app.uuid.key}")
+    @Value("${product-tax.uuid.key:x-transaction-id}")
     private String appUuidKey;
 
     /**
@@ -31,16 +19,10 @@ public class SwaggerConfig {
      * @return api path built for swagger.
      */
     @Bean
-    public Docket api() {
-        RequestParameterBuilder requestParameterBuilder = new RequestParameterBuilder();
-        requestParameterBuilder.name(appUuidKey).description("Transaction Id").in("header").required(false);
-        List<RequestParameter> requestParameters = new ArrayList<>(1);
-        requestParameters.add(requestParameterBuilder.build());
-        return new Docket(DocumentationType.OAS_30).globalRequestParameters(requestParameters)
-                .select()
-                .apis(RequestHandlerSelectors.withClassAnnotation(RestController.class))
-                .paths(PathSelectors.any())
-                .build();
+    public GlobalOpenApiCustomizer consumerTypeHeaderOpenAPICustomiser() {
+        return openApi -> openApi.getPaths().values().stream().flatMap(pathItem -> pathItem.readOperations().stream())
+                .forEach(operation -> operation.addParametersItem(new HeaderParameter().name(appUuidKey).description("Transaction Id").required(false)));
+
     }
 
 }

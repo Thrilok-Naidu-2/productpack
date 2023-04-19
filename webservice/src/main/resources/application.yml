@@ -1,17 +1,9 @@
-productpack:
-  apiKey: DummyKey
-  endpoint: http://localhost
-security:
-  azureConn: false
-
 spring:
   config:
     import: optional:classpath:application-credentials.yml
   data:
     mongodb:
       protocol: https
-      host: localhost:27017
-      database: regDB
       documentDb: false
       packCollectionName: ProductPack
       maxConnectionIdleTimeInMs: 1740000
@@ -25,9 +17,10 @@ spring:
     serialization:
       write-dates-as-timestamps: false
 logging:
-  level.root: ERROR
-logging.level.com.marksandspencer: INFO
-logging.level.productpack-service-webservice-aop: off
+  level:
+    root: ERROR
+    com.marksandspencer: INFO
+    productpack-service-webservice-aop: off
 
 app:
   uuid:
@@ -58,14 +51,10 @@ management:
       exposure:
         include: prometheus, health
 
-springfox:
-  documentation:
-    swaggerUi:
-      enabled: false
-      baseUrl: /api/packs/v1
-    openApi:
-      v3:
-        path: /api/packs/v1/api-docs
+springdoc:
+  api-docs:
+    path: /api/packs/v1/api-docs
+
 
 server:
   shutdown: graceful
@@ -85,16 +74,7 @@ spring:
       on-profile: stage
   data:
     mongodb:
-      host: dev-es-azure-eun-0002-o2trl.azure.mongodb.net
-      username: esuser
-      database: prod-es-0001
-      authentication-database: admin
-      packCollectionName: ProductPack_01
-      replicaset: dev-es-azure-eun-0002-shard-0
-      port: 27017
-
-security:
-  azureConn: true
+      packCollectionName: productpack-v7
 
 ---
 spring:
@@ -103,16 +83,7 @@ spring:
       on-profile: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      username: esdevuser
-      database: dev-es-0001
-      authentication-database: admin
       packCollectionName: product-pack-v5
-      replicaset: dev-es-azure-eun-0001-shard-0
-      port: 27017
-
-security:
-  azureConn: true
 
 ---
 spring:
@@ -121,36 +92,5 @@ spring:
       on-profile: prod
   data:
     mongodb:
-      host: prod-es-azure-eun-0001-ycaky.azure.mongodb.net
-      username: botman
-      database: prod-es-0001
-      authentication-database: admin
       packCollectionName: ProductPack_01
-      replicaset: prod-es-azure-eun-0001-shard-0
-      port: 27017
 
-security:
-  azureConn: true
-
----
-
-spring:
-  config:
-    activate:
-      on-profile: backwardcompatibility
-  data:
-    mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      username: esdevuser
-      database: dev-es-0001
-      authentication-database: admin
-      packCollectionName: ProductPack_01
-      replicaset: dev-es-azure-eun-0001-shard-0
-      port: 27017
-  security:
-    oauth2:
-      resourceserver:
-        jwt:
-          issuer-uri: http://localhost:8084/api/keys/
-primary:
-  endpoint: https://productpack-service.dev.platform.mnscorp.net

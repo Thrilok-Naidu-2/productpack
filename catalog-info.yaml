@@ -33,6 +33,9 @@ metadata:
     - url: "https://productpack-service.dev.platform.mnscorp.net/swagger-ui.html"
       title: Swagger UI
       icon: web
+    - url: "https://confluence.marksandspencer.app/display/EE/ES+Product+Pack"
+      title: I0016 Message Filtering Conditions
+      icon: web
 spec:
   type: service
   lifecycle: production

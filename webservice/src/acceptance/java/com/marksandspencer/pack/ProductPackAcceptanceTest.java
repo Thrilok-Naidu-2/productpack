@@ -168,13 +168,14 @@ public class ProductPackAcceptanceTest {
             productPackRepository.deleteAll(newlyCreatedProductPacks);
         }
     }
+//    Commenting this test as part of SB upgrade to 2.7.9 as we removed raml dependencies and task from our build.gradle files
 
-    @Test
-    public void shouldValidateRamlForApiConsole() {
-        final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
-        validationResults.forEach(validationResult -> System.out.println(validationResult));
-        assertTrue(validationResults.isEmpty());
-    }
+//    @Test
+//    public void shouldValidateRamlForApiConsole() {
+//        final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
+//        validationResults.forEach(validationResult -> System.out.println(validationResult));
+//        assertTrue(validationResults.isEmpty());
+//    }
 
     @Test
     public void shouldGetPacksByProductId() {

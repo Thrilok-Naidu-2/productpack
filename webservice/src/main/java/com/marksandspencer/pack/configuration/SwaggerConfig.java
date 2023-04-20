@@ -10,7 +10,7 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class SwaggerConfig {
 
-    @Value("${product-tax.uuid.key:x-transaction-id}")
+    @Value("${app.uuid.key}")
     private String appUuidKey;
 
     /**

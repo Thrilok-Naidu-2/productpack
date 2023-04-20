@@ -69,7 +69,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
     @Bean
     public FilterRegistrationBean<LoggingFilter> filterBean() {
         final FilterRegistrationBean<LoggingFilter> filterRegBean = new FilterRegistrationBean<>();
-        filterRegBean.setFilter(new LoggingFilter(appUuidKey, true));
+        filterRegBean.setFilter(new LoggingFilter(appUuidKey, false));
         filterRegBean.addUrlPatterns("/api/packs/v1/*");
         filterRegBean.setEnabled(Boolean.TRUE);
         filterRegBean.setName("Requestloggingfilter");

@@ -1,3 +1,6 @@
+productpack:
+  apiKey: DummyKey
+  endpoint: http://localhost
 spring:
   config:
     import: optional:classpath:application-credentials.yml

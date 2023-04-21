@@ -41,7 +41,7 @@ dependencies {
     stackTestImplementation "org.apache.commons:commons-lang3"
     stackTestImplementation "com.marksandspencer:common-utils:2.7.9"
     stackTestImplementation "io.rest-assured:json-schema-validator"
-    stackTestImplementation "org.springframework:spring-web:6.0.8"
+    stackTestImplementation "org.springframework:spring-web:5.3.27"
     stackTestImplementation "org.springframework:spring-webmvc"
     stackTestImplementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     stackTestImplementation "org.apache.httpcomponents:httpclient:4.5.14"

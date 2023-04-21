@@ -30,7 +30,7 @@ include 'extractor'
 include 'event-generator-all'
 include 'extractor-data-integrity'
 include 'dataextract'
-//include 'stackTest'
+include 'stackTest'
 include 'webservice'
 rootProject.name = "productpack-service"
 

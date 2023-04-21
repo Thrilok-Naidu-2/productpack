@@ -4,7 +4,6 @@ package com.marksandspencer.stack;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.ibm.mq.jms.MQQueueConnectionFactory;
 import com.marksandspencer.stack.configuration.ApplicationConfig;
-import com.marksandspencer.stack.configuration.DatabaseConfig;
 import com.marksandspencer.stack.configuration.MqPrimaryConfig;
 import com.marksandspencer.stack.domain.ProductPackPlaceholder;
 import com.marksandspencer.stack.helper.HttpUtils;
@@ -48,7 +47,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 
 @ExtendWith(SpringExtension.class)
 @DirtiesContext
-@SpringBootTest(classes = {ApplicationConfig.class, DatabaseConfig.class, MqPrimaryConfig.class})
+@SpringBootTest(classes = {ApplicationConfig.class, MqPrimaryConfig.class})
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class StackTestPacks {
 

@@ -25,7 +25,7 @@ dependencies {
     implementation "com.marksandspencer:common-utils:2.7.9"
     implementation "org.springframework.boot:spring-boot-starter-web"
     implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
-    implementation "com.thoughtworks.xstream:xstream:1.4.15"
+    implementation "com.thoughtworks.xstream:xstream:1.4.20"
 
     runtimeOnly 'org.aspectj:aspectjweaver:1.9.19'
 

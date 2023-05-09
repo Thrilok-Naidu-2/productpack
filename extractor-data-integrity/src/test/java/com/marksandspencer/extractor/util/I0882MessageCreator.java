@@ -5,6 +5,7 @@ import com.marksandspencer.helper.product.ParserUtils;
 import com.marksandspencer.utils.files.FileUtils;
 import com.marksandspencer.utils.xstream.XStreamFactory;
 import com.thoughtworks.xstream.XStream;
+import com.thoughtworks.xstream.security.NoTypePermission;
 
 public class I0882MessageCreator {
 
@@ -21,6 +22,13 @@ public class I0882MessageCreator {
 	private static final String FILE_NAME_PRODUCT_PACK_DATE_RANGE_EXCEEDS_MAXIMUM = "sample-I0016-daterange-exceeds-maximum.xml";
 
 	public static XStream xStream = XStreamFactory.buildXStream(I0882Message.class);
+
+	static {
+		//Setting the permission type for xstream security library
+		xStream.addPermission(NoTypePermission.NONE); //forbid everything
+		xStream.allowTypes(new Class[] {I0882Message.class});
+	}
+
 
 	public static I0882Message createBareMinimumI0882MessageForI0016() {
 		String xml = FileUtils.readFile(FILE_NAME_PRODUCT_PACK);

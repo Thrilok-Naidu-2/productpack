@@ -1,6 +1,9 @@
 package com.marksandspencer.extractor.configuration;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
+import com.marksandspencer.helper.product.ProductPackEnumMapping;
+import com.marksandspencer.utils.enumconverters.EnumConverterFactory;
+import com.marksandspencer.utils.enumconverters.EnumToStringConverter;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import com.marksandspencer.utils.xstream.XStreamFactory;
 import com.thoughtworks.xstream.XStream;
@@ -11,10 +14,18 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.FilterType;
+import org.springframework.data.convert.CustomConversions;
+import org.springframework.data.mongodb.MongoDatabaseFactory;
+import org.springframework.data.mongodb.core.MongoTemplate;
+import org.springframework.data.mongodb.core.convert.DefaultDbRefResolver;
+import org.springframework.data.mongodb.core.convert.MappingMongoConverter;
+import org.springframework.data.mongodb.core.mapping.MongoMappingContext;
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.data.mongodb.config.EnableMongoAuditing;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
+
+import java.util.Arrays;
 
 
 @EnableWebMvc
@@ -71,6 +82,21 @@ public class ApplicationConfig implements WebMvcConfigurer  {
 	@Bean
 	ValidationJsonUtils validationJsonUtils() {
 		return new ValidationJsonUtils("resource:/contract/raml/responses/product-pack.schema.json");
+	}
+
+	@Bean
+	public MongoTemplate mongoTemplate(MongoDatabaseFactory mongoDbFactory, MongoMappingContext context,
+									   EnumToStringConverter enumToStringConverter,
+									   ProductPackEnumMapping enumMap) {
+
+		enumMap.initializeEnumValues();
+		MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDbFactory), context);
+		mappingMongoConverter.setCustomConversions(new CustomConversions(CustomConversions.StoreConversions.NONE, Arrays.asList(enumToStringConverter, new EnumConverterFactory())));
+
+		MongoTemplate mongoTemplate = new MongoTemplate(mongoDbFactory, mappingMongoConverter);
+		mappingMongoConverter.afterPropertiesSet();
+
+		return mongoTemplate;
 	}
 
 

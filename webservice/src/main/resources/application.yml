@@ -1,13 +1,8 @@
-productpack:
-  apiKey: DummyKey
-  endpoint: http://localhost
 spring:
   config:
     import: optional:classpath:application-credentials.yml
   data:
     mongodb:
-      protocol: https
-      documentDb: false
       packCollectionName: ProductPack
       maxConnectionIdleTimeInMs: 1740000
   # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
@@ -29,12 +24,6 @@ app:
   uuid:
     key:  x-transaction-id
 
-eventhub:
-  sasKeyName: mfs
-  storageAccountName: centralservices
-  nameSpaceName: pot-eventhub
-  eventHubName: central-pot-eventhub
-
 paging:
   postHierarchyLevel8Values:
     size:
@@ -54,22 +43,9 @@ management:
       exposure:
         include: prometheus, health
 
-springdoc:
-  api-docs:
-    path: /api/packs/v1/api-docs
-
-
 server:
   shutdown: graceful
----
-spring:
-  config:
-    activate:
-      on-profile: acceptanceTest
-  data:
-    mongodb:
-      host: localhost
-      port: 27077
+
 ---
 spring:
   config:

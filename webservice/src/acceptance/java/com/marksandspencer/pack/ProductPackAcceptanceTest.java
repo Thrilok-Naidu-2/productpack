@@ -1,12 +1,10 @@
 package com.marksandspencer.pack;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.marksandspencer.pack.configuration.ProductPackConfig;
 import com.marksandspencer.pack.domain.ProductPack;
 import com.marksandspencer.pack.domain.enums.AssortmentListType;
 import com.marksandspencer.pack.repository.ProductPackRepository;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
-import com.marksandspencer.test.utils.raml.RamlValidator;
 import com.marksandspencer.utils.files.FileUtils;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
@@ -28,7 +26,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.annotation.DirtiesContext;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
@@ -47,7 +44,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @DirtiesContext
 @TestPropertySource(properties = {"spring.security.basic.enabled = false", "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
-@ActiveProfiles("acceptanceTest")
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class ProductPackAcceptanceTest {
 
@@ -104,10 +100,6 @@ public class ProductPackAcceptanceTest {
 
     private static final String LIST_SIZE = "packs.size()";
 
-    private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
-
-    private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
-
     private static final String APPLICATION_NAME = "Application-Name";
 
     private static final String TEST_HEADER = "Test";
@@ -139,15 +131,12 @@ public class ProductPackAcceptanceTest {
     public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
 
     @BeforeAll
-    public static void setUpEnvVars() throws Exception {
+    public static void setUpEnvVars() {
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
     }
 
     @Autowired
     private ProductPackRepository productPackRepository;
-
-    @Autowired
-    private ProductPackConfig productPackConfig;
 
     @LocalServerPort
     private int port;
@@ -321,7 +310,7 @@ public class ProductPackAcceptanceTest {
     }
 
     @Test
-    public void shouldReturnTransactionIdAddedToHeaderInResponseHeader() throws JSONException {
+    public void shouldReturnTransactionIdAddedToHeaderInResponseHeader() {
 
         String uuid = getUuid();
         Response actualPackResponse = given()
@@ -335,7 +324,7 @@ public class ProductPackAcceptanceTest {
     }
 
     @Test
-    public void shouldReturnTransactionIdInResponseHeader() throws JSONException {
+    public void shouldReturnTransactionIdInResponseHeader() {
 
         Response actualPackResponse = given()
                 .header(APPLICATION_NAME, TEST_HEADER)
@@ -420,19 +409,19 @@ public class ProductPackAcceptanceTest {
     }
 
     private String getDetailsPath() {
-        return productPackConfig.getEndpoint() + ":" + port + PATH + PRODUCT_PACKS_DETAILS_PATH;
+        return baseUrl + ":" + port + PATH + PRODUCT_PACKS_DETAILS_PATH;
     }
 
     private String getProductPackPath() {
-        return productPackConfig.getEndpoint() + ":" + port + PATH + PRODUCT_PACK_PATH;
+        return baseUrl + ":" + port + PATH + PRODUCT_PACK_PATH;
     }
 
     private String getPostProductPackPath() {
-        return productPackConfig.getEndpoint() + ":" + port + PATH + PRODUCT_PACK_FILTERING_TRADE_ITEM_FORMAT_PATH;
+        return baseUrl + ":" + port + PATH + PRODUCT_PACK_FILTERING_TRADE_ITEM_FORMAT_PATH;
     }
 
     private String getProductPackListingPath() {
-        return productPackConfig.getEndpoint() + ":" + port + PATH + PRODUCT_PACK_LISTING_PATH;
+        return baseUrl + ":" + port + PATH + PRODUCT_PACK_LISTING_PATH;
     }
 
     private static String getUuid() {

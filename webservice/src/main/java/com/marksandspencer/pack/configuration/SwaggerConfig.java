@@ -13,11 +13,6 @@ public class SwaggerConfig {
     @Value("${app.uuid.key}")
     private String appUuidKey;
 
-    /**
-     * Build an api to use for Swagger documentation.
-     *
-     * @return api path built for swagger.
-     */
     @Bean
     public GlobalOpenApiCustomizer consumerTypeHeaderOpenAPICustomiser() {
         return openApi -> openApi.getPaths().values().stream().flatMap(pathItem -> pathItem.readOperations().stream())

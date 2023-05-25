@@ -107,7 +107,7 @@ jobs:
   #  #==========================================================================================
   sonar-quality-gates:
     runs-on: es-selfhosted
-    needs: [initialize, integration-test]
+    needs: [initialize, unit-and-acceptance-test]
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v2
@@ -145,7 +145,7 @@ jobs:
 
   build-and-push-image:
     runs-on: es-selfhosted
-    needs: [initialize, integration-test]
+    needs: [initialize, unit-and-acceptance-test]
     outputs:
       LATEST_VERSION: ${{steps.bump-version-file.outputs.bumped_version}}
 

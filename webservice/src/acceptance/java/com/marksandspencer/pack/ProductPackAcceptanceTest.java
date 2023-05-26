@@ -63,7 +63,7 @@ public class ProductPackAcceptanceTest {
 
     private static final String PRODUCT_ID_2 = "15423";
 
-    private String baseUrl = "http://localhost";
+    private String baseUrl = "http://localhost:";
 
     private static final String PATH = "/api/packs/";
 
@@ -420,19 +420,19 @@ public class ProductPackAcceptanceTest {
     }
 
     private String getDetailsPath() {
-        return baseUrl + ":" + port + PATH + PRODUCT_PACKS_DETAILS_PATH;
+        return baseUrl + port + PATH + PRODUCT_PACKS_DETAILS_PATH;
     }
 
     private String getProductPackPath() {
-        return baseUrl + ":" + port + PATH + PRODUCT_PACK_PATH;
+        return baseUrl + port + PATH + PRODUCT_PACK_PATH;
     }
 
     private String getPostProductPackPath() {
-        return baseUrl + ":" + port + PATH + PRODUCT_PACK_FILTERING_TRADE_ITEM_FORMAT_PATH;
+        return baseUrl + port + PATH + PRODUCT_PACK_FILTERING_TRADE_ITEM_FORMAT_PATH;
     }
 
     private String getProductPackListingPath() {
-        return baseUrl + ":" + port + PATH + PRODUCT_PACK_LISTING_PATH;
+        return baseUrl + port + PATH + PRODUCT_PACK_LISTING_PATH;
     }
 
     private static String getUuid() {
@@ -441,7 +441,7 @@ public class ProductPackAcceptanceTest {
 
     @Test
     public void shouldThrowExceptionForMalformedJson() {
-        final String path = baseUrl + ":" + port + PATH + PRODUCT_PACK_FILTERING_TRADE_ITEM_FORMAT_PATH;
+        final String path = baseUrl + port + PATH + PRODUCT_PACK_FILTERING_TRADE_ITEM_FORMAT_PATH;
         given().config(relaxedValidationConfig).contentType(ContentType.JSON)
                 .body(BODY_POST_MALFORMED_PRODUCTID_JSON)
                 .post(path).then().statusCode(HttpStatus.SC_BAD_REQUEST)

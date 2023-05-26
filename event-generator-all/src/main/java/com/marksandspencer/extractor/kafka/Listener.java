@@ -8,11 +8,10 @@ import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.kafka.support.Acknowledgment;
-import org.springframework.stereotype.Service;
 
 import java.util.concurrent.CountDownLatch;
 
-@Service
+
 public class Listener {
 
     @Autowired

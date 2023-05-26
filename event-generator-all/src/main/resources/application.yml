@@ -1,6 +1,3 @@
-product:
-  apiKey: DummyKey
-  endpoint: http://localhost
 spring:
   kafka:
     bootstrap-servers: localhost:9092
@@ -18,7 +15,6 @@ spring:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
       acks: all
-      max-request-size: 25000000
       properties:
         spring.json.add.type.headers: false
 
@@ -44,19 +40,13 @@ logging:
     com.marksandspencer: debug
     productpack-service-event-generator-all-aop: off
 kafka:
-  timeout: 10000
   source-event-topic: gts-es-ds-pvt-a2030-product_pack-raw_events
   group: gts-es-ds-productpack_event-generator-consumer
-  concurrency: 2
   acks: all
   maxrequest-size: "25000000"
   sendEvents: true
   dest-event-topic: gts-es-ds-a2030-product_pack-full_doc_events
 
-
-
-server:
-  port: 1993
 
 management:
   endpoint:

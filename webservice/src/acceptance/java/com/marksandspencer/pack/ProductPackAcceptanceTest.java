@@ -34,6 +34,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -109,6 +110,10 @@ public class ProductPackAcceptanceTest {
     private static final String BARCODES_PATH = "packs[0].barcodes.upc";
 
     private static final String LIST_SIZE = "packs.size()";
+
+    private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
+
+    private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
 
     private static final String APPLICATION_NAME = "Application-Name";
 

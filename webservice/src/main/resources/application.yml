@@ -47,6 +47,17 @@ server:
   shutdown: graceful
 
 ---
+
+spring:
+  config:
+    activate:
+      on-profile: acceptanceTest
+  data:
+    mongodb:
+      host: localhost
+      port: 27077
+
+---
 spring:
   config:
     activate:

@@ -52,7 +52,6 @@ configure(subprojects.findAll {!it.name.isEmpty() }){
             exclude group: "com.vaadin.external.google", module: "android-json"
         }
 
-        runtimeOnly "com.newrelic.agent.java:newrelic-agent:$newrelicVersion"
     }
 
     // all java apps

@@ -63,7 +63,7 @@ public class ProductPackAcceptanceTest {
 
     private static final String PRODUCT_ID_2 = "15423";
 
-    private String baseUrl = "http://localhost:";
+    private String baseUrl = "http://localhost";
 
     private static final String PATH = "/api/packs/";
 
@@ -110,10 +110,6 @@ public class ProductPackAcceptanceTest {
     private static final String BARCODES_PATH = "packs[0].barcodes.upc";
 
     private static final String LIST_SIZE = "packs.size()";
-
-    private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
-
-    private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
 
     private static final String APPLICATION_NAME = "Application-Name";
 

@@ -441,7 +441,7 @@ public class ProductPackAcceptanceTest {
 
     @Test
     public void shouldThrowExceptionForMalformedJson() {
-        final String path = baseUrl + port + PATH + PRODUCT_PACK_FILTERING_TRADE_ITEM_FORMAT_PATH;
+        final String path = baseUrl + ":" + port + PATH + PRODUCT_PACK_FILTERING_TRADE_ITEM_FORMAT_PATH;
         given().config(relaxedValidationConfig).contentType(ContentType.JSON)
                 .body(BODY_POST_MALFORMED_PRODUCTID_JSON)
                 .post(path).then().statusCode(HttpStatus.SC_BAD_REQUEST)

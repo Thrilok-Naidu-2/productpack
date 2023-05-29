@@ -1,45 +1,7 @@
 spring:
-  profiles:
-    include: credentials
-    active: dev
-  data:
-    mongodb:
-      collectionName: ProductPack
-productpack:
-  apiKey: DummyKey
-mq:
-  host: a2esa101-dev.ets.apps.mnscorpdev.net
-  queue-manager: A2ESA101
-  channel: ETS.APP.SVRCONN
-  receive-timeout: 10000
-  port: 9414
-  username: admin
-  queue: MS_AZ.ARTICLE_DISTR_CDF_I0016.ERQ
-  sSLCipherSuite: TLS_RSA_WITH_AES_256_CBC_SHA256
-security:
-  azureConn: true
-wait:
-  time: 15
-management:
-  endpoint:
-    prometheus:
-      enabled: true
-  endpoints:
-    enabled-by-default: false
-    web:
-      base-path: /
-      path-mapping:
-        prometheus: metrics
-      #prometheus exposure need to be set explicitly as its not exposed over the web by default even though the endpoint is enabled. Ref link above for more more info.
-      exposure:
-        include: prometheus
----
-spring:
-  profiles: dev
   data:
     mongodb:
       collectionName: product-pack-v5
-
 productpack:
   packendpoint: https://productpack-service-eun.ies.apps.mnscorpdev.net
 mq:
@@ -51,6 +13,5 @@ mq:
   username: admin
   queue: MS_AZ.ARTICLE_DISTR_CDF_I0016.ERQ
   sSLCipherSuite: TLS_RSA_WITH_AES_256_CBC_SHA256
-security:
-  azureConn: true
----
+wait:
+  time: 30

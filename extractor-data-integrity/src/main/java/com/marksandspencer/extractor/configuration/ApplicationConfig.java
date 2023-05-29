@@ -10,13 +10,11 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.FilterType;
-import org.springframework.web.servlet.config.annotation.CorsRegistry;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 
 @Configuration
 @ComponentScan(value = {"com.marksandspencer.utils", "com.marksandspencer.extractor", "com.marksandspencer.helper.*"}, excludeFilters = @ComponentScan.Filter(type = FilterType.REGEX, pattern = "com.marksandspencer.utils.serverless.*"))
-public class ApplicationConfig implements WebMvcConfigurer {
+public class ApplicationConfig {
 
     @Value("${spring.data.mongodb.productPackCollectionName}")
     private String productPackCollectionName;
@@ -64,14 +62,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
         xStream.addPermission(NoTypePermission.NONE); //forbid everything
         xStream.allowTypes(new Class[] {I0882Message.class});
         return xStream;
-    }
-
-    @Override
-    public void addCorsMappings(CorsRegistry registry) {
-        registry
-                .addMapping("/**")
-                .allowedOrigins("*")
-                .allowedMethods("GET", "POST");
     }
 
     @Bean

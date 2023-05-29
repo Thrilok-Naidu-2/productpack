@@ -43,8 +43,6 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
     @Autowired
     private ProductPackKsqlRepo productPackKsqlRepo;
 
-    public static String dateFormat = "yyyyMMddHHmmss";
-
     public static final List<String> STATUS_CODES_AVAILABLE = new ArrayList<>(Arrays.asList("03", "04", "05", "06", "07", "08"));
 
 

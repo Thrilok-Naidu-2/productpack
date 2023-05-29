@@ -10,48 +10,41 @@ application {
 
 jar {
     enabled = true
-    archiveBaseName = 'productpack-extractor-service'
+    archiveBaseName = "productpack-extractor-service"
     archiveVersion = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
-        attributes 'Implementation-Title': 'ProductPack-Extractor-Service',
-                'Implementation-Version': archiveVersion
+        attributes "Implementation-Title": "ProductPack-Extractor-Service",
+                "Implementation-Version": archiveVersion
     }
 }
 
 dependencies {
 
+
+    implementation "com.fasterxml.jackson.core:jackson-annotations"
+    implementation "com.fasterxml.jackson.core:jackson-databind"
     implementation "org.apache.commons:commons-lang3"
     implementation "org.springframework.kafka:spring-kafka"
     implementation "com.marksandspencer:common-utils:2.7.9"
-    implementation "org.springframework.boot:spring-boot-starter-web"
     implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     implementation "com.thoughtworks.xstream:xstream:1.4.20"
 
     runtimeOnly 'org.aspectj:aspectjweaver:1.9.19'
+    runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
 
     testImplementation "com.github.java-json-tools:json-schema-validator:2.2.14"
     acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.9"
 
 }
 
-bootRun {
-    // This line loads all command line arguments into gradle
-    systemProperties = System.properties
-}
-
 bootJar {
     enabled = false
 }
 
-//test {
-//    useJUnitPlatform()
-//}
-
 acceptanceTest {
     systemProperties = System.properties
     useJUnitPlatform()
+    checkstyleAcceptanceTest.enabled = true
+    check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
+    acceptanceTest.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
 }
-
-//integrationTest {
-//    useJUnitPlatform()
-//}

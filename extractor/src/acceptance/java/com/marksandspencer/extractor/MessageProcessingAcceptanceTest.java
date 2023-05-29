@@ -66,7 +66,7 @@ public class MessageProcessingAcceptanceTest {
     @Value("${kafka.topic}")
     private String topic;
 
-    @Value("${kafka.timeout}")
+    @Value("${kafka.timeout:600000}")
     private int kafkaTimeout;
 
     @Autowired
@@ -99,10 +99,8 @@ public class MessageProcessingAcceptanceTest {
 
     @BeforeAll
     public static void beforeAll() {
-        System.setProperty("appender", "logstashConsoleAppender");
-        System.setProperty("elasticSearchUrl", "");
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
-        System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
+        System.setProperty("spring.kafka.bootstrap-servers", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
     }
 
     @BeforeEach
@@ -113,11 +111,8 @@ public class MessageProcessingAcceptanceTest {
 
     @AfterEach
     public void tearDown() {
-        final Set<String> ids = getUniqueProductIdsFromMessages();
-
-        for (String id : ids) {
-            productPackRepository.deleteByProductId(id);
-        }
+        final Set<String> productIds = getUniqueProductIdsFromMessages();
+        productIds.stream().forEach(id->productPackRepository.deleteByProductId(id));
     }
 
     @Test

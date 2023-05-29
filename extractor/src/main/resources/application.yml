@@ -1,6 +1,3 @@
-product:
-  apiKey: DummyKey
-  endpoint: http://localhost
 spring:
   kafka:
     bootstrap-servers: localhost:9092
@@ -21,10 +18,6 @@ spring:
       poll-timeout: 10000
   main:
     allow-bean-definition-overriding: true
-  security:
-    user:
-      name: mfs
-      roles: USER
   config:
     import: optional:classpath:application-credentials.yml
   data:
@@ -46,7 +39,6 @@ logging:
     com.marksandspencer: info
     productpack-service-extractor-aop: off
 kafka:
-  timeout: 10000
   topic: gts-es-ds-i0016-pvt
   group: gts-es-ds-productpack_ext_i0016-consumer
   handler:
@@ -79,13 +71,6 @@ management:
       #prometheus exposure need to be set explicitly as its not exposed over the web by default even though the endpoint is enabled. Ref link above for more more info.
       exposure:
         include: prometheus, health
-
-security:
-  azureConn: false
-
-server:
-  port: 8080
-
 ---
 spring:
   config:
@@ -111,8 +96,6 @@ spring:
       sasl:
         mechanism: PLAIN
 
-security:
-  azureConn: true
 
 kafka:
   topic: gts-es-ds-i0016-pvt

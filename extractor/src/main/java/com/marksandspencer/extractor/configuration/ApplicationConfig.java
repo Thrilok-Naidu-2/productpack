@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.configuration;
 
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
+import com.marksandspencer.utils.enumconverters.EnumConverterFactory;
 import com.marksandspencer.utils.enumconverters.EnumToStringConverter;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import com.marksandspencer.utils.xstream.XStreamFactory;
@@ -64,9 +65,10 @@ public class ApplicationConfig {
 	}
 
 	@Bean
-	public MongoCustomConversions customConversions(EnumToStringConverter enumToStringConverter) {
-		List<Object> converterList = new ArrayList<>(1);
+	public MongoCustomConversions customConversions(EnumToStringConverter enumToStringConverter, EnumConverterFactory enumConverterFactory) {
+		List<Object> converterList = new ArrayList<>(2);
 		converterList.add(enumToStringConverter);
+		converterList.add(enumConverterFactory);
 		return new MongoCustomConversions(converterList);
 	}
 

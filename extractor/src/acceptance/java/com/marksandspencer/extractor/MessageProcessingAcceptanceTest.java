@@ -112,7 +112,7 @@ public class MessageProcessingAcceptanceTest {
     @AfterEach
     public void tearDown() {
         final Set<String> productIds = getUniqueProductIdsFromMessages();
-        productIds.stream().forEach(id->productPackRepository.deleteByProductId(id));
+        productIds.stream().forEach(id -> productPackRepository.deleteByProductId(id));
     }
 
     @Test

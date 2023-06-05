@@ -11,6 +11,7 @@ import com.marksandspencer.stack.repository.ProductPackRepository;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
 import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -64,7 +65,6 @@ public class StackTestPacks {
 
     private static final String PACKS = "packs";
 
-
     private static final int POLLING_INTERVAL_MS = 1000;
 
     private static final String OUTPUT_SCHEMA = "contract/raml/responses/get-product-packs-200.schema.json";
@@ -98,6 +98,11 @@ public class StackTestPacks {
     private HttpResponse response;
 
     private static final String SCHEMA_ERROR = "Response Schema mismatch";
+
+    @BeforeAll
+    public static void setUpEnvVars() {
+        System.setProperty("com.ibm.mq.cfg.useIBMCipherMappings", "false");
+    }
 
     @BeforeEach
     public void setup() {

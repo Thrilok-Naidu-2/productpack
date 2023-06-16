@@ -92,6 +92,10 @@ management:
 security:
   azureConn: false
 
+scheduler:
+  timezone: Europe/London
+  retentionPeriod: 90
+
 ---
 spring:
   config:
@@ -109,6 +113,10 @@ spring:
       version: 4.0.2
 
 productpack.dataintegrity.shouldEnableEventStreamRecon: true
+
+scheduler:
+  timezone: Europe/London
+  retentionPeriod: 90
 
 ---
 

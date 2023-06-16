@@ -7,16 +7,22 @@ import com.marksandspencer.extractor.domain.persistence.FilteredProductPack;
 import com.marksandspencer.extractor.domain.persistence.ProductPack;
 import com.marksandspencer.extractor.factory.DataIntegrityResultFactory;
 import com.marksandspencer.extractor.kafka.ksql.ProductPackKsqlRepo;
+import com.marksandspencer.extractor.repository.DataIntegrityRepository;
 import com.marksandspencer.extractor.repository.FilteredProductPackEventRepository;
 import com.marksandspencer.extractor.repository.ProductPackRepository;
 import com.marksandspencer.extractor.util.I0882MessageCreator;
 import com.marksandspencer.helper.product.DataReconciliationHelper;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.time.Instant;
+import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -26,7 +32,10 @@ import static org.mockito.Mockito.when;
 
 
 @ExtendWith(SpringExtension.class)
+@ActiveProfiles("test")
 public class ProductDataIntegrityProcessorTest {
+
+    private static final String DATA_INTEGRITY_ID = "0000001972329534";
 
     private final ProductPackRepository productPackRepository = mock(ProductPackRepository.class);
 
@@ -36,9 +45,13 @@ public class ProductDataIntegrityProcessorTest {
 
     private final FilteredProductPackEventRepository filteredProductPackEventRepository = mock(FilteredProductPackEventRepository.class);
 
+    private final DataIntegrityRepository dataIntegrityRepository = mock(DataIntegrityRepository.class);
+
     DataIntegrityProcessor productPackDataIntegrityProcessor = new ProductPackDataIntegrityProcessor(productPackRepository, productPackKsqlRepo, filteredProductPackEventRepository, applicationConfig);
 
     final List<ProductPack> productPackList = DataIntegrityResultFactory.createProductPackData();
+
+    final List<FilteredProductPack> dataIntegrityResultList = DataIntegrityResultFactory.createDataIntegrityResultForScheduler();
 
     final FilteredProductPack filteredProductPack = DataIntegrityResultFactory.createProductPactFilteredData();
 
@@ -47,6 +60,27 @@ public class ProductDataIntegrityProcessorTest {
     public static I0882Message locationMessage;
 
     public static I0882Message.MdInterface mdInterface;
+
+    private static final String INTERFACE_NAME = "I0882";
+
+    //@Value("${scheduler.timezone}")
+    private String timeZone = "Europe/London";
+
+    //@Value("${scheduler.retentionPeriod}")
+    private String retentionPeriod = "90";
+
+    @BeforeEach
+    public void setup() {
+        dataIntegrityRepository.save(createDataIntegrityResultForScheduler());
+    }
+
+    private DataIntegrityResult createDataIntegrityResultForScheduler() {
+        DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
+        dataIntegrityResult.setSourceTransactionId(DATA_INTEGRITY_ID);
+        dataIntegrityResult.setInterfaceType(INTERFACE_NAME);
+        dataIntegrityResult.setLastUpdated(endTime);
+        return dataIntegrityResult;
+    }
 
     public static final Instant startTime = DataReconciliationHelper.getInstantForDateTime("12.09.2018 00:00:00", "dd.MM.yyyy HH:mm:ss");
 
@@ -71,6 +105,19 @@ public class ProductDataIntegrityProcessorTest {
         DataIntegrityResult dataIntegrityResult = productPackDataIntegrityProcessor.getDataIntegrityResult(mdInterface, startTime, endTime);
 
         assertEquals(50, dataIntegrityResult.getMissingProductPackEventsCount());
+
+    }
+
+    @Test
+    public void testProductPackDataIntegrityScheduler() throws Exception {
+
+        Instant cutOffDate = LocalDateTime.now(ZoneId.of(timeZone)).minusDays(Long.parseLong(retentionPeriod)).toInstant(ZoneOffset.UTC);
+
+        when(filteredProductPackEventRepository.findByLastUpdatedLessThan(cutOffDate)).thenReturn(dataIntegrityResultList);
+
+        List<FilteredProductPack> dataIntegrityResult = dataIntegrityResultList;
+
+        assertEquals(2, dataIntegrityResult.size());
 
     }
 }

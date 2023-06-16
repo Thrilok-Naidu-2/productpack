@@ -14,7 +14,8 @@ import java.util.List;
 @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
 @JsonPropertyOrder( {
         "_id",
-        "filteredIdWithReason"
+        "filteredIdWithReason",
+        "lastUpdated"
         })
 
 @Document(collection = "#{@applicationConfig.getFilteredProductPackCollectionName()}")
@@ -25,6 +26,8 @@ public class FilteredProductPack {
     @Field(value = "_id")
     private String idocNo;
 
+    private String lastUpdated;
+
     private List<FilteredIdWithReason> filteredIdWithReason;
 
     public String getIdocNo() {
@@ -34,6 +37,10 @@ public class FilteredProductPack {
     public void setIdocNo(String idocNo) {
         this.idocNo = idocNo;
     }
+
+    public String getLastUpdated() { return lastUpdated; }
+
+    public void setLastUpdated(String lastUpdated) { this.lastUpdated = lastUpdated; }
 
     public List<FilteredIdWithReason> getFilteredIdWithReason() {
         return filteredIdWithReason;
@@ -57,6 +64,7 @@ public class FilteredProductPack {
 
         return new EqualsBuilder()
                 .append(getIdocNo(), filteredProductPack.getIdocNo())
+                .append(getLastUpdated(), filteredProductPack.getLastUpdated())
                 .append(getFilteredIdWithReason(), filteredProductPack.getFilteredIdWithReason())
                 .isEquals();
     }
@@ -65,6 +73,7 @@ public class FilteredProductPack {
     public String toString() {
         return "FilteredProductPack{"
                 + "idocNo='" + idocNo + '\''
+                + "lastUpdated='" + lastUpdated + '\''
                 + "filteredIdWithReason='" + filteredIdWithReason + '\''
                 + '}';
     }
@@ -74,6 +83,7 @@ public class FilteredProductPack {
     public int hashCode() {
         return new HashCodeBuilder(17, 37)
                 .append(idocNo)
+                .append(lastUpdated)
                 .append(filteredIdWithReason)
                 .toHashCode();
     }

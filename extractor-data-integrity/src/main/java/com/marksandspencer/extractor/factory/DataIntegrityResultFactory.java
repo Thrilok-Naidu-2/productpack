@@ -19,6 +19,14 @@ public class DataIntegrityResultFactory {
 
     private static final String SOURCE_TRANSACTION_ID = "0000001260934274";
 
+    private static final String DATA_INTEGRITY_ID = "0000001972329534";
+
+    private static final String INTERFACE_NAME = "I0882";
+
+    public static final Instant startTime = DataReconciliationHelper.getInstantForDateTime("12.09.2018 00:00:00", "dd.MM.yyyy HH:mm:ss");
+
+    public static final Instant endTime = DataReconciliationHelper.getInstantForDateTime("13.09.2018 01:00:00", "dd.MM.yyyy HH:mm:ss");
+
     public static List<DataIntegrityResult> createDataIntegrityResultsList() {
 
         List<DataIntegrityResult> dataIntegrityResults = new ArrayList<>();
@@ -67,6 +75,25 @@ public class DataIntegrityResultFactory {
         filteredProductPack.setFilteredIdWithReason(filteredIdWithReasonList);
 
         return filteredProductPack;
+    }
+
+    public static List<FilteredProductPack> createDataIntegrityResultForScheduler() {
+
+        List<FilteredProductPack> results = new ArrayList<>();
+        results.add(createDataIntegrityResultForScheduler("ZMDB_ARTMAS06", "0000001261199303"));
+        results.add(createDataIntegrityResultForScheduler("ZMDB_ARTMAS06", "0000001261199304"));
+        return results;
+
+    }
+
+    private static FilteredProductPack createDataIntegrityResultForScheduler(String iDocType, String idocNum) {
+
+        FilteredProductPack filteredResult = new FilteredProductPack();
+        filteredResult.setStartTime(String.valueOf(startTime));
+        filteredResult.setEndTime(String.valueOf(endTime));
+        filteredResult.setIdocNo("0000001260934274");
+        return filteredResult;
+
     }
 
     private static ProductPack createVariantProduct(String idoc, String productId) {

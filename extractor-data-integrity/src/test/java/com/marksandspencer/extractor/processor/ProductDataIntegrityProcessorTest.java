@@ -63,10 +63,8 @@ public class ProductDataIntegrityProcessorTest {
 
     private static final String INTERFACE_NAME = "I0882";
 
-    //@Value("${scheduler.timezone}")
     private String timeZone = "Europe/London";
 
-    //@Value("${scheduler.retentionPeriod}")
     private String retentionPeriod = "90";
 
     @BeforeEach
@@ -77,7 +75,6 @@ public class ProductDataIntegrityProcessorTest {
     private DataIntegrityResult createDataIntegrityResultForScheduler() {
         DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
         dataIntegrityResult.setSourceTransactionId(DATA_INTEGRITY_ID);
-        dataIntegrityResult.setInterfaceType(INTERFACE_NAME);
         dataIntegrityResult.setLastUpdated(endTime);
         return dataIntegrityResult;
     }

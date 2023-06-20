@@ -44,9 +44,6 @@ public class DataIntegrityResult {
     private int missingProductPackEventsCount;
 
     @JsonProperty
-    private String interfaceType;
-
-    @JsonProperty
     @Indexed(name = "lastUpdated_1", background = true)
     @LastModifiedDate
     @JsonSerialize(using = CustomLocalDateIsoSerializer.class)
@@ -69,10 +66,6 @@ public class DataIntegrityResult {
 
     public Instant getStartTime() {
         return startTime;
-    }
-
-    public String getInterfaceType() {
-        return interfaceType;
     }
 
     public void setStartTime(final Instant startTime) {
@@ -105,10 +98,6 @@ public class DataIntegrityResult {
 
     public String getOffset() {
         return offset;
-    }
-
-    public void setInterfaceType(String interfaceType) {
-        this.interfaceType = interfaceType;
     }
 
     public void setOffset(final String offset) {

@@ -1,11 +1,6 @@
 package com.marksandspencer.extractor.scheduler;
 
-//import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
-//import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
-//import com.marksandspencer.extractor.domain.persistence.FilteredProductPack;
 import com.marksandspencer.extractor.domain.persistence.FilteredProductPack;
-//import com.marksandspencer.extractor.repository.DataIntegrityRepository;
-//import com.marksandspencer.extractor.repository.FilteredProductPackEventRepository;
 import com.marksandspencer.extractor.repository.FilteredProductPackEventRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -43,7 +38,7 @@ public class ProductPackDataIntegrityScheduler {
         logger.info("printing results" + results);
         List<String> sourceTransactionIds = results.stream().map((result -> result.getIdocNo())).collect(Collectors.toList());
         if (!CollectionUtils.isEmpty(results)) {
-            //filteredProductPackEventRepository.deleteAll(results);
+            filteredProductPackEventRepository.deleteAll(results);
             logger.info("List of deleted promotion recon document by scheduler: " + sourceTransactionIds);
         } else {
             logger.info("There is no document to delete for scheduler : " + sourceTransactionIds);

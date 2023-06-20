@@ -55,8 +55,6 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
         this.applicationConfig = applicationConfig;
     }
 
-   // public DataIntegrityResult(SourceTransactionId sourceTransactionId, InterfaceType interfaceType, LastUpdated endTime)
-
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     /**
@@ -72,7 +70,6 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
         if (shouldEnableEventStreamRecon) {
             reconcileEventsDetails(mdInterface, startTime, endTime, dataIntegrityResult);
         }
-
         dataIntegrityResult.setLastUpdated(Instant.now());
 
         return dataIntegrityResult;

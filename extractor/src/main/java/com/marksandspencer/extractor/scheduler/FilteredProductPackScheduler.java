@@ -34,16 +34,14 @@ public class FilteredProductPackScheduler {
 
     @Scheduled(cron = "0 21 15 * * ?")
     public void removeDataIntegrityDocument() {
-        //logger.info("method started");
         Instant cutOffDate = LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod).toInstant(ZoneOffset.UTC);
         List<FilteredProductPack> results = filteredProductPackRepository.findByLastUpdatedLessThan(cutOffDate);
-        //logger.info("printing results" + results);
         List<String> sourceTransactionIds = results.stream().map((result -> result.getIdocNo())).collect(Collectors.toList());
         if (!CollectionUtils.isEmpty(results)) {
             filteredProductPackRepository.deleteAll(results);
-            logger.info("List of deleted promotion recon document by scheduler: " + sourceTransactionIds);
+            logger.debug("List of deleted promotion recon document by scheduler: " + sourceTransactionIds);
         } else {
-            logger.info("There is no document to delete for scheduler : " + sourceTransactionIds);
+            logger.debug("There is no document to delete for scheduler : " + sourceTransactionIds);
         }
     }
 }

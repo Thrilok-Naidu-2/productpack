@@ -1,7 +1,7 @@
 package com.marksandspencer.extractor.scheduler;
 
-import com.marksandspencer.extractor.domain.persistence.FilteredProductPack;
-import com.marksandspencer.extractor.repository.FilteredProductPackEventRepository;
+import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
+import com.marksandspencer.extractor.repository.DataIntegrityRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,7 +20,7 @@ import java.util.stream.Collectors;
 @Component
 public class ProductPackDataIntegrityScheduler {
     @Autowired
-    FilteredProductPackEventRepository filteredProductPackEventRepository;
+    DataIntegrityRepository dataIntegrityRepository;
 
     @Value("${scheduler.timezone}")
     private String timeZone;
@@ -30,15 +30,13 @@ public class ProductPackDataIntegrityScheduler {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    @Scheduled(cron = "0 19 18 * * ?")
+    @Scheduled(cron = "0 48 11 * * ?")
     public void removeDataIntegrityDocument() {
-        logger.info("method started");
         Instant cutOffDate = LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod).toInstant(ZoneOffset.UTC);
-        List<FilteredProductPack> results = filteredProductPackEventRepository.findByLastUpdatedLessThan(cutOffDate);
-        logger.info("printing results" + results);
-        List<String> sourceTransactionIds = results.stream().map((result -> result.getIdocNo())).collect(Collectors.toList());
+        List<DataIntegrityResult> results = dataIntegrityRepository.findByLastUpdatedLessThan(cutOffDate);
+        List<String> sourceTransactionIds = results.stream().map((result -> result.getSourceTransactionId())).collect(Collectors.toList());
         if (!CollectionUtils.isEmpty(results)) {
-            filteredProductPackEventRepository.deleteAll(results);
+            //dataIntegrityRepository.deleteAll(results);
             logger.info("List of deleted promotion recon document by scheduler: " + sourceTransactionIds);
         } else {
             logger.info("There is no document to delete for scheduler : " + sourceTransactionIds);

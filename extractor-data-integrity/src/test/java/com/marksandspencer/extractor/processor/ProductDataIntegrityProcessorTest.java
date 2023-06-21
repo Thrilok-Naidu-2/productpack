@@ -16,7 +16,6 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.time.Instant;
@@ -32,7 +31,6 @@ import static org.mockito.Mockito.when;
 
 
 @ExtendWith(SpringExtension.class)
-@ActiveProfiles("test")
 public class ProductDataIntegrityProcessorTest {
 
     private static final String DATA_INTEGRITY_ID = "0000001972329534";
@@ -51,7 +49,7 @@ public class ProductDataIntegrityProcessorTest {
 
     final List<ProductPack> productPackList = DataIntegrityResultFactory.createProductPackData();
 
-    final List<FilteredProductPack> dataIntegrityResultList = DataIntegrityResultFactory.createDataIntegrityResultForScheduler();
+    final List<DataIntegrityResult> dataIntegrityResultList = DataIntegrityResultFactory.createDataIntegrityResultForScheduler();
 
     final FilteredProductPack filteredProductPack = DataIntegrityResultFactory.createProductPactFilteredData();
 
@@ -63,8 +61,10 @@ public class ProductDataIntegrityProcessorTest {
 
     private static final String INTERFACE_NAME = "I0882";
 
+    //@Value("${scheduler.timezone}")
     private String timeZone = "Europe/London";
 
+    //@Value("${scheduler.retentionPeriod}")
     private String retentionPeriod = "90";
 
     @BeforeEach
@@ -110,9 +110,9 @@ public class ProductDataIntegrityProcessorTest {
 
         Instant cutOffDate = LocalDateTime.now(ZoneId.of(timeZone)).minusDays(Long.parseLong(retentionPeriod)).toInstant(ZoneOffset.UTC);
 
-        when(filteredProductPackEventRepository.findByLastUpdatedLessThan(cutOffDate)).thenReturn(dataIntegrityResultList);
+        when(dataIntegrityRepository.findByLastUpdatedLessThan(cutOffDate)).thenReturn(dataIntegrityResultList);
 
-        List<FilteredProductPack> dataIntegrityResult = dataIntegrityResultList;
+        List<DataIntegrityResult> dataIntegrityResult = dataIntegrityResultList;
 
         assertEquals(2, dataIntegrityResult.size());
 

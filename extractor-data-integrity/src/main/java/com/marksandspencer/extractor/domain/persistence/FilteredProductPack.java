@@ -21,6 +21,15 @@ public class FilteredProductPack {
     @JsonProperty
     private String status;
 
+    @JsonProperty
+    private String startTime;
+
+    @JsonProperty
+    private  String endTime;
+
+    @JsonProperty
+    private String lastUpdated;
+
     public String getIdocNo() {
         return idocNo;
     }
@@ -43,6 +52,30 @@ public class FilteredProductPack {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public String getStartTime() {
+        return startTime;
+    }
+
+    public void setStartTime(String startTime) {
+        this.startTime = startTime;
+    }
+
+    public String getEndTime() {
+        return endTime;
+    }
+
+    public void setEndTime(String endTime) {
+        this.endTime = endTime;
+    }
+
+    public String getLastUpdated() {
+        return lastUpdated;
+    }
+
+    public void setLastUpdated(String lastUpdated) {
+        this.lastUpdated = lastUpdated;
     }
 
     @JsonInclude(JsonInclude.Include.NON_EMPTY)

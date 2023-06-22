@@ -70,6 +70,8 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
         if (shouldEnableEventStreamRecon) {
             reconcileEventsDetails(mdInterface, startTime, endTime, dataIntegrityResult);
         }
+        dataIntegrityResult.setLastUpdated(Instant.now());
+
         return dataIntegrityResult;
     }
 

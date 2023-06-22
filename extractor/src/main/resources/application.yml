@@ -45,7 +45,7 @@ spring:
     serialization:
       write-dates-as-timestamps: false
 logging:
-  level.root: ERROR
+  level.root: INFO
 logging.level.com.marksandspencer: info
 logging.level.productpack-service-extractor-aop: off
 kafka:
@@ -89,6 +89,10 @@ security:
 server:
   port: 8080
 
+scheduler:
+  timezone: Europe/London
+  retentionPeriod: 90
+
 ---
 spring:
   config:
@@ -98,6 +102,10 @@ spring:
     mongodb:
       host: localhost
       port: 27077
+
+scheduler:
+  timezone: Europe/London
+  retentionPeriod: 90
 ---
 spring:
   config:
@@ -110,6 +118,7 @@ spring:
       database: dev-es-0001
       authentication-database: admin
       collectionName: product-pack-v5
+      filteredProductPackCollectionName: productpack-filtered-events-v1
       replicaset: dev-es-azure-eun-0001-shard-0
       port: 27017
   kafka:
@@ -128,6 +137,10 @@ kafka:
   group: gts-es-ds-productpack_ext_i0016-consumer
   handler:
     baseProductUrl: productpack-service.dev.platform.mnscorp.net
+
+ksqlDB:
+  api-key: QR2HIZAJ6GDCCFA2
+  secret: 5A/ZVslfwQL9IHs62TmV2f1x/LF0QbTMPiqt/mDZHmau+1DBzPGwwhaOs9R0U/0L
 
 ---
 

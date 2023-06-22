@@ -37,7 +37,7 @@ public class ProductPackDataIntegrityScheduler {
         List<String> sourceTransactionIds = results.stream().map((result -> result.getSourceTransactionId())).collect(Collectors.toList());
         if (!CollectionUtils.isEmpty(results)) {
             dataIntegrityRepository.deleteAll(results);
-            logger.debug("List of deleted promotion recon document by scheduler: " + sourceTransactionIds);
+            logger.debug("List of deleted filtered  document by scheduler: " + sourceTransactionIds);
         } else {
             logger.debug("There is no document to delete for scheduler : " + sourceTransactionIds);
         }

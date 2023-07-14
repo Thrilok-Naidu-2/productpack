@@ -3,7 +3,6 @@ package com.marksandspencer.pack.controller;
 import com.marksandspencer.pack.domain.response.MessageResponse;
 import com.marksandspencer.pack.exception.NoPackFoundException;
 import com.marksandspencer.pack.exception.ValidationException;
-import jdk.jfr.ContentType;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpHeaders;

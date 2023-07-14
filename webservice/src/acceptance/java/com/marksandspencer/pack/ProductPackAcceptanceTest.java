@@ -205,7 +205,8 @@ public class ProductPackAcceptanceTest {
                 .contentType(ContentType.JSON)
                 .when()
                 .get(getProductPackPath(), ProductPackFactory.PACK_ID)
-                .then().extract().response();
+                .then()
+                .contentType(ContentType.JSON).extract().response();
 
         JSONAssert.assertEquals(actualPackResponse.getBody().asString(), expectedPackResponse.toString(), JSONCompareMode.LENIENT);
     }
@@ -222,7 +223,7 @@ public class ProductPackAcceptanceTest {
                 .body(FileUtils.getJsonFromFile(PRODUCT_PACK_PRODUCT_ID_EXAMPLE))
                 .when()
                 .post(getPostProductPackPath())
-                .then().extract().response();
+                .then().contentType(ContentType.JSON).extract().response();
         JSONAssert.assertEquals(actualPackResponse.getBody().asString(), expectedPackResponse.toString(), JSONCompareMode.LENIENT);
 
     }
@@ -238,7 +239,7 @@ public class ProductPackAcceptanceTest {
                 .body(FileUtils.getJsonFromFile(PRODUCT_PACK_PRODUCT_ID_EXAMPLE))
                 .when()
                 .post(getPostProductPackPath())
-                .then().statusCode(SC_NOT_FOUND).extract().response();
+                .then().contentType(ContentType.JSON).statusCode(SC_NOT_FOUND).extract().response();
     }
 
     @Test
@@ -252,7 +253,7 @@ public class ProductPackAcceptanceTest {
                 .body(FileUtils.getJsonFromFile(PRODUCT_PACK_PRODUCT_ID_EXAMPLE))
                 .when()
                 .post(getPostProductPackPath())
-                .then().statusCode(SC_OK).extract().response();
+                .then().contentType(ContentType.JSON).statusCode(SC_OK).extract().response();
 
         JSONAssert.assertEquals(actualPackResponse.getBody().asString(), expectedPackResponse.toString(), JSONCompareMode.LENIENT);
     }
@@ -266,6 +267,7 @@ public class ProductPackAcceptanceTest {
                 .when()
                 .get(getProductPackPath(), ProductPackFactory.PACK_ID)
                 .then()
+                .contentType(ContentType.JSON)
                 .statusCode(SC_OK)
                 .body(matchesJsonSchemaInClasspath("contract/raml/responses/get-product-pack-200.schema.json"));
     }
@@ -279,6 +281,7 @@ public class ProductPackAcceptanceTest {
                 .when()
                 .get(getProductPackPath(), "invalid_pack_id")
                 .then()
+                .contentType(ContentType.JSON)
                 .statusCode(SC_NOT_FOUND);
     }
 
@@ -294,6 +297,7 @@ public class ProductPackAcceptanceTest {
                 .when()
                 .get(getProductPackListingPath())
                 .then()
+                .contentType(ContentType.JSON)
                 .statusCode(SC_OK)
                 .body(matchesJsonSchemaInClasspath("contract/raml/responses/get-product-packs-listings-paging-200.schema.json"));
 
@@ -314,6 +318,7 @@ public class ProductPackAcceptanceTest {
                 .when()
                 .get(getProductPackListingPath())
                 .then()
+                .contentType(ContentType.JSON)
                 .statusCode(SC_OK)
                 .body(matchesJsonSchemaInClasspath("contract/raml/responses/get-product-packs-listings-paging-200.schema.json"));
 
@@ -329,7 +334,9 @@ public class ProductPackAcceptanceTest {
                 .contentType(ContentType.JSON)
                 .when()
                 .get(getProductPackPath(), ProductPackFactory.PACK_ID)
-                .then().extract().response();
+                .then()
+                .contentType(ContentType.JSON)
+                .extract().response();
 
         assertTrue(StringUtils.equals(actualPackResponse.getHeader(appUuidKey), uuid));
     }
@@ -342,7 +349,7 @@ public class ProductPackAcceptanceTest {
                 .contentType(ContentType.JSON)
                 .when()
                 .get(getProductPackPath(), ProductPackFactory.PACK_ID)
-                .then().extract().response();
+                .then().contentType(ContentType.JSON).extract().response();
 
         assertTrue(StringUtils.isNotBlank(actualPackResponse.getHeader(appUuidKey)));
     }
@@ -363,6 +370,7 @@ public class ProductPackAcceptanceTest {
                         .when()
                         .get(getDetailsPath())
                         .then()
+                        .contentType(ContentType.JSON)
                         .statusCode(SC_OK)
                         .body(matchesJsonSchemaInClasspath(PRODUCT_PACKS_200_SCHEMA_JSON));
 
@@ -389,6 +397,7 @@ public class ProductPackAcceptanceTest {
                         .when()
                         .get(getDetailsPath())
                         .then()
+                        .contentType(ContentType.JSON)
                         .statusCode(SC_OK)
                         .body(matchesJsonSchemaInClasspath((PRODUCT_PACKS_200_SCHEMA_JSON)))
                         .body(LIST_SIZE, is(0));
@@ -444,7 +453,7 @@ public class ProductPackAcceptanceTest {
         final String path = baseUrl + port + PATH + PRODUCT_PACK_FILTERING_TRADE_ITEM_FORMAT_PATH;
         given().config(relaxedValidationConfig).contentType(ContentType.JSON)
                 .body(BODY_POST_MALFORMED_PRODUCTID_JSON)
-                .post(path).then().statusCode(HttpStatus.SC_BAD_REQUEST)
+                .post(path).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_BAD_REQUEST)
                 .body(message, StringContains.containsString(errorMessageForMalformedJson))
                 .and().body(message, StringContains.containsString("Error Reference:"));
     }

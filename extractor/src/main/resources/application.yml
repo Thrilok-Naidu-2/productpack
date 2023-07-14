@@ -71,6 +71,13 @@ management:
       #prometheus exposure need to be set explicitly as its not exposed over the web by default even though the endpoint is enabled. Ref link above for more more info.
       exposure:
         include: prometheus, health
+
+server:
+  port: 8080
+
+scheduler:
+  timezone: Europe/London
+  retentionPeriod: 90
 ---
 spring:
   config:
@@ -80,6 +87,10 @@ spring:
     mongodb:
       host: localhost
       port: 27077
+
+scheduler:
+  timezone: Europe/London
+  retentionPeriod: 90
 ---
 spring:
   config:
@@ -88,6 +99,10 @@ spring:
   data:
     mongodb:
       collectionName: product-pack-v5
+      filteredProductPackCollectionName: productpack-filtered-events-v1
+      replicaset: dev-es-azure-eun-0001-shard-0
+      port: 27017
+
   kafka:
     bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
     properties:
@@ -102,6 +117,10 @@ kafka:
   group: gts-es-ds-productpack_ext_i0016-consumer
   handler:
     baseProductUrl: productpack-service.dev.platform.mnscorp.net
+
+ksqlDB:
+  api-key: QR2HIZAJ6GDCCFA2
+  secret: 5A/ZVslfwQL9IHs62TmV2f1x/LF0QbTMPiqt/mDZHmau+1DBzPGwwhaOs9R0U/0L
 
 ---
 

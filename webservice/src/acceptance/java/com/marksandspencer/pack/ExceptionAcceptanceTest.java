@@ -3,6 +3,7 @@ package com.marksandspencer.pack;
 
 import com.marksandspencer.pack.controller.ProductPackController;
 import com.marksandspencer.pack.exception.NoPackFoundException;
+import com.marksandspencer.pack.service.ProductPackService;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
@@ -43,12 +44,14 @@ public class ExceptionAcceptanceTest {
     @MockBean(name = "productPackController")
     private ProductPackController mockProductPackController;
 
+    @MockBean(name = "productPackService")
+    private ProductPackService mockProductPackService;
+
     @Test
     @DisplayName("Testing GET/will return  NoPackFoundException")
     public void testForNoPackFoundException() {
-        when(mockProductPackController.getPacksByProductId(any())).thenThrow(new NoPackFoundException(errorMessage));
-        final String path = baseUrl + port + productPackServiceUri + "v1/details?productId=000000000020001225";
-        //http://localhost:8080/api/packs/v1/details?productId=000000000020001225
+        when(mockProductPackService.getPackByPackID(any())).thenThrow(new NoPackFoundException(errorMessage));
+        final String path = baseUrl + port + productPackServiceUri + "v1/id/123456";
         RestAssured.given()
                 .config(relaxedValidationConfig)
                 .contentType(ContentType.JSON)

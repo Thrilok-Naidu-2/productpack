@@ -32,7 +32,7 @@ public class FilteredProductPackScheduler {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    @Scheduled(cron = "0 21 15 * * ?")
+    @Scheduled(cron = "0 30 10 * * ?")
     public void removeDataIntegrityDocument() {
         Instant cutOffDate = LocalDateTime.now(ZoneId.of(timeZone)).minusDays(retentionPeriod).toInstant(ZoneOffset.UTC);
         List<FilteredProductPack> results = filteredProductPackRepository.findByLastUpdatedLessThan(cutOffDate);

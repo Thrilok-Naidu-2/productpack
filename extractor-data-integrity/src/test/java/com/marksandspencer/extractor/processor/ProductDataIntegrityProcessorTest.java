@@ -49,7 +49,7 @@ public class ProductDataIntegrityProcessorTest {
 
     final List<ProductPack> productPackList = DataIntegrityResultFactory.createProductPackData();
 
-    final List<DataIntegrityResult> dataIntegrityResultList = DataIntegrityResultFactory.createDataIntegrityResultForScheduler();
+    final List<DataIntegrityResult> dataIntegrityResultList = DataIntegrityResultFactory.createDataIntegrityResultsList();
 
     final FilteredProductPack filteredProductPack = DataIntegrityResultFactory.createProductPactFilteredData();
 
@@ -112,9 +112,9 @@ public class ProductDataIntegrityProcessorTest {
 
         when(dataIntegrityRepository.findByLastUpdatedLessThan(cutOffDate)).thenReturn(dataIntegrityResultList);
 
-        List<DataIntegrityResult> dataIntegrityResult = dataIntegrityResultList;
+        DataIntegrityResult dataIntegrityResult = productPackDataIntegrityProcessor.getDataIntegrityResult(mdInterface, startTime, endTime);
 
-        assertEquals(2, dataIntegrityResult.size());
+        assertEquals(2, dataIntegrityResultList.size());
 
     }
 }

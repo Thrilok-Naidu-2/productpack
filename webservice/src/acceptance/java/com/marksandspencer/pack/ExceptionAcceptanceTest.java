@@ -1,9 +1,9 @@
 package com.marksandspencer.pack;
 
-
-
+import com.marksandspencer.pack.controller.ProductPackController;
 import com.marksandspencer.pack.exception.NoPackFoundException;
-import com.marksandspencer.pack.service.ProductPackService;
+import com.marksandspencer.pack.exception.ServerException;
+import com.marksandspencer.pack.exception.ValidationException;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
 import io.restassured.config.SSLConfig;
@@ -41,13 +41,13 @@ public class ExceptionAcceptanceTest {
 
     private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
-    @MockBean(name = "productPackService")
-    private ProductPackService mockProductPackService;
+    @MockBean(name = "productPackController")
+    private ProductPackController mockProductPackController;
 
     @Test
     @DisplayName("Testing GET/will return  NoPackFoundException")
     public void testForNoPackFoundException() {
-        when(mockProductPackService.getPackByPackID(any())).thenThrow(new NoPackFoundException(errorMessage));
+        when(mockProductPackController.getPackByPackId(any())).thenThrow(new NoPackFoundException(errorMessage));
         final String path = baseUrl + port + productPackServiceUri + "v1/id/000000060546445003O01";
         //http://localhost:8080/api/packs/v1/id/000000060546445003O01
         RestAssured.given()
@@ -60,4 +60,50 @@ public class ExceptionAcceptanceTest {
                 .body("message", containsString(errorMessage));
 
     }
+
+    @Test
+    @DisplayName("Testing GET/will return  ValidationException")
+    public void testForValidationException() {
+        when(mockProductPackController.getPacksByProductIds(any(), any())).thenThrow(new ValidationException(errorMessage));
+        final String path = baseUrl + port + productPackServiceUri + "v1/ids";
+        //http://localhost:8080/api/packs/v1/ids
+        String productId = "000000060546445003";
+        RestAssured.given()
+                .config(relaxedValidationConfig)
+                .contentType(ContentType.JSON)
+                .body("{\"productIds\":[\""
+                        + productId
+                        + "\"]"
+                        + "\n}")
+                .post(path)
+                .then()
+                .contentType(ContentType.JSON)
+                .statusCode(HttpStatus.SC_BAD_REQUEST)
+                .body("message", containsString(errorMessage));
+
+    }
+
+    @Test
+    @DisplayName("Testing GET/will return  ValidationException")
+    public void testForServerException() {
+        when(mockProductPackController.getPacksByProductIds(any(), any())).thenThrow(new ServerException(errorMessage));
+        final String path = baseUrl + port + productPackServiceUri + "v1/ids";
+        //http://localhost:8080/api/packs/v1/ids
+        String productId = "000000060546445003";
+        RestAssured.given()
+                .config(relaxedValidationConfig)
+                .contentType(ContentType.JSON)
+                .body("{\"productIds\":[\""
+                        + productId
+                        + "\"]"
+                        + "\n}")
+                .post(path)
+                .then()
+                .contentType(ContentType.JSON)
+                .statusCode(HttpStatus.SC_INTERNAL_SERVER_ERROR)
+                .body("message", containsString(errorMessage));
+
+    }
+
+
 }

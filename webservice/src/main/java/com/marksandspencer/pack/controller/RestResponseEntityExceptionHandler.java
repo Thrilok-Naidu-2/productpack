@@ -2,6 +2,7 @@ package com.marksandspencer.pack.controller;
 
 import com.marksandspencer.pack.domain.response.MessageResponse;
 import com.marksandspencer.pack.exception.NoPackFoundException;
+import com.marksandspencer.pack.exception.ServerException;
 import com.marksandspencer.pack.exception.ValidationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -50,6 +51,15 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 		headers.setContentType(MediaType.APPLICATION_JSON);
 		return new ResponseEntity<>(new MessageResponse(ex.getMessage()  + COLON + errorRef), headers, HttpStatus.BAD_REQUEST);
 	}
+
+	@ExceptionHandler(value = { ServerException.class })
+	protected ResponseEntity<MessageResponse> handleServerException(ServerException ex) {
+		String errorRef = logInfo(ex);
+		HttpHeaders headers = new HttpHeaders();
+		headers.setContentType(MediaType.APPLICATION_JSON);
+		return new ResponseEntity<>(new MessageResponse(ex.getMessage()  + COLON + errorRef), headers, HttpStatus.INTERNAL_SERVER_ERROR);
+	}
+
 
 	@ExceptionHandler(MethodArgumentTypeMismatchException.class)
 	public ResponseEntity<MessageResponse> handleMethodArgumentTypeMismatchException(final Exception ex) {

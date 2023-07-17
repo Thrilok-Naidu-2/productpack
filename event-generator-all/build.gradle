@@ -24,7 +24,7 @@ jar {
 
 dependencies {
 
-    implementation "com.marksandspencer:common-utils:2.7.9"
+    implementation "com.marksandspencer:common-utils:2.7.13"
     implementation "org.apache.commons:commons-lang3"
     implementation "org.springframework.kafka:spring-kafka"
     implementation "org.springframework.boot:spring-boot-starter-web"
@@ -32,7 +32,7 @@ dependencies {
     implementation "com.fasterxml.jackson.core:jackson-databind"
 
     acceptanceTestImplementation "io.rest-assured:json-schema-validator"
-    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.9"
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.13"
 }
 
 bootJar {

@@ -46,7 +46,7 @@ public class ExceptionAcceptanceTest {
     @Test
     @DisplayName("Testing GET/will return  NoPackFoundException")
     public void testForNoPackFoundException() {
-        when(mockProductPackController.getPackByPackId(any())).thenThrow(new NoPackFoundException(errorMessage));
+        when(mockProductPackController.getPacksByProductId(any())).thenThrow(new NoPackFoundException(errorMessage));
         final String path = baseUrl + port + productPackServiceUri + "v1/details?productId=000000000020001225";
         //http://localhost:8080/api/packs/v1/details?productId=000000000020001225
         RestAssured.given()

@@ -1,8 +1,6 @@
 package com.marksandspencer.extractor.scheduler;
 
-import ch.qos.logback.core.net.SyslogOutputStream;
 import com.marksandspencer.extractor.domain.persistence.FilteredProductPack;
-import com.marksandspencer.extractor.domain.persistence.ProductPack;
 import com.marksandspencer.extractor.repository.FilteredProductPackRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

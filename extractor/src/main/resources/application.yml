@@ -1,4 +1,12 @@
 spring:
+  main:
+    allow-bean-definition-overriding: true
+  config:
+    import: optional:classpath:application-credentials.yml
+  data:
+    mongodb:
+      collectionName: ProductPack
+      filteredProductPackCollectionName: productpack-filtered-events-v1
   kafka:
     bootstrap-servers: localhost:9092
     consumer:
@@ -16,14 +24,6 @@ spring:
       concurrency: 2
       ack-mode: MANUAL_IMMEDIATE
       poll-timeout: 10000
-  main:
-    allow-bean-definition-overriding: true
-  config:
-    import: optional:classpath:application-credentials.yml
-  data:
-    mongodb:
-      collectionName: ProductPack
-      filteredProductPackCollectionName: productpack-filtered-events-v1
   # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
     exclude: com.marksandspencer.logging.LoggingAutoConfiguration

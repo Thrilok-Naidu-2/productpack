@@ -15,22 +15,15 @@ pluginManagement {
             url "${repoManagerUrl}/DigitalInnovation/mands-gradle-acceptance-test"
         }
         maven {
-            credentials {
-                username repoManagerUsername
-                password repoManagerPassword
-            }
-            url "${repoManagerUrl}/DigitalInnovation/mands-gradle-backward-compatibility-test"
-        }
-        maven {
             url "https://plugins.gradle.org/m2/"
         }
     }
 }
-include 'extractor'
-include 'event-generator-all'
-include 'extractor-data-integrity'
-include 'dataextract'
-include 'stackTest'
+//include 'extractor'
+//include 'event-generator-all'
+//include 'extractor-data-integrity'
+//include 'dataextract'
+//include 'stackTest'
 include 'webservice'
 rootProject.name = "productpack-service"
 

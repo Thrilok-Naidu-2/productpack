@@ -4,7 +4,6 @@ spring:
   data:
     mongodb:
       packCollectionName: ProductPack
-      maxConnectionIdleTimeInMs: 1740000
   # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
     exclude: com.marksandspencer.logging.LoggingAutoConfiguration

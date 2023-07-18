@@ -226,10 +226,8 @@ public abstract class AbstractProductPackExtractIntegrationTest {
                 given()
                         .header(APPLICATION_NAME, TEST_HEADER)
                         .when()
-                        .contentType(ContentType.JSON)
                         .get(getPath())
                         .then()
-                        .contentType(ContentType.JSON)
                         .statusCode(HTTP_CODE_ACCEPTED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
                         .body(STATUS_FIELD, is(ExtractStatus.STARTED.name()));

@@ -8,6 +8,7 @@ import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.logging.ProductPackLoggingConstants;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.ProductPackRepository;
+import io.restassured.http.ContentType;
 import io.restassured.response.ValidatableResponse;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -88,6 +89,7 @@ public class ProductPackExtractStatusTest {
 				when()
 						.get(retailRequestUrl)
 						.then()
+						.contentType(ContentType.JSON)
 						.statusCode(HTTP_CODE_ACCEPTED);
 
 		try {

@@ -11,6 +11,7 @@ import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.ProductPackRepository;
 import com.marksandspencer.dataextract.testutils.ProductPackFactory;
 
+import io.restassured.http.ContentType;
 import io.restassured.module.jsv.JsonSchemaValidator;
 import io.restassured.parsing.Parser;
 import io.restassured.response.ValidatableResponse;
@@ -190,8 +191,10 @@ public abstract class AbstractProductPackExtractIntegrationTest {
                 given()
                         .header(APPLICATION_NAME, TEST_HEADER)
                         .when()
+                        .contentType(ContentType.JSON)
                         .get(getPath())
                         .then()
+                        .contentType(ContentType.JSON)
                         .statusCode(HTTP_CODE_ACCEPTED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
                         .body(STATUS_FIELD, is(ExtractStatus.IN_PROGRESS.name()));
@@ -223,8 +226,10 @@ public abstract class AbstractProductPackExtractIntegrationTest {
                 given()
                         .header(APPLICATION_NAME, TEST_HEADER)
                         .when()
+                        .contentType(ContentType.JSON)
                         .get(getPath())
                         .then()
+                        .contentType(ContentType.JSON)
                         .statusCode(HTTP_CODE_ACCEPTED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
                         .body(STATUS_FIELD, is(ExtractStatus.STARTED.name()));
@@ -249,8 +254,10 @@ public abstract class AbstractProductPackExtractIntegrationTest {
                 given()
                         .header(APPLICATION_NAME, TEST_HEADER)
                         .when()
+                        .contentType(ContentType.JSON)
                         .get(sasUri)
                         .then()
+                        .contentType(ContentType.JSON)
                         .statusCode(HTTP_CODE_OK)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_CONTENT_SCHEMA_JSON));
 
@@ -291,8 +298,10 @@ public abstract class AbstractProductPackExtractIntegrationTest {
                 given()
                         .header(APPLICATION_NAME, TEST_HEADER)
                         .when()
+                        .contentType(ContentType.JSON)
                         .get(getPath())
                         .then()
+                        .contentType(ContentType.JSON)
                         .statusCode(HTTP_CODE_CREATED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(COMPLETED_RESPONSE_SCHEMA_JSON))
                         .body(STATUS_FIELD, is(COMPLETED.name()));

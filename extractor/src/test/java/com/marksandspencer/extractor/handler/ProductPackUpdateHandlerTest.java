@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
-import static org.springframework.test.util.ReflectionTestUtils.setField;
+
 
 
 public class ProductPackUpdateHandlerTest {
@@ -29,7 +29,6 @@ public class ProductPackUpdateHandlerTest {
 
 	@BeforeEach
 	public void before() {
-		setField(productPackUpdateHandler, "sendEvents", true);
 		productPackUpdateHandler.setProductPackRepository(productPackRepository);
 	}
 

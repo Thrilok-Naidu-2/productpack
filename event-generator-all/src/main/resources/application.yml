@@ -37,7 +37,7 @@ spring:
 logging:
   level:
     root: ERROR
-    com.marksandspencer: debug
+    com.marksandspencer: info
     productpack-service-event-generator-all-aop: off
 kafka:
   source-event-topic: gts-es-ds-pvt-a2030-product_pack-raw_events

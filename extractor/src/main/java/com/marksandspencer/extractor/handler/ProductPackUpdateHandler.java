@@ -24,9 +24,6 @@ public class ProductPackUpdateHandler {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	@Value("${eventhub.sendEvents}")
-	private boolean sendEvents;
-
 	@Autowired
 	private ProductPackRepository productPackRepository;
 

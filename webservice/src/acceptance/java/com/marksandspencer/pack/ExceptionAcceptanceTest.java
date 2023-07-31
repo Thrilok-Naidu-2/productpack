@@ -49,7 +49,6 @@ public class ExceptionAcceptanceTest {
     public void testForNoPackFoundException() {
         when(mockProductPackController.getPackByPackId(any())).thenThrow(new NoPackFoundException(errorMessage));
         final String path = baseUrl + port + productPackServiceUri + "v1/id/000000060546445003O01";
-        //http://localhost:8080/api/packs/v1/id/000000060546445003O01
         RestAssured.given()
                 .config(relaxedValidationConfig)
                 .contentType(ContentType.JSON)
@@ -66,7 +65,6 @@ public class ExceptionAcceptanceTest {
     public void testForValidationException() {
         when(mockProductPackController.getPacksByProductIds(any(), any())).thenThrow(new ValidationException(errorMessage));
         final String path = baseUrl + port + productPackServiceUri + "v1/ids";
-        //http://localhost:8080/api/packs/v1/ids
         String productId = "000000060546445003";
         RestAssured.given()
                 .config(relaxedValidationConfig)
@@ -88,7 +86,6 @@ public class ExceptionAcceptanceTest {
     public void testForServerException() {
         when(mockProductPackController.getPacksByProductIds(any(), any())).thenThrow(new ServerException(errorMessage));
         final String path = baseUrl + port + productPackServiceUri + "v1/ids";
-        //http://localhost:8080/api/packs/v1/ids
         String productId = "000000060546445003";
         RestAssured.given()
                 .config(relaxedValidationConfig)

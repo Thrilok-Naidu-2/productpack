@@ -1,6 +1,7 @@
 //product-Service-gradle
 plugins {
     id "com.marksandspencer.acceptance-test"
+    id "org.sonarqube"
 }
 
 repositories {
@@ -27,9 +28,10 @@ dependencies {
     implementation "com.marksandspencer:common-utils:2.7.13"
     implementation "org.apache.commons:commons-lang3"
     implementation "org.springframework.kafka:spring-kafka"
-    implementation "org.springframework.boot:spring-boot-starter-web"
     implementation "com.fasterxml.jackson.core:jackson-annotations"
     implementation "com.fasterxml.jackson.core:jackson-databind"
+
+    runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
 
     acceptanceTestImplementation "io.rest-assured:json-schema-validator"
     acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.13"

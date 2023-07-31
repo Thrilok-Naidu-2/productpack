@@ -256,7 +256,7 @@ jobs:
           subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
           tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
           keyvault: ets-eun-nprod-keyv-0008
-          secret_keys: fod-api-secret,fod-api-key,fod-release-id,snyk-token,prisma-password,prisma-user
+          secret_keys: fod-api-secret,fod-api-key,fod-release-id,snyk-token,prisma-password,prisma-user,gh-registry-pass,gh-registry-user
       - uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/appsec@latest
         with:
           application_name: ${{env.APP_NAME}}

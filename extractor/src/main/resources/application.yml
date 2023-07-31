@@ -44,13 +44,6 @@ kafka:
   handler:
     baseProductUrl: productpack-service-local.dev.platform.mnscorp.net
 
-eventhub:
-  sendEvents: false
-  sasKeyName: es
-  storageAccountName: es-dev-eventhub
-  nameSpaceName: es-eventhub
-  eventHubName: es-eventhub
-
 management:
   endpoint:
     prometheus:

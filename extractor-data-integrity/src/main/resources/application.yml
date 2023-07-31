@@ -85,29 +85,6 @@ scheduler:
 spring:
   config:
     activate:
-      on-profile: acceptanceTest
-  data:
-    mongodb:
-      host: localhost
-      port: 27077
-  artemis:
-    mode: embedded
-  mongodb:
-    embedded:
-      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-      version: 4.0.2
-
-productpack.dataintegrity.shouldEnableEventStreamRecon: true
-
-scheduler:
-  timezone: Europe/London
-  retentionPeriod: 90
-
----
-
-spring:
-  config:
-    activate:
       on-profile: dev
   data:
     mongodb:

@@ -1,0 +1,161 @@
+{
+	"info": {
+		"_postman_id": "63e3acd9-89c1-4ac4-85a5-cab50372f7c6",
+		"name": "ES_Productpack_WebService_Stage",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "GET_getAllProductPacks",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "*******************************************",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://productpack-service-stage-eun.ies.apps.mnscorpdev.net/api/packs/v1/listing",
+					"protocol": "https",
+					"host": [
+						"productpack-service-stage-eun",
+						"ies",
+						"apps",
+						"mnscorpdev",
+						"net"
+					],
+					"path": [
+						"api",
+						"packs",
+						"v1",
+						"listing"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET_getPackByPackId",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "*******************************************",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://productpack-service-stage-eun.ies.apps.mnscorpdev.net/api/packs/v1/id/000000000020001256O01",
+					"protocol": "https",
+					"host": [
+						"productpack-service-stage-eun",
+						"ies",
+						"apps",
+						"mnscorpdev",
+						"net"
+					],
+					"path": [
+						"api",
+						"packs",
+						"v1",
+						"id",
+						"000000000020001256O01"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "GET_getPacksByProductId",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "*******************************************",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "https://productpack-service-stage-eun.ies.apps.mnscorpdev.net/api/packs/v1/details?productId=000000000020001256",
+					"protocol": "https",
+					"host": [
+						"productpack-service-stage-eun",
+						"ies",
+						"apps",
+						"mnscorpdev",
+						"net"
+					],
+					"path": [
+						"api",
+						"packs",
+						"v1",
+						"details"
+					],
+					"query": [
+						{
+							"key": "productId",
+							"value": "000000000020001256"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "PUT_getPacksByProductIds",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "*******************************************",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"productIds\" : [\"000000000020001256\",\"000000000020001249\"]\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "https://productpack-service-stage-eun.ies.apps.mnscorpdev.net/api/packs/v1/ids",
+					"protocol": "https",
+					"host": [
+						"productpack-service-stage-eun",
+						"ies",
+						"apps",
+						"mnscorpdev",
+						"net"
+					],
+					"path": [
+						"api",
+						"packs",
+						"v1",
+						"ids"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

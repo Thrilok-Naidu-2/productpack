@@ -112,26 +112,24 @@ public class MessageProcessingAcceptanceTest  {
         productPackListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(1000);
 
-
-
-        final int giveUp = 1;
-        int noRecordsCount = 0;
+        int pollTryCount = 0;
         while (true) {
-            final ConsumerRecords<String, String> receivedProductPackEvent = consumer.poll(Duration.ofMillis(1000));
-
-            if (receivedProductPackEvent.count() == 0) {
-                noRecordsCount++;
-                if (noRecordsCount > giveUp) {
+            final ConsumerRecords<String, String> receivedPOEvent = consumer.poll(Duration.ofMillis(1000));
+            if (receivedPOEvent.count() == 0) {
+                pollTryCount++;
+                if (pollTryCount > 5) {
+                    System.out.println("Failing the testcase as there are no records polled from consumer");
+                    assertEquals(false , receivedPOEvent.isEmpty());
                     break;
-                } else {
-                    continue;
                 }
+                continue;
             }
-
-            assertEquals(receivedProductPackEvent.isEmpty() , false);
-            pollKafkaTopicAndAssertEventData(receivedProductPackEvent);
-
-            consumer.commitAsync();
+            if (receivedPOEvent.count() > 0) {
+                assertEquals(receivedPOEvent.isEmpty(), false);
+                pollKafkaTopicAndAssertEventData(receivedPOEvent);
+                consumer.commitAsync();
+                break;
+            }
 
         }
 

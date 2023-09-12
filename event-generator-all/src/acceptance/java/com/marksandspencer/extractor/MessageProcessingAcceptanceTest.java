@@ -118,7 +118,7 @@ public class MessageProcessingAcceptanceTest  {
             if (receivedPOEvent.count() == 0) {
                 pollTryCount++;
                 if (pollTryCount > 5) {
-                    System.out.println("Failing the testcase as there are no records polled from consumer");
+                    logger.info("Failing the testcase as there are no records polled from consumer");
                     assertEquals(false , receivedPOEvent.isEmpty());
                     break;
                 }

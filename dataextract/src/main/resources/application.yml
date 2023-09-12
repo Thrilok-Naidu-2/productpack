@@ -40,7 +40,7 @@ logging:
   level:
     root: ERROR
     com.marksandspencer: INFO
-    productpack-service-dataextract-aop: off
+    productpack-service-dataextract-aop: OFF
 
 processing:
   productpackextract:

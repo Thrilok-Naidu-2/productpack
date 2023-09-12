@@ -17,7 +17,7 @@ logging:
   level:
     root: ERROR
     com.marksandspencer: INFO
-    productpack-service-webservice-aop: off
+    productpack-service-webservice-aop: OFF
 
 app:
   uuid:

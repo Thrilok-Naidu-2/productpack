@@ -41,8 +41,8 @@ spring:
 logging:
   level:
     root: ERROR
-    com.marksandspencer: info
-    productpack-service-extractor-dataintegrity-aop: off
+    com.marksandspencer: INFO
+    productpack-service-extractor-dataintegrity-aop: OFF
 
 kafka:
   topic: gts-es-ds-i0882-pvt

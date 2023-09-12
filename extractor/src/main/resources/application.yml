@@ -36,8 +36,8 @@ spring:
 logging:
   level:
     root: ERROR
-    com.marksandspencer: info
-    productpack-service-extractor-aop: off
+    com.marksandspencer: INFO
+    productpack-service-extractor-aop: OFF
 kafka:
   topic: gts-es-ds-i0016-pvt
   group: gts-es-ds-productpack_ext_i0016-consumer

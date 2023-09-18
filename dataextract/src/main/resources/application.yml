@@ -65,7 +65,7 @@ storage:
 dataextract:
   kubernetes:
     podName: productpack-dataextract
-    image:  ghcr.io/digitalinnovation/service-whisks/dataextractfunction:2.7.1301
+    image:  ghcr.io/digitalinnovation/service-whisks/dataextractfunction:2.7.15
     service:  productpack-service
     namespace:  esi-dev
     configFileLocation: /etc/kubeconfig/

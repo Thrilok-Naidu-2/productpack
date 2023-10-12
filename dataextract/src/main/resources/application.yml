@@ -16,6 +16,8 @@ spring:
       maxConnectionIdleTimeInMs: 1740000
   kafka:
     producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
       maxrequest-size: 1048576
       acks: 1
     listener:
@@ -65,7 +67,7 @@ storage:
 dataextract:
   kubernetes:
     podName: productpack-dataextract
-    image:  ghcr.io/digitalinnovation/service-whisks/dataextractfunction:2.7.15
+    image:  ghcr.io/digitalinnovation/service-whisks/dataextractfunction:2.7.16
     service:  productpack-service
     namespace:  esi-dev
     configFileLocation: /etc/kubeconfig/

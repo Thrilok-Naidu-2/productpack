@@ -23,9 +23,6 @@ public class ApplicationConfig {
     @Value("${product.uuid.key:x-transaction-id}")
     private String appUuidKey;
 
-    @Value("${spring.kafka.events-topic}")
-    private String eventsTopic;
-
     public String getCollectionName() {
         return collectionName;
     }
@@ -38,9 +35,6 @@ public class ApplicationConfig {
         return dataExtractStatusCollectionName;
     }
 
-    public String getEventsTopic() {
-        return eventsTopic;
-    }
 
     @Bean
     public FilterRegistrationBean filterBean() {

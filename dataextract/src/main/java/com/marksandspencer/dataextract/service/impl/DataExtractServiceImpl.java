@@ -113,6 +113,7 @@ public class DataExtractServiceImpl implements DataExtractService {
                         DataExtractStatus newDataExtractStatus = statusHelper.getDataExtractStatusByRequestUrl(dataExtractStatus.getExtractUrl());
                         if (statusHelper.isDataExtractionRunningOrRestarted(newDataExtractStatus) && statusHelper.isDataExtractFailed(newDataExtractStatus)) {
                             logger.error(ProductPackLoggingConstants.DATAEXTRACT_NOT_RESPONDING + dataExtractStatus.getExtractUrl());
+                            break;
                         } else {
                             logger.info("DataExtract pods is Running");
                         }
@@ -127,7 +128,6 @@ public class DataExtractServiceImpl implements DataExtractService {
         StringBuilder podNameBuilder = new StringBuilder();
         podNameBuilder.append(this.kubernetesParameters.getPodName());
 
-        podNameBuilder.append(productPackRequest.getUrl().contains("delta") ? "-delta" : "-full");
         return new KubernetesParameters(this.kubernetesParameters.getConfigFileName(),
                 podNameBuilder.toString(),
                 this.kubernetesParameters.getNamespace(),

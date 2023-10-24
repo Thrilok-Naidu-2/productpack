@@ -69,9 +69,6 @@ management:
       exposure:
         include: prometheus, health
 
-
-baseProductUrl: productpack-service-local.dev.platform.mnscorp.net
-
 ---
 spring:
   config:

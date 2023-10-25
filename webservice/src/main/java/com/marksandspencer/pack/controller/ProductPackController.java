@@ -1,4 +1,6 @@
 package com.marksandspencer.pack.controller;
+
+
 import com.marksandspencer.pack.domain.ProductPack;
 import com.marksandspencer.pack.domain.enums.TradeItemFormat;
 import com.marksandspencer.pack.domain.wrappers.request.ProductPackIdsWrapper;
@@ -29,9 +31,13 @@ import javax.validation.Valid;
 @RequestMapping(value = "/api/packs/", produces = {"application/json"})
 public class ProductPackController {
 	private final ProductPackService productPackService;
+
 	private ValidationService productPackServiceValidation;
+
 	private static final String RAML_REQUEST_PATH = "/contract/raml/requests";
+
 	private static final String REQUEST_VALIDATION_SCHEMA = RAML_REQUEST_PATH + "/requests-product-pack.schema.json";
+
 	public ProductPackController(ProductPackService productPackService, ValidationService productPackServiceValidation) {
 		this.productPackService = productPackService;
 		this.productPackServiceValidation = productPackServiceValidation;
@@ -42,6 +48,7 @@ public class ProductPackController {
 	 * @param productId
 	 * 		is a pack identifier.
 	 */
+
 	@Operation(summary = "This will return productPack details of a Product searching by productId. ")
 	@RequestMapping(value = "/v1/details", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<ProductPacksList> getPacksByProductId(@RequestParam(value = "productId") final String productId) {
@@ -52,6 +59,7 @@ public class ProductPackController {
 	 *
 	 * @PathParam packId is a pack identifier.
 	 */
+
 	@Operation(summary = "This will return productPacks searching by packId. ")
 	@RequestMapping(value = "/v1/id/{packId}", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<ProductPack> getPackByPackId(@PathVariable("packId") final String packId) {

@@ -39,7 +39,7 @@ public class ApplicationConfig {
     @Bean
     public FilterRegistrationBean filterBean() {
         final FilterRegistrationBean filterRegBean = new FilterRegistrationBean();
-        filterRegBean.setFilter(new LoggingFilter(appUuidKey));
+        filterRegBean.setFilter(new LoggingFilter(appUuidKey, true));
         filterRegBean.addUrlPatterns("/api/packs/v1/*");
         filterRegBean.setEnabled(Boolean.TRUE);
         filterRegBean.setName("Requestloggingfilter");

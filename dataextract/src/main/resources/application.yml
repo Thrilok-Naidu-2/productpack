@@ -1,8 +1,4 @@
 product:
-  uuid:
-    key: 'x-transaction-id'
-  apiKey: DummyKey
-  endpoint: http://localhost
   dataExtractStatusCheckInterval: 180
   numberOfThreads: 100
 
@@ -18,6 +14,21 @@ spring:
       collectionName: ProductPack
       dataExtractStatusCollectionName: DexFunctionDataExtractStatus
       maxConnectionIdleTimeInMs: 1740000
+  kafka:
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+      maxrequest-size: 1048576
+      acks: 1
+    listener:
+      concurrency: 1
+    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+    events-topic: gts-es-ds-productpack-dex_fn_events
+    properties:
+      security:
+        protocol: SASL_SSL
+      sasl:
+        mechanism: PLAIN
   # Setting our own beans for what Error Controller to use so we don't want the autoconfig to run
   autoconfigure:
     exclude: com.marksandspencer.logging.LoggingAutoConfiguration
@@ -28,9 +39,10 @@ spring:
     serialization:
       write-dates-as-timestamps: false
 logging:
-  level.root: ERROR
-logging.level.com.marksandspencer: INFO
-logging.level.productpack-service-dataextract-aop: off
+  level:
+    root: ERROR
+    com.marksandspencer: INFO
+    productpack-service-dataextract-aop: OFF
 
 processing:
   productpackextract:
@@ -51,18 +63,11 @@ storage:
         blobName: productpack.json
         blobNameZipped: productpack.json.gz
 
-eventhub:
-  sasKeyName: es
-  storageAccountName: es-dev-eventhub
-  nameSpaceName: es-eventhub
-  eventHubName: es-eventhub
-  consumerGroup:
-    completion: es-dataextractcompletion-consumergroup
 
 dataextract:
   kubernetes:
     podName: productpack-dataextract
-    image:  ghcr.io/digitalinnovation/service-whisks/service-whisks-dataextractfunction:2.0.104
+    image:  ghcr.io/digitalinnovation/service-whisks/dataextractfunction:2.7.16
     service:  productpack-service
     namespace:  esi-dev
     configFileLocation: /etc/kubeconfig/
@@ -85,24 +90,6 @@ management:
         prometheus: metrics
       exposure:
         include: prometheus, health
-
-kafka:
-  maxrequest-size: 1048576
-  acks: 1
-  concurrency: 1
-  bootstrap-server: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
-  events-topic: gts-es-ds-productpack-dex_fn_events
-  securityProtocol: SASL_SSL
-  saslMechanism: PLAIN
-
-springfox:
-  documentation:
-    swaggerUi:
-      enabled: false
-      baseUrl: /api/packs/dex/v1
-    openApi:
-      v3:
-        path: /api/packs/dex/v1/api-docs
 
 ---
 
@@ -141,7 +128,6 @@ storage:
 
 security:
   azureConn: true
-
 
 ---
 spring:
@@ -210,4 +196,3 @@ security:
 product:
   dataExtractStatusCheckInterval: 180
   numberOfThreads: 100
-

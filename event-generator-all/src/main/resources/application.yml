@@ -1,7 +1,8 @@
-product:
-  apiKey: DummyKey
-  endpoint: http://localhost
 spring:
+  main:
+    allow-bean-definition-overriding: true
+  config:
+    import: optional:classpath:application-credentials.yml
   kafka:
     bootstrap-servers: localhost:9092
     consumer:
@@ -18,7 +19,6 @@ spring:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
       acks: all
-      max-request-size: 25000000
       properties:
         spring.json.add.type.headers: false
 
@@ -27,10 +27,6 @@ spring:
       concurrency: 2
       ack-mode: MANUAL_IMMEDIATE
       poll-timeout: 10000
-  main:
-    allow-bean-definition-overriding: true
-  config:
-    import: optional:classpath:application-credentials.yml
 
   aop:
     # We want output names of classes rather than the name of the proxy class
@@ -41,22 +37,16 @@ spring:
 logging:
   level:
     root: ERROR
-    com.marksandspencer: debug
-    productpack-service-event-generator-all-aop: off
+    com.marksandspencer: INFO
+    productpack-service-event-generator-all-aop: OFF
 kafka:
-  timeout: 10000
   source-event-topic: gts-es-ds-pvt-a2030-product_pack-raw_events
   group: gts-es-ds-productpack_event-generator-consumer
-  concurrency: 2
   acks: all
   maxrequest-size: "25000000"
   sendEvents: true
   dest-event-topic: gts-es-ds-a2030-product_pack-full_doc_events
 
-
-
-server:
-  port: 1993
 
 management:
   endpoint:
@@ -78,11 +68,6 @@ management:
       #prometheus exposure need to be set explicitly as its not exposed over the web by default even though the endpoint is enabled. Ref link above for more more info.
       exposure:
         include: prometheus, health
-
-security:
-  azureConn: false
-
-baseProductUrl: productpack-service-local.dev.platform.mnscorp.net
 
 ---
 spring:
@@ -106,8 +91,6 @@ kafka:
   group: gts-es-ds-productpack_event-generator-consumer
   dest-event-topic: gts-es-ds-a2030-product_pack-full_doc_events
 
-security:
-  azureConn: true
 
 baseProductUrl: productpack-service.dev.platform.mnscorp.net
 

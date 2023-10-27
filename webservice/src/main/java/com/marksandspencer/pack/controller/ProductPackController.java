@@ -30,7 +30,6 @@ import javax.validation.Valid;
 @RestController
 @RequestMapping(value = "/api/packs/", produces = {"application/json"})
 public class ProductPackController {
-
 	private final ProductPackService productPackService;
 
 	private ValidationService productPackServiceValidation;
@@ -43,8 +42,6 @@ public class ProductPackController {
 		this.productPackService = productPackService;
 		this.productPackServiceValidation = productPackServiceValidation;
 	}
-
-
 	/**
 	 * Get Product packs based on productId.
 	 *
@@ -55,22 +52,20 @@ public class ProductPackController {
 	@Operation(summary = "This will return productPack details of a Product searching by productId. ")
 	@RequestMapping(value = "/v1/details", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<ProductPacksList> getPacksByProductId(@RequestParam(value = "productId") final String productId) {
-
 		return new ResponseEntity(new ProductPacksList(productPackService.getPacksByProductId(productId)), HttpStatus.OK);
 	}
-
 	/**
 	 * Get Product pack based on packId.
 	 *
 	 * @PathParam packId is a pack identifier.
 	 */
+
 	@Operation(summary = "This will return productPacks searching by packId. ")
 	@RequestMapping(value = "/v1/id/{packId}", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<ProductPack> getPackByPackId(@PathVariable("packId") final String packId) {
 		ProductPack productPack = productPackService.getPackByPackID(packId);
 		return new ResponseEntity(productPack, HttpStatus.OK);
 	}
-
 	/**
 	 * Get Product Listing.
 	 *
@@ -97,7 +92,7 @@ public class ProductPackController {
 	}
 
 	@Operation(summary = "This will return productPack details for each productId submitted. ")
-	@PostMapping("/v1/ids")
+	@PostMapping(value = "/v1/ids", produces = "application/json")
 	public ResponseEntity<ProductPackLists> getPacksByProductIds(@Valid @RequestBody final ProductPackIdsWrapper productIds, final @RequestParam(required = false, value = "tradeItemFormat") TradeItemFormat tradeItemFormat) {
 		productPackServiceValidation.validateJsonRequest(productIds, REQUEST_VALIDATION_SCHEMA);
 		return new ResponseEntity<>(new ProductPackLists(productPackService.getPacksByProductIds(productIds.getProductIds(), tradeItemFormat)), HttpStatus.OK);

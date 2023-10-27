@@ -6,29 +6,35 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class KafkaConfig {
 
-    @Value("${kafka.maxrequest-size}")
+    @Value("${spring.kafka.producer.maxrequest-size}")
     private String maxRequestSize;
 
-    @Value("${kafka.acks}")
+    @Value("${spring.kafka.producer.acks}")
     private String acknowledgement;
 
-    @Value("${kafka.concurrency}")
+    @Value("${spring.kafka.listener.concurrency}")
     private String concurrency;
 
-    @Value("${kafka.bootstrap-server}")
-    private String bootstrapServer;
+    @Value("${spring.kafka.bootstrap-servers}")
+    private String bootstrapServers;
 
-    @Value("${kafka.events-topic}")
+    @Value("${spring.kafka.events-topic}")
     private String eventsTopic;
 
-    @Value("${kafka.securityProtocol}")
+    @Value("${spring.kafka.properties.security.protocol}")
     private String securityProtocol;
 
-    @Value("${kafka.saslMechanism}")
+    @Value("${spring.kafka.properties.sasl.mechanism}")
     private String saslMechanism;
 
-    @Value("${kafka.jaasConfig}")
+    @Value("${spring.kafka.properties.sasl.jaas.config}")
     private String jaasConfig;
+
+    @Value("${spring.kafka.producer.key-serializer:}")
+    private String keySerializer;
+
+    @Value("${spring.kafka.producer.value-serializer:}")
+    private String valueSerializer;
 
 
     public String getEventsTopic() {
@@ -47,8 +53,8 @@ public class KafkaConfig {
         return concurrency;
     }
 
-    public String getBootstrapServer() {
-        return bootstrapServer;
+    public String getBootstrapServers() {
+        return bootstrapServers;
     }
 
     public String getSecurityProtocol() {
@@ -61,5 +67,13 @@ public class KafkaConfig {
 
     public String getJaasConfig() {
         return jaasConfig;
+    }
+
+    public String getKeySerializer() {
+        return keySerializer;
+    }
+
+    public String getValueSerializer() {
+        return valueSerializer;
     }
 }

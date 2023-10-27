@@ -22,6 +22,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -89,7 +90,7 @@ public class ProductPackExtractControllerTest extends AbstractExtractControllerT
 
     private void assertExpectedSuccessResponse() throws Exception {
         mockMvc
-                .perform(get(REST_URL))
+                .perform(get(REST_URL).accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().is(ANY_STATUS_CODE.value()))
                 .andExpect(content().json(asJson(DUMMY_RESPONSE)));
     }
@@ -104,7 +105,7 @@ public class ProductPackExtractControllerTest extends AbstractExtractControllerT
 
     private void assertErrorResponse() throws Exception {
         mockMvc
-                .perform(get(REST_URL))
+                .perform(get(REST_URL).accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().is(HTTP_CODE_INTERNAL_SERVER_ERROR))
                 .andExpect(content().json(asJson(ERROR_RESPONSE)));
 
@@ -117,7 +118,7 @@ public class ProductPackExtractControllerTest extends AbstractExtractControllerT
 
     private void assertInvalidArguments(final String url) throws Exception {
         mockMvc
-                .perform(get(url))
+                .perform(get(url).accept(MediaType.APPLICATION_JSON))
                 .andExpect(status().is(HTTP_CODE_INVALID_ARGUMENTS));
     }
 
@@ -133,4 +134,3 @@ public class ProductPackExtractControllerTest extends AbstractExtractControllerT
     }
 
 }
-

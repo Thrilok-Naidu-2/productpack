@@ -8,9 +8,9 @@
                 <message>msg</message>
                 <version>[ignore]</version>
                 <levelValue>[ignore]</levelValue>
-                <thread>[ignore]</thread>
+                <thread>thread</thread>
             </fieldNames>
-            <customFields>{"app": "productpack-service-dataextract"}</customFields>
+            <customFields>{"app": "productpack-dataextract"}</customFields>
         </encoder>
     </appender>
     <!-- This logger is set as TRACE so that the CustomizableTraceInterceptor is invoked. -->

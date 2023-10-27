@@ -4,12 +4,13 @@ import com.marksandspencer.extractor.domain.enums.BarcodeEnum;
 import com.marksandspencer.extractor.domain.enums.BarcodeType;
 import com.marksandspencer.extractor.domain.enums.TradeItemFormat;
 import com.marksandspencer.utils.enumconverters.EnumMapping;
+import org.springframework.beans.factory.InitializingBean;
 import org.springframework.stereotype.Component;
 
 import static com.marksandspencer.utils.enumconverters.EnumMapping.putEnumValues;
 
 @Component
-public class ProductPackEnumMapping implements EnumMapping {
+public class ProductPackEnumMapping implements EnumMapping, InitializingBean {
 
     public void initializeEnumValues() {
 
@@ -19,5 +20,10 @@ public class ProductPackEnumMapping implements EnumMapping {
 
         putEnumValues(BarcodeEnum.values());
 
+    }
+
+    @Override
+    public void afterPropertiesSet() throws Exception {
+        initializeEnumValues();
     }
 }

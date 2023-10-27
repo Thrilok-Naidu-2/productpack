@@ -3,7 +3,6 @@ package com.marksandspencer.dataextract.helper;
 import com.marksandspencer.dataextract.configuration.BlobAccountConfig;
 import com.marksandspencer.dataextract.configuration.DatabaseConfig;
 import com.marksandspencer.dataextract.configuration.KafkaConfig;
-import com.marksandspencer.dataextract.configuration.EventHubConfig;
 import com.marksandspencer.dataextract.configuration.ProductPackExtractProcessingConfig;
 import com.marksandspencer.dataextract.domain.ProductPackEnums;
 import com.marksandspencer.dataextract.domain.ProductPackRequest;
@@ -29,7 +28,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-@MockitoSettings(strictness = Strictness.LENIENT)
+@MockitoSettings(strictness = Strictness.WARN)
 public class DataExtractHelperTest {
 
     @Mock
@@ -42,9 +41,6 @@ public class DataExtractHelperTest {
     private DatabaseConfig databaseConfig;
 
     @Mock
-    private EventHubConfig eventHubConfig;
-
-    @Mock
     private DataExtractUtils dataExtractUtils;
 
     @InjectMocks
@@ -55,7 +51,7 @@ public class DataExtractHelperTest {
 
     @Mock
     private DataExtractTimeUtils dataExtractTimeUtils;
-    
+
     @Mock
     private KafkaConfig kafkaConfig;
 
@@ -110,6 +106,8 @@ public class DataExtractHelperTest {
 
     private final String transactionId = "1232ii234opo9eu";
 
+    private final String appUuidKey = "x-transaction-id";
+
     private Map<String, String> dataextractEnvironmentVariables;
 
     private DataExtractStatus dataExtractStatus;
@@ -152,20 +150,13 @@ public class DataExtractHelperTest {
         when(dataExtractUtils.getSharedAccessUrl(blobName)).thenReturn("https://" + blobName);
         when(dataExtractUtils.getSharedAccessUrl(zippedBlobName)).thenReturn("https://" + blobName);
 
-        when(eventHubConfig.getEventHubName()).thenReturn(eventHubName);
-        when(eventHubConfig.getNameSpaceName()).thenReturn(namespaceName);
-        when(eventHubConfig.getSasKey()).thenReturn(sasKey);
-        when(eventHubConfig.getSasKeyName()).thenReturn(sasKeyName);
-        when(eventHubConfig.getStorageAccountName()).thenReturn(storageAccountName);
-        when(eventHubConfig.getCompletionEventConsumerGroup()).thenReturn(eventConsumerGroupName);
-
         when(databaseConfig.getUsername()).thenReturn(dbUsername);
         when(databaseConfig.getDatabase()).thenReturn(dbName);
         when(databaseConfig.getClusterUrl()).thenReturn(clusterUrl);
         when(databaseConfig.getPassword()).thenReturn(dbPassword);
         when(databaseConfig.getHost()).thenReturn(host);
         when(databaseConfig.getCollectionName()).thenReturn(collection);
-        dataextractEnvironmentVariables = dataExtractHelper.populateDataExtractEnvironmentVariables(productPackRequest , "1001", transactionId);
+        dataextractEnvironmentVariables = dataExtractHelper.populateDataExtractEnvironmentVariables(productPackRequest , "1001", appUuidKey, transactionId);
     }
 
 

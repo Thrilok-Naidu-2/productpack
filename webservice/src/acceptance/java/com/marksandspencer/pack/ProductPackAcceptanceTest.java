@@ -1,12 +1,10 @@
 package com.marksandspencer.pack;
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.marksandspencer.pack.configuration.ProductPackConfig;
 import com.marksandspencer.pack.domain.ProductPack;
 import com.marksandspencer.pack.domain.enums.AssortmentListType;
 import com.marksandspencer.pack.repository.ProductPackRepository;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
-import com.marksandspencer.test.utils.raml.RamlValidator;
 import com.marksandspencer.utils.files.FileUtils;
 import io.restassured.RestAssured;
 import io.restassured.config.RestAssuredConfig;
@@ -18,7 +16,11 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.http.HttpStatus;
 import org.hamcrest.core.StringContains;
 import org.json.JSONException;
-import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.skyscreamer.jsonassert.JSONAssert;
@@ -26,13 +28,18 @@ import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.web.server.LocalServerPort;
+import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import java.util.*;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 
 import static io.restassured.RestAssured.given;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
@@ -46,8 +53,8 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @ExtendWith(SpringExtension.class)
 @SpringBootTest(webEnvironment = RANDOM_PORT)
 @DirtiesContext
-@TestPropertySource(properties = {"spring.security.basic.enabled = false", "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 @ActiveProfiles("acceptanceTest")
+@TestPropertySource(properties = {"spring.security.basic.enabled = false", "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class ProductPackAcceptanceTest {
 
@@ -104,10 +111,6 @@ public class ProductPackAcceptanceTest {
 
     private static final String LIST_SIZE = "packs.size()";
 
-    private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
-
-    private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
-
     private static final String APPLICATION_NAME = "Application-Name";
 
     private static final String TEST_HEADER = "Test";
@@ -139,15 +142,12 @@ public class ProductPackAcceptanceTest {
     public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
 
     @BeforeAll
-    public static void setUpEnvVars() throws Exception {
+    public static void setUpEnvVars() {
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
     }
 
     @Autowired
     private ProductPackRepository productPackRepository;
-
-    @Autowired
-    private ProductPackConfig productPackConfig;
 
     @LocalServerPort
     private int port;
@@ -168,13 +168,14 @@ public class ProductPackAcceptanceTest {
             productPackRepository.deleteAll(newlyCreatedProductPacks);
         }
     }
+//    Commenting this test as part of SB upgrade to 2.7.9 as we removed raml dependencies and task from our build.gradle files
 
-    @Test
-    public void shouldValidateRamlForApiConsole() {
-        final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
-        validationResults.forEach(validationResult -> System.out.println(validationResult));
-        assertTrue(validationResults.isEmpty());
-    }
+//    @Test
+//    public void shouldValidateRamlForApiConsole() {
+//        final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
+//        validationResults.forEach(validationResult -> System.out.println(validationResult));
+//        assertTrue(validationResults.isEmpty());
+//    }
 
     @Test
     public void shouldGetPacksByProductId() {
@@ -204,7 +205,8 @@ public class ProductPackAcceptanceTest {
                 .contentType(ContentType.JSON)
                 .when()
                 .get(getProductPackPath(), ProductPackFactory.PACK_ID)
-                .then().extract().response();
+                .then()
+                .contentType(ContentType.JSON).extract().response();
 
         JSONAssert.assertEquals(actualPackResponse.getBody().asString(), expectedPackResponse.toString(), JSONCompareMode.LENIENT);
     }
@@ -221,7 +223,7 @@ public class ProductPackAcceptanceTest {
                 .body(FileUtils.getJsonFromFile(PRODUCT_PACK_PRODUCT_ID_EXAMPLE))
                 .when()
                 .post(getPostProductPackPath())
-                .then().extract().response();
+                .then().contentType(ContentType.JSON).extract().response();
         JSONAssert.assertEquals(actualPackResponse.getBody().asString(), expectedPackResponse.toString(), JSONCompareMode.LENIENT);
 
     }
@@ -237,7 +239,7 @@ public class ProductPackAcceptanceTest {
                 .body(FileUtils.getJsonFromFile(PRODUCT_PACK_PRODUCT_ID_EXAMPLE))
                 .when()
                 .post(getPostProductPackPath())
-                .then().statusCode(SC_NOT_FOUND).extract().response();
+                .then().contentType(ContentType.JSON).statusCode(SC_NOT_FOUND).extract().response();
     }
 
     @Test
@@ -251,7 +253,7 @@ public class ProductPackAcceptanceTest {
                 .body(FileUtils.getJsonFromFile(PRODUCT_PACK_PRODUCT_ID_EXAMPLE))
                 .when()
                 .post(getPostProductPackPath())
-                .then().statusCode(SC_OK).extract().response();
+                .then().contentType(ContentType.JSON).statusCode(SC_OK).extract().response();
 
         JSONAssert.assertEquals(actualPackResponse.getBody().asString(), expectedPackResponse.toString(), JSONCompareMode.LENIENT);
     }
@@ -265,6 +267,7 @@ public class ProductPackAcceptanceTest {
                 .when()
                 .get(getProductPackPath(), ProductPackFactory.PACK_ID)
                 .then()
+                .contentType(ContentType.JSON)
                 .statusCode(SC_OK)
                 .body(matchesJsonSchemaInClasspath("contract/raml/responses/get-product-pack-200.schema.json"));
     }
@@ -278,6 +281,7 @@ public class ProductPackAcceptanceTest {
                 .when()
                 .get(getProductPackPath(), "invalid_pack_id")
                 .then()
+                .contentType(ContentType.JSON)
                 .statusCode(SC_NOT_FOUND);
     }
 
@@ -293,6 +297,7 @@ public class ProductPackAcceptanceTest {
                 .when()
                 .get(getProductPackListingPath())
                 .then()
+                .contentType(ContentType.JSON)
                 .statusCode(SC_OK)
                 .body(matchesJsonSchemaInClasspath("contract/raml/responses/get-product-packs-listings-paging-200.schema.json"));
 
@@ -313,6 +318,7 @@ public class ProductPackAcceptanceTest {
                 .when()
                 .get(getProductPackListingPath())
                 .then()
+                .contentType(ContentType.JSON)
                 .statusCode(SC_OK)
                 .body(matchesJsonSchemaInClasspath("contract/raml/responses/get-product-packs-listings-paging-200.schema.json"));
 
@@ -320,7 +326,7 @@ public class ProductPackAcceptanceTest {
     }
 
     @Test
-    public void shouldReturnTransactionIdAddedToHeaderInResponseHeader() throws JSONException {
+    public void shouldReturnTransactionIdAddedToHeaderInResponseHeader() {
 
         String uuid = getUuid();
         Response actualPackResponse = given()
@@ -328,20 +334,22 @@ public class ProductPackAcceptanceTest {
                 .contentType(ContentType.JSON)
                 .when()
                 .get(getProductPackPath(), ProductPackFactory.PACK_ID)
-                .then().extract().response();
+                .then()
+                .contentType(ContentType.JSON)
+                .extract().response();
 
         assertTrue(StringUtils.equals(actualPackResponse.getHeader(appUuidKey), uuid));
     }
 
     @Test
-    public void shouldReturnTransactionIdInResponseHeader() throws JSONException {
+    public void shouldReturnTransactionIdInResponseHeader() {
 
         Response actualPackResponse = given()
                 .header(APPLICATION_NAME, TEST_HEADER)
                 .contentType(ContentType.JSON)
                 .when()
                 .get(getProductPackPath(), ProductPackFactory.PACK_ID)
-                .then().extract().response();
+                .then().contentType(ContentType.JSON).extract().response();
 
         assertTrue(StringUtils.isNotBlank(actualPackResponse.getHeader(appUuidKey)));
     }
@@ -362,6 +370,7 @@ public class ProductPackAcceptanceTest {
                         .when()
                         .get(getDetailsPath())
                         .then()
+                        .contentType(ContentType.JSON)
                         .statusCode(SC_OK)
                         .body(matchesJsonSchemaInClasspath(PRODUCT_PACKS_200_SCHEMA_JSON));
 
@@ -388,6 +397,7 @@ public class ProductPackAcceptanceTest {
                         .when()
                         .get(getDetailsPath())
                         .then()
+                        .contentType(ContentType.JSON)
                         .statusCode(SC_OK)
                         .body(matchesJsonSchemaInClasspath((PRODUCT_PACKS_200_SCHEMA_JSON)))
                         .body(LIST_SIZE, is(0));
@@ -419,19 +429,19 @@ public class ProductPackAcceptanceTest {
     }
 
     private String getDetailsPath() {
-        return productPackConfig.getEndpoint() + ":" + port + PATH + PRODUCT_PACKS_DETAILS_PATH;
+        return baseUrl + port + PATH + PRODUCT_PACKS_DETAILS_PATH;
     }
 
     private String getProductPackPath() {
-        return productPackConfig.getEndpoint() + ":" + port + PATH + PRODUCT_PACK_PATH;
+        return baseUrl + port + PATH + PRODUCT_PACK_PATH;
     }
 
     private String getPostProductPackPath() {
-        return productPackConfig.getEndpoint() + ":" + port + PATH + PRODUCT_PACK_FILTERING_TRADE_ITEM_FORMAT_PATH;
+        return baseUrl + port + PATH + PRODUCT_PACK_FILTERING_TRADE_ITEM_FORMAT_PATH;
     }
 
     private String getProductPackListingPath() {
-        return productPackConfig.getEndpoint() + ":" + port + PATH + PRODUCT_PACK_LISTING_PATH;
+        return baseUrl + port + PATH + PRODUCT_PACK_LISTING_PATH;
     }
 
     private static String getUuid() {
@@ -443,7 +453,7 @@ public class ProductPackAcceptanceTest {
         final String path = baseUrl + port + PATH + PRODUCT_PACK_FILTERING_TRADE_ITEM_FORMAT_PATH;
         given().config(relaxedValidationConfig).contentType(ContentType.JSON)
                 .body(BODY_POST_MALFORMED_PRODUCTID_JSON)
-                .post(path).then().statusCode(HttpStatus.SC_BAD_REQUEST)
+                .post(path).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_BAD_REQUEST)
                 .body(message, StringContains.containsString(errorMessageForMalformedJson))
                 .and().body(message, StringContains.containsString("Error Reference:"));
     }

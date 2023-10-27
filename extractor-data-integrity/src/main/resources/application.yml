@@ -1,26 +1,17 @@
 productpack:
-  apiKey: DummyKey
-  endpoint: http://localhost
   dataintegrity:
     shouldEnableEventStreamRecon: true
 
 spring:
   main:
     allow-bean-definition-overriding: true
-  security:
-    user:
-      name: mfs
-      roles: USER
   config:
     import: optional:classpath:application-credentials.yml
   data:
     mongodb:
-      host: localhost:27017
-      database: regDB
       productPackCollectionName: ProductPack
       filteredProductPackCollectionName: productpack-filtered-events-v1
       productPackDataIntegrityResultCollectionName: productpack-data-integrity-result
-      maxConnectionIdleTimeInMs: 1740000
   kafka:
     bootstrap-servers: localhost:9092
     consumer:
@@ -50,11 +41,10 @@ spring:
 logging:
   level:
     root: ERROR
-    com.marksandspencer: info
-    productpack-service-extractor-dataintegrity-aop: off
+    com.marksandspencer: INFO
+    productpack-service-extractor-dataintegrity-aop: OFF
 
 kafka:
-  timeout: 10000
   topic: gts-es-ds-i0882-pvt
   group: gts-es-ds-productpack_data_integrity-consumer
 
@@ -65,8 +55,6 @@ ksqlDB:
     maxResultRows: 1000000
   productPackFullDocumentEventStream: PRODUCTPACK_FULL_DOC_EVENTS_STREAM
 
-server:
-  port: 8080
 
 management:
   endpoint:
@@ -89,51 +77,20 @@ management:
       exposure:
         include: prometheus, health
 
-security:
-  azureConn: false
-
 scheduler:
   timezone: Europe/London
   retentionPeriod: 90
 
 ---
-spring:
-  config:
-    activate:
-      on-profile: acceptanceTest
-  data:
-    mongodb:
-      host: localhost
-      port: 27077
-  artemis:
-    mode: embedded
-  mongodb:
-    embedded:
-      features: ONLY_WITH_SSL,sync_delay,no_http_interface_arg
-      version: 4.0.2
-
-productpack.dataintegrity.shouldEnableEventStreamRecon: true
-
-scheduler:
-  timezone: Europe/London
-  retentionPeriod: 90
-
----
-
 spring:
   config:
     activate:
       on-profile: dev
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      username: esdevuser
-      database: dev-es-0001
-      authentication-database: admin
       productPackCollectionName: product-pack-v5
       filteredProductPackCollectionName: productpack-filtered-events-v1
       productPackDataIntegrityResultCollectionName: productpack-data-integrity-result
-      replicaset: dev-es-azure-eun-0001-shard-0
   kafka:
     bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
     properties:
@@ -141,10 +98,6 @@ spring:
         protocol: SASL_SSL
       sasl:
         mechanism: PLAIN
-
-security:
-  azureConn: true
-
 kafka:
   topic: gts-es-ds-i0882-pvt
   group: gts-es-ds-productpack_data_integrity-consumer
@@ -159,12 +112,7 @@ spring:
       on-profile: integrationTest
   data:
     mongodb:
-      host: dev-es-azure-eun-0001-o2trl.azure.mongodb.net
-      username: esdevuser
-      database: dev-es-0001-test
       productPackDataIntegrityResultCollectionName: productpack-data-integrity-test
-      authentication-database: admin
-      replicaset: dev-es-azure-eun-0001-shard-0
   kafka:
     bootstrap-servers: localhost:9092
     consumer:
@@ -176,9 +124,6 @@ spring:
       concurrency: 2
       ack-mode: MANUAL_IMMEDIATE
       poll-timeout: 300000
-
-security:
-  azureConn: true
 
 kafka:
   topic: gts-es-ds-i0882-pvt

@@ -4,7 +4,6 @@ package com.marksandspencer.stack;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.ibm.mq.jms.MQQueueConnectionFactory;
 import com.marksandspencer.stack.configuration.ApplicationConfig;
-import com.marksandspencer.stack.configuration.DatabaseConfig;
 import com.marksandspencer.stack.configuration.MqPrimaryConfig;
 import com.marksandspencer.stack.domain.ProductPackPlaceholder;
 import com.marksandspencer.stack.helper.HttpUtils;
@@ -12,6 +11,7 @@ import com.marksandspencer.stack.repository.ProductPackRepository;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
 import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -48,7 +48,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
 
 @ExtendWith(SpringExtension.class)
 @DirtiesContext
-@SpringBootTest(classes = {ApplicationConfig.class, DatabaseConfig.class, MqPrimaryConfig.class})
+@SpringBootTest(classes = {ApplicationConfig.class, MqPrimaryConfig.class})
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class StackTestPacks {
 
@@ -64,7 +64,6 @@ public class StackTestPacks {
     private static final String PACK_PATH_ID = "details";
 
     private static final String PACKS = "packs";
-
 
     private static final int POLLING_INTERVAL_MS = 1000;
 
@@ -99,6 +98,11 @@ public class StackTestPacks {
     private HttpResponse response;
 
     private static final String SCHEMA_ERROR = "Response Schema mismatch";
+
+    @BeforeAll
+    public static void setUpEnvVars() {
+        System.setProperty("com.ibm.mq.cfg.useIBMCipherMappings", "false");
+    }
 
     @BeforeEach
     public void setup() {

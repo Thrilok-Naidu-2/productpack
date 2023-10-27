@@ -1,47 +1,50 @@
 //product-Service-gradle
 plugins {
-    id "org.sonarqube" version "3.0"
+    id "com.marksandspencer.acceptance-test"
+    id "org.sonarqube"
 }
 
 repositories {
     mavenCentral()
 }
 
-mainClassName = "com.marksandspencer.extractor.ExtractorApplication"
+application {
+    mainClass = "com.marksandspencer.extractor.EventGeneratorApplication"
+}
+
 
 jar {
     enabled = true
-    archiveBaseName = 'productpack-service-event-generator-all'
+    archiveBaseName = "productpack-service-event-generator-all"
     archiveVersion = project.hasProperty("projVersion") ? project["projVersion"] : "1.0.0"
     manifest {
-        attributes 'Implementation-Title': 'Productpack-event-generator-all',
-                'Implementation-Version': archiveVersion
+        attributes "Implementation-Title": "Productpack-event-generator-all",
+                "Implementation-Version": archiveVersion
     }
 }
 
 dependencies {
 
-    implementation "com.marksandspencer:common-utils:1.3.2"
+    implementation "com.marksandspencer:common-utils:2.7.16"
     implementation "org.apache.commons:commons-lang3"
     implementation "org.springframework.kafka:spring-kafka"
+    implementation "com.fasterxml.jackson.core:jackson-annotations"
+    implementation "com.fasterxml.jackson.core:jackson-databind"
 
-    runtimeOnly "org.aspectj:aspectjweaver:1.9.2"
+    runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
 
-    acceptanceTestImplementation "io.rest-assured:json-schema-validator:3.3.0"
-    acceptanceTestImplementation "org.json:json:20210307"
+    acceptanceTestImplementation "io.rest-assured:json-schema-validator"
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.16"
 }
 
-
-bootRun {
-// This line loads all command line arguments into gradle
-    systemProperties = System.properties
-}
 bootJar {
     enabled = false
 }
-test {
-    useJUnitPlatform()
-}
+
 acceptanceTest {
+    systemProperties = System.properties
     useJUnitPlatform()
+    checkstyleAcceptanceTest.enabled = true
+    check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
+    acceptanceTest.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
 }

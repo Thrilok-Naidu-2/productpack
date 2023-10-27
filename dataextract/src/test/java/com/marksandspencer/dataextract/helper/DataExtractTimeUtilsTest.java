@@ -19,7 +19,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
-@MockitoSettings(strictness = Strictness.LENIENT)
+@MockitoSettings(strictness = Strictness.WARN)
 public class DataExtractTimeUtilsTest {
 
     private static final int EXTRACT_INTERVAL = 5;
@@ -62,7 +62,7 @@ public class DataExtractTimeUtilsTest {
         boolean hasExpired = dataExtractTimeUtils.hasExpired(extractTime);
 
         assertTrue(hasExpired);
-;
+        ;
     }
 
     @Test

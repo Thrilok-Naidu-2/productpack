@@ -7,7 +7,6 @@ import com.marksandspencer.extractor.kafka.KafkaMessageSender;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import java.util.Date;
@@ -17,13 +16,8 @@ public class EventCreationHandler {
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	@Value("${baseProductUrl}")
-	private String baseUrl;
-
-
 	@Autowired
 	private final KafkaMessageSender kafkaMessageSender;
-
 
 	private static final String SOURCE_PATH = "/api/packs/v1";
 

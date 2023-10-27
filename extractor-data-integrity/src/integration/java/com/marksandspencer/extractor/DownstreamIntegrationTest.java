@@ -32,7 +32,11 @@ import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.List;
+import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 
@@ -44,7 +48,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @ActiveProfiles("integrationTest")
 @EmbeddedKafka(topics = {"${kafka.topic}"}, partitions = 1, brokerProperties = { "listeners=PLAINTEXT://localhost:9092", "port=9092" })
-@TestPropertySource(properties = {"kafka.bootstrap-server=${spring.embedded.kafka.brokers}"})
+@TestPropertySource(properties = {"spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}"})
 public class DownstreamIntegrationTest {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -52,7 +56,7 @@ public class DownstreamIntegrationTest {
     @Value("${kafka.topic}")
     private String topic;
 
-    @Value("${kafka.timeout}")
+    @Value("${kafka.timeout:600000}")
     private int kafkaTimeout;
 
     @Autowired
@@ -67,6 +71,14 @@ public class DownstreamIntegrationTest {
     private static KafkaTemplate<DataIntegrityResult, String> template;
 
     private List<DataIntegrityResult> dataIntegrityResults;
+
+    private static final String ID = "ID";
+
+    private static final String IDOC = "IDOC";
+
+    private static final String PRODUCTID = "PRODUCTID";
+
+    private static final String PACKID = "PACKID";
 
     private static final String PRODUCTPACK_EVENTS_MANIFEST = "sample-i0882-i16.xml";
 
@@ -85,11 +97,11 @@ public class DownstreamIntegrationTest {
     public void setUpData() throws Exception {
 
         List<KsqlObject> rows = Arrays.asList(
-                new KsqlObject().put("ID", "1").put("IDOC", "0000004278072246").put("PRODUCTID", "000000021124272001").put("PACKID", "000000021124272001DIS"),
-                new KsqlObject().put("ID", "2").put("IDOC", "0000004278072379").put("PRODUCTID", "000000021124274001").put("PACKID", "000000021124274001I01"),
-                new KsqlObject().put("ID", "3").put("IDOC", "0000004278072246").put("PRODUCTID", "000000021124272005").put("PACKID", "000000021124272005I01"),
-                new KsqlObject().put("ID", "4").put("IDOC", "0000004291030533").put("PRODUCTID", "000000000060600653").put("PACKID", "000000000060600653DIS"),
-                new KsqlObject().put("ID", "5").put("IDOC", "0000004278072380").put("PRODUCTID", "000000020005656004").put("PACKID", "000000020005656004I01"));
+                new KsqlObject().put(ID, "1").put(IDOC, "0000004278072246").put(PRODUCTID, "000000021124272001").put(PACKID, "000000021124272001DIS"),
+                new KsqlObject().put(ID, "2").put(IDOC, "0000004278072379").put(PRODUCTID, "000000021124274001").put(PACKID, "000000021124274001I01"),
+                new KsqlObject().put(ID, "3").put(IDOC, "0000004278072246").put(PRODUCTID, "000000021124272005").put(PACKID, "000000021124272005I01"),
+                new KsqlObject().put(ID, "4").put(IDOC, "0000004291030533").put(PRODUCTID, "000000000060600653").put(PACKID, "000000000060600653DIS"),
+                new KsqlObject().put(ID, "5").put(IDOC, "0000004278072380").put(PRODUCTID, "000000020005656004").put(PACKID, "000000020005656004I01"));
         insert(rows);
         Thread.sleep(5000);
     }

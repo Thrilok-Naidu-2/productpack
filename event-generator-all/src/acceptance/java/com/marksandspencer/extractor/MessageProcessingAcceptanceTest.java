@@ -15,11 +15,12 @@ import org.apache.kafka.clients.consumer.Consumer;
 import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.apache.kafka.common.TopicPartition;
 
-import org.junit.jupiter.api.BeforeAll;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
+
 
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
@@ -77,7 +78,7 @@ public class MessageProcessingAcceptanceTest  {
     @Value("${kafka.source-event-topic}")
     private String topic;
 
-    @Value("${kafka.timeout}")
+    @Value("${kafka.timeout:10000}")
     private int kafkaTimeout;
 
     @Value("${kafka.dest-event-topic}")
@@ -95,13 +96,6 @@ public class MessageProcessingAcceptanceTest  {
     private final List<RawProductPackEvent> messages = new ArrayList<>();
 
 
-    @BeforeAll
-    public static void doFirst() {
-        System.setProperty("appender", "logstashConsoleAppender");
-        System.setProperty("elasticSearchUrl", "");
-        System.setProperty("kafka.bootstrap-server", KAFKA_CONTAINER_EXTENSION.getBootstrapServer());
-    }
-
     @BeforeEach
     public void setUp() {
         KAFKA_CONTAINER_EXTENSION.createProducer();
@@ -118,26 +112,24 @@ public class MessageProcessingAcceptanceTest  {
         productPackListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
         Thread.sleep(1000);
 
-
-
-        final int giveUp = 1;
-        int noRecordsCount = 0;
+        int pollTryCount = 0;
         while (true) {
-            final ConsumerRecords<String, String> receivedProductPackEvent = consumer.poll(Duration.ofMillis(1000));
-
-            if (receivedProductPackEvent.count() == 0) {
-                noRecordsCount++;
-                if (noRecordsCount > giveUp) {
+            final ConsumerRecords<String, String> receivedPOEvent = consumer.poll(Duration.ofMillis(1000));
+            if (receivedPOEvent.count() == 0) {
+                pollTryCount++;
+                if (pollTryCount > 5) {
+                    logger.info("Failing the testcase as there are no records polled from consumer");
+                    assertEquals(false , receivedPOEvent.isEmpty());
                     break;
-                } else {
-                    continue;
                 }
+                continue;
             }
-
-            assertEquals(receivedProductPackEvent.isEmpty() , false);
-            pollKafkaTopicAndAssertEventData(receivedProductPackEvent);
-
-            consumer.commitAsync();
+            if (receivedPOEvent.count() > 0) {
+                assertEquals(receivedPOEvent.isEmpty(), false);
+                pollKafkaTopicAndAssertEventData(receivedPOEvent);
+                consumer.commitAsync();
+                break;
+            }
 
         }
 

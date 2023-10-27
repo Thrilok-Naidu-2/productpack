@@ -92,7 +92,7 @@ jobs:
         env:
           ALTERNATE_DOCKER_HOST: unix:///var/run/docker.sock
           GRADLE_USER_HOME: ../git-repo/.gradle
-          REPO_MANAGER_SECRET: ${{env.outputs.pat-github}}
+          REPO_MANAGER_SECRET: ${{env.pat-github}}
       - name: get test reports if the unit or acceptance test fails
         if: ${{ failure() }}
         run: |

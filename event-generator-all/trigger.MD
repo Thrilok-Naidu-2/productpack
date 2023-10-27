@@ -6,3 +6,4 @@
 * Trigger for testing vault migration change
 * Trigger for new build
 * Jib-Plugin version
+* Trigger for new build

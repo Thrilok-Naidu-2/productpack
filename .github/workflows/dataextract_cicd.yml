@@ -378,7 +378,7 @@ jobs:
           repository: DigitalInnovation/service-whisks
           path: git-whisks-repo
           ref: refs/heads/master
-          token: ${{steps.azurekeyvault-common-secrets.outputs.pat-github}}
+          token: ${{env.pat-github}}
       - run: ls -lart
 
       - name: Install JAVA 11

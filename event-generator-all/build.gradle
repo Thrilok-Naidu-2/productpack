@@ -4,9 +4,9 @@ plugins {
     id "org.sonarqube"
 }
 
-repositories {
-    mavenCentral()
-}
+//repositories {
+//    mavenCentral()
+//}
 
 application {
     mainClass = "com.marksandspencer.extractor.EventGeneratorApplication"

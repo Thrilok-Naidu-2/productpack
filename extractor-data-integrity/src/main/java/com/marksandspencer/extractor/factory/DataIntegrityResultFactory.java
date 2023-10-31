@@ -77,25 +77,6 @@ public class DataIntegrityResultFactory {
         return filteredProductPack;
     }
 
-    public static List<DataIntegrityResult> createDataIntegrityResultForScheduler() {
-
-        List<DataIntegrityResult> results = new ArrayList<>();
-        results.add(createDataIntegrityResultForScheduler("ZMDB_ARTMAS06", "0000001261199303"));
-        results.add(createDataIntegrityResultForScheduler("ZMDB_ARTMAS06", "0000001261199304"));
-        return results;
-
-    }
-
-    private static DataIntegrityResult createDataIntegrityResultForScheduler(String iDocType, String idocNum) {
-
-        DataIntegrityResult filteredResult = new DataIntegrityResult();
-        filteredResult.setStartTime(Instant.parse(String.valueOf(startTime)));
-        filteredResult.setEndTime(Instant.parse(String.valueOf(endTime)));
-        filteredResult.setSourceTransactionId("0000001260934274");
-        return filteredResult;
-
-    }
-
     private static ProductPack createVariantProduct(String idoc, String productId) {
         ProductPack productPack = new ProductPack();
         productPack.setProductId(productId);

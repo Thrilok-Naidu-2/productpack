@@ -45,6 +45,10 @@ management:
 server:
   shutdown: graceful
 
+springdoc:
+  api-docs:
+    path: /api/packs/v1/api-docs
+
 ---
 
 spring:

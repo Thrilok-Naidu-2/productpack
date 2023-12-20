@@ -10,12 +10,10 @@ import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 
-import java.sql.Date;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
-import static java.sql.Date.*;
 import static java.util.Date.from;
 
 public class ProductPackRepositoryImpl implements ProductPackSearchRepository {

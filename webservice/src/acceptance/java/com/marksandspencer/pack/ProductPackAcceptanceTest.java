@@ -79,7 +79,7 @@ public class ProductPackAcceptanceTest {
 
     private static final String BODY_POST_MALFORMED_PRODUCTID_JSON = "{\"productIds\": }\"X\"}";
 
-    private static final String errorMessageForMalformedJson = "JSON parse error: Unexpected character ('}' (code 125))";
+    private static final String ERROR_MESSAGE_FOR_MALFORMED_JSON= "JSON parse error: Unexpected character ('}' (code 125))";
 
     private final String message = "message";
 
@@ -168,14 +168,6 @@ public class ProductPackAcceptanceTest {
             productPackRepository.deleteAll(newlyCreatedProductPacks);
         }
     }
-//    Commenting this test as part of SB upgrade to 2.7.9 as we removed raml dependencies and task from our build.gradle files
-
-//    @Test
-//    public void shouldValidateRamlForApiConsole() {
-//        final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
-//        validationResults.forEach(validationResult -> System.out.println(validationResult));
-//        assertTrue(validationResults.isEmpty());
-//    }
 
     @Test
     public void shouldGetPacksByProductId() {
@@ -192,7 +184,7 @@ public class ProductPackAcceptanceTest {
 
         withParameter(PARAMETER_PRODUCT_ID, PRODUCT_ID_2);
 
-        final ValidatableResponse response = shouldNotGetPacksAndAssertSuccess(parameters);
+        shouldNotGetPacksAndAssertSuccess(parameters);
     }
 
     @Test
@@ -454,7 +446,7 @@ public class ProductPackAcceptanceTest {
         given().config(relaxedValidationConfig).contentType(ContentType.JSON)
                 .body(BODY_POST_MALFORMED_PRODUCTID_JSON)
                 .post(path).then().contentType(ContentType.JSON).statusCode(HttpStatus.SC_BAD_REQUEST)
-                .body(message, StringContains.containsString(errorMessageForMalformedJson))
+                .body(message, StringContains.containsString(ERROR_MESSAGE_FOR_MALFORMED_JSON))
                 .and().body(message, StringContains.containsString("Error Reference:"));
     }
 }

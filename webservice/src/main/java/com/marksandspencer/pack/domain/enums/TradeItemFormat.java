@@ -9,10 +9,10 @@ import com.marksandspencer.utils.logging.LoggingConstants;
 
 public enum TradeItemFormat implements EnumCustomConvertable {
 
-    InnerPack("InnerPack"),
-    OuterPack("OuterPack"),
-    DisplayPack("DisplayPack"),
-    NotDefined(LoggingConstants.STRING_NOT_DEFINED);
+    INNER_PACK("InnerPack"),
+    OUTER_PACK("OuterPack"),
+    DISPLAY_PACK("DisplayPack"),
+    NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
 
     private String value;
 

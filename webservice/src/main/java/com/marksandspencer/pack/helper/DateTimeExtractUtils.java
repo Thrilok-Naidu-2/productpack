@@ -15,6 +15,8 @@ import static org.apache.commons.lang3.StringUtils.isEmpty;
 
 public class DateTimeExtractUtils {
 
+    private DateTimeExtractUtils() {}
+
     public static Instant getInstantFromParsedDate(final String sinceUpdatedRegex) throws ValidationException {
         if (isEmpty(sinceUpdatedRegex)) {
             return null;

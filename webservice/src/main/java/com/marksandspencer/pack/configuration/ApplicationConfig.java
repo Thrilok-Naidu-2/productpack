@@ -92,14 +92,6 @@ public class ApplicationConfig implements WebMvcConfigurer {
         return tomcat;
     }
 
-//    @Bean
-//    public MongoCustomConversions customConversions(EnumToStringConverter enumToStringConverter, EnumConverterFactory enumConverterFactory) {
-//        List<Object> converterList = new ArrayList<>(2);
-//        converterList.add(enumToStringConverter);
-//        converterList.add(enumConverterFactory);
-//        return new MongoCustomConversions(converterList);
-//    }
-
     @Bean
     public MongoTemplate mongoTemplate(MongoDatabaseFactory mongoDbFactory, MongoMappingContext context,
                                        EnumToStringConverter enumToStringConverter,

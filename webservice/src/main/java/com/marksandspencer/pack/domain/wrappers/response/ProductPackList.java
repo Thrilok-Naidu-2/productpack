@@ -30,7 +30,7 @@ public class ProductPackList {
     }
 
     public PageImpl<ProductPack> getListing() {
-        final List<ProductPack> productPackListings = listing.getContent();
+        listing.getContent();
         return this.listing;
     }
 

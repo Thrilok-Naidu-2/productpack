@@ -52,7 +52,7 @@ public class ProductPackController {
 	@Operation(summary = "This will return productPack details of a Product searching by productId. ")
 	@RequestMapping(value = "/v1/details", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<ProductPacksList> getPacksByProductId(@RequestParam(value = "productId") final String productId) {
-		return new ResponseEntity(new ProductPacksList(productPackService.getPacksByProductId(productId)), HttpStatus.OK);
+		return new ResponseEntity<>(new ProductPacksList(productPackService.getPacksByProductId(productId)), HttpStatus.OK);
 	}
 	/**
 	 * Get Product pack based on packId.
@@ -64,7 +64,7 @@ public class ProductPackController {
 	@RequestMapping(value = "/v1/id/{packId}", method = RequestMethod.GET, produces = "application/json")
 	public ResponseEntity<ProductPack> getPackByPackId(@PathVariable("packId") final String packId) {
 		ProductPack productPack = productPackService.getPackByPackID(packId);
-		return new ResponseEntity(productPack, HttpStatus.OK);
+		return new ResponseEntity<>(productPack, HttpStatus.OK);
 	}
 	/**
 	 * Get Product Listing.
@@ -88,7 +88,7 @@ public class ProductPackController {
 															  @RequestParam(value = "updatedToDate", required = false) final String updatedToDate,
 															  @Parameter(description = "Available values : ClothingAndHome,Foods,Outlet")@RequestParam(value = "assortmentListType", required = false) final String assortmentListType
 	) {
-		return new ResponseEntity(new ProductPackList((PageImpl<ProductPack>) productPackService.getProductPacksListing(pageable, updatedFromDate, updatedToDate, assortmentListType)), HttpStatus.OK);
+		return new ResponseEntity<>(new ProductPackList((PageImpl<ProductPack>) productPackService.getProductPacksListing(pageable, updatedFromDate, updatedToDate, assortmentListType)), HttpStatus.OK);
 	}
 
 	@Operation(summary = "This will return productPack details for each productId submitted. ")

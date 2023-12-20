@@ -22,7 +22,9 @@ import java.util.UUID;
 @ControllerAdvice
 public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionHandler {
 
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+	public static final String ERROR_REFERENCE = "Error Reference: ";
+
+	private final Logger log = LoggerFactory.getLogger(this.getClass());
 
 	private static final String ERROR_LOG_FOR_INVALID_PACKID = " No enum constant com.marksandspencer.pack.domain.enums.TradeItemFormat";
 
@@ -63,7 +65,7 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 
 	@ExceptionHandler(MethodArgumentTypeMismatchException.class)
 	public ResponseEntity<MessageResponse> handleMethodArgumentTypeMismatchException(final Exception ex) {
-		String errorRef = "Error Reference: " + UUID.randomUUID();
+		String errorRef = ERROR_REFERENCE + UUID.randomUUID();
 		String methodName = ex.getMessage();
 		String invalidTypeInput = methodName.substring(methodName.indexOf("] for value ") + 12);
 		invalidTypeInput = invalidTypeInput.substring(0, invalidTypeInput.indexOf(";"));
@@ -77,8 +79,8 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 	}
 
 	private String logError(Exception ex) {
-		String errorRef = "Error Reference: " + UUID.randomUUID();
-		logger.error(errorRef, ex);
+		String errorRef = ERROR_REFERENCE + UUID.randomUUID();
+		log.error(errorRef, ex);
 		return errorRef;
 	}
 
@@ -90,7 +92,7 @@ public class RestResponseEntityExceptionHandler extends ResponseEntityExceptionH
 	}
 
 	private String logInfo(Exception ex) {
-		String infoRef = "Error Reference: " + UUID.randomUUID();
+		String infoRef = ERROR_REFERENCE + UUID.randomUUID();
 		logger.info(infoRef, ex);
 		return infoRef;
 	}

@@ -30,6 +30,8 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @TestPropertySource(properties = {"spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"})
 public class ExceptionAcceptanceTest {
 
+    public static final String MESSAGE = "message";
+
     private String baseUrl = "http://localhost:";
 
     @LocalServerPort
@@ -37,7 +39,7 @@ public class ExceptionAcceptanceTest {
 
     private String productPackServiceUri = "/api/packs/";
 
-    private static final String errorMessage = "test error message that should be output in response body";
+    private static final String ERROR_MESSAGE = "test error message that should be output in response body";
 
     private final RestAssuredConfig relaxedValidationConfig = RestAssured.config().sslConfig(new SSLConfig().relaxedHTTPSValidation());
 
@@ -47,7 +49,7 @@ public class ExceptionAcceptanceTest {
     @Test
     @DisplayName("Testing GET/will return  NoPackFoundException")
     public void testForNoPackFoundException() {
-        when(mockProductPackController.getPackByPackId(any())).thenThrow(new NoPackFoundException(errorMessage));
+        when(mockProductPackController.getPackByPackId(any())).thenThrow(new NoPackFoundException(ERROR_MESSAGE));
         final String path = baseUrl + port + productPackServiceUri + "v1/id/000000060546445003O01";
         RestAssured.given()
                 .config(relaxedValidationConfig)
@@ -56,14 +58,14 @@ public class ExceptionAcceptanceTest {
                 .then()
                 .contentType(ContentType.JSON)
                 .statusCode(HttpStatus.SC_NOT_FOUND)
-                .body("message", containsString(errorMessage));
+                .body(MESSAGE, containsString(ERROR_MESSAGE));
 
     }
 
     @Test
     @DisplayName("Testing GET/will return  ValidationException")
     public void testForValidationException() {
-        when(mockProductPackController.getPacksByProductIds(any(), any())).thenThrow(new ValidationException(errorMessage));
+        when(mockProductPackController.getPacksByProductIds(any(), any())).thenThrow(new ValidationException(ERROR_MESSAGE));
         final String path = baseUrl + port + productPackServiceUri + "v1/ids";
         String productId = "000000060546445003";
         RestAssured.given()
@@ -77,14 +79,14 @@ public class ExceptionAcceptanceTest {
                 .then()
                 .contentType(ContentType.JSON)
                 .statusCode(HttpStatus.SC_BAD_REQUEST)
-                .body("message", containsString(errorMessage));
+                .body(MESSAGE, containsString(ERROR_MESSAGE));
 
     }
 
     @Test
     @DisplayName("Testing GET/will return  ValidationException")
     public void testForServerException() {
-        when(mockProductPackController.getPacksByProductIds(any(), any())).thenThrow(new ServerException(errorMessage));
+        when(mockProductPackController.getPacksByProductIds(any(), any())).thenThrow(new ServerException(ERROR_MESSAGE));
         final String path = baseUrl + port + productPackServiceUri + "v1/ids";
         String productId = "000000060546445003";
         RestAssured.given()
@@ -98,7 +100,7 @@ public class ExceptionAcceptanceTest {
                 .then()
                 .contentType(ContentType.JSON)
                 .statusCode(HttpStatus.SC_INTERNAL_SERVER_ERROR)
-                .body("message", containsString(errorMessage));
+                .body(MESSAGE, containsString(ERROR_MESSAGE));
 
     }
 

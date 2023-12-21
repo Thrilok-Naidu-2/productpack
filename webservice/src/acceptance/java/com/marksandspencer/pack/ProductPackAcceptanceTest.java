@@ -79,7 +79,7 @@ public class ProductPackAcceptanceTest {
 
     private static final String BODY_POST_MALFORMED_PRODUCTID_JSON = "{\"productIds\": }\"X\"}";
 
-    private static final String ERROR_MESSAGE_FOR_MALFORMED_JSON= "JSON parse error: Unexpected character ('}' (code 125))";
+    private static final String ERROR_MESSAGE_FOR_MALFORMED_JSON = "JSON parse error: Unexpected character ('}' (code 125))";
 
     private final String message = "message";
 

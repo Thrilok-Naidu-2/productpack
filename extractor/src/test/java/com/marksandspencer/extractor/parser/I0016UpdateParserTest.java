@@ -62,28 +62,28 @@ public class I0016UpdateParserTest {
 
 	@Test
 	public void shouldSetProductPack() {
-		final I0016Message sapMessage = createSapMessageForPack(ProductPackConstants.UoM_DIS);
+		final I0016Message sapMessage = createSapMessageForPack(ProductPackConstants.UOM_DIS);
 		final List<ProductPack> resultProductPackList = i0016UpdateParser.parseMessageToProductPack(sapMessage);
 		validateProductPackRequiredAttributes(resultProductPackList);
 	}
 
 	@Test
 	public void shouldNotSetProductPackWhereUoMIsKG() {
-		final I0016Message sapMessage = createSapMessageForPack(ProductPackConstants.UoM_KG);
+		final I0016Message sapMessage = createSapMessageForPack(ProductPackConstants.UOM_KG);
 		final List<ProductPack> resultProductPackList = i0016UpdateParser.parseMessageToProductPack(sapMessage);
 		assertThat(resultProductPackList, IsEmptyCollection.empty());
 	}
 
 	@Test
 	public void shouldNotSetProductPackWhereUoMIsEA() {
-		final I0016Message sapMessage = createSapMessageForPack(ProductPackConstants.UoM_EA);
+		final I0016Message sapMessage = createSapMessageForPack(ProductPackConstants.UOM_EA);
 		final List<ProductPack> resultProductPackList = i0016UpdateParser.parseMessageToProductPack(sapMessage);
 		assertThat(resultProductPackList, IsEmptyCollection.empty());
 	}
 
 	@Test
 	public void shouldNotSetProductPackWhereUoMIsPOR() {
-		final I0016Message sapMessage = createSapMessageForPack(ProductPackConstants.UoM_POR);
+		final I0016Message sapMessage = createSapMessageForPack(ProductPackConstants.UOM_POR);
 		final List<ProductPack> resultProductPackList = i0016UpdateParser.parseMessageToProductPack(sapMessage);
 		assertThat(resultProductPackList, IsEmptyCollection.empty());
 	}
@@ -129,21 +129,21 @@ public class I0016UpdateParserTest {
 
 	@Test
 	public void shouldNotSetPackIdForProductWhereUoMIsKG() {
-		final I0016Message sapMessage = createSapMessageForPack(ProductPackConstants.UoM_KG);
+		final I0016Message sapMessage = createSapMessageForPack(ProductPackConstants.UOM_KG);
 		final List<ProductPack> resultProductPackList = i0016UpdateParser.parseMessageToProductPack(sapMessage);
 		assertThat(resultProductPackList, IsEmptyCollection.empty());
 	}
 
 	@Test
 	public void shouldNotSetPackIdForProductWhereUoMIsEA() {
-		final I0016Message sapMessage = createSapMessageForPack(ProductPackConstants.UoM_EA);
+		final I0016Message sapMessage = createSapMessageForPack(ProductPackConstants.UOM_EA);
 		final List<ProductPack> resultProductPackList = i0016UpdateParser.parseMessageToProductPack(sapMessage);
 		assertThat(resultProductPackList, IsEmptyCollection.empty());
 	}
 
 	@Test
 	public void shouldNotSetPackIdForProductWhereUoMIsPOR() {
-		final I0016Message sapMessage = createSapMessageForPack(ProductPackConstants.UoM_POR);
+		final I0016Message sapMessage = createSapMessageForPack(ProductPackConstants.UOM_POR);
 		final List<ProductPack> resultProductPackList = i0016UpdateParser.parseMessageToProductPack(sapMessage);
 		assertThat(resultProductPackList, IsEmptyCollection.empty());
 	}

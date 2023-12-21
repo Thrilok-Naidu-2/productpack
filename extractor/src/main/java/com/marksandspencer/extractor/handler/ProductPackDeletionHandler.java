@@ -52,9 +52,9 @@ public class ProductPackDeletionHandler {
 	private void deleteProductPack(final String id) {
 		try {
 			productPackRepository.deleteByProductId(id);
-			logger.info("ProductPack with productID: " + id + " deleted successfully");
+			logger.info("ProductPack with productID: {} deleted successfully" , id);
 		} catch (Exception e) {
-			logger.error("ProductPack with productID: " + id + " was not deleted successfully", e);
+			logger.error("ProductPack with productID: {} was not deleted successfully", id, e);
 		}
 	}
 

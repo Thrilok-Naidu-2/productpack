@@ -83,8 +83,6 @@ public class MessageProcessingAcceptanceTest {
 
     private final FilteredProductPack.FilteredIdWithReason filteredIdWithReason = new FilteredProductPack.FilteredIdWithReason();
 
-    private final List<ProductMessage> messages = new ArrayList<>();
-
     private final List<ProductMessage> messagesPack = new ArrayList<>();
 
     private final List<ProductPack> productPacks = new ArrayList<>();
@@ -94,8 +92,6 @@ public class MessageProcessingAcceptanceTest {
     private static final String BARCODE_NOT_FOUND = "Article has no barcode.";
 
     private static final String NOT_VALID_ARTICLE = "Article number is not valid.";
-
-    private static final String CATEGORY_MISMATCH = "Article category mismatch.";
 
     @BeforeAll
     public static void beforeAll() {
@@ -297,12 +293,6 @@ public class MessageProcessingAcceptanceTest {
         final String fileContents = FileUtils.readFile(FILE_NAME_SAMPLE_FILTERED_ARTICLE);
         final I0016Message i0016Message = getI0016FromMessage(fileContents);
         return i0016Message.getPayload().getArticleHeader().getArticle().get(position);
-    }
-
-    private void assertTimeBetween(Instant time, Instant startTime, Instant endTime) {
-        assertNotNull(time);
-        assertFalse(time.isBefore(startTime));
-        assertFalse(time.isAfter(endTime));
     }
 
     private class ProductMessage {

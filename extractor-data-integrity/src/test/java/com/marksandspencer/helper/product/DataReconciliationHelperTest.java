@@ -1,6 +1,8 @@
 package com.marksandspencer.helper.product;
 
+import org.jetbrains.annotations.NotNull;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.function.Executable;
 
 import java.io.IOException;
 import java.text.ParseException;
@@ -93,13 +95,18 @@ public class DataReconciliationHelperTest {
 
 	@Test
 	public void testGetInstantForDateTimeIfDateTimeIsCorrectValue() {
-		assertEquals(DataReconciliationHelper.getInstantForDateTime(DATE_TIME_STRING_1, DATETIME_PATTERN).toString(), TIMESTAMP);
+		assertEquals(TIMESTAMP, DataReconciliationHelper.getInstantForDateTime(DATE_TIME_STRING_1, DATETIME_PATTERN).toString());
 	}
 
 	@Test
 	public void testGetInstantForDateTimeIThrowExceptionForWrongDate() {
-		Throwable exception = assertThrows(DateTimeParseException.class, () -> DataReconciliationHelper.getInstantForDateTime("11.11.2011 11.11:11", DATETIME_PATTERN).toString());
+		Throwable exception = assertThrows(DateTimeParseException.class, getExecutable());
 		assertEquals("Text '11.11.2011 11.11:11' could not be parsed at index 13", exception.getMessage());
+	}
+
+	@NotNull
+	private Executable getExecutable() {
+		return () -> DataReconciliationHelper.getInstantForDateTime("11.11.2011 11.11:11", DATETIME_PATTERN).toString();
 	}
 
 	@Test

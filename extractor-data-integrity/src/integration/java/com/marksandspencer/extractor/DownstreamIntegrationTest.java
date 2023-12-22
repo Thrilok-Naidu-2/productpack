@@ -12,8 +12,6 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.extension.ExtendWith;
 import io.confluent.ksql.api.client.KsqlObject;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -51,8 +49,6 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @TestPropertySource(properties = {"spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}"})
 public class DownstreamIntegrationTest {
 
-    private final Logger logger = LoggerFactory.getLogger(this.getClass());
-
     @Value("${kafka.topic}")
     private String topic;
 
@@ -68,7 +64,7 @@ public class DownstreamIntegrationTest {
     @Autowired
     Client client;
 
-    private static KafkaTemplate<DataIntegrityResult, String> template;
+    private KafkaTemplate<DataIntegrityResult, String> template;
 
     private List<DataIntegrityResult> dataIntegrityResults;
 
@@ -94,7 +90,7 @@ public class DownstreamIntegrationTest {
     }
 
     @BeforeAll
-    public void setUpData() throws Exception {
+    public void setUpData() throws InterruptedException {
 
         List<KsqlObject> rows = Arrays.asList(
                 new KsqlObject().put(ID, "1").put(IDOC, "0000004278072246").put(PRODUCTID, "000000021124272001").put(PACKID, "000000021124272001DIS"),

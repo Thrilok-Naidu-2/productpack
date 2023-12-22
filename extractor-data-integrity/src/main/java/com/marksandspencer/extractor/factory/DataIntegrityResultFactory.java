@@ -15,17 +15,15 @@ import java.util.List;
 
 public class DataIntegrityResultFactory {
 
-    private static final String VARIANT_PRODUCT_CATEGORY = "02";
+    private DataIntegrityResultFactory(){}
 
     private static final String SOURCE_TRANSACTION_ID = "0000001260934274";
 
-    private static final String DATA_INTEGRITY_ID = "0000001972329534";
+    public static final String DD_MM_YYYY_HH_MM_SS = "dd.MM.yyyy HH:mm:ss";
 
-    private static final String INTERFACE_NAME = "I0882";
+    public static final Instant startTime = DataReconciliationHelper.getInstantForDateTime("12.09.2018 00:00:00", DD_MM_YYYY_HH_MM_SS);
 
-    public static final Instant startTime = DataReconciliationHelper.getInstantForDateTime("12.09.2018 00:00:00", "dd.MM.yyyy HH:mm:ss");
-
-    public static final Instant endTime = DataReconciliationHelper.getInstantForDateTime("13.09.2018 01:00:00", "dd.MM.yyyy HH:mm:ss");
+    public static final Instant endTime = DataReconciliationHelper.getInstantForDateTime("13.09.2018 01:00:00", DD_MM_YYYY_HH_MM_SS);
 
     public static List<DataIntegrityResult> createDataIntegrityResultsList() {
 
@@ -39,8 +37,8 @@ public class DataIntegrityResultFactory {
     private static DataIntegrityResult createDataIntegrityResult(String iDocType, String idocNum) {
 
         DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
-        dataIntegrityResult.setStartTime(DataReconciliationHelper.getInstantForDateTime("04.07.2018 00:00:00", "dd.MM.yyyy HH:mm:ss"));
-        dataIntegrityResult.setEndTime(DataReconciliationHelper.getInstantForDateTime("04.07.2018 01:00:00", "dd.MM.yyyy HH:mm:ss"));
+        dataIntegrityResult.setStartTime(DataReconciliationHelper.getInstantForDateTime("04.07.2018 00:00:00", DD_MM_YYYY_HH_MM_SS));
+        dataIntegrityResult.setEndTime(DataReconciliationHelper.getInstantForDateTime("04.07.2018 01:00:00", DD_MM_YYYY_HH_MM_SS));
         dataIntegrityResult.setSourceTransactionId(iDocType + "_" + idocNum);
         return dataIntegrityResult;
 

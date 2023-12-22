@@ -4,8 +4,6 @@ import com.marksandspencer.extractor.domain.enums.AssortmentListType;
 import com.marksandspencer.extractor.domain.event.ProductPack;
 import com.marksandspencer.extractor.domain.kafka.ProductPackConstants;
 import com.marksandspencer.extractor.domain.kafka.RawProductPackEvent;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -13,9 +11,6 @@ import static org.apache.commons.lang3.StringUtils.isBlank;
 
 @Component
 public class ProductPackHandler {
-
-    private final Logger logger = LoggerFactory.getLogger(this.getClass());
-
 
     @Autowired
     private EventCreationHandler eventCreationHandler;

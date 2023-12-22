@@ -8,6 +8,8 @@ import java.time.Instant;
 
 public class ProductPackOutputEventFactory {
 
+    private ProductPackOutputEventFactory(){}
+
     private static final String SOURCE_PATH = "/api/packs/v1";
 
     private static final String GET_PACK_PATH = "/api/packs/v1/id/";

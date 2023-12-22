@@ -15,6 +15,8 @@ import java.util.Map;
 @Component
 public class PackFactory {
 
+    private PackFactory(){}
+
     private static final String DEFAULT_PRODUCT_ID = "000000020026058002";
 
     private static final String DEFAULT_PACK_ID = "000000020026058002DIS";

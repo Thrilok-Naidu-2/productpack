@@ -101,17 +101,13 @@ public abstract class AbstractProductPackExtractIntegrationTest {
 
     protected static final String TEST_UOM_NAME = "DIS";
 
-    private static final String RAML_FOLDER_PATH = "contract/raml-deref/";
-
-    private static final String[] SCHEMA_EXTENSIONS = {"schema.json"};
-
     private static final String APPLICATION_NAME = "Application-Name";
 
     private static final String TEST_HEADER = "Test";
 
-    private static final String blobName = "productpack.json";
+    private static final String BLOB_NAME = "productpack.json";
 
-    private static final String zippedBlobName = "productpack.json.gz";
+    private static final String ZIPPED_BLOB_NAME = "productpack.json.gz";
 
     private String baseUrl = "http://localhost:";
 
@@ -155,14 +151,6 @@ public abstract class AbstractProductPackExtractIntegrationTest {
         ensureStatusEmpty();
         clearUpTestFixure();
     }
-
-    //Commented as part of SB upgrade to 2.7.9
-//    @Test
-//    public void shouldValidateRamlForApiConsole() {
-//        final List<String> validationResults = RamlValidator.validateRamlForApiConsole(RAML_FOLDER_PATH, "api.raml", SCHEMA_EXTENSIONS);
-//        validationResults.forEach(validationResult -> System.out.println(validationResult));
-//        assertTrue(validationResults.isEmpty());
-//    }
 
     @Test
     public void shouldStartExtractionWhenFirstExtract() {
@@ -254,20 +242,21 @@ public abstract class AbstractProductPackExtractIntegrationTest {
                         .statusCode(HTTP_CODE_OK)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(EXTRACT_CONTENT_SCHEMA_JSON));
 
-        ProductPack[] productPacks =
+        ProductPack[] actualProductPacks =
                 blobContent
                         .defaultParser(Parser.JSON) //need to specify the JSON parser explicitly because the response comes back as application/octet-stream
                         .extract().as(ProductPack[].class);
 
         Collection<ProductPack> expectedProductPacks = getExpectedProductPacks();
 
-        assertThat(productPacks.length, is(expectedProductPacks.size()));
+        assertThat(actualProductPacks.length, is(expectedProductPacks.size()));
         final String missMatchBetweenResultAndExpected = "Expected productPacks missing from results";
-        assertTrue(asList(productPacks).containsAll(expectedProductPacks), missMatchBetweenResultAndExpected);
+        assertTrue(asList(actualProductPacks).containsAll(expectedProductPacks), missMatchBetweenResultAndExpected);
         try {
             TimeUnit.SECONDS.sleep(200);
         } catch (InterruptedException e) {
             e.printStackTrace();
+            Thread.currentThread().interrupt();
         }
         verify(appender, atLeastOnce()).doAppend(captor.capture());
         final String expectedWarning = "DataExtract pods is Running";
@@ -322,8 +311,8 @@ public abstract class AbstractProductPackExtractIntegrationTest {
     private void givenExtractStarted() {
         ensureStatusEmpty();
         DataExtractStatus dataExtractStatus  = new DataExtractStatus(getExtractName(), getCurrentTime(), STARTED, getRequestPath(), null, null);
-        dataExtractStatus.setBlobName(blobName);
-        dataExtractStatus.setZippedBlobName(zippedBlobName);
+        dataExtractStatus.setBlobName(BLOB_NAME);
+        dataExtractStatus.setZippedBlobName(ZIPPED_BLOB_NAME);
         dataExtractStatusRepository.save(dataExtractStatus);
     }
 
@@ -358,6 +347,7 @@ public abstract class AbstractProductPackExtractIntegrationTest {
                 final String failMessage = "Waiting for extraction completion has been interrupted unexpectedly.";
                 e.printStackTrace();
                 fail(failMessage);
+                Thread.currentThread().interrupt();
             }
 
             DataExtractStatus dataExtractStatus  = dataExtractStatusRepository.findByExtractNameAndExtractUrl(getExtractName(), getRequestPath());

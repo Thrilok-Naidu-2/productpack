@@ -120,10 +120,8 @@ public class ResponseBuilder {
         OngoingResponse response = null;
         final Instant startedAt = dataExtractStatus.getExtractTime().truncatedTo(ChronoUnit.MILLIS);
         final Instant expectedAt = dataExtractTimeUtils.getExpectedTime(startedAt).truncatedTo(ChronoUnit.MILLIS);
-        final Instant heartbeat = dataExtractStatus.getHeartbeat();
-        final String transactionId = dataExtractStatus.getTransactionId();
         if (StringUtils.equals(dataExtractStatus.getExtractName() , EXTRACT_STATUS_NAME)) {
-            response = (OngoingResponse) getProductPackExtractResponse( dataExtractStatus , extractStatus , ONGOING_STATUS , startedAt , heartbeat , expectedAt, null);
+            response = (OngoingResponse) getProductPackExtractResponse( dataExtractStatus , extractStatus , ONGOING_STATUS , startedAt  , expectedAt, null);
         }
 
         return response;
@@ -132,12 +130,11 @@ public class ResponseBuilder {
     private CompletedResponse createCompletedResponse(final DataExtractStatus dataExtractStatus) {
         final Instant createdAt = dataExtractStatus.getExtractTime().truncatedTo(ChronoUnit.MILLIS);
         final Instant expiresAt = dataExtractTimeUtils.getExpiryTime(createdAt).truncatedTo(ChronoUnit.MILLIS);
-        final Instant heartbeat = dataExtractStatus.getHeartbeat();
         return (CompletedResponse) getProductPackExtractResponse( dataExtractStatus , null ,
-                COMPLETED_STATUS , createdAt , heartbeat , null, expiresAt);
+                COMPLETED_STATUS , createdAt  , null, expiresAt);
     }
 
-    private DataExtractResponse getProductPackExtractResponse(final DataExtractStatus dataExtractStatus , final ExtractStatus extractStatus , final String responseType , final Instant startedAt , final Instant heartbeat, final Instant expectedAt , final Instant expiresAt) {
+    private DataExtractResponse getProductPackExtractResponse(final DataExtractStatus dataExtractStatus , final ExtractStatus extractStatus , final String responseType , final Instant startedAt , final Instant expectedAt , final Instant expiresAt) {
         final String uncompressedSharedAccessUrl = dataExtractUtils.getSharedAccessUrl(dataExtractStatus.getBlobName());
         final String zippedSharedAccessUrl = dataExtractUtils.getSharedAccessUrl(dataExtractStatus.getZippedBlobName());
         final String transactionId = dataExtractStatus.getTransactionId();

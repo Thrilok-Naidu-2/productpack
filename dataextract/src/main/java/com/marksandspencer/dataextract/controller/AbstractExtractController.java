@@ -52,7 +52,9 @@ public abstract class AbstractExtractController {
     public ResponseEntity<DataExtractResponse> handleApplicationHeaderMissing(ApplicationNameHeaderMissing exception) {
         UUID uuid = UUID.randomUUID();
 
-        logger.info(APPLICATION_NAME_MISSING + uuid, exception);
+        String message = APPLICATION_NAME_MISSING + uuid;
+
+        logger.info(message, exception);
 
         DataExtractResponse dataExtractResponse = responseBuilder.createErrorResponse(APPLICATION_NAME_MISSING);
 
@@ -63,7 +65,7 @@ public abstract class AbstractExtractController {
     public ResponseEntity<DataExtractResponse> genericExceptionHandler(Throwable throwable) {
         UUID uuid = UUID.randomUUID();
 
-        logger.error("Caught by generic exception handler. Reference: " + uuid, throwable);
+        logger.error("Caught by generic exception handler. Reference: {}" , uuid, throwable);
 
         DataExtractResponse dataExtractResponse = responseBuilder.createErrorResponse(ERROR_MESSAGE_HEAD + uuid);
 

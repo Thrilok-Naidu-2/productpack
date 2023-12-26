@@ -19,9 +19,7 @@ public class LoggerInterceptor implements HandlerInterceptor {
             throws Exception {
         String header = request.getHeader("Application-Name");
         if (header == null) {
-            logger.info("Application-Name header is missing in request {} URI {}", request.getRequestURI());
-            //Not enabling the below error message as of now. Details in Jira - MFS-1000
-            //throw new ApplicationNameHeaderMissing("Application Name is missing in Request Header");
+            logger.info("Application-Name header is missing in request URI {}", request.getRequestURI());
         } else {
             logger.info("Application-Name is {} from request header for the URI {}",
                     header, request.getRequestURI());
@@ -32,12 +30,14 @@ public class LoggerInterceptor implements HandlerInterceptor {
     @Override
     public void postHandle(HttpServletRequest request, HttpServletResponse response, Object handler,
                            ModelAndView modelAndView) throws Exception {
+        /*Provide Implementation to this method based on the requirement*/
 
     }
 
     @Override
     public void afterCompletion(HttpServletRequest request, HttpServletResponse response, Object handler,
                                 Exception ex) throws Exception {
+        /*Provide Implementation to this method based on the requirement*/
 
     }
 }

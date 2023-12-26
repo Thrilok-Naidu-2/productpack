@@ -31,7 +31,7 @@ public class ProductPackExtractController extends AbstractExtractController {
         return getDataExtract(request);
     }
 
-    private ResponseEntity getDataExtract(HttpServletRequest request) {
+    private ResponseEntity<DataExtractResponse> getDataExtract(HttpServletRequest request) {
         final ProductPackRequest productPackRequest =  productPackRequestBuilder
                 .url(getRequestUrl(request))
                 .build();

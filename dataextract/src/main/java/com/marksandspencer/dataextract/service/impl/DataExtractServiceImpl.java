@@ -98,7 +98,7 @@ public class DataExtractServiceImpl implements DataExtractService {
     private void triggerDataExtract(final ProductPackRequest productPackRequest, final DataExtractStatus dataExtractStatus) {
         logger.debug("Starting azure client");
         DynamicPodAppProperties dataExtractVariables = dataExtractHelper.populateDataExtractVariables(productPackRequest, dataExtractStatus.getId(), this.appUuidKey, dataExtractStatus.getTransactionId());
-        KubernetesParameters customisedKubeParameters = getCustomisedKubeParameter(productPackRequest);
+        KubernetesParameters customisedKubeParameters = getCustomisedKubeParameter();
         kubernetesPodService.createKubernetesPod(dataExtractVariables, customisedKubeParameters, Arrays.asList(this.appUuidKey), this.appUuidKey);
         executor.execute(() -> {
                     do {
@@ -124,7 +124,7 @@ public class DataExtractServiceImpl implements DataExtractService {
 
     }
 
-    private KubernetesParameters getCustomisedKubeParameter(final ProductPackRequest productPackRequest) {
+    private KubernetesParameters getCustomisedKubeParameter() {
         StringBuilder podNameBuilder = new StringBuilder();
         podNameBuilder.append(this.kubernetesParameters.getPodName());
 

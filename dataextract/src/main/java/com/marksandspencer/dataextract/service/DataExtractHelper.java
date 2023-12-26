@@ -9,8 +9,6 @@ import com.marksandspencer.dataextract.configuration.KafkaConfig;
 import com.marksandspencer.utils.serverless.domain.DynamicPodAppProperties;
 
 import static com.marksandspencer.utils.logging.LoggingConstants.SELECTED_MDC_KEYS_FOR_THREADS;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -26,8 +24,6 @@ public class DataExtractHelper {
 	private DataExtractUtils dataExtractUtils;
 
 	private KafkaConfig kafkaConfig;
-
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
 	public DataExtractHelper(final DataExtractStatusHelper statusHelper, final BlobAccountConfig blobAccountConfig, final DatabaseConfig databaseConfig,
 							 final DataExtractUtils dataExtractUtils, KafkaConfig kafkaConfig) {

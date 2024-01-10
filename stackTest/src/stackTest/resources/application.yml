@@ -2,16 +2,32 @@ spring:
   data:
     mongodb:
       collectionName: product-pack-v5
+  kafka:
+    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+    sourceTopic: gts-integ-intsvcs-a2645-i0016_product-fromsap
+    destinationTopic: gts-es-ds-a2030-product_pack-full_doc_events
+    group: pp_stackTest-consumer
+    concurrency: 2
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: 1
+      compression-type: gzip
+      buffer-memory: 33554432
+      properties:
+        max.request.size: 25000000
+    properties:
+      security:
+        protocol: SASL_SSL
+      sasl:
+        mechanism: PLAIN
+        jaas:
+          config: org.apache.kafka.common.security.plain.PlainLoginModule required username='${spring.confluentkafka.api_key}' password='${spring.confluentkafka.secret}';
+wait:
+  time: 15
+
 productpack:
   packendpoint: https://productpack-service-eun.ies.apps.mnscorpdev.net
-mq:
-  host: a2esa101-dev.ets.apps.mnscorpdev.net
-  queue-manager: A2ESA101
-  channel: ETS.APP.SVRCONN
-  receive-timeout: 10000
-  port: 9414
-  username: admin
-  queue: MS_AZ.ARTICLE_DISTR_CDF_I0016.ERQ
-  sSLCipherSuite: TLS_RSA_WITH_AES_256_CBC_SHA256
-wait:
-  time: 30
+
+stackTest:
+  deploymentNames: productpack-service-event-generator-all-n,productpack-service-extractor-n,productpack-service-mongowatcher-n,productpack-service-webservice-n

@@ -11,6 +11,7 @@ import com.marksandspencer.stack.helper.HttpUtils;
 import com.marksandspencer.stack.repository.ProductPackRepository;
 import com.marksandspencer.test.utils.stacktest.KubePodStatusCheck;
 import com.marksandspencer.test.utils.stacktest.EventsOutputCheck;
+import io.kubernetes.client.util.KubeConfig;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
 import org.apache.kafka.clients.consumer.Consumer;
@@ -140,7 +141,7 @@ public class StackTestPacks {
     @BeforeAll
     public  void setUpEnvVars() throws IOException, InterruptedException {
         //If you have java version lower than 11.0.8 comment the podStatusCheck() function to avoid SSL error at runtime in local
-        //kubePodStatusCheck.podStatusCheck(KubeConfig.loadKubeConfig(new FileReader(System.getenv("DEV_KUBE_CONFIG_PATH"))),deploymentNames,namespace);
+        kubePodStatusCheck.podStatusCheck(KubeConfig.loadKubeConfig(new FileReader(System.getenv("DEV_KUBE_CONFIG_PATH"))),deploymentNames,namespace);
     }
 
     @BeforeEach

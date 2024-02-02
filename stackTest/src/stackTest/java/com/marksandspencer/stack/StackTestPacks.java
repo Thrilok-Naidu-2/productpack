@@ -2,14 +2,22 @@ package com.marksandspencer.stack;
 
 
 import com.fasterxml.jackson.databind.JsonNode;
-import com.ibm.mq.jms.MQQueueConnectionFactory;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.marksandspencer.stack.domain.event.ProductPackEvent;
 import com.marksandspencer.stack.configuration.ApplicationConfig;
-import com.marksandspencer.stack.configuration.MqPrimaryConfig;
 import com.marksandspencer.stack.domain.ProductPackPlaceholder;
+import com.marksandspencer.stack.domain.enums.AssortmentListType;
 import com.marksandspencer.stack.helper.HttpUtils;
 import com.marksandspencer.stack.repository.ProductPackRepository;
+import com.marksandspencer.test.utils.stacktest.KubePodStatusCheck;
+import com.marksandspencer.test.utils.stacktest.EventsOutputCheck;
+import io.kubernetes.client.util.KubeConfig;
 import org.apache.http.HttpResponse;
 import org.apache.http.auth.AuthenticationException;
+import org.apache.kafka.clients.consumer.Consumer;
+import org.apache.kafka.clients.consumer.ConsumerRecords;
+import org.apache.kafka.clients.producer.ProducerRecord;
+import org.apache.kafka.common.TopicPartition;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Assertions;
@@ -19,39 +27,47 @@ import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import org.springframework.http.HttpStatus;
-import org.springframework.jms.core.JmsTemplate;
+import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.w3c.dom.Document;
 import org.xml.sax.SAXException;
 import org.json.JSONException;
+import static com.marksandspencer.stack.helper.FileUtils.*;
+import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromObject;
 import static io.restassured.module.jsv.JsonSchemaValidator.matchesJsonSchemaInClasspath;
 
 
 import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.transform.TransformerException;
+import java.io.FileReader;
 import java.io.IOException;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
-import java.util.Optional;
+import java.util.*;
+import java.util.concurrent.ExecutionException;
 
-import static com.marksandspencer.stack.helper.FileUtils.getJsonFromFile;
-import static com.marksandspencer.stack.helper.FileUtils.getDocumentFromFile;
-import static com.marksandspencer.stack.helper.FileUtils.serialize;
+
+
 import static com.marksandspencer.stack.helper.JsonUtil.getJsonFromHttpResponse;
 import static org.hamcrest.MatcherAssert.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @ExtendWith(SpringExtension.class)
 @DirtiesContext
-@SpringBootTest(classes = {ApplicationConfig.class, MqPrimaryConfig.class})
+@SpringBootTest(classes = {ApplicationConfig.class})
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class StackTestPacks {
 
+    private static final String EXPECTED_IDOC_NO = "0000000011600593";
 
     private static final String EXPECTED_RESULT_PACK_JSON_FILENAME = "expected_result_packs.json";
 
@@ -67,16 +83,24 @@ public class StackTestPacks {
 
     private static final int POLLING_INTERVAL_MS = 1000;
 
+    private static final String OUTPUT_EVENT_SCHEMA = "output-event-schema.json";
+
     private static final String OUTPUT_SCHEMA = "contract/raml/responses/get-product-packs-200.schema.json";
 
     @Value("${wait.time}")
     private int waitTime;
 
-    @Autowired
-    private ApplicationConfig applicationConfig;
+    @Value("#{'${stackTest.deploymentNames}'.split(',')}")
+    private List<String> deploymentNames;
+
+    @Value("${spring.kafka.sourceTopic}")
+    private String sourceTopic;
+
+    @Value("${spring.kafka.destinationTopic}")
+    private String destinationTopic;
 
     @Autowired
-    private JmsTemplate jmsTemplate;
+    private ApplicationConfig applicationConfig;
 
     @Autowired
     private ProductPackRepository productPackRepository;
@@ -85,7 +109,22 @@ public class StackTestPacks {
     private HttpUtils httpUtils;
 
     @Autowired
-    private MQQueueConnectionFactory mqQueueConnectionFactory;
+    private Consumer<String, String> consumer;
+
+    private String namespace = "esi-dev";
+
+    private final KafkaTemplate<String, String> kafkaTemplate;
+
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
+
+    private KubePodStatusCheck kubePodStatusCheck = new KubePodStatusCheck();
+
+    private EventsOutputCheck eventsOutputCheck = new EventsOutputCheck();
+
+    @Autowired
+    public StackTestPacks(KafkaTemplate<String, String> kafkaTemplate) {
+        this.kafkaTemplate = kafkaTemplate;
+    }
 
     private String baseApiPath;
 
@@ -100,8 +139,9 @@ public class StackTestPacks {
     private static final String SCHEMA_ERROR = "Response Schema mismatch";
 
     @BeforeAll
-    public static void setUpEnvVars() {
-        System.setProperty("com.ibm.mq.cfg.useIBMCipherMappings", "false");
+    public  void setUpEnvVars() throws IOException, InterruptedException {
+        //If you have java version lower than 11.0.8 comment the podStatusCheck() function to avoid SSL error at runtime in local
+        kubePodStatusCheck.podStatusCheck(KubeConfig.loadKubeConfig(new FileReader(System.getenv("DEV_KUBE_CONFIG_PATH"))),deploymentNames,namespace);
     }
 
     @BeforeEach
@@ -116,16 +156,45 @@ public class StackTestPacks {
     }
 
     @Test
-    public void shouldGetProductPackWhenMessageIsPushedToMQ() throws Exception {
+    public void shouldGetProductPackWhenMessageIsPushedToKafka() throws ParserConfigurationException, IOException, SAXException, ExecutionException, InterruptedException, TransformerException, JSONException, AuthenticationException {
         useXmlFromFile(MESSAGE_XML_FILENAME);
         expectPackFromFile(EXPECTED_RESULT_PACK_JSON_FILENAME);
-
         assertExpectedPackNotInDatabase();
-
-        sendToMQ();
+        putMessageToKafka();
+        pollKafkaTopicAndAssertEventData(eventsOutputCheck.checkForEventOutput(consumer,destinationTopic,5,15000,true));
         pollRequests(PACK_PATH_ID + "?" + FIELD_ID +  "=" + expectedProductId);
 
         assertResponseAsExpected();
+    }
+
+    private void pollKafkaTopicAndAssertEventData(final ConsumerRecords<String, String> receivedProductPackEvent) throws InterruptedException, IOException, JSONException {
+        assertNotNull(receivedProductPackEvent.records(new TopicPartition(destinationTopic, 0)).get(0), "Product Event not sent");
+        ProductPackEvent productPackEventData = new ObjectMapper().readValue(receivedProductPackEvent.records(new TopicPartition(destinationTopic, 0)).get(receivedProductPackEvent.count()-1).value(), ProductPackEvent.class);
+        assertEventData(productPackEventData);
+    }
+
+    private void assertEventData(ProductPackEvent productPackEvent) throws JSONException {
+
+        testOutputEventSchema(productPackEvent);
+        assertNotNull(productPackEvent.getData());
+        assertEquals(EXPECTED_IDOC_NO, productPackEvent.getIdoc());
+        assertEquals(AssortmentListType.C_AND_H, productPackEvent.getData().getAssortmentListType());
+    }
+
+    private void testOutputEventSchema(ProductPackEvent productPackEvent) throws JSONException {
+
+        final JsonNode eventOutputJson = getJsonNodeFromObject(productPackEvent);
+        assertThat(SCHEMA_ERROR, eventOutputJson.toString(), matchesJsonSchemaInClasspath(OUTPUT_EVENT_SCHEMA));
+    }
+
+    private void putMessageToKafka() throws ExecutionException, InterruptedException, TransformerException {
+        try {
+            ProducerRecord<String, String> producerRecord = new ProducerRecord<>(sourceTopic,0,null, serialize(document));
+            kafkaTemplate.send(producerRecord);
+            kafkaTemplate.flush();
+        } catch (Exception exception) {
+            throw exception;
+        }
     }
 
     private void expectFromFile(final String fileName) {
@@ -141,21 +210,16 @@ public class StackTestPacks {
         document = getDocumentFromFile(fileName);
     }
 
-    private void sendToMQ() throws TransformerException {
-        final String message = serialize(document);
-        jmsTemplate.send(session -> session.createTextMessage(message));
-    }
-
     private void pollRequests(final String path) throws InterruptedException, AuthenticationException, IOException {
         Instant start = getCurrentTime();
         Instant expired = start.plus(waitTime, ChronoUnit.SECONDS);
 
-        System.out.println("Asleep");
+        logger.info("Asleep");
         while (!isSuccessfulResponse() && expired.isAfter(getCurrentTime())) {
             sendRequest(path);
             Thread.sleep(POLLING_INTERVAL_MS);
         }
-        System.out.println("Awake");
+        logger.info("Awake");
     }
 
     private Instant getCurrentTime() {
@@ -198,7 +262,7 @@ public class StackTestPacks {
     private void assertExpectedPackNotInDatabase() {
         Optional<ProductPackPlaceholder> pack = productPackRepository.findById(expectedProductId);
         if (pack.isPresent()) {
-            System.out.println("WARNING: Product Pack ID '" + pack.get().getPackId() + "' left in db, probably from previous failed test. This should not have happened, please investigate the reason... Deleting now ...");
+            logger.info("WARNING: Product Pack ID '{}' left in db, probably from previous failed test. This should not have happened, please investigate the reason... Deleting now ...", pack.get().getPackId());
             productPackRepository.deleteById(expectedProductId);
         }
         pack = productPackRepository.findById(expectedProductId);

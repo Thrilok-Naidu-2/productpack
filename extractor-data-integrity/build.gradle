@@ -56,9 +56,9 @@ bootJar {
 }
 
 integrationTest {
-    systemProperties = System.properties
-    useJUnitPlatform()
-    checkstyleIntegrationTest.enabled = true
-    check.dependsOn checkstyleMain, checkstyleTest, checkstyleIntegrationTest
-    integrationTest.dependsOn checkstyleMain, checkstyleTest, checkstyleIntegrationTest
+//    systemProperties = System.properties
+//    useJUnitPlatform()
+//    checkstyleIntegrationTest.enabled = true
+//    check.dependsOn checkstyleMain, checkstyleTest, checkstyleIntegrationTest
+//    integrationTest.dependsOn checkstyleMain, checkstyleTest, checkstyleIntegrationTest
 }

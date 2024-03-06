@@ -97,7 +97,7 @@ jobs:
                         -f ${{env.SERVICE_NAME}}-service-${{env.APP_NAME}} -m ${{env.APP_TYPE}} -k $REPO_MANAGER_SECRET -a "${{env.mongowatcher-credentials}}" \
                         -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}/deployment.yaml)" -l v2 -n esi-stage
         env:
-          REPO_MANAGER_SECRET: ${{env.outputs.pat-github}}
+          REPO_MANAGER_SECRET: ${{env.pat-github}}
           KUBECONFIG_SECRET: ${{env.aks-kubeconfig-dev0001-esi-stage}}
           APP_VERSION: ${{steps.get-deploy-version.outputs.current_version}}
 

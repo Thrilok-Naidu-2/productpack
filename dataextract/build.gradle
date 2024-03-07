@@ -36,11 +36,6 @@ dependencies {
 
 bootJar {
     enabled = false
-    jvmArgs(
-
-            '--add-opens=java.base/java.net=ALL-UNNAMED',
-            '--add-opens=java.base/java.time=ALL-UNNAMED'
-    )
 }
 
 bootRun {

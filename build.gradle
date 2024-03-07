@@ -35,7 +35,7 @@ configure(subprojects.findAll {!it.name.isEmpty() }){
     apply plugin: "org.springframework.boot"
 
 
-    sourceCompatibility = JavaVersion.VERSION_17
+    sourceCompatibility = JavaVersion.VERSION_11
 
     dependencies {
         implementation "org.springframework.boot:spring-boot-autoconfigure"
@@ -126,7 +126,7 @@ configure(subprojects.findAll {it.name !in ["stackTest"] }){
 
     jib {
         from {
-            image = "gcr.io/distroless/java17-debian12:latest"
+            image = "gcr.io/distroless/java11-debian11:latest"
         }
         to {
             image = "${registry}/${rootProject.name}-${name}"

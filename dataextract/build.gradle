@@ -41,19 +41,11 @@ bootJar {
 bootRun {
     // This line loads all command line arguments into gradle
     systemProperties = System.properties
-    jvmArgs(
-            '--add-opens=java.base/java.net=ALL-UNNAMED',
-            '--add-opens=java.base/java.time=ALL-UNNAMED'
-    )
 }
 
 
 integrationTest {
     systemProperties = System.properties
-    jvmArgs(
-            '--add-opens=java.base/java.net=ALL-UNNAMED',
-            '--add-opens=java.base/java.time=ALL-UNNAMED'
-    )
     useJUnitPlatform()
     checkstyleIntegrationTest.enabled = true
     check.dependsOn checkstyleMain, checkstyleTest, checkstyleIntegrationTest

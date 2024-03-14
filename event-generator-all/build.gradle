@@ -35,7 +35,7 @@ dependencies {
     runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
 
     acceptanceTestImplementation "io.rest-assured:json-schema-validator"
-    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.1604"
+    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.16"
 }
 
 bootJar {

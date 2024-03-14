@@ -38,6 +38,12 @@ bootJar {
     enabled = false
 }
 
+bootRun {
+    // This line loads all command line arguments into gradle
+    systemProperties = System.properties
+}
+
+
 integrationTest {
     systemProperties = System.properties
     useJUnitPlatform()

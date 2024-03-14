@@ -101,7 +101,7 @@ jobs:
                         -j "$(cat git-whisks-repo/infra/helm/common-helm/values/${{env.SERVICE_NAME}}-service/${{env.APP_NAME}}/deployment.yaml)" -l v2 -n esi-prod
 
         env:
-          REPO_MANAGER_SECRET: ${{env.outputs.pat-github}}
+          REPO_MANAGER_SECRET: ${{env.pat-github}}
           KUBECONFIG_SECRET: ${{env.aks-kubeconfig-prod0001-esi-prod}}
           APP_VERSION: ${{steps.get-current-version.outputs.current_version}}
 

@@ -24,7 +24,7 @@ public class KafkaMessageParser {
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
     public I0882Message unmarshal(final ConsumerRecord<?, ?> consumerRecord) {
-        I0882Message i0882Message = null;
+        I0882Message i0882Message = new I0882Message();
         try {
             MDC.put("transactionId", UUID.randomUUID().toString());
             MDC.put("offset", Objects.toString(consumerRecord.offset()));

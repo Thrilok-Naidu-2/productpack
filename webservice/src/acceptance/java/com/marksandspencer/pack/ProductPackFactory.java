@@ -15,6 +15,16 @@ public class ProductPackFactory {
 
     public static final String PACK_ID = "123123123123123123";
 
+    public static final String HEIGHT = "70.000";
+
+    public static final String NET_WEIGHT = "100.00";
+
+    public static final String GROSS_WEIGHT = "108.00";
+
+    public static final String UPC = "29333080";
+
+    private ProductPackFactory() {}
+
 
     public static List<ProductPack> getProductPacksList() {
 
@@ -30,26 +40,21 @@ public class ProductPackFactory {
         final ProductPack.PackVersion packVersionOne = new ProductPack.PackVersion();
         packVersionOne.setVersion(0);
         packVersionOne.setDepth("180.000");
-        packVersionOne.setHeight("70.000");
+        packVersionOne.setHeight(HEIGHT);
         packVersionOne.setWidth("90.000");
         packVersionOne.setUnitsOfDimension("MMT");
-        packVersionOne.setNetWeight("100.00");
-        packVersionOne.setGrossWeight("108.00");
+        packVersionOne.setNetWeight(NET_WEIGHT);
+        packVersionOne.setGrossWeight(GROSS_WEIGHT);
         packVersionOne.setUnitsOfWeight("GRM");
         packVersionOne.setVolume("73728000.00");
         packVersionOne.setUnitsOfVolume("MMQ");
         final ProductPack.Barcodes barcodesOne = new ProductPack.Barcodes();
-        final List<String> gTINListOne = new ArrayList<>();
-        gTINListOne.add("12312312312312");
-        gTINListOne.add("00000000000031");
-        gTINListOne.add("45645645645645");
-        gTINListOne.add("00000000000032");
-        barcodesOne.setOuterPackGtin(gTINListOne);
+        barcodesOne.setOuterPackGtin(getgTINList());
         packVersionOne.setBarCodes(barcodesOne);
         packVersionListOne.add(packVersionOne);
         list_one.setPackVersion(packVersionListOne);
         ProductPack.BarcodesEnum barcodesEnumOne = new ProductPack.BarcodesEnum();
-        barcodesEnumOne.setUpc("29333080");
+        barcodesEnumOne.setUpc(UPC);
         list_one.setBarcodes(barcodesEnumOne);
 
         final ProductPack list_two = new ProductPack();
@@ -62,32 +67,36 @@ public class ProductPackFactory {
         final ProductPack.PackVersion packVersionTwo = new ProductPack.PackVersion();
         packVersionTwo.setVersion(1);
         packVersionTwo.setDepth("190.000");
-        packVersionTwo.setHeight("70.000");
+        packVersionTwo.setHeight(HEIGHT);
         packVersionTwo.setWidth("100.000");
         packVersionTwo.setUnitsOfDimension("MMT");
-        packVersionTwo.setNetWeight("100.00");
-        packVersionTwo.setGrossWeight("108.00");
+        packVersionTwo.setNetWeight(NET_WEIGHT);
+        packVersionTwo.setGrossWeight(GROSS_WEIGHT);
         packVersionTwo.setUnitsOfWeight("KGM");
         packVersionTwo.setVolume("73728.00");
         packVersionTwo.setUnitsOfVolume("MMQ");
         final ProductPack.Barcodes barcodesTwo = new ProductPack.Barcodes();
-        final List<String> gTINListTwo = new ArrayList<>();
-        gTINListOne.add("12312312312312");
-        gTINListOne.add("00000000000031");
-        gTINListOne.add("45645645645645");
-        gTINListOne.add("00000000000032");
-        barcodesTwo.setOuterPackGtin(gTINListTwo);
+        barcodesTwo.setOuterPackGtin(getgTINList());
         packVersionTwo.setBarCodes(barcodesTwo);
         packVersionListTwo.add(packVersionTwo);
         list_two.setPackVersion(packVersionListTwo);
         ProductPack.BarcodesEnum barcodesEnumTwo = new ProductPack.BarcodesEnum();
-        barcodesEnumTwo.setUpc("29333080");
+        barcodesEnumTwo.setUpc(UPC);
         list_two.setBarcodes(barcodesEnumTwo);
 
         productPacks.add(list_one);
         productPacks.add(list_two);
 
         return productPacks;
+    }
+
+    public static List<String> getgTINList() {
+        final List<String> gTINList = new ArrayList<>();
+        gTINList.add("12312312312312");
+        gTINList.add("00000000000031");
+        gTINList.add("45645645645645");
+        gTINList.add("00000000000032");
+        return gTINList;
     }
 
     /**
@@ -118,27 +127,22 @@ public class ProductPackFactory {
         final ProductPack.PackVersion packVersions = new ProductPack.PackVersion();
         packVersions.setVersion(0);
         packVersions.setDepth("180.000");
-        packVersions.setHeight("70.000");
+        packVersions.setHeight(HEIGHT);
         packVersions.setWidth("90.000");
         packVersions.setUnitsOfDimension("MMT");
-        packVersions.setNetWeight("100.00");
-        packVersions.setGrossWeight("108.00");
+        packVersions.setNetWeight(NET_WEIGHT);
+        packVersions.setGrossWeight(GROSS_WEIGHT);
         packVersions.setUnitsOfWeight("GRM");
         packVersions.setVolume("73728000.00");
         packVersions.setUnitsOfVolume("MMQ");
         final ProductPack.Barcodes barcodes = new ProductPack.Barcodes();
-        final List<String> gTINList = new ArrayList<>();
-        gTINList.add("12312312312312");
-        gTINList.add("00000000000031");
-        gTINList.add("45645645645645");
-        gTINList.add("00000000000032");
         barcodes.setBarcodeByType(getBacrcodeByType());
-        barcodes.setOuterPackGtin(gTINList);
+        barcodes.setOuterPackGtin(getgTINList());
         packVersions.setBarCodes(barcodes);
         packVersion.add(packVersions);
         productPack.setPackVersion(packVersion);
         ProductPack.BarcodesEnum barcodesEnum = new ProductPack.BarcodesEnum();
-        barcodesEnum.setUpc("29333080");
+        barcodesEnum.setUpc(UPC);
         productPack.setBarcodes(barcodesEnum);
         return productPack;
     }

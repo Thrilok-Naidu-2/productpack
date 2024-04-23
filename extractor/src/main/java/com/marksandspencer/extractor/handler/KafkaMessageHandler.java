@@ -22,9 +22,9 @@ public class KafkaMessageHandler {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public void process(final ConsumerRecord<?, ?> record) {
+    public void process(final ConsumerRecord<?, ?> consumerRecord) {
         try {
-            I0016Message i0016Message = kafkaMessageParser.unmarshal(record);
+            I0016Message i0016Message = kafkaMessageParser.unmarshal(consumerRecord);
             process(i0016Message);
         } catch (Exception e) {
             logger.warn("Message Processing Failed", e);

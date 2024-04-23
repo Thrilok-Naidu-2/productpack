@@ -10,10 +10,11 @@ import org.springframework.data.mongodb.core.MongoTemplate;
 import org.springframework.data.mongodb.core.query.Criteria;
 import org.springframework.data.mongodb.core.query.Query;
 
-import java.sql.Date;
 import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
+
+import static java.util.Date.from;
 
 public class ProductPackRepositoryImpl implements ProductPackSearchRepository {
 
@@ -32,11 +33,11 @@ public class ProductPackRepositoryImpl implements ProductPackSearchRepository {
     public Page<ProductPack> listProductPackByLastUpdatedSourceAndAssortmentListType(Optional<Instant> updatedFrom, final Optional<Instant> updatedTo, Optional<String> assortmentListType, final Pageable pageable) {
         Criteria criteria = new Criteria();
         if (updatedFrom.isPresent() && updatedTo.isPresent()) {
-            criteria = criteria.where(FIELD_LAST_UPDATE_SOURCE).gte(Date.from(updatedFrom.get())).lte(Date.from(updatedTo.get()));
+            criteria = Criteria.where(FIELD_LAST_UPDATE_SOURCE).gte(from(updatedFrom.get())).lte(from(updatedTo.get()));
         } else if (updatedFrom.isPresent()) {
-            criteria = criteria.and(FIELD_LAST_UPDATE_SOURCE).gte(Date.from(updatedFrom.get()));
+            criteria = criteria.and(FIELD_LAST_UPDATE_SOURCE).gte(from(updatedFrom.get()));
         } else if (updatedTo.isPresent()) {
-            criteria = criteria.and(FIELD_LAST_UPDATE_SOURCE).lte(Date.from(updatedTo.get()));
+            criteria = criteria.and(FIELD_LAST_UPDATE_SOURCE).lte(from(updatedTo.get()));
         }
         if (assortmentListType.isPresent()) {
             criteria = criteria.and(FIELD_ASSORTMENT_LIST_TYPE).is(assortmentListType.get());

@@ -8,7 +8,6 @@ import com.marksandspencer.pack.exception.NoPackFoundException;
 import com.marksandspencer.pack.helper.DateTimeExtractUtils;
 import com.marksandspencer.pack.repository.ProductPackRepository;
 import com.marksandspencer.pack.service.ProductPackService;
-import com.marksandspencer.pack.validation.ValidationService;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -26,14 +25,11 @@ public class ProductPackServiceImpl implements ProductPackService {
 
     private final ProductPackRepository productPackRepository;
 
-    private ValidationService productPackServiceValidation;
-
     private static final String PUNCTUATIONS = ".*";
 
 
-    public ProductPackServiceImpl(ProductPackRepository productPackRepository, ValidationService productPackServiceValidation) {
+    public ProductPackServiceImpl(ProductPackRepository productPackRepository) {
         this.productPackRepository = productPackRepository;
-        this.productPackServiceValidation = productPackServiceValidation;
     }
 
     @Override

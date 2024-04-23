@@ -74,7 +74,7 @@ public class ProductPackServiceTest {
 
     @BeforeEach
     public void setup() {
-        productPackService = new ProductPackServiceImpl(productPackRepository, productPackValidationService );
+        productPackService = new ProductPackServiceImpl(productPackRepository);
     }
 
 

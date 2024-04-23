@@ -1,5 +1,6 @@
 package com.marksandspencer.extractor.logging;
 
+
 import org.slf4j.Logger;
 
 public class Tracer {
@@ -17,23 +18,28 @@ public class Tracer {
     }
 
     public void start(String message) {
-        logger.info(startMessage(message));
+        String msg = startMessage(message);
+        logger.info(msg);
     }
 
     public void debugStart(String message) {
-        logger.debug(startMessage(message));
+        String msg = startMessage(message);
+        logger.debug(msg);
     }
 
     public void end(String message) {
-        logger.info(endMessage(message));
+        String msg = endMessage(message);
+        logger.info(msg);
     }
 
     public void debugEnd(String message) {
-        logger.debug(endMessage(message));
+        String msg = endMessage(message);
+        logger.debug(msg);
     }
 
     public void failed(String message, Exception exception) {
-        logger.error(failedMessage(message), exception);
+        String msg = failedMessage(message);
+        logger.error(msg, exception);
     }
 
     private String startMessage(String message) {

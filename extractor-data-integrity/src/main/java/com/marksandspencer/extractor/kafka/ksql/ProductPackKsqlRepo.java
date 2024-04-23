@@ -59,8 +59,9 @@ public class ProductPackKsqlRepo {
 
         } catch (Exception e) {
             logger.error("Event recon failed", e);
+            Thread.currentThread().interrupt();
         }
-        logger.info("Valid streamDataMap size:" + streamDataMap1.size());
+        logger.info("Valid streamDataMap size:{}" , streamDataMap1.size());
         return streamDataMap1;
     }
 

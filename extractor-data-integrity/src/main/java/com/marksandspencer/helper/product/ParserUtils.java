@@ -7,6 +7,8 @@ import com.marksandspencer.extractor.domain.kafka.I0882Message;
  */
 public class ParserUtils {
 
+    private ParserUtils(){}
+
     public static final String SALES_SET = "10-Sales set";
 
     public static final String SINGLE_ARTICLE = "00-Single article";

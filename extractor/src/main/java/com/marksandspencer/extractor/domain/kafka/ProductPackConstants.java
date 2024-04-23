@@ -11,6 +11,8 @@ import java.util.Map;
 
 public class ProductPackConstants {
 
+    private ProductPackConstants(){}
+
     public static final Map<String, AssortmentListType> assortmentListTypeMap;
 
     public static final List<String> STATUS_CODES_AVAILABLE = new ArrayList<>(Arrays.asList("03", "04", "05", "06", "07"));
@@ -28,17 +30,17 @@ public class ProductPackConstants {
         assortmentListTypeMap = Collections.unmodifiableMap(assortmentListTypes);
     }
 
-    public static final String UoM_KG = "KG";
+    public static final String UOM_KG = "KG";
 
-    public static final String UoM_EA = "EA";
+    public static final String UOM_EA = "EA";
 
-    public static final String UoM_POR = "POR";
+    public static final String UOM_POR = "POR";
 
-    public static final String UoM_DIS = "DIS";
+    public static final String UOM_DIS = "DIS";
 
-    public static final String UoM_OUTER = "O(.*)";
+    public static final String UOM_OUTER = "O(.*)";
 
-    public static final String UoM_INNER = "I(.*)";
+    public static final String UOM_INNER = "I(.*)";
 
     public static final List<String> INTL_ARTICLE_NO_CAT_LIST =  new ArrayList<>(Arrays.asList("ZW", "ZX", "ZY", "ZZ", "ZU"));  // Added for MFS-4130
 

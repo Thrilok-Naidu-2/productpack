@@ -8,6 +8,8 @@ import java.util.Collections;
 
 public class ProductPackConstants {
 
+    private ProductPackConstants(){}
+
     public static final Map<String, AssortmentListType> assortmentListTypeMap;
 
     static {

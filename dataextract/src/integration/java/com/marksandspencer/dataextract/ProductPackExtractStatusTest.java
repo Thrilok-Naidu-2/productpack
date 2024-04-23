@@ -8,7 +8,6 @@ import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.logging.ProductPackLoggingConstants;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.repository.ProductPackRepository;
-import io.restassured.response.ValidatableResponse;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -84,16 +83,16 @@ public class ProductPackExtractStatusTest {
 	@Test
 	public void shouldAlertWhenPodFails() {
 
-		final ValidatableResponse body =
-				when()
-						.get(retailRequestUrl)
-						.then()
-						.statusCode(HTTP_CODE_ACCEPTED);
+		when()
+				.get(retailRequestUrl)
+				.then()
+				.statusCode(HTTP_CODE_ACCEPTED);
 
 		try {
 			TimeUnit.SECONDS.sleep(185);
 		} catch (InterruptedException e) {
 			e.printStackTrace();
+			Thread.currentThread().interrupt();
 		}
 
 		verify(appender, atLeastOnce()).doAppend(captor.capture());

@@ -33,14 +33,15 @@ public class KafkaMessageSender {
 			logger.info("Sending Event Message to Kafka: message='{}' to topic='{}'", productPackEvent, topic);
 			ProducerRecord<String, ProductPackEvent> producerRecord = new ProducerRecord<>(topic, productPackEvent);
 			producerRecord.headers().add("assortmentListType", productPackEvent.getData().getAssortmentListType().value().getBytes());
-			Future<SendResult<String, ProductPackEvent>> record = kafkaTemplate.send(producerRecord);
-			RecordMetadata metadata = record.get().getRecordMetadata();
-			logger.info("Recording partition: {}, offset: {} , topic: {}",  metadata.partition(), metadata.offset() , metadata.topic());
-			logger.info("event generated successfully for productPack Id: {}, IDoc no: {}, offset: {}, topic: {}", productPackEvent.getData().getPackID(), productPackEvent.getIdoc(), metadata.offset(), metadata.topic());
+			Future<SendResult<String, ProductPackEvent>> producedRecord = kafkaTemplate.send(producerRecord);
+			RecordMetadata metadata = producedRecord.get().getRecordMetadata();
+			if (logger.isInfoEnabled()) {
+				logger.info("Recording partition: {}, offset: {} , topic: {}", metadata.partition(), metadata.offset(), metadata.topic());
+				logger.info("event generated successfully for productPack Id: {}, IDoc no: {}, offset: {}, topic: {}", productPackEvent.getData().getPackID(), productPackEvent.getIdoc(), metadata.offset(), metadata.topic());
+			}
 			kafkaTemplate.flush();
 		} catch (Exception exception) {
 			logger.error("Kafka event generation failed for productPack Id: " + productPackEvent.getData().getPackID() + ", IDoc no: " + productPackEvent.getIdoc() + " with exception: " + exception.getMessage());
-			throw exception;
 		}
 		return productPackEvent;
 	}

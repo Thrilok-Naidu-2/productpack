@@ -23,21 +23,21 @@ public class KafkaMessageParser {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public I0882Message unmarshal(final ConsumerRecord<?, ?> record) {
+    public I0882Message unmarshal(final ConsumerRecord<?, ?> consumerRecord) {
+        I0882Message i0882Message = new I0882Message();
         try {
             MDC.put("transactionId", UUID.randomUUID().toString());
-            MDC.put("offset", Objects.toString(record.offset()));
+            MDC.put("offset", Objects.toString(consumerRecord.offset()));
             logger.info("Reading message from Kafka");
-            I0882Message i0882Message = unmarshal((String) record.value());
+            i0882Message = unmarshal((String) consumerRecord.value());
             logger.info("Message successfully read from Kafka");
             return i0882Message;
         } catch (KafkaException e) {
             logger.error("Kafka Exception Error", e);
-            throw e;
         } catch (Exception e) {
             logger.error("Message unsuccessfully read from Kafka due to invalid XML.", e);
-            throw e;
         }
+        return i0882Message;
     }
 
     public I0882Message unmarshal(final String xml) {

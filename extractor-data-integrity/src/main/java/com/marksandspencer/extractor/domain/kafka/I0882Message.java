@@ -16,6 +16,8 @@ public class I0882Message {
         this.payload = message.payload;
     }
 
+    public I0882Message() {}
+
     @XStreamAlias("Payload")
     private Payload payload;
 

@@ -3,7 +3,6 @@ package com.marksandspencer.extractor;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.enums.AssortmentListType;
-import com.marksandspencer.extractor.domain.kafka.RawProductPackEvent;
 import com.marksandspencer.extractor.domain.event.ProductPackEvent;
 import com.marksandspencer.extractor.factory.events.ProductPackOutputEventFactory;
 import com.marksandspencer.extractor.kafka.Listener;
@@ -37,9 +36,7 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 import java.io.IOException;
 import java.time.Duration;
-import java.util.ArrayList;
 import java.util.Collections;
-import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 import static com.marksandspencer.utils.json.util.JsonUtil.getJsonNodeFromObject;
@@ -93,8 +90,6 @@ public class MessageProcessingAcceptanceTest  {
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    private final List<RawProductPackEvent> messages = new ArrayList<>();
-
 
     @BeforeEach
     public void setUp() {
@@ -103,40 +98,40 @@ public class MessageProcessingAcceptanceTest  {
 
     @Test
     public void shouldSendProductPackEvent() throws Exception {
-
         Consumer<String, String> consumer = KAFKA_CONTAINER_EXTENSION.createConsumer();
         consumer.subscribe(Collections.singletonList(productPackOutputEventTopic));
-
         final String packInputEvent = FileUtils.readFile(SAMPLE_INPUT_EVENT);
-        putMessageOnKafka(topic, packInputEvent);
-        productPackListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
-        Thread.sleep(1000);
+        try {
+            putMessageOnKafka(topic, packInputEvent);
+            productPackListener.getLatch().await(kafkaTimeout, TimeUnit.MILLISECONDS);
+            Thread.sleep(1000);
 
-        int pollTryCount = 0;
-        while (true) {
-            final ConsumerRecords<String, String> receivedPOEvent = consumer.poll(Duration.ofMillis(1000));
-            if (receivedPOEvent.count() == 0) {
-                pollTryCount++;
-                if (pollTryCount > 5) {
-                    logger.info("Failing the testcase as there are no records polled from consumer");
-                    assertEquals(false , receivedPOEvent.isEmpty());
+            int pollTryCount = 0;
+            while (true) {
+                final ConsumerRecords<String, String> receivedPOEvent = consumer.poll(Duration.ofMillis(1000));
+                if (receivedPOEvent.count() == 0) {
+                    pollTryCount++;
+                    if (pollTryCount > 5) {
+                        logger.info("Failing the testcase as there are no records polled from consumer");
+                        assertEquals(false, receivedPOEvent.isEmpty());
+                        break;
+                    }
+                    continue;
+                }
+                if (receivedPOEvent.count() > 0) {
+                    assertEquals(receivedPOEvent.isEmpty(), false);
+                    pollKafkaTopicAndAssertEventData(receivedPOEvent);
+                    consumer.commitAsync();
                     break;
                 }
-                continue;
-            }
-            if (receivedPOEvent.count() > 0) {
-                assertEquals(receivedPOEvent.isEmpty(), false);
-                pollKafkaTopicAndAssertEventData(receivedPOEvent);
-                consumer.commitAsync();
-                break;
-            }
 
+            }
+        } finally {
+            consumer.close();
         }
-
-        consumer.close();
     }
 
-    private void putMessageOnKafka(final String topic, final String message) throws Exception {
+    private void putMessageOnKafka(final String topic, final String message) throws InterruptedException {
         Thread.sleep(5000);
         KAFKA_CONTAINER_EXTENSION.runProducer(topic, message);
     }

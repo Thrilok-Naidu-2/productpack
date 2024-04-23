@@ -37,9 +37,9 @@ public class FilteredProductPackScheduler {
         List<String> sourceTransactionIds = results.stream().map((result -> result.getIdocNo())).collect(Collectors.toList());
         if (!CollectionUtils.isEmpty(results)) {
             filteredProductPackRepository.deleteAll(results);
-            logger.debug("List of deleted filtered document by scheduler: " + sourceTransactionIds);
+            logger.debug("List of deleted filtered document by scheduler: {}" , sourceTransactionIds);
         } else {
-            logger.debug("There is no document to delete for scheduler : " + sourceTransactionIds);
+            logger.debug("There is no document to delete for scheduler : {}" , sourceTransactionIds);
         }
     }
 }

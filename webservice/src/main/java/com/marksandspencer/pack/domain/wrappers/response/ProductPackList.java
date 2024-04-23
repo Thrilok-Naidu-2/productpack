@@ -9,8 +9,6 @@ import com.fasterxml.jackson.annotation.JsonRootName;
 import com.marksandspencer.pack.domain.ProductPack;
 import org.springframework.data.domain.PageImpl;
 
-import java.util.List;
-
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder( {
         "listing"
@@ -30,7 +28,7 @@ public class ProductPackList {
     }
 
     public PageImpl<ProductPack> getListing() {
-        final List<ProductPack> productPackListings = listing.getContent();
+        listing.getContent();
         return this.listing;
     }
 

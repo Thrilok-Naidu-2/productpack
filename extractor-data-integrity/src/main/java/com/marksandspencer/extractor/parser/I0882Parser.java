@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.parser;
 import com.marksandspencer.extractor.constants.DataIntegrityConstants;
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
+import com.marksandspencer.extractor.exception.GenericProductPackException;
 import com.marksandspencer.extractor.processor.DataIntegrityProcessor;
 import com.marksandspencer.helper.product.DataReconciliationHelper;
 import com.marksandspencer.helper.product.ParserUtils;
@@ -59,16 +60,16 @@ public class I0882Parser {
         try {
             final I0882Message.MdHeader mdHeader = ParserUtils.getMdHeaderFromI0882Message(message);
             if (null == mdHeader) {
-                throw new Exception(DataIntegrityConstants.MSG_MD_HEADER_IS_NULL_OR_EMPTY);
+                throw new GenericProductPackException(DataIntegrityConstants.MSG_MD_HEADER_IS_NULL_OR_EMPTY);
             }
             if (!DataIntegrityConstants.ES_FRANCHISE_NAME.equals(mdHeader.getFranchiseName())) {
-                throw new Exception(DataIntegrityConstants.MSG_AS_FRANCHISE_NAME_INVALID);
+                throw new GenericProductPackException(DataIntegrityConstants.MSG_AS_FRANCHISE_NAME_INVALID);
             }
             Instant startTime = DataReconciliationHelper.getInstantForDateTime(mdHeader.getStartTime(), DATETIME_PATTERN);
             Instant endTime = DataReconciliationHelper.getInstantForDateTime(mdHeader.getEndTime(), DATETIME_PATTERN);
             Duration duration = Duration.between(startTime, endTime);
             if (duration.toMillis() < 0 || duration.toDays() > DataIntegrityConstants.MAX_NO_OF_DAYS_FOR_IGNORING) {
-                throw new Exception(DataIntegrityConstants.MSG_AS_DATE_RANGE_EXCEEDS_MAXIMUM_DAYS_OR_IS_INVALID);
+                throw new GenericProductPackException(DataIntegrityConstants.MSG_AS_DATE_RANGE_EXCEEDS_MAXIMUM_DAYS_OR_IS_INVALID);
             }
 
             if (!CollectionUtils.isEmpty(mdHeader.getMdInterfaces())) {
@@ -79,7 +80,7 @@ public class I0882Parser {
                     }
                 });
             } else {
-                throw new Exception(DataIntegrityConstants.MSG_MD_INTERFACE_IS_NULL_OR_EMPTY);
+                throw new GenericProductPackException(DataIntegrityConstants.MSG_MD_INTERFACE_IS_NULL_OR_EMPTY);
             }
             return dataIntegrityResults;
         } catch (Exception e) {
@@ -112,8 +113,7 @@ public class I0882Parser {
                 logger.warn("Ignoring message as interface type is not valid for product {} ", mdInterface.getInterfaceName());
             }
         } catch (Exception e) {
-            logger.error("Exception occured while processing Idoc " + sourceTransactionId + e);
-            throw e;
+            logger.error("Exception occurred while processing Idoc {}" , sourceTransactionId + e);
         } finally {
             MDC.remove(LOGGING_FIELD_START_TIME);
             MDC.remove(LOGGING_FIELD_END_TIME);

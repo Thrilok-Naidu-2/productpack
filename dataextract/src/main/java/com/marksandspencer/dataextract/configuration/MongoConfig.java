@@ -37,22 +37,6 @@ public class MongoConfig {
     public MongoClient mongoClient(final DatabaseConfig databaseConfig) {
         return MongoClients.create(mongoClientSettings(databaseConfig));
     }
-    /* @Bean
-    @Profile("integration")
-    public MongoTemplate mongoTemplate(MongoDatabaseFactory mongoDbFactory, MongoMappingContext context,
-                                       EnumToStringConverter enumToStringConverter,
-                                       EnumConverterFactory enumConverterFactory,
-                                       ProductPackEnumMapping enumMap) {
-
-        enumMap.initializeEnumValues();
-        MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDbFactory), context);
-        mappingMongoConverter.setCustomConversions(new CustomConversions(CustomConversions.StoreConversions.NONE, Arrays.asList(enumToStringConverter, enumConverterFactory)));
-
-        MongoTemplate mongoTemplate = new MongoTemplate(mongoDbFactory, mappingMongoConverter);
-        mappingMongoConverter.afterPropertiesSet();
-
-        return mongoTemplate;
-    }*/
 
     @Bean
     public MongoCustomConversions customConversions() {

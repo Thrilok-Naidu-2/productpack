@@ -17,8 +17,6 @@ import java.util.List;
 @Component
 public class ProductPackUpdateHandler {
 
-	private static final String LOGGING_FIELD_PRODUCTID = "productID";
-
 	private static final String LOGGING_FIELD_PACKID = "packID";
 
 	private final Logger logger = LoggerFactory.getLogger(this.getClass());
@@ -45,8 +43,7 @@ public class ProductPackUpdateHandler {
 		if (cmp == 0) {
 			logger.debug("Duplicate product pack");
 		}
-		return comparisonProductPackCreationTimestamp == null || (productPackCreationTimestamp != null
-				&& cmp >= 0);
+		return comparisonProductPackCreationTimestamp == null || (productPackCreationTimestamp != null && cmp >= 0);
 	}
 
 

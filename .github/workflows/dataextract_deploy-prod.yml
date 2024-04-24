@@ -2,7 +2,7 @@ name: productpack-service-dataextract-deploy-prod
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - 'dataextract/deployed-versions/prod.txt'
 

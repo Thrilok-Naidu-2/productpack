@@ -1,7 +1,6 @@
 package com.marksandspencer.pack.configuration;
 
 import ch.qos.logback.access.tomcat.LogbackValve;
-import com.marksandspencer.pack.helper.ProductPackEnumMapping;
 import com.marksandspencer.utils.enumconverters.EnumConverterFactory;
 import com.marksandspencer.utils.enumconverters.EnumToStringConverter;
 import com.marksandspencer.utils.logging.LoggingFilter;
@@ -13,11 +12,7 @@ import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.data.mongodb.MongoDatabaseFactory;
-import org.springframework.data.mongodb.core.MongoTemplate;
-import org.springframework.data.mongodb.core.convert.DefaultDbRefResolver;
-import org.springframework.data.mongodb.core.convert.MappingMongoConverter;
-import org.springframework.data.mongodb.core.mapping.MongoMappingContext;
+import org.springframework.data.mongodb.core.convert.MongoCustomConversions;
 import org.springframework.data.web.PageableHandlerMethodArgumentResolver;
 import org.springframework.data.web.config.EnableSpringDataWebSupport;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
@@ -26,6 +21,7 @@ import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -92,19 +88,13 @@ public class ApplicationConfig implements WebMvcConfigurer {
         return tomcat;
     }
 
+
     @Bean
-    public MongoTemplate mongoTemplate(MongoDatabaseFactory mongoDbFactory, MongoMappingContext context,
-                                       EnumToStringConverter enumToStringConverter,
-                                       EnumConverterFactory converterFactory, ProductPackEnumMapping enumMap) {
-
-        enumMap.initializeEnumValues();
-        MappingMongoConverter mappingMongoConverter = new MappingMongoConverter(new DefaultDbRefResolver(mongoDbFactory), context);
-
-
-        MongoTemplate mongoTemplate = new MongoTemplate(mongoDbFactory, mappingMongoConverter);
-        mappingMongoConverter.afterPropertiesSet();
-        return mongoTemplate;
-
+    public MongoCustomConversions customConversions(EnumToStringConverter enumToStringConverter, EnumConverterFactory enumConverterFactory) {
+        List<Object> converterList = new ArrayList<>(2);
+        converterList.add(enumToStringConverter);
+        converterList.add(enumConverterFactory);
+        return new MongoCustomConversions(converterList);
     }
 
 

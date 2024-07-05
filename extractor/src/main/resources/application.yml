@@ -97,7 +97,7 @@ spring:
       port: 27017
 
   kafka:
-    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+    bootstrap-servers: lkc-38p82m-g3m1vp.northeurope.azure.glb.confluent.cloud:9092
     properties:
       security:
         protocol: SASL_SSL
@@ -106,7 +106,7 @@ spring:
 
 
 kafka:
-  topic: gts-es-ds-i0016-pvt
+  topic: gts-integ-intsvcs-a2645-i0016_product-fromsap_dev
   group: gts-es-ds-productpack_ext_i0016-consumer
   handler:
     baseProductUrl: productpack-service.dev.platform.mnscorp.net

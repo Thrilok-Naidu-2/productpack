@@ -19,10 +19,6 @@ jar {
     }
 }
 
-sonarqube {
-    tasks.acceptanceTest.enabled(false)
-}
-
 dependencies {
 
 
@@ -30,7 +26,9 @@ dependencies {
     implementation "com.fasterxml.jackson.core:jackson-databind"
     implementation "org.apache.commons:commons-lang3"
     implementation "org.springframework.kafka:spring-kafka"
-    implementation "com.marksandspencer:common-utils:2.7.18"
+    implementation ("com.marksandspencer:common-utils:3.0.13") {
+        exclude group: 'org.codehaus.groovy', module: 'groovy'
+    }
     implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     implementation "com.thoughtworks.xstream:xstream:1.4.20"
 
@@ -38,7 +36,12 @@ dependencies {
     runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
 
     testImplementation "com.github.java-json-tools:json-schema-validator:2.2.14"
-    acceptanceTestImplementation "com.marksandspencer:common-test-utils:2.7.1604"
+    testImplementation "org.mockito:mockito-junit-jupiter:5.12.0"
+    acceptanceTestImplementation ("com.marksandspencer:common-test-utils:3.0.13") {
+        exclude group: 'io.confluent.ksql', module: 'ksqldb-api-client'
+        exclude group: 'io.confluent.ksql', module: 'ksqldb-udf'
+        exclude group: 'io.rest-assured', module: 'rest-assured'
+    }
 
 }
 
@@ -46,10 +49,28 @@ bootJar {
     enabled = false
 }
 
-acceptanceTest {
+acceptanceTest{
+    onlyIf {
+        gradle.startParameter.taskNames.contains('acceptanceTest')
+    }
     systemProperties = System.properties
     useJUnitPlatform()
     checkstyleAcceptanceTest.enabled = true
     check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
     acceptanceTest.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
 }
+
+tasks.named('sonarqube'){
+    configure {
+        dependsOn -= tasks.named('acceptanceTest')
+    }
+}
+
+gradle.taskGraph.whenReady { taskGraph ->
+    if (taskGraph.hasTask(':sonarqube')) {
+        tasks.sonarqube.configure {
+            dependsOn -= tasks.acceptanceTest
+        }
+    }
+}
+

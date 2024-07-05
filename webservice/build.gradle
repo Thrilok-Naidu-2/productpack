@@ -54,7 +54,7 @@ bootJar {
 
 
 acceptanceTest {
-        onlyIf {
+    onlyIf {
         gradle.startParameter.taskNames.contains('acceptanceTest')
     }
     systemProperties = System.properties

@@ -24,7 +24,7 @@ dependencies {
     implementation "org.springframework.boot:spring-boot-starter-data-mongodb"
     implementation "org.springframework.boot:spring-boot-starter-web"
 
-    implementation "com.marksandspencer:common-utils:3.3.101"
+    implementation "com.marksandspencer:common-utils:3.3.103"
     implementation "com.marksandspencer:blob-framework:1.0.8"
 
     integrationTestImplementation "io.rest-assured:json-schema-validator"

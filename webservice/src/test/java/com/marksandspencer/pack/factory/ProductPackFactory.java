@@ -5,6 +5,8 @@ import com.marksandspencer.pack.domain.ProductPack;
 import com.marksandspencer.pack.domain.enums.BarcodeType;
 import com.marksandspencer.pack.domain.enums.TradeItemFormat;
 import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -162,7 +164,19 @@ public class ProductPackFactory {
         List<ProductPack> productPackListings = getProductPacksList();
 
         final PageImpl<ProductPack> pageProductPackListings;
-        pageProductPackListings = new PageImpl<>(productPackListings);
+        /*After upgrading to SB3.2 the unit test cases with respect to  pagination started failing
+        *
+        *  If you instanciate PageImpl without Pageable it uses the "Unpaged" isnatnce.
+           Before it was an enum" Now unpaged is an Object, and jackson tries to seralize all the fields.
+           Until SpringBoot offers a better way to return pages
+           *
+           * Instanciate PageImpl with Pageable as parameter so it doesn't use unpaged
+        *
+        * */
+
+
+        Pageable pageable = PageRequest.of(0, 10);
+        pageProductPackListings = new PageImpl<>(productPackListings, pageable, 1);
 
         return pageProductPackListings;
     }

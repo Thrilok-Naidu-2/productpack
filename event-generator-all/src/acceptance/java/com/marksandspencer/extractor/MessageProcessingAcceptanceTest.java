@@ -10,17 +10,12 @@ import com.marksandspencer.extractor.parser.KafkaMessageParser;
 import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
 import com.marksandspencer.utils.files.FileUtils;
 import org.apache.kafka.clients.consumer.Consumer;
-
 import org.apache.kafka.clients.consumer.ConsumerRecords;
 import org.apache.kafka.common.TopicPartition;
-
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
-
-
 import org.skyscreamer.jsonassert.JSONAssert;
 import org.skyscreamer.jsonassert.JSONCompareMode;
 import org.slf4j.Logger;
@@ -28,11 +23,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
-
 import org.springframework.test.annotation.DirtiesContext;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-
 
 import java.io.IOException;
 import java.time.Duration;
@@ -108,19 +101,19 @@ public class MessageProcessingAcceptanceTest  {
 
             int pollTryCount = 0;
             while (true) {
-                final ConsumerRecords<String, String> receivedPOEvent = consumer.poll(Duration.ofMillis(1000));
-                if (receivedPOEvent.count() == 0) {
+                final ConsumerRecords<String, String> receivedPoEvent = consumer.poll(Duration.ofMillis(1000));
+                if (receivedPoEvent.count() == 0) {
                     pollTryCount++;
                     if (pollTryCount > 5) {
                         logger.info("Failing the testcase as there are no records polled from consumer");
-                        assertEquals(false, receivedPOEvent.isEmpty());
+                        assertEquals(false, receivedPoEvent.isEmpty());
                         break;
                     }
                     continue;
                 }
-                if (receivedPOEvent.count() > 0) {
-                    assertEquals(receivedPOEvent.isEmpty(), false);
-                    pollKafkaTopicAndAssertEventData(receivedPOEvent);
+                if (receivedPoEvent.count() > 0) {
+                    assertEquals(receivedPoEvent.isEmpty(), false);
+                    pollKafkaTopicAndAssertEventData(receivedPoEvent);
                     consumer.commitAsync();
                     break;
                 }

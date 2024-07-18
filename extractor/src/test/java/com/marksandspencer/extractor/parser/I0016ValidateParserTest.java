@@ -21,39 +21,39 @@ import java.util.List;
 
 public class I0016ValidateParserTest {
 
-	private ValidationJsonUtils validationJsonUtils = new ValidationJsonUtils("resource:/contract/raml/responses/product-pack.schema.json");
+    private ValidationJsonUtils validationJsonUtils = new ValidationJsonUtils("resource:/contract/raml/responses/product-pack.schema.json");
 
-	private I0016UpdateParser i0016UpdateParser = new I0016UpdateParser();
+    private I0016UpdateParser i0016UpdateParser = new I0016UpdateParser();
 
-	@BeforeEach
-	public void setUp() {
-		ReflectionTestUtils.setField(i0016UpdateParser, "commonUtils", new CommonUtils());
-	}
+    @BeforeEach
+    public void setUp() {
+        ReflectionTestUtils.setField(i0016UpdateParser, "commonUtils", new CommonUtils());
+    }
 
-	@Test
-	public void testValidatedProductPack() throws IOException, ProcessingException {
-		final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
-		final List<ProductPack> resultProductPackList = i0016UpdateParser.parseMessageToProductPack(sapMessage);
-		final ProcessingReport result = validationJsonUtils.getJsonValidationReport(resultProductPackList.get(0));
-		assertEquals(1, resultProductPackList.size());
-		assertTrue(result.isSuccess(), getReportResponse(result));
-	}
+    @Test
+    public void testValidatedProductPack() throws IOException, ProcessingException {
+        final I0016Message sapMessage = I0016MessageCreator.createBareMinimumI0016Message();
+        final List<ProductPack> resultProductPackList = i0016UpdateParser.parseMessageToProductPack(sapMessage);
+        final ProcessingReport result = validationJsonUtils.getJsonValidationReport(resultProductPackList.get(0));
+        assertEquals(1, resultProductPackList.size());
+        assertTrue(result.isSuccess(), getReportResponse(result));
+    }
 
-	/**
-	 * required fields
-	 * "packID",
-	 * "productId",
-	 * "tradeItemFormat",
-	 * "quantityUnits",
-	 * "packVersion.version"
-	 * As per code required fields will be always not null. Hence requuired field missing tests cannot be written
-	 */
+    /**
+     * required fields
+     * "packID",
+     * "productId",
+     * "tradeItemFormat",
+     * "quantityUnits",
+     * "packVersion.version"
+     * As per code required fields will be always not null. Hence requuired field missing tests cannot be written
+     */
 
-	private String getReportResponse(final ProcessingReport result) {
-		final String[] resultString = {""};
+    private String getReportResponse(final ProcessingReport result) {
+        final String[] resultString = {""};
 
-		result.iterator().forEachRemaining(processingMessage -> resultString[0] = resultString[0].concat(processingMessage.getMessage().concat("\n")));
+        result.iterator().forEachRemaining(processingMessage -> resultString[0] = resultString[0].concat(processingMessage.getMessage().concat("\n")));
 
-		return resultString[0];
-	}
+        return resultString[0];
+    }
 }

@@ -114,59 +114,59 @@ public class ProductPackControllerTest {
         verify(productPackService, times(1)).getPacksByProductId(PRODUCT_ID);
     }
 
-	@Test
-	public void shouldGetProductPacksByProductIdFilteredByTradeItemFormat() {
-		when(productPackService.getPacksByProductIds(ProductPackFactory.getProductPackIdsList(), TradeItemFormat.InnerPack)).thenReturn(defaultProductPack);
+    @Test
+    public void shouldGetProductPacksByProductIdFilteredByTradeItemFormat() {
+        when(productPackService.getPacksByProductIds(ProductPackFactory.getProductPackIdsList(), TradeItemFormat.InnerPack)).thenReturn(defaultProductPack);
 
-		given()
-				.accept(MediaType.APPLICATION_JSON_VALUE)
-				.body(FileUtils.getJsonFromFile(PRODUCT_PACKS_ID))
-				.contentType(MediaType.APPLICATION_JSON_VALUE)
-				.queryParam(PARAMETER_TRADE_ITEM_FORMAT, TRADE_ITEM_FORMAT)
-				.when()
-				.post(PACK_FILTER_PATH)
-				.then()
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .body(FileUtils.getJsonFromFile(PRODUCT_PACKS_ID))
+                .contentType(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_TRADE_ITEM_FORMAT, TRADE_ITEM_FORMAT)
+                .when()
+                .post(PACK_FILTER_PATH)
+                .then()
 
-				.statusCode(SC_OK)
+                .statusCode(SC_OK)
 
-				.body(matchesJsonSchemaInClasspath(PRODUCT_PACKS_FILTER_TRADE_ITEM_FORMAT_SCHEMA_JSON));
+                .body(matchesJsonSchemaInClasspath(PRODUCT_PACKS_FILTER_TRADE_ITEM_FORMAT_SCHEMA_JSON));
 
-		verify(productPackService, times(1)).getPacksByProductIds(ProductPackFactory.getProductPackIdsList(), TradeItemFormat.InnerPack);
-	}
+        verify(productPackService, times(1)).getPacksByProductIds(ProductPackFactory.getProductPackIdsList(), TradeItemFormat.InnerPack);
+    }
 
 
-	@Test
-	public void shouldGetCustomErrorMessageForProductIdsWithWrongTradeItemFormat() {
-		when(productPackService.getPacksByProductIds(ProductPackFactory.getProductPackIdsList(), TradeItemFormat.OuterPack)).thenThrow(new NoPackFoundException("No productPack found with id(s) matching tradeItemFormat" + ProductPackFactory.getProductPackIdsList().get(0)));
+    @Test
+    public void shouldGetCustomErrorMessageForProductIdsWithWrongTradeItemFormat() {
+        when(productPackService.getPacksByProductIds(ProductPackFactory.getProductPackIdsList(), TradeItemFormat.OuterPack)).thenThrow(new NoPackFoundException("No productPack found with id(s) matching tradeItemFormat" + ProductPackFactory.getProductPackIdsList().get(0)));
 
-		given()
-				.accept(MediaType.APPLICATION_JSON_VALUE)
-				.body(FileUtils.getJsonFromFile(PRODUCT_PACKS_ID))
-				.contentType(MediaType.APPLICATION_JSON_VALUE)
-				.queryParam(PARAMETER_TRADE_ITEM_FORMAT, TradeItemFormat.OuterPack)
-				.when()
-				.post(PACK_FILTER_PATH)
-				.then()
-				.statusCode(SC_NOT_FOUND);
-		verify(productPackService, times(1)).getPacksByProductIds(ProductPackFactory.getProductPackIdsList(), TradeItemFormat.OuterPack);
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .body(FileUtils.getJsonFromFile(PRODUCT_PACKS_ID))
+                .contentType(MediaType.APPLICATION_JSON_VALUE)
+                .queryParam(PARAMETER_TRADE_ITEM_FORMAT, TradeItemFormat.OuterPack)
+                .when()
+                .post(PACK_FILTER_PATH)
+                .then()
+                .statusCode(SC_NOT_FOUND);
+        verify(productPackService, times(1)).getPacksByProductIds(ProductPackFactory.getProductPackIdsList(), TradeItemFormat.OuterPack);
 
-	}
+    }
 
-	@Test
-	public void shouldGetProductPackByProductIdsWhenNoTradeItemFormatGiven() {
-		when(productPackService.getPacksByProductIds(ProductPackFactory.getProductPackIdsList(), null)).thenReturn(defaultProductPack);
+    @Test
+    public void shouldGetProductPackByProductIdsWhenNoTradeItemFormatGiven() {
+        when(productPackService.getPacksByProductIds(ProductPackFactory.getProductPackIdsList(), null)).thenReturn(defaultProductPack);
 
-		given()
-				.accept(MediaType.APPLICATION_JSON_VALUE)
-				.body(FileUtils.getJsonFromFile(PRODUCT_PACKS_ID))
-				.contentType(MediaType.APPLICATION_JSON_VALUE)
-				.when()
-				.post(PACK_FILTER_PATH)
-				.then()
-				.statusCode(SC_OK)
-				.body(matchesJsonSchemaInClasspath(PRODUCT_PACKS_200_SCHEMA_JSON));
-		verify(productPackService, times(1)).getPacksByProductIds(ProductPackFactory.getProductPackIdsList(), null);
-	}
+        given()
+                .accept(MediaType.APPLICATION_JSON_VALUE)
+                .body(FileUtils.getJsonFromFile(PRODUCT_PACKS_ID))
+                .contentType(MediaType.APPLICATION_JSON_VALUE)
+                .when()
+                .post(PACK_FILTER_PATH)
+                .then()
+                .statusCode(SC_OK)
+                .body(matchesJsonSchemaInClasspath(PRODUCT_PACKS_200_SCHEMA_JSON));
+        verify(productPackService, times(1)).getPacksByProductIds(ProductPackFactory.getProductPackIdsList(), null);
+    }
 
 
     @Test
@@ -215,7 +215,7 @@ public class ProductPackControllerTest {
                 .queryParam("updatedFromDate", "18-18-2018")
                 .queryParam("updatedToDate", "18-19-2018")
                 .when()
-                .get(LISTING_PATH )
+                .get(LISTING_PATH)
                 .then()
                 .statusCode(SC_INTERNAL_SERVER_ERROR)
                 .body(matchesJsonSchemaInClasspath("contract/raml/common/common-error-response.schema.json"));

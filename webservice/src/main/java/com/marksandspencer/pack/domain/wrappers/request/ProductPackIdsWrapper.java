@@ -11,60 +11,60 @@ import java.util.List;
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @JsonPropertyOrder( {
-		"productIds"})
+        "productIds"})
 @XmlType(propOrder = {
-		"productIds"})
+        "productIds"})
 @XmlRootElement(name = "productIds")
 public class ProductPackIdsWrapper {
 
-	@JsonPropertyOrder("productIds")
-	private List<String> productIds;
+    @JsonPropertyOrder("productIds")
+    private List<String> productIds;
 
-	public void setProductIds(final List<String> productIds) {
-		this.productIds = productIds;
-	}
+    public void setProductIds(final List<String> productIds) {
+        this.productIds = productIds;
+    }
 
-	public List<String> getProductIds() {
-		return productIds;
-	}
+    public List<String> getProductIds() {
+        return productIds;
+    }
 
-	public ProductPackIdsWrapper() {
-	}
+    public ProductPackIdsWrapper() {
+    }
 
-	public ProductPackIdsWrapper(final List<String> productIds) {
-		this.productIds = productIds;
-	}
+    public ProductPackIdsWrapper(final List<String> productIds) {
+        this.productIds = productIds;
+    }
 
-	@Override
-	public boolean equals(Object o) {
-		if (this == o) {
-			return true;
-		}
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
 
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
 
-		ProductPackIdsWrapper that = (ProductPackIdsWrapper) o;
+        ProductPackIdsWrapper that = (ProductPackIdsWrapper) o;
 
-		return new EqualsBuilder()
-				.append(productIds, that.productIds)
-				.isEquals();
-	}
+        return new EqualsBuilder()
+                .append(productIds, that.productIds)
+                .isEquals();
+    }
 
-	@Override
-	public int hashCode() {
-		return new HashCodeBuilder(17, 37)
-				.append(productIds)
-				.toHashCode();
-	}
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37)
+                .append(productIds)
+                .toHashCode();
+    }
 
-	@Override
-	public String toString() {
-		return "ProductPackIdsWrapper{"
-				+ "productIds=" + productIds
-				+ '}';
-	}
+    @Override
+    public String toString() {
+        return "ProductPackIdsWrapper{"
+                + "productIds=" + productIds
+                + '}';
+    }
 
 
 }

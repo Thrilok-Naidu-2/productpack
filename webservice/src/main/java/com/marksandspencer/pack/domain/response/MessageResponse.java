@@ -23,7 +23,7 @@ public class MessageResponse {
      * Constructor to create a message to send in a controller response.
      *
      * @param message
-     * 		string representation of message to pass
+     *         string representation of message to pass
      */
     public MessageResponse(final String message) {
         setMessage(message);

@@ -11,15 +11,15 @@ import java.io.IOException;
 
 @Service
 public class ProductPackValidationService implements ValidationService {
-	@Override
-	public void validateJsonRequest(final Object object, final String schemaPath) {
-		try {
-			final ProcessingReport report = ValidationJsonUtils.getJsonValidationReport(object, "resource:" + schemaPath);
-			if (!report.isSuccess()) {
-				throw new ValidationException(report.toString());
-			}
-		} catch (final IOException | ProcessingException e) {
-			throw new ServerException("Unable to load json schema");
-		}
-	}
+    @Override
+    public void validateJsonRequest(final Object object, final String schemaPath) {
+        try {
+            final ProcessingReport report = ValidationJsonUtils.getJsonValidationReport(object, "resource:" + schemaPath);
+            if (!report.isSuccess()) {
+                throw new ValidationException(report.toString());
+            }
+        } catch (final IOException | ProcessingException e) {
+            throw new ServerException("Unable to load json schema");
+        }
+    }
 }

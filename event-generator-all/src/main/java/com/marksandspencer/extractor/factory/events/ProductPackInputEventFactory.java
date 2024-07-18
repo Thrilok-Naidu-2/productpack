@@ -1,10 +1,8 @@
 package com.marksandspencer.extractor.factory.events;
 
-import com.marksandspencer.extractor.domain.kafka.ProductPack;
 import com.marksandspencer.extractor.domain.Id;
-
+import com.marksandspencer.extractor.domain.kafka.ProductPack;
 import com.marksandspencer.extractor.domain.kafka.RawProductPackEvent;
-
 import com.marksandspencer.extractor.factory.PackFactory;
 
 

@@ -11,8 +11,8 @@ import org.springframework.context.annotation.Configuration;
 @ComponentScan(value = {"com.marksandspencer.extractor"})
 public class ApplicationConfig  {
 
-	@Bean
-	ValidationJsonUtils validationJsonUtils() {
-		return new ValidationJsonUtils("resource:/contract/raml/responses/product-pack.schema.json#/properties/productpack");
-	}
+    @Bean
+    ValidationJsonUtils validationJsonUtils() {
+        return new ValidationJsonUtils("resource:/contract/raml/responses/product-pack.schema.json#/properties/productpack");
+    }
 }

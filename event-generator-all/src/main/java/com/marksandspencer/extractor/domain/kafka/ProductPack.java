@@ -6,7 +6,6 @@ import com.marksandspencer.extractor.domain.PackVersion;
 import com.marksandspencer.extractor.domain.enums.BarcodeEnum;
 import com.marksandspencer.extractor.domain.enums.TradeItemFormat;
 
-
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;

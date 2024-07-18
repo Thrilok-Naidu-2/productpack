@@ -2,14 +2,13 @@ package com.marksandspencer.extractor.handler.event;
 
 import com.marksandspencer.extractor.domain.enums.AssortmentListType;
 import com.marksandspencer.extractor.domain.event.ProductPack;
-import com.marksandspencer.extractor.domain.kafka.RawProductPackEvent;
 import com.marksandspencer.extractor.domain.event.ProductPackEvent;
+import com.marksandspencer.extractor.domain.kafka.RawProductPackEvent;
 import com.marksandspencer.extractor.factory.PackFactory;
 import com.marksandspencer.extractor.factory.events.ProductPackInputEventFactory;
 import com.marksandspencer.extractor.handler.EventCreationHandler;
 import com.marksandspencer.extractor.kafka.KafkaMessageSender;
 import org.junit.jupiter.api.Test;
-
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -17,6 +16,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
+
 
 public class EventCreationHandlerTest {
 

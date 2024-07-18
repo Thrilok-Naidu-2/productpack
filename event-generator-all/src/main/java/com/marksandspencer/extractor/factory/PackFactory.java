@@ -1,10 +1,10 @@
 package com.marksandspencer.extractor.factory;
 
+import com.marksandspencer.extractor.domain.PackVersion;
 import com.marksandspencer.extractor.domain.enums.AssortmentListType;
 import com.marksandspencer.extractor.domain.enums.BarcodeEnum;
-import com.marksandspencer.extractor.domain.kafka.ProductPack;
-import com.marksandspencer.extractor.domain.PackVersion;
 import com.marksandspencer.extractor.domain.enums.TradeItemFormat;
+import com.marksandspencer.extractor.domain.kafka.ProductPack;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;

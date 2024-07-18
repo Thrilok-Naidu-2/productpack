@@ -1,4 +1,6 @@
 spring:
+  config:
+    import: optional:classpath:application-credentials.yml
   data:
     mongodb:
       collectionName: product-pack-v5

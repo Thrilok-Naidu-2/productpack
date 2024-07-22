@@ -11,33 +11,37 @@ import java.util.Objects;
 public class TimeStamp {
 
     @JsonProperty("t")
-    private String t;
+    private String time;
 
     public String getT() {
-        return t;
+        return time;
     }
 
-    public void setT(String t) {
-        this.t = t;
+    public void setT(String time) {
+        this.time = time;
     }
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
         TimeStamp timeStamp = (TimeStamp) o;
-        return Objects.equals(t, timeStamp.t);
+        return Objects.equals(time, timeStamp.time);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(t);
+        return Objects.hash(time);
     }
 
     @Override
     public String toString() {
         return "TimeStamp{"
-                + "t='" + t + '\''
+                + "time='" + time + '\''
                 + '}';
     }
 }

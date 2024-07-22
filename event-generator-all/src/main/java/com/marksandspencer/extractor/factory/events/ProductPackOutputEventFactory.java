@@ -8,7 +8,7 @@ import java.time.Instant;
 
 public class ProductPackOutputEventFactory {
 
-    private ProductPackOutputEventFactory(){}
+    private ProductPackOutputEventFactory() {}
 
     private static final String SOURCE_PATH = "/api/packs/v1";
 

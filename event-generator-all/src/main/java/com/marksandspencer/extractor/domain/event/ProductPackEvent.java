@@ -118,8 +118,12 @@ public class ProductPackEvent {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
         ProductPackEvent that = (ProductPackEvent) o;
         return data.equals(that.data)
                 && datacontenttype.equals(that.datacontenttype)

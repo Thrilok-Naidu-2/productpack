@@ -15,7 +15,7 @@ import java.util.List;
 
 public class DataIntegrityResultFactory {
 
-    private DataIntegrityResultFactory(){}
+    private DataIntegrityResultFactory() {}
 
     private static final String SOURCE_TRANSACTION_ID = "0000001260934274";
 
@@ -34,12 +34,12 @@ public class DataIntegrityResultFactory {
 
     }
 
-    private static DataIntegrityResult createDataIntegrityResult(String iDocType, String idocNum) {
+    private static DataIntegrityResult createDataIntegrityResult(String idocType, String idocNum) {
 
         DataIntegrityResult dataIntegrityResult = new DataIntegrityResult();
         dataIntegrityResult.setStartTime(DataReconciliationHelper.getInstantForDateTime("04.07.2018 00:00:00", DD_MM_YYYY_HH_MM_SS));
         dataIntegrityResult.setEndTime(DataReconciliationHelper.getInstantForDateTime("04.07.2018 01:00:00", DD_MM_YYYY_HH_MM_SS));
-        dataIntegrityResult.setSourceTransactionId(iDocType + "_" + idocNum);
+        dataIntegrityResult.setSourceTransactionId(idocType + "_" + idocNum);
         return dataIntegrityResult;
 
     }
@@ -47,15 +47,13 @@ public class DataIntegrityResultFactory {
     public static List<ProductPack> createProductPackData() {
         List<ProductPack> productPackList = new ArrayList<>();
         ProductPack productPack = createVariantProduct(SOURCE_TRANSACTION_ID, "000000020031060001");
-        ProductPack productPack1 = createVariantProduct(SOURCE_TRANSACTION_ID, "000000020031060002");
-
-        ProductPack productPack2 = createSingleOrSSArticle("0000001260934292", "000000000021106191");
-        ProductPack productPack3 = createSingleOrSSArticle("0000001260934279", "000000000060019394");
-        productPack3.setLastUpdatedSource(retrieveTimeStamp("20200615000000"));
-
         productPackList.add(productPack);
+        ProductPack productPack1 = createVariantProduct(SOURCE_TRANSACTION_ID, "000000020031060002");
         productPackList.add(productPack1);
+        ProductPack productPack2 = createSingleOrsSArticle("0000001260934292", "000000000021106191");
         productPackList.add(productPack2);
+        ProductPack productPack3 = createSingleOrsSArticle("0000001260934279", "000000000060019394");
+        productPack3.setLastUpdatedSource(retrieveTimeStamp("20200615000000"));
         productPackList.add(productPack3);
 
         return productPackList;
@@ -86,7 +84,7 @@ public class DataIntegrityResultFactory {
     }
 
 
-    private static ProductPack createSingleOrSSArticle(String idoc, String productId) {
+    private static ProductPack createSingleOrsSArticle(String idoc, String productId) {
         ProductPack productPack = new ProductPack();
         productPack.setProductId(productId);
         productPack.setSourceTransactionId(idoc);

@@ -22,9 +22,9 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.HashMap;
 import java.util.stream.Collectors;
 
 @Component
@@ -101,7 +101,7 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
         long windowStart = startTime.toEpochMilli();
         long windowEnd = endTime.toEpochMilli();
         Map<String, List<String>> streamData = productPackKsqlRepo.getValidProductPackEvents(windowStart, windowEnd);
-        logger.debug("streamData:: {}" , streamData);
+        logger.debug("streamData:: {}", streamData);
 
         List<ArticleFromSap> fullArticleListFromSap = mdInterface.getMdInterfaceItems().stream().map(ProductPackDataIntegrityProcessor::getArticles).collect(Collectors.toList());
         logger.debug("fullArticleListFromSap:: " + fullArticleListFromSap);
@@ -120,7 +120,7 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
             }
             productPackMap.put(articleFromSap.getIdocNumber(), productIdList.stream().distinct().collect(Collectors.toList()));
         }
-        logger.debug("productPackMap :: {}" , productPackMap);
+        logger.debug("productPackMap :: {}", productPackMap);
 
 
         Map<String, List<String>> filteredProductPackMap = new HashMap<>();
@@ -134,7 +134,7 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
                 filteredProductPackMap.put(filteredProductPack.getIdocNo(), filteredProductIdList);
             }
         }
-        logger.debug("filteredProductPackEventsList :: {}" , filteredProductPackMap);
+        logger.debug("filteredProductPackEventsList :: {}", filteredProductPackMap);
 
         List<String> missingProductPackEvents = retrieveMissingProductPackEventsInEs(fullArticleMap, streamData, productPackMap, filteredProductPackMap);
 
@@ -165,7 +165,7 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
             missingProductPackEventsInEs.addAll(fullArticleMapList);
         }
 
-        logger.debug("Missing ProductPackEvent Ids : {}" , missingProductPackEventsInEs);
+        logger.debug("Missing ProductPackEvent Ids : {}", missingProductPackEventsInEs);
 
         return missingProductPackEventsInEs;
     }

@@ -47,8 +47,8 @@ public class I0882Parser {
     }
 
     private String getSourceTransactionId(final I0882Message i0882Message, final I0882Message.MdInterface mdInterface) {
-        String iDocNum = ParserUtils.getMessageIDocNumber(i0882Message);
-        String sourceTransactionId = mdInterface.getiDocType() + "_" + iDocNum;
+        String idocNum = ParserUtils.getMessageIDocNumber(i0882Message);
+        String sourceTransactionId = mdInterface.getiDocType() + "_" + idocNum;
         return sourceTransactionId;
     }
 
@@ -113,7 +113,7 @@ public class I0882Parser {
                 logger.warn("Ignoring message as interface type is not valid for product {} ", mdInterface.getInterfaceName());
             }
         } catch (Exception e) {
-            logger.error("Exception occurred while processing Idoc {}" , sourceTransactionId + e);
+            logger.error("Exception occurred while processing Idoc {}", sourceTransactionId + e);
         } finally {
             MDC.remove(LOGGING_FIELD_START_TIME);
             MDC.remove(LOGGING_FIELD_END_TIME);

@@ -13,7 +13,7 @@ import java.util.Collection;
 
 public class DataReconciliationHelper {
 
-    private DataReconciliationHelper(){}
+    private DataReconciliationHelper() {}
 
     public static final long TOTAL_SECONDS_A_DAY = 86400;
 

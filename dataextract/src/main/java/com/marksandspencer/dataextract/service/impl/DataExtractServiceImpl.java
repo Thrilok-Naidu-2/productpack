@@ -117,8 +117,7 @@ public class DataExtractServiceImpl implements DataExtractService {
                         } else {
                             logger.info("DataExtract pods is Running");
                         }
-                    }
-                    while (statusHelper.getDataExtractStatusByRequestUrl(dataExtractStatus.getExtractUrl()).getExtractStatus() != COMPLETED);
+                    } while (statusHelper.getDataExtractStatusByRequestUrl(dataExtractStatus.getExtractUrl()).getExtractStatus() != COMPLETED);
                 }
         );
 

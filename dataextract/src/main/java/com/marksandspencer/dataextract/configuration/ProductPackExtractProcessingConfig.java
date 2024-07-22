@@ -1,9 +1,8 @@
 package com.marksandspencer.dataextract.configuration;
 
+import jakarta.validation.constraints.NotNull;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.context.annotation.Configuration;
-
-import jakarta.validation.constraints.NotNull;
 
 @ConfigurationProperties(prefix = "processing.productpackextract")
 @Configuration("ProductPackExtractProcessingConfig")

@@ -180,7 +180,6 @@ public abstract class AbstractProductPackExtractIntegrationTest {
                         .statusCode(HTTP_CODE_ACCEPTED)
                         .body(JsonSchemaValidator.matchesJsonSchemaInClasspath(IN_PROGRESS_RESPONSE_SCHEMA_JSON))
                         .body(STATUS_FIELD, is(ExtractStatus.IN_PROGRESS.name()));
-
         assertStartAndExpectedTime(body);
     }
 

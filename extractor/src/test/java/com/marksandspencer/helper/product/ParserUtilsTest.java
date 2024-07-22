@@ -7,6 +7,7 @@ import org.mockito.Mock;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import java.util.Collections;
 
 
@@ -58,13 +59,13 @@ public class ParserUtilsTest {
     }
 
     @Test
-    public void testArticleShouldNotBeDeletedWithUPC() {
+    public void testArticleShouldNotBeDeletedWithUpc() {
         assertFalse(ParserUtils.articleShouldBeDeleted(
                 I0016MessageCreator.createBareMinimumArticleForDeletionByUPC(I0016MessageCreator.setUomList()), filteredIdWithReason));
     }
 
     @Test
-    public void testArticleShouldBeDeletedWithUPCRemoved() {
+    public void testArticleShouldBeDeletedWithUpcRemoved() {
         assertTrue(ParserUtils.articleShouldBeDeleted(
                 I0016MessageCreator.createBareMinimumArticleForDeletionByUPC(Collections.emptyList()), filteredIdWithReason));
     }

@@ -7,7 +7,6 @@ import com.marksandspencer.extractor.domain.persistence.ProductPack;
 import com.marksandspencer.extractor.util.I0016MessageCreator;
 import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import com.marksandspencer.utils.xstream.CommonUtils;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.util.ReflectionTestUtils;

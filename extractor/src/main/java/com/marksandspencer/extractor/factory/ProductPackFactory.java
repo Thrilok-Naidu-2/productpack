@@ -10,7 +10,7 @@ import java.util.List;
 
 public class ProductPackFactory {
 
-    private ProductPackFactory(){}
+    private ProductPackFactory() {}
 
     private static final String DEFAULT_PRODUCT_ID = "1234";
 

@@ -11,8 +11,8 @@ import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
 import com.marksandspencer.dataextract.service.DataExtractHelper;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
 import org.hamcrest.collection.IsMapContaining;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -115,8 +115,8 @@ public class DataExtractHelperTest {
     @BeforeEach
     public void setup() {
         productPackRequest = new ProductPackRequest();
-        dataextractEnvironmentVariables = new HashMap<String , String>();
-        dataExtractStatus = new DataExtractStatus("productpack" , null , null  , null, null, transactionId);
+        dataextractEnvironmentVariables = new HashMap<String, String>();
+        dataExtractStatus = new DataExtractStatus("productpack", null, null, null, null, transactionId);
     }
 
     @Test
@@ -156,11 +156,11 @@ public class DataExtractHelperTest {
         when(databaseConfig.getPassword()).thenReturn(dbPassword);
         when(databaseConfig.getHost()).thenReturn(host);
         when(databaseConfig.getCollectionName()).thenReturn(collection);
-        dataextractEnvironmentVariables = dataExtractHelper.populateDataExtractEnvironmentVariables(productPackRequest , "1001", appUuidKey, transactionId);
+        dataextractEnvironmentVariables = dataExtractHelper.populateDataExtractEnvironmentVariables(productPackRequest, "1001", appUuidKey, transactionId);
     }
 
 
-    private void thenAssertIfVariablesAreCorrectlyPopulated(Map<String , String> map) {
+    private void thenAssertIfVariablesAreCorrectlyPopulated(Map<String, String> map) {
         assertThat(map, IsMapContaining.hasEntry("username", dbUsername));
         assertThat(map, IsMapContaining.hasEntry("password", dbPassword));
         assertThat(map, IsMapContaining.hasEntry("database", dbName));

@@ -45,7 +45,6 @@ public class DataReconciliationHelperTest {
     @Test
     public void shouldReturnAdditionalRecordsFromLists() throws IOException, ParseException {
         List<String> list1;
-        List<String> list2;
         List<String> onlyInList1;
         List<String> onlyInList2;
         list1 = new ArrayList<>();
@@ -56,6 +55,7 @@ public class DataReconciliationHelperTest {
         list1.add(IDOC_NUMBER4);
         list1.add(IDOC_NUMBER5);
 
+        List<String> list2;
         list2 = new ArrayList<>();
         list2.add(IDOC_NUMBER1);
         list2.add(IDOC_NUMBER3);
@@ -72,7 +72,6 @@ public class DataReconciliationHelperTest {
     @Test
     public void shouldReturnNoAdditionalRecordsData() throws IOException, ParseException {
         List<String> list1;
-        List<String> list2;
         List<String> onlyInList1;
         List<String> onlyInList2;
         list1 = new ArrayList<>();
@@ -83,6 +82,7 @@ public class DataReconciliationHelperTest {
         list1.add(IDOC_NUMBER4);
         list1.add(IDOC_NUMBER6);
 
+        List<String> list2;
         list2 = new ArrayList<>();
         list2.add(IDOC_NUMBER1);
         list2.add(IDOC_NUMBER3);

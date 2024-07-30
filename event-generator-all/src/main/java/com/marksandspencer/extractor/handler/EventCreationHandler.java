@@ -28,7 +28,7 @@ public class EventCreationHandler {
     private static final String TYPE = "enterpriseservices.productpack.all";
 
 
-    public EventCreationHandler(final KafkaMessageSender kafkaMessageSender ) {
+    public EventCreationHandler(final KafkaMessageSender kafkaMessageSender) {
         this.kafkaMessageSender = kafkaMessageSender;
     }
 
@@ -58,7 +58,7 @@ public class EventCreationHandler {
 
         if (null != rawProductPackEvent.getClusterTime()) {
             long date = Long.parseLong(rawProductPackEvent.getClusterTime().getTimestamp().getT());
-            Date eventTime = new Date(date * 1000 );
+            Date eventTime = new Date(date * 1000);
             productPackEvent.setTime(eventTime.toInstant());
         }
 

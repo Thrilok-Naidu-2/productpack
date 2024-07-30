@@ -4,7 +4,7 @@ import org.slf4j.MDC;
 
 public class MdcUtils {
 
-    private MdcUtils(){}
+    private MdcUtils() {}
 
     /**
      * When null value is put in MDC it does not appear in the log by default.

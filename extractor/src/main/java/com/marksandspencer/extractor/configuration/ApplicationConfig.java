@@ -53,10 +53,10 @@ public class ApplicationConfig {
 
     @Bean
     public XStream i0016XStream() {
-        XStream xStream = XStreamFactory.buildXStream(I0016Message.class);
-        xStream.addPermission(NoTypePermission.NONE); //forbid everything
-        xStream.allowTypes(new Class[] {I0016Message.class});
-        return xStream;
+        XStream xstream = XStreamFactory.buildXStream(I0016Message.class);
+        xstream.addPermission(NoTypePermission.NONE); //forbid everything
+        xstream.allowTypes(new Class[] {I0016Message.class});
+        return xstream;
     }
 
     @Bean

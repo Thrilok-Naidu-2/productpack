@@ -8,7 +8,7 @@ import java.util.Map;
 
 public class ProductPackConstants {
 
-    private ProductPackConstants(){}
+    private ProductPackConstants() {}
 
     public static final Map<String, AssortmentListType> assortmentListTypeMap;
 

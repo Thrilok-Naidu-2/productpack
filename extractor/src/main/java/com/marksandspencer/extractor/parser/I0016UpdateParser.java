@@ -195,7 +195,6 @@ public class I0016UpdateParser {
     }
 
     private List<ProductPack.PackVersion> createPackVersions(I0016Message.Uom uom, AssortmentListType assortmentListType, List<I0016Message.FoodsTrayWeight> foodsTrayWeight, String baseUoM, String poUoM) {
-        List<ProductPack.PackVersion> productPackVersions = new ArrayList<ProductPack.PackVersion>();
         ProductPack.PackVersion packVersion = new ProductPack.PackVersion();
         packVersion.setVersion(0);
         packVersion.setDepth(uom.getLength());
@@ -210,6 +209,7 @@ public class I0016UpdateParser {
             packVersion.setUnitsOfVolume(uom.getVolumeUoMiso());
         }
         packVersion.setBarcodes(createProductPackBarcode(uom));
+        List<ProductPack.PackVersion> productPackVersions = new ArrayList<ProductPack.PackVersion>();
         productPackVersions.add(packVersion);
         return productPackVersions;
     }
@@ -233,19 +233,19 @@ public class I0016UpdateParser {
         List<BarcodeByType> barcodeByTypeList = new ArrayList<>();
         BarcodeByType barcodeByType;
         ProductPack.Barcodes productPackBarcode = null;
-        List<String> gTINs = new ArrayList<String>();
+        List<String> gtins = new ArrayList<String>();
         if (uom.getEan() != null) {
             productPackBarcode = new ProductPack.Barcodes();
-            extracted(uom, barcodeByTypeList, productPackBarcode, gTINs);
+            extracted(uom, barcodeByTypeList, productPackBarcode, gtins);
         }
         return productPackBarcode;
     }
 
-    private void extracted(I0016Message.Uom uom, List<BarcodeByType> barcodeByTypeList, ProductPack.Barcodes productPackBarcode, List<String> gTINs) {
+    private void extracted(I0016Message.Uom uom, List<BarcodeByType> barcodeByTypeList, ProductPack.Barcodes productPackBarcode, List<String> gtins) {
         BarcodeByType barcodeByType;
         for (final I0016Message.Ean ean : uom.getEan()) {
             if (ProductPackConstants.INTL_ARTICLE_NO_CAT_LIST.contains(ean.getIntlArticleNoCat())) {
-                gTINs.add(ean.getIntlArticleNo());
+                gtins.add(ean.getIntlArticleNo());
             }
             if (ProductPackConstants.BRANDED_OUTER_PACKS_INTL_ARTICLE_NO_CAT_LIST.contains(ean.getIntlArticleNoCat())) {
                 barcodeByType = new BarcodeByType();
@@ -267,7 +267,7 @@ public class I0016UpdateParser {
                 barcodeByTypeList.add(barcodeByType);
             }
             productPackBarcode.setBarcodeByType(barcodeByTypeList);
-            productPackBarcode.setOuterPackGtin(gTINs);
+            productPackBarcode.setOuterPackGtin(gtins);
         }
     }
 

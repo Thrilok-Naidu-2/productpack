@@ -2,11 +2,18 @@ package com.marksandspencer.extractor.domain.kafka;
 
 import com.marksandspencer.extractor.domain.persistence.AssortmentListType;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+
 
 public class ProductPackConstants {
 
-    private ProductPackConstants(){}
+    private ProductPackConstants() {}
 
     public static final Map<String, AssortmentListType> assortmentListTypeMap;
 

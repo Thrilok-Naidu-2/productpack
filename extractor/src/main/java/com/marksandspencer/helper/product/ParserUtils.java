@@ -16,7 +16,7 @@ import static org.apache.commons.lang3.StringUtils.isNotBlank;
  */
 public class ParserUtils {
 
-    private ParserUtils(){}
+    private ParserUtils() {}
 
     private static final String BARCODE_NOT_FOUND = "Article has no barcode.";
 

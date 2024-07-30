@@ -12,7 +12,7 @@ import org.springframework.data.mongodb.core.mapping.Field;
 import java.util.List;
 
 @JsonInclude(value = JsonInclude.Include.NON_EMPTY, content = JsonInclude.Include.NON_EMPTY)
-@JsonPropertyOrder( {
+@JsonPropertyOrder({
         "_id",
         "filteredIdWithReason",
         "lastUpdated"

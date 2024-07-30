@@ -19,7 +19,7 @@ public class KafkaMessageParser {
 
     @Autowired
     @Qualifier("i0882XStream")
-    private XStream xStream;
+    private XStream xstream;
 
     private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
@@ -41,7 +41,7 @@ public class KafkaMessageParser {
     }
 
     public I0882Message unmarshal(final String xml) {
-        return (I0882Message) xStream.fromXML(xml);
+        return (I0882Message) xstream.fromXML(xml);
     }
 
 }

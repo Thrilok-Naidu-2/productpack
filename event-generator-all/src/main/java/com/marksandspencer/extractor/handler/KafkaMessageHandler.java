@@ -52,8 +52,8 @@ public class KafkaMessageHandler {
 
     private void logWithIDocNum(final ProductPack productPack) {
         if (productPack.getSourceTransactionId() != null) {
-            String iDocNum = productPack.getSourceTransactionId();
-            MDC.put("sourceTransactionId", iDocNum);
+            String idocNum = productPack.getSourceTransactionId();
+            MDC.put("sourceTransactionId", idocNum);
         } else {
             logger.warn("No IDocNum found for message");
         }

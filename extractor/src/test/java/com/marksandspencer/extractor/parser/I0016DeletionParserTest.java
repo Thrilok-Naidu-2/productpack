@@ -4,16 +4,14 @@ import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.ProductPack;
 import com.marksandspencer.extractor.factory.ProductPackFactory;
 import com.marksandspencer.extractor.repository.ProductPackRepository;
+import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-import org.junit.jupiter.api.Test;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
-
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -53,9 +51,9 @@ public class I0016DeletionParserTest {
     }
 
     @Test
-    public void shouldParseForDeletionExistingProductWithEmptyUPC() {
+    public void shouldParseForDeletionExistingProductWithEmptyUpc() {
 
-        setUPCEmpty();
+        setUpcEmpty();
 
         parseMessage();
 
@@ -63,9 +61,9 @@ public class I0016DeletionParserTest {
     }
 
     @Test
-    public void shouldParseForDeletionExistingProductWithEmptyEAN() {
+    public void shouldParseForDeletionExistingProductWithEmptyEan() {
 
-        setEANEmpty();
+        setEanEmpty();
 
         parseMessage();
 
@@ -137,12 +135,12 @@ public class I0016DeletionParserTest {
         article.setCreationStatus(creationStatus);
     }
 
-    private void setUPCEmpty() {
+    private void setUpcEmpty() {
         final I0016Message.Article article = getArticleFromMessage();
         article.setUomList(Collections.emptyList());
     }
 
-    private void setEANEmpty() {
+    private void setEanEmpty() {
         final I0016Message.Article article = getArticleFromMessage();
         article.getUomList().get(0).setEan(Collections.emptyList());
     }

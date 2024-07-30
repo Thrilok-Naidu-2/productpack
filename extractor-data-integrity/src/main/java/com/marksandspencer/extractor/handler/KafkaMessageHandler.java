@@ -50,9 +50,9 @@ public class KafkaMessageHandler {
     }
 
     private void logWithIDocNumber(final I0882Message i0882Message) {
-        String iDocNum = ParserUtils.getMessageIDocNumber(i0882Message);
-        if (iDocNum != null) {
-            MDC.put("idocNumber", iDocNum);
+        String idocNum = ParserUtils.getMessageIDocNumber(i0882Message);
+        if (idocNum != null) {
+            MDC.put("idocNumber", idocNum);
         } else {
             logger.warn("No idocNumber found for message");
         }

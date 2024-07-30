@@ -82,7 +82,7 @@ public class I0016UpdateParserTest {
     }
 
     @Test
-    public void shouldNotSetProductPackWhereUoMIsPOR() {
+    public void shouldNotSetProductPackWhereUoMIsPor() {
         final I0016Message sapMessage = createSapMessageForPack(ProductPackConstants.UOM_POR);
         final List<ProductPack> resultProductPackList = i0016UpdateParser.parseMessageToProductPack(sapMessage);
         assertThat(resultProductPackList, IsEmptyCollection.empty());
@@ -142,7 +142,7 @@ public class I0016UpdateParserTest {
     }
 
     @Test
-    public void shouldNotSetPackIdForProductWhereUoMIsPOR() {
+    public void shouldNotSetPackIdForProductWhereUoMIsPor() {
         final I0016Message sapMessage = createSapMessageForPack(ProductPackConstants.UOM_POR);
         final List<ProductPack> resultProductPackList = i0016UpdateParser.parseMessageToProductPack(sapMessage);
         assertThat(resultProductPackList, IsEmptyCollection.empty());

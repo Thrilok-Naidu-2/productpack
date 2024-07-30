@@ -34,7 +34,7 @@ dependencies {
     implementation "org.springframework.kafka:spring-kafka"
 
     implementation "com.google.guava:guava:31.1-jre"
-    implementation "com.marksandspencer:common-utils:3.3.103"
+    implementation "com.marksandspencer:common-utils:3.3.2"
 
     implementation ("io.confluent.ksql:ksqldb-api-client:7.2.5") {
         exclude group: "org.slf4j", module: "slf4j-api"
@@ -47,7 +47,7 @@ dependencies {
 
     testImplementation "org.springframework.kafka:spring-kafka-test"
 
-    integrationTestImplementation "com.marksandspencer:common-test-utils:3.3.1"
+    integrationTestImplementation "com.marksandspencer:common-test-utils:3.3.2"
 }
 
 bootJar {

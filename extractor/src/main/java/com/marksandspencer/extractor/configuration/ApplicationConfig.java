@@ -1,10 +1,10 @@
 package com.marksandspencer.extractor.configuration;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.utils.enumconverters.EnumConverterFactory;
 import com.marksandspencer.utils.enumconverters.EnumToStringConverter;
-import com.marksandspencer.utils.json.util.JsonValidationUtils;
+import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import com.marksandspencer.utils.xstream.XStreamFactory;
 import com.thoughtworks.xstream.XStream;
 import com.thoughtworks.xstream.security.NoTypePermission;
@@ -60,9 +60,10 @@ public class ApplicationConfig {
         return xstream;
     }
 
+
     @Bean
-    JsonValidationUtils jsonValidationUtils() {
-        return new JsonValidationUtils("contract/raml/responses/product-pack.schema.json", new ObjectMapper());
+    ValidationJsonUtils validationJsonUtils() {
+        return new ValidationJsonUtils("resource:/contract/raml/responses/product-pack.schema.json");
     }
 
     @Bean

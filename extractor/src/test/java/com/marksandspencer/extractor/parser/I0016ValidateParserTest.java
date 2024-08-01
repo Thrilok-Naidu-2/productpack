@@ -7,7 +7,6 @@ import com.marksandspencer.extractor.domain.kafka.I0016Message;
 import com.marksandspencer.extractor.domain.persistence.ProductPack;
 import com.marksandspencer.extractor.util.I0016MessageCreator;
 import com.marksandspencer.utils.json.util.JsonValidationUtils;
-import com.marksandspencer.utils.json.util.ValidationJsonUtils;
 import com.marksandspencer.utils.xstream.CommonUtils;
 import com.networknt.schema.ValidationMessage;
 import org.junit.jupiter.api.BeforeEach;
@@ -19,14 +18,11 @@ import java.util.List;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 
 public class I0016ValidateParserTest {
 
     private JsonValidationUtils jsonValidationUtils = new JsonValidationUtils("contract/raml/responses/", new ObjectMapper());
-
-    //private ValidationJsonUtils validationJsonUtils = new ValidationJsonUtils("resource:/contract/raml/responses/product-pack.schema.json");
 
     private I0016UpdateParser i0016UpdateParser = new I0016UpdateParser();
 

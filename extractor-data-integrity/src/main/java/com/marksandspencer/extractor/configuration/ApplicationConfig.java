@@ -1,7 +1,8 @@
 package com.marksandspencer.extractor.configuration;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
-import com.marksandspencer.utils.json.util.ValidationJsonUtils;
+import com.marksandspencer.utils.json.util.JsonValidationUtils;
 import com.marksandspencer.utils.xstream.XStreamFactory;
 import com.thoughtworks.xstream.XStream;
 import com.thoughtworks.xstream.security.NoTypePermission;
@@ -65,8 +66,8 @@ public class ApplicationConfig {
     }
 
     @Bean
-    ValidationJsonUtils validationJsonUtils() {
-        return new ValidationJsonUtils("resource:data-integrity.schema.json");
+    JsonValidationUtils jsonValidationUtils() {
+        return new JsonValidationUtils("resource:data-integrity.schema.json", new ObjectMapper());
     }
 
 }

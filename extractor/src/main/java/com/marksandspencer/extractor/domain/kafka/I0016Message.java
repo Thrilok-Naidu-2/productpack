@@ -53,14 +53,14 @@ public class I0016Message {
     public static class IntegrationExtension {
 
         @XStreamAlias("IDocNum")
-        private String idocNum;
+        private String iDocNum;
 
         public String getiDocNum() {
-            return idocNum;
+            return iDocNum;
         }
 
-        public void setiDocNum(final String idocNum) {
-            this.idocNum = idocNum;
+        public void setiDocNum(final String iDocNum) {
+            this.iDocNum = iDocNum;
         }
     }
 
@@ -112,7 +112,7 @@ public class I0016Message {
         private String baseUoM;
 
         @XStreamAlias("POUoM")
-        private String poUoM;
+        private String poUoM ;
 
         @XStreamAlias("AssortmentListType")
         private String assortmentListType;
@@ -203,8 +203,7 @@ public class I0016Message {
         private String intlArticleNoCat;
 
         public String getIntlArticleNo() {
-            return intlArticleNo;
-        }
+            return intlArticleNo; }
 
         public void setIntlArticleNo(final String intlArticleNo) {
             this.intlArticleNo = intlArticleNo;

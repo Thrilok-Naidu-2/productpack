@@ -7,18 +7,18 @@ import java.util.Objects;
 
 @JsonPropertyOrder({
         "t"
-        })
+})
 public class TimeStamp {
 
     @JsonProperty("t")
-    private String time;
+    private String t;
 
     public String getT() {
-        return time;
+        return t;
     }
 
-    public void setT(String time) {
-        this.time = time;
+    public void setT(String t) {
+        this.t = t;
     }
 
     @Override
@@ -30,18 +30,18 @@ public class TimeStamp {
             return false;
         }
         TimeStamp timeStamp = (TimeStamp) o;
-        return Objects.equals(time, timeStamp.time);
+        return Objects.equals(t, timeStamp.t);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(time);
+        return Objects.hash(t);
     }
 
     @Override
     public String toString() {
         return "TimeStamp{"
-                + "time='" + time + '\''
+                + "t='" + t + '\''
                 + '}';
     }
 }

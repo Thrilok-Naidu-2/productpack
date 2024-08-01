@@ -33,9 +33,9 @@ public class ProductPackController {
 
     private ValidationService productPackServiceValidation;
 
-    private static final String RAML_REQUEST_PATH = "/contract/raml/requests";
+    private static final String RAML_REQUEST_PATH = "contract/raml/requests/";
 
-    private static final String REQUEST_VALIDATION_SCHEMA = RAML_REQUEST_PATH + "/requests-product-pack.schema.json";
+    private static final String SCHEMA_NAME = "requests-product-pack.schema.json";
 
     public ProductPackController(ProductPackService productPackService, ValidationService productPackServiceValidation) {
         this.productPackService = productPackService;
@@ -93,7 +93,7 @@ public class ProductPackController {
     @Operation(summary = "This will return productPack details for each productId submitted. ")
     @PostMapping(value = "/v1/ids", produces = "application/json")
     public ResponseEntity<ProductPackLists> getPacksByProductIds(@Valid @RequestBody final ProductPackIdsWrapper productIds, final @RequestParam(required = false, value = "tradeItemFormat") TradeItemFormat tradeItemFormat) {
-        productPackServiceValidation.validateJsonRequest(productIds, REQUEST_VALIDATION_SCHEMA);
+        productPackServiceValidation.validateJsonRequest(productIds, RAML_REQUEST_PATH, SCHEMA_NAME);
         return new ResponseEntity<>(new ProductPackLists(productPackService.getPacksByProductIds(productIds.getProductIds(), tradeItemFormat)), HttpStatus.OK);
     }
 }

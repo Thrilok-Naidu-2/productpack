@@ -1,6 +1,7 @@
 package com.marksandspencer.extractor.configuration;
 
-import com.marksandspencer.utils.json.util.ValidationJsonUtils;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.marksandspencer.utils.json.util.JsonValidationUtils;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
 import org.springframework.context.annotation.Configuration;
@@ -12,7 +13,7 @@ import org.springframework.context.annotation.Configuration;
 public class ApplicationConfig  {
 
     @Bean
-    ValidationJsonUtils validationJsonUtils() {
-        return new ValidationJsonUtils("resource:/contract/raml/responses/product-pack.schema.json#/properties/productpack");
+    JsonValidationUtils jsonValidationUtils() {
+        return new JsonValidationUtils("contract/raml/responses/product-pack.schema.json", new ObjectMapper());
     }
 }

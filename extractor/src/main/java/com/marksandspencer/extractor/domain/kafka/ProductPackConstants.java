@@ -9,9 +9,11 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+
+
 public class ProductPackConstants {
 
-    private ProductPackConstants(){}
+    private ProductPackConstants() {}
 
     public static final Map<String, AssortmentListType> assortmentListTypeMap;
 

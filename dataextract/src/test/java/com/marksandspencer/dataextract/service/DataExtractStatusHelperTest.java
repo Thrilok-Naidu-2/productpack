@@ -4,8 +4,8 @@ import com.marksandspencer.dataextract.configuration.ProductPackExtractProcessin
 import com.marksandspencer.dataextract.domain.status.DataExtractStatus;
 import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;

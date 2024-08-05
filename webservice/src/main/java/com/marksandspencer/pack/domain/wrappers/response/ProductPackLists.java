@@ -13,30 +13,30 @@ import java.util.List;
 @JsonRootName("packs")
 public class ProductPackLists {
 
-	@JsonProperty("packs")
-	private List<ProductPack> packs;
+    @JsonProperty("packs")
+    private List<ProductPack> packs;
 
-	public ProductPackLists() {
-	}
+    public ProductPackLists() {
+    }
 
-	public ProductPackLists(List<ProductPack> packs) {
-		this.packs = packs;
-	}
+    public ProductPackLists(List<ProductPack> packs) {
+        this.packs = packs;
+    }
 
-	public List<ProductPack> getPacks() {
-		return packs;
-	}
+    public List<ProductPack> getPacks() {
+        return packs;
+    }
 
-	public void setPacks(List<ProductPack> packs) {
-		this.packs = packs;
-	}
+    public void setPacks(List<ProductPack> packs) {
+        this.packs = packs;
+    }
 
-	@Override
-	public String toString() {
-		return new ToStringBuilder(this)
-				.append("packs", packs)
-				.toString();
-	}
+    @Override
+    public String toString() {
+        return new ToStringBuilder(this)
+                .append("packs", packs)
+                .toString();
+    }
 
 
 }

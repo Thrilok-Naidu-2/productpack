@@ -10,33 +10,33 @@ import java.util.List;
 @JsonRootName(value = "productPacks")
 public class ProductPacks {
 
-	@JsonProperty("productPacks")
-	private List<ProductPack> productPacks;
+    @JsonProperty("productPacks")
+    private List<ProductPack> productPacks;
 
-	public ProductPacks() {
+    public ProductPacks() {
 
-	}
+    }
 
-	public ProductPacks(final List<ProductPack> productPacks) {
-		this.productPacks = productPacks;
-	}
+    public ProductPacks(final List<ProductPack> productPacks) {
+        this.productPacks = productPacks;
+    }
 
-	public List<ProductPack> getProductPacks() {
-		return productPacks;
-	}
+    public List<ProductPack> getProductPacks() {
+        return productPacks;
+    }
 
-	public void setProductPacks(final List<ProductPack> productPacks) {
-		this.productPacks = productPacks;
-	}
+    public void setProductPacks(final List<ProductPack> productPacks) {
+        this.productPacks = productPacks;
+    }
 
-	@Override
-	public String toString() {
-		return "ProductPacks{"
-				+
-				"productPacks="
-				+
-				productPacks
-				+
-				'}';
-	}
+    @Override
+    public String toString() {
+        return "ProductPacks{"
+                +
+                "productPacks="
+                +
+                productPacks
+                +
+                '}';
+    }
 }

@@ -1,15 +1,15 @@
 package com.marksandspencer.extractor;
 
-import com.marksandspencer.extractor.domain.persistence.FilteredProductPack;
-import com.marksandspencer.extractor.repository.FilteredProductPackRepository;
-import com.marksandspencer.helper.product.ParserUtils;
-import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
-import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.domain.kafka.I0016Message;
+import com.marksandspencer.extractor.domain.persistence.FilteredProductPack;
 import com.marksandspencer.extractor.domain.persistence.ProductPack;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.parser.KafkaMessageParser;
+import com.marksandspencer.extractor.repository.FilteredProductPackRepository;
 import com.marksandspencer.extractor.repository.ProductPackRepository;
+import com.marksandspencer.helper.product.ParserUtils;
+import com.marksandspencer.test.utils.extensions.services.containers.KafkaContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.utils.files.FileUtils;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;

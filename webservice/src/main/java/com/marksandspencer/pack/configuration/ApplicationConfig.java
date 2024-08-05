@@ -25,7 +25,6 @@ import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-
 import java.util.List;
 
 
@@ -49,7 +48,7 @@ public class ApplicationConfig implements WebMvcConfigurer {
     private String appUuidKey;
 
     public static final String APPLICATION_NAME = "productpack-service-webservice";
-    
+
     public static final String TEST_APPLICATION_NAME = "productpack-service-webservice-test";
 
     public String getPackCollectionName() {

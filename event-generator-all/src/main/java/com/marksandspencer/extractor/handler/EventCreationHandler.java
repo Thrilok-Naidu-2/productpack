@@ -14,56 +14,56 @@ import java.util.Date;
 @Component
 public class EventCreationHandler {
 
-	private final Logger logger = LoggerFactory.getLogger(this.getClass());
+    private final Logger logger = LoggerFactory.getLogger(this.getClass());
 
-	@Autowired
-	private final KafkaMessageSender kafkaMessageSender;
+    @Autowired
+    private final KafkaMessageSender kafkaMessageSender;
 
-	private static final String SOURCE_PATH = "/api/packs/v1";
+    private static final String SOURCE_PATH = "/api/packs/v1";
 
-	private static final String GET_PACK_PATH = "/api/packs/v1/id/";
+    private static final String GET_PACK_PATH = "/api/packs/v1/id/";
 
-	private static final String CONTENT_TYPE = "application/json";
+    private static final String CONTENT_TYPE = "application/json";
 
-	private static final String TYPE = "enterpriseservices.productpack.all";
+    private static final String TYPE = "enterpriseservices.productpack.all";
 
 
-	public EventCreationHandler(final KafkaMessageSender kafkaMessageSender ) {
-		this.kafkaMessageSender = kafkaMessageSender;
-	}
+    public EventCreationHandler(final KafkaMessageSender kafkaMessageSender) {
+        this.kafkaMessageSender = kafkaMessageSender;
+    }
 
-	public void process(final RawProductPackEvent rawProductPackEvent, ProductPack productPack) {
+    public void process(final RawProductPackEvent rawProductPackEvent, ProductPack productPack) {
 
-		final ProductPackEvent productPackEvent = buildEvent(rawProductPackEvent, productPack);
-		try {
-			logger.info("Sending ProductPack Event to Kafka :" + productPackEvent.toString());
-			kafkaMessageSender.sendMessage(productPackEvent);
-		} catch (Exception e) {
-			logger.error("Error occurred while sending Event. Event pushed to backout collection.");
-		}
+        final ProductPackEvent productPackEvent = buildEvent(rawProductPackEvent, productPack);
+        try {
+            logger.info("Sending ProductPack Event to Kafka :" + productPackEvent.toString());
+            kafkaMessageSender.sendMessage(productPackEvent);
+        } catch (Exception e) {
+            logger.error("Error occurred while sending Event. Event pushed to backout collection.");
+        }
 
-	}
+    }
 
-	public ProductPackEvent buildEvent(RawProductPackEvent rawProductPackEvent, ProductPack productPack) {
-		ProductPackEvent productPackEvent = new ProductPackEvent();
-		productPackEvent.setData(productPack);
-		productPackEvent.setDatacontenttype(CONTENT_TYPE);
-		if (rawProductPackEvent.getId() != null) {
-			productPackEvent.setId(rawProductPackEvent.getId().getData());
-		}
-		productPackEvent.setIdoc(rawProductPackEvent.getProductPack().getSourceTransactionId());
-		productPackEvent.setSource(SOURCE_PATH);
-		productPackEvent.setSpecversion("1.0");
-		productPackEvent.setSubject(GET_PACK_PATH + productPack.getPackID());
+    public ProductPackEvent buildEvent(RawProductPackEvent rawProductPackEvent, ProductPack productPack) {
+        ProductPackEvent productPackEvent = new ProductPackEvent();
+        productPackEvent.setData(productPack);
+        productPackEvent.setDatacontenttype(CONTENT_TYPE);
+        if (rawProductPackEvent.getId() != null) {
+            productPackEvent.setId(rawProductPackEvent.getId().getData());
+        }
+        productPackEvent.setIdoc(rawProductPackEvent.getProductPack().getSourceTransactionId());
+        productPackEvent.setSource(SOURCE_PATH);
+        productPackEvent.setSpecversion("1.0");
+        productPackEvent.setSubject(GET_PACK_PATH + productPack.getPackID());
 
-		if (null != rawProductPackEvent.getClusterTime()) {
-			long date = Long.parseLong(rawProductPackEvent.getClusterTime().getTimestamp().getT());
-			Date eventTime = new Date(date * 1000 );
-			productPackEvent.setTime(eventTime.toInstant());
-		}
+        if (null != rawProductPackEvent.getClusterTime()) {
+            long date = Long.parseLong(rawProductPackEvent.getClusterTime().getTimestamp().getT());
+            Date eventTime = new Date(date * 1000);
+            productPackEvent.setTime(eventTime.toInstant());
+        }
 
-		productPackEvent.setType(TYPE);
-		return productPackEvent;
-	}
+        productPackEvent.setType(TYPE);
+        return productPackEvent;
+    }
 
 }

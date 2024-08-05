@@ -104,7 +104,6 @@ public class I0016MessageCreator {
     }
 
     public static List<I0016Message.FoodsTrayWeight> createFoodTrayWeight() {
-        List<I0016Message.FoodsTrayWeight> foodsTrayWeightList = new ArrayList<I0016Message.FoodsTrayWeight>();
         I0016Message.FoodsTrayWeight foodsTrayWeight1 = new I0016Message.FoodsTrayWeight();
         foodsTrayWeight1.setVendorNetWeight(ONE_POINT_ZERO);
         foodsTrayWeight1.setStartDate("20121010");
@@ -113,6 +112,7 @@ public class I0016MessageCreator {
         foodsTrayWeight2.setVendorNetWeight(FOUR_HUNDRED_POINT_ZERO);
         foodsTrayWeight2.setStartDate("20180408");
         foodsTrayWeight2.setEndDate("99991231");
+        List<I0016Message.FoodsTrayWeight> foodsTrayWeightList = new ArrayList<I0016Message.FoodsTrayWeight>();
         foodsTrayWeightList.add(foodsTrayWeight1);
         foodsTrayWeightList.add(foodsTrayWeight2);
         return foodsTrayWeightList;
@@ -132,7 +132,7 @@ public class I0016MessageCreator {
         return article;
     }
 
-    public static I0016Message.Article createBareMinimumArticleForDeletionByUPC(List<I0016Message.Uom> uomList) {
+    public static I0016Message.Article createBareMinimumArticleForDeletionByUpc(List<I0016Message.Uom> uomList) {
         final I0016Message.Article article = new I0016Message.Article();
         article.setArticleCategory("02");
         article.setCreationStatus("05");

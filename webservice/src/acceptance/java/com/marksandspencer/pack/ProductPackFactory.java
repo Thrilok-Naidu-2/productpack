@@ -49,7 +49,7 @@ public class ProductPackFactory {
         packVersionOne.setVolume("73728000.00");
         packVersionOne.setUnitsOfVolume("MMQ");
         final ProductPack.Barcodes barcodesOne = new ProductPack.Barcodes();
-        barcodesOne.setOuterPackGtin(getgTINList());
+        barcodesOne.setOuterPackGtin(getgTinList());
         packVersionOne.setBarCodes(barcodesOne);
         packVersionListOne.add(packVersionOne);
         list_one.setPackVersion(packVersionListOne);
@@ -76,7 +76,7 @@ public class ProductPackFactory {
         packVersionTwo.setVolume("73728.00");
         packVersionTwo.setUnitsOfVolume("MMQ");
         final ProductPack.Barcodes barcodesTwo = new ProductPack.Barcodes();
-        barcodesTwo.setOuterPackGtin(getgTINList());
+        barcodesTwo.setOuterPackGtin(getgTinList());
         packVersionTwo.setBarCodes(barcodesTwo);
         packVersionListTwo.add(packVersionTwo);
         list_two.setPackVersion(packVersionListTwo);
@@ -90,13 +90,13 @@ public class ProductPackFactory {
         return productPacks;
     }
 
-    public static List<String> getgTINList() {
-        final List<String> gTINList = new ArrayList<>();
-        gTINList.add("12312312312312");
-        gTINList.add("00000000000031");
-        gTINList.add("45645645645645");
-        gTINList.add("00000000000032");
-        return gTINList;
+    public static List<String> getgTinList() {
+        final List<String> gTinList = new ArrayList<>();
+        gTinList.add("12312312312312");
+        gTinList.add("00000000000031");
+        gTinList.add("45645645645645");
+        gTinList.add("00000000000032");
+        return gTinList;
     }
 
     /**
@@ -137,7 +137,7 @@ public class ProductPackFactory {
         packVersions.setUnitsOfVolume("MMQ");
         final ProductPack.Barcodes barcodes = new ProductPack.Barcodes();
         barcodes.setBarcodeByType(getBacrcodeByType());
-        barcodes.setOuterPackGtin(getgTINList());
+        barcodes.setOuterPackGtin(getgTinList());
         packVersions.setBarCodes(barcodes);
         packVersion.add(packVersions);
         productPack.setPackVersion(packVersion);
@@ -148,8 +148,6 @@ public class ProductPackFactory {
     }
 
     private static List<BarcodeByType> getBacrcodeByType() {
-        List<BarcodeByType> barcodeByTypeList = new ArrayList<>();
-
         BarcodeByType barcodeByType = new BarcodeByType();
         barcodeByType.setBarcodeType(BarcodeType.brandedOuterPacks);
         barcodeByType.setOuterPackGtin("12312312312312");
@@ -166,6 +164,7 @@ public class ProductPackFactory {
         barcodeByType3.setBarcodeType(BarcodeType.mandsOuterPacks);
         barcodeByType3.setOuterPackGtin("00000000000032");
 
+        List<BarcodeByType> barcodeByTypeList = new ArrayList<>();
         barcodeByTypeList.add(barcodeByType);
         barcodeByTypeList.add(barcodeByType1);
         barcodeByTypeList.add(barcodeByType2);

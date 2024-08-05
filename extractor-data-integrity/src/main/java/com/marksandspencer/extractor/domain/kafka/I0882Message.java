@@ -66,8 +66,8 @@ public class I0882Message {
             return iDocNum;
         }
 
-        public void setiDocNum(final String iDocNum) {
-            this.iDocNum = iDocNum;
+        public void setiDocNum(final String idocNum) {
+            this.iDocNum = idocNum;
         }
     }
 
@@ -118,8 +118,8 @@ public class I0882Message {
             this.mdHeader = mdHeader;
         }
 
-        public void setiDocMetadata(final IDocMetadata iDocMetadata) {
-            this.iDocMetadata = iDocMetadata;
+        public void setiDocMetadata(final IDocMetadata idocMetadata) {
+            this.iDocMetadata = idocMetadata;
 
         }
 
@@ -248,8 +248,8 @@ public class I0882Message {
             return iDocType;
         }
 
-        public void setiDocType(final String iDocType) {
-            this.iDocType = iDocType;
+        public void setiDocType(final String idocType) {
+            this.iDocType = idocType;
         }
 
         public String getCimType() {
@@ -489,8 +489,8 @@ public class I0882Message {
             return iDocType;
         }
 
-        public void setiDocType(final String iDocType) {
-            this.iDocType = iDocType;
+        public void setiDocType(final String idocType) {
+            this.iDocType = idocType;
         }
 
         public String getMessageType() {
@@ -637,24 +637,24 @@ public class I0882Message {
             return iDocNum;
         }
 
-        public void setiDocNum(final String iDocNum) {
-            this.iDocNum = iDocNum;
+        public void setiDocNum(final String idocNum) {
+            this.iDocNum = idocNum;
         }
 
         public String getiDocCreationDate() {
             return iDocCreationDate;
         }
 
-        public void setiDocCreationDate(final String iDocCreationDate) {
-            this.iDocCreationDate = iDocCreationDate;
+        public void setiDocCreationDate(final String idocCreationDate) {
+            this.iDocCreationDate = idocCreationDate;
         }
 
         public String getiDocCreationTime() {
             return iDocCreationTime;
         }
 
-        public void setiDocCreationTime(final String iDocCreationTime) {
-            this.iDocCreationTime = iDocCreationTime;
+        public void setiDocCreationTime(final String idocCreationTime) {
+            this.iDocCreationTime = idocCreationTime;
         }
 
         public String getSite() {

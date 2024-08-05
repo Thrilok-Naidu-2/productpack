@@ -5,20 +5,20 @@ import com.marksandspencer.dataextract.helper.DataExtractTimeUtils;
 import com.marksandspencer.dataextract.helper.DataExtractUtils;
 import com.marksandspencer.dataextract.helper.ProductPackRequestBuilder;
 import com.marksandspencer.dataextract.repository.DataExtractStatusRepository;
-import com.marksandspencer.dataextract.service.DataExtractService;
 import com.marksandspencer.dataextract.service.DataExtractHelper;
+import com.marksandspencer.dataextract.service.DataExtractService;
 import com.marksandspencer.dataextract.service.DataExtractStatusHelper;
 import com.marksandspencer.dataextract.service.ProductPackQueryHelper;
 import com.marksandspencer.dataextract.service.impl.DataExtractServiceImpl;
 import com.marksandspencer.utils.serverless.domain.ContainerResource;
 import com.marksandspencer.utils.serverless.domain.KubernetesParameters;
+import com.marksandspencer.utils.serverless.domain.SecurityContext;
 import com.marksandspencer.utils.serverless.helper.KubernetesHelper;
 import com.marksandspencer.utils.serverless.service.KubernetesPodService;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import com.marksandspencer.utils.serverless.domain.SecurityContext;
 
 import java.util.Arrays;
 import java.util.concurrent.Executor;
@@ -82,7 +82,7 @@ public class ProductPackExtractConfig {
     }
 
     @Bean
-    public SecurityContext securityContext(@Value("${dataextract.kubernetes.setSecurityContext.runAsNonRoot:true}") final boolean runAsNonRoot, @Value("${dataextract.kubernetes.setSecurityContext.runAsUser:5128}") final Long runAsUser ) {
+    public SecurityContext securityContext(@Value("${dataextract.kubernetes.setSecurityContext.runAsNonRoot:true}") final boolean runAsNonRoot, @Value("${dataextract.kubernetes.setSecurityContext.runAsUser:5128}") final Long runAsUser) {
         SecurityContext securityContext = new SecurityContext();
         securityContext.setRunAsNonRoot(runAsNonRoot);
         securityContext.setRunAsUser(runAsUser);
@@ -114,7 +114,7 @@ public class ProductPackExtractConfig {
             final DataExtractStatusRepository dataExtractStatusRepository,
             final DataExtractTimeUtils dataExtractTimeUtils,
             final ProductPackExtractProcessingConfig processingConfig) {
-        return new DataExtractStatusHelper(dataExtractStatusRepository, dataExtractTimeUtils , EXTRACT_STATUS_NAME, processingConfig);
+        return new DataExtractStatusHelper(dataExtractStatusRepository, dataExtractTimeUtils, EXTRACT_STATUS_NAME, processingConfig);
     }
 
     @Bean

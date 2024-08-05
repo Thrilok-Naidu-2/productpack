@@ -18,119 +18,119 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class DataReconciliationHelperTest {
 
-	public static final String IDOC_NUMBER1 = "0000001643171231";
+    public static final String IDOC_NUMBER1 = "0000001643171231";
 
-	public static final String IDOC_NUMBER3 = "0000001643171331";
+    public static final String IDOC_NUMBER3 = "0000001643171331";
 
-	public static final String IDOC_NUMBER4 = "0000001643171431";
+    public static final String IDOC_NUMBER4 = "0000001643171431";
 
-	public static final String IDOC_NUMBER5 = "0000001643171531";
+    public static final String IDOC_NUMBER5 = "0000001643171531";
 
-	public static final String IDOC_NUMBER6 = "0000001643171631";
+    public static final String IDOC_NUMBER6 = "0000001643171631";
 
-	public static final String DATE_TIME_STRING_1 = "11.11.2011 00:00:00";
+    public static final String DATE_TIME_STRING_1 = "11.11.2011 00:00:00";
 
-	public static final String TIMESTAMP = "2011-11-11T00:00:00Z";
+    public static final String TIMESTAMP = "2011-11-11T00:00:00Z";
 
-	public static final String DATETIME_PATTERN = "dd.MM.yyyy HH:mm:ss";
+    public static final String DATETIME_PATTERN = "dd.MM.yyyy HH:mm:ss";
 
-	public static final Instant START_TIME = DataReconciliationHelper.getInstantForDateTime("16.12.2018 23:40:47", DATETIME_PATTERN);
+    public static final Instant START_TIME = DataReconciliationHelper.getInstantForDateTime("16.12.2018 23:40:47", DATETIME_PATTERN);
 
-	public static final Instant END_TIME = DataReconciliationHelper.getInstantForDateTime("17.12.2018 00:40:47", DATETIME_PATTERN);
+    public static final Instant END_TIME = DataReconciliationHelper.getInstantForDateTime("17.12.2018 00:40:47", DATETIME_PATTERN);
 
-	public static final Instant EXPECTED_START_TIME = DataReconciliationHelper.getInstantForDateTime("16.12.2018 00:00:00", DATETIME_PATTERN);
+    public static final Instant EXPECTED_START_TIME = DataReconciliationHelper.getInstantForDateTime("16.12.2018 00:00:00", DATETIME_PATTERN);
 
-	public static final Instant EXPECTED_END_TIME = DataReconciliationHelper.getInstantForDateTime("17.12.2018 23:59:59", DATETIME_PATTERN);
+    public static final Instant EXPECTED_END_TIME = DataReconciliationHelper.getInstantForDateTime("17.12.2018 23:59:59", DATETIME_PATTERN);
 
-	@Test
-	public void shouldReturnAdditionalRecordsFromLists() throws IOException, ParseException {
-		List<String> list1;
-		List<String> list2;
-		List<String> onlyInList1;
-		List<String> onlyInList2;
-		list1 = new ArrayList<>();
-		onlyInList1 = new ArrayList<>();
-		onlyInList2 = new ArrayList<>();
-		list1.add(IDOC_NUMBER1);
-		list1.add(IDOC_NUMBER3);
-		list1.add(IDOC_NUMBER4);
-		list1.add(IDOC_NUMBER5);
+    @Test
+    public void shouldReturnAdditionalRecordsFromLists() throws IOException, ParseException {
+        List<String> list1;
+        List<String> onlyInList1;
+        List<String> onlyInList2;
+        list1 = new ArrayList<>();
+        onlyInList1 = new ArrayList<>();
+        onlyInList2 = new ArrayList<>();
+        list1.add(IDOC_NUMBER1);
+        list1.add(IDOC_NUMBER3);
+        list1.add(IDOC_NUMBER4);
+        list1.add(IDOC_NUMBER5);
 
-		list2 = new ArrayList<>();
-		list2.add(IDOC_NUMBER1);
-		list2.add(IDOC_NUMBER3);
-		list2.add(IDOC_NUMBER4);
-		list2.add(IDOC_NUMBER6);
-		DataReconciliationHelper.compareSortedLists(list1, list2, onlyInList1, onlyInList2);
-		assertThat(onlyInList1.size(), is(1));
-		assertThat(onlyInList1.get(0), is(IDOC_NUMBER5));
+        List<String> list2;
+        list2 = new ArrayList<>();
+        list2.add(IDOC_NUMBER1);
+        list2.add(IDOC_NUMBER3);
+        list2.add(IDOC_NUMBER4);
+        list2.add(IDOC_NUMBER6);
+        DataReconciliationHelper.compareSortedLists(list1, list2, onlyInList1, onlyInList2);
+        assertThat(onlyInList1.size(), is(1));
+        assertThat(onlyInList1.get(0), is(IDOC_NUMBER5));
 
-		assertThat(onlyInList2.size(), is(1));
-		assertThat(onlyInList2.get(0), is(IDOC_NUMBER6));
-	}
+        assertThat(onlyInList2.size(), is(1));
+        assertThat(onlyInList2.get(0), is(IDOC_NUMBER6));
+    }
 
-	@Test
-	public void shouldReturnNoAdditionalRecordsData() throws IOException, ParseException {
-		List<String> list1;
-		List<String> list2;
-		List<String> onlyInList1;
-		List<String> onlyInList2;
-		list1 = new ArrayList<>();
-		onlyInList1 = new ArrayList<>();
-		onlyInList2 = new ArrayList<>();
-		list1.add(IDOC_NUMBER1);
-		list1.add(IDOC_NUMBER3);
-		list1.add(IDOC_NUMBER4);
-		list1.add(IDOC_NUMBER6);
+    @Test
+    public void shouldReturnNoAdditionalRecordsData() throws IOException, ParseException {
+        List<String> list1;
+        List<String> onlyInList1;
+        List<String> onlyInList2;
+        list1 = new ArrayList<>();
+        onlyInList1 = new ArrayList<>();
+        onlyInList2 = new ArrayList<>();
+        list1.add(IDOC_NUMBER1);
+        list1.add(IDOC_NUMBER3);
+        list1.add(IDOC_NUMBER4);
+        list1.add(IDOC_NUMBER6);
 
-		list2 = new ArrayList<>();
-		list2.add(IDOC_NUMBER1);
-		list2.add(IDOC_NUMBER3);
-		list2.add(IDOC_NUMBER4);
-		list2.add(IDOC_NUMBER6);
-		DataReconciliationHelper.compareSortedLists(list1, list2, onlyInList1, onlyInList2);
-		assertThat(onlyInList1.size(), is(0));
-		assertThat(onlyInList1.size(), is(0));
-	}
+        List<String> list2;
+        list2 = new ArrayList<>();
+        list2.add(IDOC_NUMBER1);
+        list2.add(IDOC_NUMBER3);
+        list2.add(IDOC_NUMBER4);
+        list2.add(IDOC_NUMBER6);
+        DataReconciliationHelper.compareSortedLists(list1, list2, onlyInList1, onlyInList2);
+        assertThat(onlyInList1.size(), is(0));
+        assertThat(onlyInList1.size(), is(0));
+    }
 
-	@Test
-	public void testGetInstantForDateTimeIfDateTimeIsCorrectValue() {
-		assertEquals(TIMESTAMP, DataReconciliationHelper.getInstantForDateTime(DATE_TIME_STRING_1, DATETIME_PATTERN).toString());
-	}
+    @Test
+    public void testGetInstantForDateTimeIfDateTimeIsCorrectValue() {
+        assertEquals(TIMESTAMP, DataReconciliationHelper.getInstantForDateTime(DATE_TIME_STRING_1, DATETIME_PATTERN).toString());
+    }
 
-	@Test
-	public void testGetInstantForDateTimeIThrowExceptionForWrongDate() {
-		Throwable exception = assertThrows(DateTimeParseException.class, getExecutable());
-		assertEquals("Text '11.11.2011 11.11:11' could not be parsed at index 13", exception.getMessage());
-	}
+    @Test
+    public void testGetInstantForDateTimeIThrowExceptionForWrongDate() {
+        Throwable exception = assertThrows(DateTimeParseException.class, getExecutable());
+        assertEquals("Text '11.11.2011 11.11:11' could not be parsed at index 13", exception.getMessage());
+    }
 
-	@NotNull
-	private Executable getExecutable() {
-		return () -> DataReconciliationHelper.getInstantForDateTime("11.11.2011 11.11:11", DATETIME_PATTERN).toString();
-	}
+    @NotNull
+    private Executable getExecutable() {
+        return () -> DataReconciliationHelper.getInstantForDateTime("11.11.2011 11.11:11", DATETIME_PATTERN).toString();
+    }
 
-	@Test
-	public void testGetLongForStringCorrectValue() {
-		assertEquals(1458L, DataReconciliationHelper.getLongForString("1458"));
-	}
+    @Test
+    public void testGetLongForStringCorrectValue() {
+        assertEquals(1458L, DataReconciliationHelper.getLongForString("1458"));
+    }
 
-	@Test
-	public void testGetLongForStringEmptyValue() {
-		assertEquals(0L, DataReconciliationHelper.getLongForString(""));
-	}
+    @Test
+    public void testGetLongForStringEmptyValue() {
+        assertEquals(0L, DataReconciliationHelper.getLongForString(""));
+    }
 
-	@Test
-	public void testGetLongForString() {
-		assertEquals(0L, DataReconciliationHelper.getLongForString(null));
-	}
+    @Test
+    public void testGetLongForString() {
+        assertEquals(0L, DataReconciliationHelper.getLongForString(null));
+    }
 
-	@Test
-	public void testResetFromDateTimeToZero() {
-		assertEquals(EXPECTED_START_TIME, DataReconciliationHelper.resetFromDateTimeToZero(START_TIME));
-	}
+    @Test
+    public void testResetFromDateTimeToZero() {
+        assertEquals(EXPECTED_START_TIME, DataReconciliationHelper.resetFromDateTimeToZero(START_TIME));
+    }
 
-	@Test
-	public void testResetToDateTimeToMax() {
-		assertEquals(EXPECTED_END_TIME, DataReconciliationHelper.resetToDateTimeToMax(END_TIME));
-	}
+    @Test
+    public void testResetToDateTimeToMax() {
+        assertEquals(EXPECTED_END_TIME, DataReconciliationHelper.resetToDateTimeToMax(END_TIME));
+    }
 }

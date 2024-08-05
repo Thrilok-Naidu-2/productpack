@@ -59,8 +59,8 @@ public class I0016Message {
             return iDocNum;
         }
 
-        public void setiDocNum(final String iDocNum) {
-            this.iDocNum = iDocNum;
+        public void setiDocNum(final String idocNum) {
+            this.iDocNum = idocNum;
         }
     }
 
@@ -112,7 +112,7 @@ public class I0016Message {
         private String baseUoM;
 
         @XStreamAlias("POUoM")
-        private String poUoM ;
+        private String poUoM;
 
         @XStreamAlias("AssortmentListType")
         private String assortmentListType;
@@ -203,7 +203,8 @@ public class I0016Message {
         private String intlArticleNoCat;
 
         public String getIntlArticleNo() {
-            return intlArticleNo; }
+            return intlArticleNo;
+        }
 
         public void setIntlArticleNo(final String intlArticleNo) {
             this.intlArticleNo = intlArticleNo;

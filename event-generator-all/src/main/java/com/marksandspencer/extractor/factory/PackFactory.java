@@ -1,10 +1,10 @@
 package com.marksandspencer.extractor.factory;
 
+import com.marksandspencer.extractor.domain.PackVersion;
 import com.marksandspencer.extractor.domain.enums.AssortmentListType;
 import com.marksandspencer.extractor.domain.enums.BarcodeEnum;
-import com.marksandspencer.extractor.domain.kafka.ProductPack;
-import com.marksandspencer.extractor.domain.PackVersion;
 import com.marksandspencer.extractor.domain.enums.TradeItemFormat;
+import com.marksandspencer.extractor.domain.kafka.ProductPack;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
@@ -15,7 +15,7 @@ import java.util.Map;
 @Component
 public class PackFactory {
 
-    private PackFactory(){}
+    private PackFactory() {}
 
     private static final String DEFAULT_PRODUCT_ID = "000000020026058002";
 
@@ -31,7 +31,6 @@ public class PackFactory {
         productPack.setTradeItemFormat(TradeItemFormat.DISPLAY_PACK);
         productPack.setAssortmentListType(AssortmentListType.FOODS);
         productPack.setQuantityUnits(1);
-        List<PackVersion> versions = new ArrayList<>(1);
         PackVersion version = new PackVersion();
         version.setVersion(0);
         version.setDepth("10");
@@ -39,6 +38,7 @@ public class PackFactory {
         version.setWidth("0.000");
         version.setUnitsOfDimension("MMT");
         version.setGrossWeight("0.000");
+        List<PackVersion> versions = new ArrayList<>(1);
         versions.add(version);
         productPack.setPackVersion(versions);
         Map<BarcodeEnum, String> barcodeEnumStringMap = new HashMap<>();

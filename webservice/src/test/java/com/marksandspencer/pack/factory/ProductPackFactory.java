@@ -5,6 +5,8 @@ import com.marksandspencer.pack.domain.ProductPack;
 import com.marksandspencer.pack.domain.enums.BarcodeType;
 import com.marksandspencer.pack.domain.enums.TradeItemFormat;
 import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,10 +41,10 @@ public class ProductPackFactory {
         packVersionOne.setVolume("73728000.00");
         packVersionOne.setUnitsOfVolume("MMQ");
         final ProductPack.Barcodes barcodesOne = new ProductPack.Barcodes();
-        final List<String> gTINListOne = new ArrayList<>();
-        gTINListOne.add("12312312312312");
-        gTINListOne.add("45645645645645");
-        barcodesOne.setOuterPackGtin(gTINListOne);
+        final List<String> gTinListOne = new ArrayList<>();
+        gTinListOne.add("12312312312312");
+        gTinListOne.add("45645645645645");
+        barcodesOne.setOuterPackGtin(gTinListOne);
         barcodesOne.setBarcodeByType(getBacrcodeByType());
         packVersionOne.setBarCodes(barcodesOne);
         packVersionListOne.add(packVersionOne);
@@ -71,10 +73,10 @@ public class ProductPackFactory {
         packVersionTwo.setVolume("73728.00");
         packVersionTwo.setUnitsOfVolume("MMQ");
         final ProductPack.Barcodes barcodesTwo = new ProductPack.Barcodes();
-        final List<String> gTINListTwo = new ArrayList<>();
-        gTINListTwo.add("12312312312312");
-        gTINListTwo.add("45645645645645");
-        barcodesTwo.setOuterPackGtin(gTINListTwo);
+        final List<String> gTinListTwo = new ArrayList<>();
+        gTinListTwo.add("12312312312312");
+        gTinListTwo.add("45645645645645");
+        barcodesTwo.setOuterPackGtin(gTinListTwo);
         packVersionTwo.setBarCodes(barcodesTwo);
         packVersionListTwo.add(packVersionTwo);
         list_two.setPackVersion(packVersionListTwo);
@@ -89,7 +91,6 @@ public class ProductPackFactory {
     }
 
     private static List<BarcodeByType> getBacrcodeByType() {
-        List<BarcodeByType> barcodeByTypeList = new ArrayList<>();
 
         BarcodeByType barcodeByType = new BarcodeByType();
         barcodeByType.setBarcodeType(BarcodeType.brandedOuterPacks);
@@ -99,6 +100,7 @@ public class ProductPackFactory {
         barcodeByType1.setBarcodeType(BarcodeType.mandsOuterPacks);
         barcodeByType1.setOuterPackGtin("45645645645645");
 
+        List<BarcodeByType> barcodeByTypeList = new ArrayList<>();
         barcodeByTypeList.add(barcodeByType);
         barcodeByTypeList.add(barcodeByType1);
 
@@ -142,10 +144,10 @@ public class ProductPackFactory {
         packVersions.setVolume("73728000.00");
         packVersions.setUnitsOfVolume("MMQ");
         final ProductPack.Barcodes barcodes = new ProductPack.Barcodes();
-        final List<String> gTINList = new ArrayList<>();
-        gTINList.add("12312312312312");
-        gTINList.add("45645645645645");
-        barcodes.setOuterPackGtin(gTINList);
+        final List<String> gTinList = new ArrayList<>();
+        gTinList.add("12312312312312");
+        gTinList.add("45645645645645");
+        barcodes.setOuterPackGtin(gTinList);
         barcodes.setBarcodeByType(getBacrcodeByType());
         packVersions.setBarCodes(barcodes);
         packVersion.add(packVersions);
@@ -162,7 +164,19 @@ public class ProductPackFactory {
         List<ProductPack> productPackListings = getProductPacksList();
 
         final PageImpl<ProductPack> pageProductPackListings;
-        pageProductPackListings = new PageImpl<>(productPackListings);
+        /*After upgrading to SB3.2 the unit test cases with respect to  pagination started failing
+        *
+        *  If you instanciate PageImpl without Pageable it uses the "Unpaged" isnatnce.
+           Before it was an enum" Now unpaged is an Object, and jackson tries to seralize all the fields.
+           Until SpringBoot offers a better way to return pages
+           *
+           * Instanciate PageImpl with Pageable as parameter so it doesn't use unpaged
+        *
+        * */
+
+
+        Pageable pageable = PageRequest.of(0, 10);
+        pageProductPackListings = new PageImpl<>(productPackListings, pageable, 1);
 
         return pageProductPackListings;
     }

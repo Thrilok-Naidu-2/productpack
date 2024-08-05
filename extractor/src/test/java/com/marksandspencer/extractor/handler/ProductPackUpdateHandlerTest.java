@@ -6,7 +6,6 @@ import com.marksandspencer.extractor.repository.ProductPackRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -15,35 +14,35 @@ import static org.mockito.Mockito.verify;
 
 public class ProductPackUpdateHandlerTest {
 
-	private static final String BASE_URL = "baseUrl";
+    private static final String BASE_URL = "baseUrl";
 
-	private static final String URL = "product-service.dev.platform.mnscorp.net";
+    private static final String URL = "product-service.dev.platform.mnscorp.net";
 
-	private static final ProductPack PRODUCTPACK = ProductPackFactory.getDefaultProductPack();
+    private static final ProductPack PRODUCTPACK = ProductPackFactory.getDefaultProductPack();
 
-	private static final ProductPack PRODUCT_PACK_UPDATED = ProductPackFactory.getUpdatedProductPack();
+    private static final ProductPack PRODUCT_PACK_UPDATED = ProductPackFactory.getUpdatedProductPack();
 
-	private final ProductPackRepository productPackRepository = mock(ProductPackRepository.class);
+    private final ProductPackRepository productPackRepository = mock(ProductPackRepository.class);
 
-	private final ProductPackUpdateHandler productPackUpdateHandler = new ProductPackUpdateHandler();
+    private final ProductPackUpdateHandler productPackUpdateHandler = new ProductPackUpdateHandler();
 
-	@BeforeEach
-	public void before() {
-		productPackUpdateHandler.setProductPackRepository(productPackRepository);
-	}
+    @BeforeEach
+    public void before() {
+        productPackUpdateHandler.setProductPackRepository(productPackRepository);
+    }
 
-	@Test
-	public void testHandlerIfProductIsUpdatedInDb() throws Exception {
-		productPackUpdateHandler.saveProductPack(PRODUCT_PACK_UPDATED, PRODUCTPACK);
+    @Test
+    public void testHandlerIfProductIsUpdatedInDb() throws Exception {
+        productPackUpdateHandler.saveProductPack(PRODUCT_PACK_UPDATED, PRODUCTPACK);
 
-		verify(productPackRepository, times(1)).save(PRODUCT_PACK_UPDATED);
-	}
+        verify(productPackRepository, times(1)).save(PRODUCT_PACK_UPDATED);
+    }
 
-	@Test
-	public void testHandlerIfProductIsUpdatedInDb1() throws Exception {
-		productPackUpdateHandler.saveProductPack(PRODUCT_PACK_UPDATED, PRODUCTPACK);
+    @Test
+    public void testHandlerIfProductIsUpdatedInDb1() throws Exception {
+        productPackUpdateHandler.saveProductPack(PRODUCT_PACK_UPDATED, PRODUCTPACK);
 
-		verify(productPackRepository, times(1)).save(PRODUCT_PACK_UPDATED);
-	}
+        verify(productPackRepository, times(1)).save(PRODUCT_PACK_UPDATED);
+    }
 
 }

@@ -5,19 +5,18 @@ import com.marksandspencer.extractor.domain.kafka.ProductPackConstants;
 import com.marksandspencer.extractor.domain.persistence.FilteredProductPack;
 import org.apache.commons.lang3.StringUtils;
 
-import static org.apache.commons.lang3.StringUtils.isNotBlank;
-
 import java.util.Collections;
 import java.util.List;
 
 import static com.marksandspencer.utils.xstream.CommonUtils.notEmptyCollection;
+import static org.apache.commons.lang3.StringUtils.isNotBlank;
 
 /*
  * Utility File to hold all common business methods
  */
 public class ParserUtils {
 
-    private ParserUtils(){}
+    private ParserUtils() {}
 
     private static final String BARCODE_NOT_FOUND = "Article has no barcode.";
 
@@ -43,7 +42,7 @@ public class ParserUtils {
      * We want to only process certain category types. This has been defined by use cases.
      *
      * @param articleCategory
-     * 		the category Id from the product.
+     *         the category Id from the product.
      * @return true if the article should be processed
      */
 

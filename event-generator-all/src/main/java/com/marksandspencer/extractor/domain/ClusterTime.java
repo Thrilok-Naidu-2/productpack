@@ -8,7 +8,7 @@ import java.util.Objects;
 
 @JsonPropertyOrder({
         "$timestamp"
-         })
+})
 public class ClusterTime {
 
     @JsonProperty("$timestamp")
@@ -24,8 +24,12 @@ public class ClusterTime {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
         ClusterTime that = (ClusterTime) o;
         return Objects.equals(timestamp, that.timestamp);
     }

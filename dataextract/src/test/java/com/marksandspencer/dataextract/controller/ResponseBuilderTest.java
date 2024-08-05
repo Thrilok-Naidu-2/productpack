@@ -108,11 +108,10 @@ public class ResponseBuilderTest {
 
     @Test
     public void createCompletedResponse() {
-        DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CREATED_AT, COMPLETED, EXTRACT_URL, CURRENT_TIME, TRANSACTION_ID);
-
         when(dataExtractTimeUtils.getExpiryTime(CREATED_AT)).thenReturn(EXPIRES_AT);
         when(dataExtractUtils.getSharedAccessUrl("https://sastesturl")).thenReturn(SAS_TEST_URL);
         when(dataExtractUtils.getSharedAccessUrl("https://sastestzipurl")).thenReturn(SAS_TEST_ZIP_URL);
+        DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CREATED_AT, COMPLETED, EXTRACT_URL, CURRENT_TIME, TRANSACTION_ID);
         dataExtractStatus.setBlobName(SAS_TEST_URL);
         dataExtractStatus.setZippedBlobName(SAS_TEST_ZIP_URL);
 
@@ -126,7 +125,7 @@ public class ResponseBuilderTest {
     public void createResponseNotImplementedForFailedStatus() {
         DataExtractStatus dataExtractStatus = new DataExtractStatus(EXTRACT_NAME, CURRENT_TIME, FAILED, EXTRACT_URL, CURRENT_TIME, TRANSACTION_ID);
 
-        assertThrows(NotImplementedException.class , () -> responseBuilder.createResponse(dataExtractStatus));
+        assertThrows(NotImplementedException.class, () -> responseBuilder.createResponse(dataExtractStatus));
     }
 
     @Test

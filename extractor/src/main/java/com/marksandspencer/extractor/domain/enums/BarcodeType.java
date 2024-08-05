@@ -8,30 +8,30 @@ import com.marksandspencer.utils.logging.LoggingConstants;
 
 public enum BarcodeType implements EnumCustomConvertable {
 
-	BRANDED_OUTER_PACKS("brandedOuterPacks"),
-	MANDS_OUTER_PACKS("mandsOuterPacks"),
-	NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
+    BRANDED_OUTER_PACKS("brandedOuterPacks"),
+    MANDS_OUTER_PACKS("mandsOuterPacks"),
+    NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
 
 
-	private String value;
+    private String value;
 
-	BarcodeType(final String value) {
-		this.value = value;
-	}
+    BarcodeType(final String value) {
+        this.value = value;
+    }
 
-	@JsonCreator
-	public static BarcodeType fromValue(final String value) {
-		return EnumMapping.getEnum(BarcodeType.class, value);
-	}
+    @JsonCreator
+    public static BarcodeType fromValue(final String value) {
+        return EnumMapping.getEnum(BarcodeType.class, value);
+    }
 
-	@Override
-	public String toString() {
-		return this.value;
-	}
+    @Override
+    public String toString() {
+        return this.value;
+    }
 
-	@JsonValue
-	public String value() {
-		return this.value;
-	}
+    @JsonValue
+    public String value() {
+        return this.value;
+    }
 
 }

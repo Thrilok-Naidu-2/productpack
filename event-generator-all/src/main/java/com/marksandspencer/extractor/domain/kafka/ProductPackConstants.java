@@ -2,13 +2,13 @@ package com.marksandspencer.extractor.domain.kafka;
 
 import com.marksandspencer.extractor.domain.enums.AssortmentListType;
 
-import java.util.Map;
-import java.util.HashMap;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
 
 public class ProductPackConstants {
 
-    private ProductPackConstants(){}
+    private ProductPackConstants() {}
 
     public static final Map<String, AssortmentListType> assortmentListTypeMap;
 

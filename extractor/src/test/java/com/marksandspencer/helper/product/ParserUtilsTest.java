@@ -5,9 +5,10 @@ import com.marksandspencer.extractor.util.I0016MessageCreator;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 
+import java.util.Collections;
+
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import java.util.Collections;
 
 
 public class ParserUtilsTest {
@@ -58,14 +59,14 @@ public class ParserUtilsTest {
     }
 
     @Test
-    public void testArticleShouldNotBeDeletedWithUPC() {
+    public void testArticleShouldNotBeDeletedWithUpc() {
         assertFalse(ParserUtils.articleShouldBeDeleted(
-                I0016MessageCreator.createBareMinimumArticleForDeletionByUPC(I0016MessageCreator.setUomList()), filteredIdWithReason));
+                I0016MessageCreator.createBareMinimumArticleForDeletionByUpc(I0016MessageCreator.setUomList()), filteredIdWithReason));
     }
 
     @Test
-    public void testArticleShouldBeDeletedWithUPCRemoved() {
+    public void testArticleShouldBeDeletedWithUpcRemoved() {
         assertTrue(ParserUtils.articleShouldBeDeleted(
-                I0016MessageCreator.createBareMinimumArticleForDeletionByUPC(Collections.emptyList()), filteredIdWithReason));
+                I0016MessageCreator.createBareMinimumArticleForDeletionByUpc(Collections.emptyList()), filteredIdWithReason));
     }
 }

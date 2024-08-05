@@ -24,9 +24,9 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.hamcrest.CoreMatchers.is;
+import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.number.OrderingComparison.greaterThanOrEqualTo;
 import static org.hamcrest.number.OrderingComparison.lessThanOrEqualTo;
-import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
@@ -111,7 +111,7 @@ public class ProductPackServiceTest {
     public void shouldThrowValidationExceptionForGetProductListingInvalidUpdatedFromDate() {
         Throwable exception = Assertions.assertThrows(ValidationException.class, () -> {
             productPackService.getProductPacksListing(defaultPageRequest, UPDATED_FROM_ISO_DATE_INVALID, UPDATED_TO_ISO_DATE, ASSORTMENT_LIST_TYPE);
-        } );
+        });
         Assertions.assertEquals(UPDATED_FROM_ISO_DATE_INVALID + " is an unsupported Date/DateTime Format. Only following ISO Formats are supported [yyyy-MM-dd, yyyy-MM-dd'T'HH:mm:ss.SSSZ].", exception.getMessage());
     }
 
@@ -138,7 +138,7 @@ public class ProductPackServiceTest {
     public void shouldThrowValidationExceptionForGetProductListingInvalidUpdatedToDate() {
         Throwable exception = Assertions.assertThrows(ValidationException.class, () -> {
             productPackService.getProductPacksListing(defaultPageRequest, UPDATED_FROM_ISO_DATE, UPDATED_TO_ISO_DATE_INVALID, ASSORTMENT_LIST_TYPE);
-        } );
+        });
         Assertions.assertEquals(UPDATED_TO_ISO_DATE_INVALID + " is an unsupported Date/DateTime Format. Only following ISO Formats are supported [yyyy-MM-dd, yyyy-MM-dd'T'HH:mm:ss.SSSZ].", exception.getMessage());
     }
 

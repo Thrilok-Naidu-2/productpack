@@ -1,10 +1,9 @@
 package com.marksandspencer.dataextract.configuration;
 
+import jakarta.annotation.PostConstruct;
+import jakarta.validation.constraints.NotNull;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
-
-import javax.annotation.PostConstruct;
-import javax.validation.constraints.NotNull;
 
 @Configuration("DatabaseConfig")
 public class DatabaseConfig {

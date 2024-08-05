@@ -9,43 +9,43 @@ import java.util.Map;
 
 public enum BarcodeType {
 
-	BRANDED_OUTER_PACKS("brandedOuterPacks"),
-	MANDS_OUTER_PACKS("mandsOuterPacks"),
-	NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
+    BRANDED_OUTER_PACKS("brandedOuterPacks"),
+    MANDS_OUTER_PACKS("mandsOuterPacks"),
+    NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
 
 
-	private String value;
+    private String value;
 
-	BarcodeType(final String value) {
-		this.value = value;
-	}
+    BarcodeType(final String value) {
+        this.value = value;
+    }
 
-	private static final Map<String, BarcodeType> CONSTANTS = new HashMap<String, BarcodeType>(4);
+    private static final Map<String, BarcodeType> CONSTANTS = new HashMap<String, BarcodeType>(4);
 
-	static {
-		for (BarcodeType c : values()) {
-			CONSTANTS.put(c.value, c);
-		}
-	}
+    static {
+        for (BarcodeType c : values()) {
+            CONSTANTS.put(c.value, c);
+        }
+    }
 
-	@JsonCreator
-	public static BarcodeType fromValue(final String value) {
-		final BarcodeType constant = CONSTANTS.get(value);
-		if (constant == null) {
-			throw new IllegalArgumentException(value);
-		} else {
-			return constant;
-		}
-	}
+    @JsonCreator
+    public static BarcodeType fromValue(final String value) {
+        final BarcodeType constant = CONSTANTS.get(value);
+        if (constant == null) {
+            throw new IllegalArgumentException(value);
+        } else {
+            return constant;
+        }
+    }
 
-	@Override
-	public String toString() {
-		return this.value;
-	}
+    @Override
+    public String toString() {
+        return this.value;
+    }
 
-	@JsonValue
-	public String value() {
-		return this.value;
-	}
+    @JsonValue
+    public String value() {
+        return this.value;
+    }
 
 }

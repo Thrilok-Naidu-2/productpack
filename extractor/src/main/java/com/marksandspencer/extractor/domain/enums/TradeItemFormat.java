@@ -7,36 +7,36 @@ import com.marksandspencer.utils.enumconverters.EnumMapping;
 import com.marksandspencer.utils.logging.LoggingConstants;
 
 public enum TradeItemFormat implements EnumCustomConvertable {
-	INNER_PACK("InnerPack"),
-	OUTER_PACK("OuterPack"),
-	DISPLAY_PACK("DisplayPack"),
-	NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
+    INNER_PACK("InnerPack"),
+    OUTER_PACK("OuterPack"),
+    DISPLAY_PACK("DisplayPack"),
+    NOT_DEFINED(LoggingConstants.STRING_NOT_DEFINED);
 
-	private String value;
+    private String value;
 
-	TradeItemFormat(final String value) {
-		this.value = value;
-	}
+    TradeItemFormat(final String value) {
+        this.value = value;
+    }
 
-	/**
-	 * Map the string values of TradeItemFormat types to the enum.
-	 *
-	 * @param value
-	 * 		string name of the tradeItemFormat
-	 * @return enum matching the TradeItemFormat tradeItemFormat
-	 */
-	@JsonCreator
-	public static TradeItemFormat fromValue(final String value) {
-		return EnumMapping.getEnum(TradeItemFormat.class, value);
-	}
+    /**
+     * Map the string values of TradeItemFormat types to the enum.
+     *
+     * @param value
+     *         string name of the tradeItemFormat
+     * @return enum matching the TradeItemFormat tradeItemFormat
+     */
+    @JsonCreator
+    public static TradeItemFormat fromValue(final String value) {
+        return EnumMapping.getEnum(TradeItemFormat.class, value);
+    }
 
-	@Override
-	public String toString() {
-		return this.value;
-	}
+    @Override
+    public String toString() {
+        return this.value;
+    }
 
-	@JsonValue
-	public String value() {
-		return this.value;
-	}
+    @JsonValue
+    public String value() {
+        return this.value;
+    }
 }

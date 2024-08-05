@@ -7,7 +7,7 @@ import java.util.Objects;
 
 @JsonPropertyOrder({
         "t"
-        })
+})
 public class TimeStamp {
 
     @JsonProperty("t")
@@ -23,8 +23,12 @@ public class TimeStamp {
 
     @Override
     public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
         TimeStamp timeStamp = (TimeStamp) o;
         return Objects.equals(t, timeStamp.t);
     }

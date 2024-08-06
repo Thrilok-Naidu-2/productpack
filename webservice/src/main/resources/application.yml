@@ -49,7 +49,7 @@ server:
 
 springdoc:
   api-docs:
-    path: /api/packs/v3/api-docs
+    path: /api/packs/v1/api-docs
 
 ---
 

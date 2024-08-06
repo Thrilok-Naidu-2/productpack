@@ -22,7 +22,7 @@ spring:
       acks: 1
     listener:
       concurrency: 1
-    bootstrap-servers: pkc-lz6r3.northeurope.azure.confluent.cloud:9092
+    bootstrap-servers: lkc-38p82m-g3m1vp.northeurope.azure.glb.confluent.cloud:9092
     events-topic: gts-es-ds-productpack-dex_fn_events
     properties:
       security:

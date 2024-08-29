@@ -1,12 +1,10 @@
 package com.marksandspencer.pack.configuration;
 
-import ch.qos.logback.access.tomcat.LogbackValve;
 import com.marksandspencer.pack.helper.ProductPackEnumMapping;
 import com.marksandspencer.utils.enumconverters.EnumConverterFactory;
 import com.marksandspencer.utils.enumconverters.EnumToStringConverter;
 import com.marksandspencer.utils.logging.LoggingFilter;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
@@ -81,15 +79,8 @@ public class ApplicationConfig implements WebMvcConfigurer {
         filterRegBean.setName("Requestloggingfilter");
         return filterRegBean;
     }
+    
 
-    @Bean
-    public TomcatServletWebServerFactory servletContainer() {
-        final TomcatServletWebServerFactory  tomcat = new TomcatServletWebServerFactory();
-        final LogbackValve logbackValve = new LogbackValve();
-        logbackValve.setFilename("logback-access.xml");
-        tomcat.addContextValves(logbackValve);
-        return tomcat;
-    }
 
     @Bean
     public MongoTemplate mongoTemplate(MongoDatabaseFactory mongoDbFactory, MongoMappingContext context,

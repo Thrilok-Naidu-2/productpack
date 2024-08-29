@@ -34,7 +34,7 @@ dependencies {
     implementation "org.springframework.kafka:spring-kafka"
 
     implementation "com.google.guava:guava:31.1-jre"
-    implementation "com.marksandspencer:common-utils:3.3.2"
+    implementation "com.marksandspencer:common-utils:3.3.3"
 
     implementation ("io.confluent.ksql:ksqldb-api-client:7.2.5") {
         exclude group: "org.slf4j", module: "slf4j-api"
@@ -43,11 +43,15 @@ dependencies {
         exclude group: "org.slf4j", module: "slf4j-api"
         exclude group: "org.slf4j", module: "slf4j-log4j12" }
 
+    //Synk transitive dependency fix
+    implementation "org.mozilla:rhino@1.7.12"
+    implementation "com.nimbusds:nimbus-jose-jwt@9.37.2"
+
     runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
 
     testImplementation "org.springframework.kafka:spring-kafka-test"
 
-    integrationTestImplementation "com.marksandspencer:common-test-utils:3.3.2"
+    integrationTestImplementation "com.marksandspencer:common-test-utils:3.3.3"
 }
 
 bootJar {

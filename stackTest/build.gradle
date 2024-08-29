@@ -56,7 +56,7 @@ dependencies {
     stackTestImplementation "org.springframework.kafka:spring-kafka"
 
     //Synk transitive dependency fix
-    implementation "org.mozilla:rhino@1.7.12"
-    implementation "com.nimbusds:nimbus-jose-jwt@9.37.2"
+    implementation "org.mozilla:rhino:1.7.12"
+    implementation "com.nimbusds:nimbus-jose-jwt:9.37.2"
 
 }

@@ -29,8 +29,8 @@ dependencies {
     implementation "com.fasterxml.jackson.core:jackson-annotations"
 
     //Synk transitive dependency fix
-    implementation "org.mozilla:rhino@1.7.12"
-    implementation "com.nimbusds:nimbus-jose-jwt@9.37.2"
+    implementation "org.mozilla:rhino:1.7.12"
+    implementation "com.nimbusds:nimbus-jose-jwt:9.37.2"
 
     runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
 

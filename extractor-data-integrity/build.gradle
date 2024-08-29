@@ -44,8 +44,8 @@ dependencies {
         exclude group: "org.slf4j", module: "slf4j-log4j12" }
 
     //Synk transitive dependency fix
-    implementation "org.mozilla:rhino@1.7.12"
-    implementation "com.nimbusds:nimbus-jose-jwt@9.37.2"
+    implementation "org.mozilla:rhino:1.7.12"
+    implementation "com.nimbusds:nimbus-jose-jwt:9.37.2"
 
     runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
 

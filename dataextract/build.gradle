@@ -28,8 +28,8 @@ dependencies {
     implementation "com.marksandspencer:blob-framework:1.0.8"
 
     //Synk transitive dependency fix
-    implementation "org.mozilla:rhino@1.7.12"
-    implementation "com.nimbusds:nimbus-jose-jwt@9.37.2"
+    implementation "org.mozilla:rhino:1.7.12"
+    implementation "com.nimbusds:nimbus-jose-jwt:9.37.2"
 
     integrationTestImplementation "io.rest-assured:json-schema-validator"
     integrationTestImplementation "io.rest-assured:rest-assured"

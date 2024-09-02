@@ -23,16 +23,20 @@ jar {
 
 dependencies {
 
-    implementation "com.marksandspencer:common-utils:3.3.2"
+    implementation "com.marksandspencer:common-utils:3.3.3"
     implementation "org.apache.commons:commons-lang3"
     implementation "org.springframework.kafka:spring-kafka"
     implementation "com.fasterxml.jackson.core:jackson-annotations"
+
+    //Synk transitive dependency fix
+    implementation "org.mozilla:rhino:1.7.12"
+    implementation "com.nimbusds:nimbus-jose-jwt:9.37.2"
 
     runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
 
     acceptanceTestImplementation "org.json:json:20240303"
     acceptanceTestImplementation "io.rest-assured:json-schema-validator"
-    acceptanceTestImplementation ("com.marksandspencer:common-test-utils:3.3.2") {
+    acceptanceTestImplementation ("com.marksandspencer:common-test-utils:3.3.3") {
         exclude group: 'io.confluent.ksql', module: 'ksqldb-api-client'
         exclude group: 'io.confluent.ksql', module: 'ksqldb-udf'
     }

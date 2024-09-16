@@ -32,7 +32,7 @@ jobs:
           keyvault: ets-eun-nprod-keyv-0008
           secret_keys: pat-github
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           ref: refs/heads/version-${{env.APP_NAME}}
           token: ${{env.pat-github}}
@@ -48,7 +48,7 @@ jobs:
     needs: [initialize]
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           path: git-repo
       - name: Azure Key Vault Secrets For ProductPack service
@@ -110,7 +110,7 @@ jobs:
     needs: [initialize, unit-and-acceptance-test]
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           path: git-repo
       - name: Azure Common Key vault secrets
@@ -170,7 +170,7 @@ jobs:
           keyvault: ets-eun-nprod-keyv-0008
           secret_keys: pat-github,gh-registry-pass,gh-registry-user
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           ref: refs/heads/version-${{env.APP_NAME}}
           token: ${{env.pat-github}}
@@ -186,7 +186,7 @@ jobs:
           GITHUB_TOKEN: ${{ env.pat-github }}
 
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           path: git-repo
       - run: ls -lart
@@ -239,7 +239,7 @@ jobs:
     runs-on: es-selfhosted
     continue-on-error: true
     steps:
-      - uses: actions/checkout@v1
+      - uses: actions/checkout@v4
       - name: Azure Key Vault Secrets For ProductPack service
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
         with:
@@ -288,7 +288,7 @@ jobs:
     needs: [initialize, build-and-push-image]
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           path: git-repo
       - name: Azure Key Vault Secrets For ProductPack service
@@ -310,7 +310,7 @@ jobs:
           keyvault: ets-eun-nprod-keyv-0008
           secret_keys: aks-kubeconfig-dev0001-esi-dev,pat-github
       - name: Check out git-whisks-repo repo  get:git-whisks-repo
-        uses: actions/checkout@v2
+        uses: actions/checkout@v4
         with:
           repository: DigitalInnovation/service-whisks
           path: git-whisks-repo

@@ -42,7 +42,9 @@ management:
       path-mapping:
         prometheus: metrics
       exposure:
-        include: prometheus, health
+        include: prometheus, health, metrics
+
+
 
 server:
   shutdown: graceful

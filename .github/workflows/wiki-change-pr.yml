@@ -1,0 +1,42 @@
+name: Detect Wiki Changes and Create PR
+on:
+  push:
+    paths:
+      - 'wiki/**'
+
+jobs:
+  create_pr:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout feature branch
+        uses: actions/checkout@v3
+
+      - name: Set up Git for PR
+        run: |
+          git config --global user.name "github-actions"
+          git config --global user.email "actions@github.com"
+
+      - name: Create new branch for PR
+        run: |
+          BRANCH_NAME="wiki-update-${{ github.run_id }}"
+          git checkout -b $BRANCH_NAME
+          git add -A    # Add all changes
+          git commit -m "Update wiki files" || echo "Nothing to commit"
+          git push origin $BRANCH_NAME
+
+      - name: Fetch main branch
+        run: |
+          git fetch origin main
+
+      - name: Compare feature branch with main
+        run: |
+          git diff main...$BRANCH_NAME --name-only -- 'wiki/**' || echo "No changes detected in wiki directory"
+
+      - name: Create pull request
+        uses: peter-evans/create-pull-request@v5
+        with:
+          token: ${{ secrets.WIKI_TOKEN }}
+          commit-message: "Update wiki files"
+          branch: $BRANCH_NAME
+          title: "Wiki updates"
+          body: "Automated PR to update wiki files."

@@ -1,8 +1,11 @@
 name: Detect Wiki Changes and Update Wiki
 on:
   push:
+    branches-ignore:
+      - main
     paths:
       - 'wiki/**'
+
   pull_request:
     types:
       - closed
@@ -48,6 +51,7 @@ jobs:
   update_wiki:
     if: github.event_name == 'pull_request' && github.event.pull_request.merged == true
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v3

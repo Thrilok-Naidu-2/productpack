@@ -56,6 +56,10 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v3
 
+      - name: Remove existing wiki directory
+        run: |
+          if [ -d "wiki" ]; then rm -rf wiki; fi
+
       - name: Checkout GitHub Wiki
         run: |
           git clone https://x-access-token:${{ secrets.WIKI_TOKEN }}@github.com/${{ github.repository }}.wiki.git wiki

@@ -1,4 +1,4 @@
-name: product-pack-prod-api-test
+name: productpack-prod-api-test
 on: workflow_dispatch
 
 jobs:

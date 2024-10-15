@@ -1,0 +1,563 @@
+{
+  "info": {
+    "_postman_id": "c06c7859-351c-4406-9d4b-b989e8ba7ff6",
+    "name": "Product Pack Service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get Product Pack details by ProductId",
+      "item": [
+        {
+          "name": "Successful",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "  pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Content-Type is application/json\", () => {\r",
+                  "  pm.response.to.have.header(\"Content-Type\");\r",
+                  "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\r",
+                  "    \"application/json\"\r",
+                  "  );\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response has correct schema\", () => {\r",
+                  "  const expectedSchema = {\r",
+                  "    type: \"object\",\r",
+                  "    properties: {\r",
+                  "      packs: {\r",
+                  "        type: \"array\",\r",
+                  "        items: {\r",
+                  "          type: \"object\",\r",
+                  "          properties: {\r",
+                  "            packID: { type: \"string\" },\r",
+                  "            productId: { type: \"string\" },\r",
+                  "            barcodes: {\r",
+                  "              type: \"object\",\r",
+                  "              properties: {\r",
+                  "                upc: { type: \"string\" },\r",
+                  "              },\r",
+                  "            },\r",
+                  "          },\r",
+                  "          required: [\"packID\", \"productId\"]\r",
+                  "        },\r",
+                  "      },\r",
+                  "    },\r",
+                  "    required: [\"packs\"],\r",
+                  "  };\r",
+                  "\r",
+                  "  pm.response.to.have.jsonSchema(expectedSchema);\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "pm.test(\"Response body is not empty\", () => {\r",
+                  "  pm.expect(pm.response.json()).to.not.be.empty;\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apikey}}",
+                "type": "default"
+              }
+            ],
+            "url": {
+              "raw": "{{URL}}/api/packs/v1/details?productId=000000000020001264",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "packs",
+                "v1",
+                "details"
+              ],
+              "query": [
+                {
+                  "key": "productId",
+                  "value": "000000000020001264"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Without Params",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", () => {\r",
+                  "  pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Content-Type is application/json\", () => {\r",
+                  "  pm.response.to.have.header(\"Content-Type\");\r",
+                  "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\r",
+                  "    \"application/json\"\r",
+                  "  );\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response has correct schema\", () => {\r",
+                  "  const expectedSchema = {\r",
+                  "    type: \"object\",\r",
+                  "    properties: {\r",
+                  "      message: { type: \"string\" },\r",
+                  "    },\r",
+                  "    required: [\"message\"],\r",
+                  "  };\r",
+                  "\r",
+                  "  pm.response.to.have.jsonSchema(expectedSchema);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response body is not empty\", () => {\r",
+                  "  pm.expect(pm.response.json()).to.not.be.empty;\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apikey}}",
+                "type": "default"
+              }
+            ],
+            "url": {
+              "raw": "{{URL}}/api/packs/v1/details",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "packs",
+                "v1",
+                "details"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid ProductId",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "  pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Content-Type is application/json\", () => {\r",
+                  "  pm.response.to.have.header(\"Content-Type\");\r",
+                  "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\r",
+                  "    \"application/json\"\r",
+                  "  );\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response has correct schema\", () => {\r",
+                  "  const expectedSchema = {\r",
+                  "    type: \"object\",\r",
+                  "    properties: {\r",
+                  "      packs: { type: \"array\" }\r",
+                  "    },\r",
+                  "    required: [\"packs\"],\r",
+                  "  };\r",
+                  "\r",
+                  "  pm.response.to.have.jsonSchema(expectedSchema);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response body is not empty\", () => {\r",
+                  "  pm.expect(pm.response.json()).to.not.be.empty;\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apikey}}",
+                "type": "default"
+              }
+            ],
+            "url": {
+              "raw": "{{URL}}/api/packs/v1/details?productId=INVALID",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "packs",
+                "v1",
+                "details"
+              ],
+              "query": [
+                {
+                  "key": "productId",
+                  "value": "INVALID"
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Get Product Pack details by PackId",
+      "item": [
+        {
+          "name": "Successful",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "  pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Content-Type is application/json\", () => {\r",
+                  "  pm.response.to.have.header(\"Content-Type\");\r",
+                  "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\r",
+                  "    \"application/json\"\r",
+                  "  );\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response has correct schema\", () => {\r",
+                  "  const expectedSchema = {\r",
+                  "    type: \"object\",\r",
+                  "    properties: {\r",
+                  "      packID: { type: \"string\" },\r",
+                  "      productId: { type: \"string\" },\r",
+                  "      quantityUnits: { type: \"number\" },\r",
+                  "      tradeItemFormat: { type: \"string\" },\r",
+                  "      assortmentListType: { type: \"string\" },\r",
+                  "      packVersion: { type: \"array\" },\r",
+                  "      barcodes: { type: \"object\" },\r",
+                  "    },\r",
+                  "    required: [\"packID\", \"productId\"],\r",
+                  "  };\r",
+                  "\r",
+                  "  pm.response.to.have.jsonSchema(expectedSchema);\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "\r",
+                  "pm.test(\"Response body is not empty\", () => {\r",
+                  "  pm.expect(pm.response.json()).to.not.be.empty;\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apikey}}",
+                "type": "default"
+              }
+            ],
+            "url": {
+              "raw": "{{URL}}/api/packs/v1/id/000000000020001264O02",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "packs",
+                "v1",
+                "id",
+                "000000000020001264O02"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid PackId",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", () => {\r",
+                  "  pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Content-Type is application/json\", () => {\r",
+                  "  pm.response.to.have.header(\"Content-Type\");\r",
+                  "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\r",
+                  "    \"application/json\"\r",
+                  "  );\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response has correct schema\", () => {\r",
+                  "  const expectedSchema = {\r",
+                  "    type: \"object\",\r",
+                  "    properties: {\r",
+                  "      message: { type: \"string\" },\r",
+                  "    },\r",
+                  "    required: [\"message\"],\r",
+                  "  };\r",
+                  "\r",
+                  "  pm.response.to.have.jsonSchema(expectedSchema);\r",
+                  "});\r",
+                  "\r",
+                  "\r",
+                  "pm.test(\"Response body is not empty\", () => {\r",
+                  "  pm.expect(pm.response.json()).to.not.be.empty;\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apikey}}",
+                "type": "default"
+              }
+            ],
+            "url": {
+              "raw": "{{URL}}/api/packs/v1/id/INVALID",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "packs",
+                "v1",
+                "id",
+                "INVALID"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Get List of Product Packs",
+      "item": [
+        {
+          "name": "Successful",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "  pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Content-Type is application/json\", () => {\r",
+                  "  pm.response.to.have.header(\"Content-Type\");\r",
+                  "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\r",
+                  "    \"application/json\"\r",
+                  "  );\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response has correct schema\", () => {\r",
+                  "  const expectedSchema = {\r",
+                  "    type: \"object\",\r",
+                  "    properties: {\r",
+                  "      listing: {\r",
+                  "        type: \"object\",\r",
+                  "        properties: {\r",
+                  "          content: {\r",
+                  "            type: \"array\",\r",
+                  "            items: {\r",
+                  "              type: \"object\",\r",
+                  "              properties: {\r",
+                  "                packID: { type: \"string\" },\r",
+                  "                productId: { type: \"string\" },\r",
+                  "                tradeItemFormat: { type: \"string\" },\r",
+                  "                assortmentListType: { type: \"string\" },\r",
+                  "                packVersion: { type: \"array\" },\r",
+                  "                barcodes: { type: \"object\" },\r",
+                  "              },\r",
+                  "              required: [\"packID\", \"productId\"],\r",
+                  "            },\r",
+                  "          },\r",
+                  "        },\r",
+                  "        required: [\"content\"],\r",
+                  "      },\r",
+                  "    },\r",
+                  "    required: [\"listing\"],\r",
+                  "  };\r",
+                  "  pm.response.to.have.jsonSchema(expectedSchema);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response body is not empty\", () => {\r",
+                  "  pm.expect(pm.response.json()).to.not.be.empty;\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apikey}}",
+                "type": "default"
+              }
+            ],
+            "url": {
+              "raw": "{{URL}}/api/packs/v1/listing",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "packs",
+                "v1",
+                "listing"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Get Product Pack details for List of ProductId",
+      "item": [
+        {
+          "name": "Successful",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "  pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Content-Type is application/json\", () => {\r",
+                  "  pm.response.to.have.header(\"Content-Type\");\r",
+                  "  pm.expect(pm.response.headers.get(\"Content-Type\")).to.include(\r",
+                  "    \"application/json\"\r",
+                  "  );\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response has correct schema\", () => {\r",
+                  "  const expectedSchema = {\r",
+                  "    type: \"object\",\r",
+                  "    properties: {\r",
+                  "      packs: {\r",
+                  "        type: \"array\",\r",
+                  "        items: {\r",
+                  "          type: \"object\",\r",
+                  "          properties: {\r",
+                  "            packID: { type: \"string\" },\r",
+                  "            productId: { type: \"string\" },\r",
+                  "            barcodes: {\r",
+                  "              type: \"object\",\r",
+                  "              properties: {\r",
+                  "                upc: { type: \"string\" },\r",
+                  "              },\r",
+                  "            },\r",
+                  "          },\r",
+                  "          required: [\"packID\", \"productId\"]\r",
+                  "        },\r",
+                  "      },\r",
+                  "    },\r",
+                  "    required: [\"packs\"],\r",
+                  "  };\r",
+                  "\r",
+                  "  pm.response.to.have.jsonSchema(expectedSchema);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response body is not empty\", () => {\r",
+                  "  pm.expect(pm.response.json()).to.not.be.empty;\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "x-api-key",
+                "value": "{{apikey}}",
+                "type": "default"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"productIds\": [\r\n        \"000000021095357008\",\r\n        \"000000021095357017\",\r\n        \"000000021095357020\"\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{URL}}/api/packs/v1/ids",
+              "host": [
+                "{{URL}}"
+              ],
+              "path": [
+                "api",
+                "packs",
+                "v1",
+                "ids"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

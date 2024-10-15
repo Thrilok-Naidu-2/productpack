@@ -1,0 +1,40 @@
+name: product-pack-prod-api-test
+on: workflow_dispatch
+
+jobs:
+  test-api:
+    runs-on: es-selfhosted
+    environment: prod
+    steps:
+      - name: Checkout Repository Code
+        uses: actions/checkout@v4
+
+      - name: Azure Key Vault Common Secrets
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
+        with:
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID_PSP }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_PSP}}
+          subscription_id: ${{ secrets.AZ_SUBID_PSP }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID_PSP }}
+          keyvault: ets-p-common-secrets-1
+          secret_keys: es-prod-test-apikey
+
+      - name: Setup NodeJS
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install Dependencies
+        run: npm install -g newman
+
+      - name: API Test in Prod Common URL
+        run: npx newman run ./postman/ES-ProductPack-WebService-Collection.json --env-var "apikey=${{env.es-prod-test-apikey}}" --global-var "URL=https://productpack-service.ies.apps.mnscorp.net"
+        continue-on-error: true
+
+      - name: API Test in Prod North Region
+        run: npx newman run ./postman/ES-ProductPack-WebService-Collection.json --env-var "apikey=${{env.es-prod-test-apikey}}" --global-var "URL=https://productpack-service-eun.ies.apps.mnscorp.net"
+        continue-on-error: true
+
+      - name: API Test in Prod West Region
+        run: npx newman run ./postman/ES-ProductPack-WebService-Collection.json --env-var "apikey=${{env.es-prod-test-apikey}}" --global-var "URL=https://productpack-service-euw.ies.apps.mnscorp.net"
+        continue-on-error: true

@@ -4,7 +4,6 @@ on: workflow_dispatch
 jobs:
   test-api:
     runs-on: es-selfhosted
-    environment: stage
     steps:
       - name: Checkout Repository Code
         uses: actions/checkout@v4
@@ -12,10 +11,10 @@ jobs:
       - name: Azure Key Vault Common Secrets
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
         with:
-          sp_client_id: ${{ secrets.AZ_CLIENT_ID_PSP }}
-          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET_PSP}}
-          subscription_id: ${{ secrets.AZ_SUBID_PSP }}
-          tenent_id: ${{ secrets.AZ_TENANT_ID_PSP }}
+          sp_client_id: ${{ secrets.AZ_CLIENT_ID }}
+          sp_client_secret: ${{ secrets.AZ_CLIENT_SECRET }}
+          subscription_id: ${{ secrets.AZ_SUBID }}
+          tenent_id: ${{ secrets.AZ_TENANT_ID }}
           keyvault: ets-eun-nprod-keyv-0008
           secret_keys: es-nonprod-test-apikey
 

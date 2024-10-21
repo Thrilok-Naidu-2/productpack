@@ -9,7 +9,7 @@ import org.springframework.context.annotation.Profile;
 
 
 @Configuration
-//@Profile({"!integrationTest"})
+@Profile({"!integrationTest"})
 public class KsqlDbConfig {
 
     @Value("${ksqlDB.host}")

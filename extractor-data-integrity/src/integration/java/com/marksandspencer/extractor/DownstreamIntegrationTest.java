@@ -53,7 +53,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @Import({TestKsqlDbConfig.class})
 public class DownstreamIntegrationTest {
 
-    private static final String CREATE_PRODUCT_PACK_STREAM = "CREATE STREAM PRODUCT_PACK_FULL_DOC_EVENTS_STREAM (ROWKEY STRING KEY, ID STRING , PRODUCTPACKID STRING) WITH (KAFKA_TOPIC='gts-es-ds-a2030-product_pack-full_doc_events', VALUE_FORMAT='JSON', PARTITIONS=2);";
+    private static final String CREATE_PRODUCTPACK_STREAM = "CREATE STREAM PRODUCTPACK_FULL_DOC_EVENTS_STREAM (ROWKEY STRING KEY, ID STRING , PRODUCTPACKID STRING) WITH (KAFKA_TOPIC='gts-es-ds-a2030-product_pack-full_doc_events', VALUE_FORMAT='JSON', PARTITIONS=2);";
 
     @Value("${kafka.topic}")
     private String topic;
@@ -93,8 +93,8 @@ public class DownstreamIntegrationTest {
     @Autowired
     private EmbeddedKafkaBroker embeddedKafka;
 
-    @RegisterExtension
-    public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
+//    @RegisterExtension
+//    public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
 
 
     @RegisterExtension
@@ -108,7 +108,7 @@ public class DownstreamIntegrationTest {
 
     @BeforeAll
     public void doFirst() throws ExecutionException, InterruptedException {
-        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+//        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
         setUpKsqlStream();
         setUpStreamData();
     }
@@ -129,7 +129,7 @@ public class DownstreamIntegrationTest {
         clientOptions = ksqlContainerExtension.getClientOptions();
         client = Client.create(clientOptions);
         final Map<String, Object> PROPERTIES = Collections.singletonMap("auto.offset.reset", "earliest");
-        client.executeStatement(CREATE_PRODUCT_PACK_STREAM, PROPERTIES).join();
+        client.executeStatement(CREATE_PRODUCTPACK_STREAM, PROPERTIES).join();
     }
 
     @BeforeEach

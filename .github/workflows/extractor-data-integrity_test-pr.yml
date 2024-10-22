@@ -85,7 +85,7 @@ jobs:
           subscription_id: ${{ secrets.AZ_SUBID_NPSP }}
           tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
           keyvault: ets-eun-nprod-keyv-0008
-          secret_keys: pat-github
+          secret_keys: aks-kubeconfig-dev0001-esi-dev, pat-github
       - name: run Integration Test Prep
         run: |
           echo "Triggering integration test for commit https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
@@ -94,6 +94,11 @@ jobs:
           sed -i.bak  -e '1,2d;' /tmp/application-creds.yml
           cut -c5- /tmp/application-creds.yml > /tmp/application-credentials.yml
           echo "======================="
+          mkdir -p /tmp/kubeconfig
+          echo "$DEV_KUBECONFIG" > /tmp/kubeconfig/dev-esi-kubeconfig.yaml
+          echo "======================="
+        env:
+          DEV_KUBECONFIG: ${{env.aks-kubeconfig-dev0001-esi-dev}}
       - name: ========== Run Integration Test Using Composite workflow ==========
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/CI@latest
         with:
@@ -104,7 +109,7 @@ jobs:
           settings_file_path: .
           settings_file_name: settings.gradle
           build_phases: integrationTest
-          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml
+          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml -Dregistry.password=${{env.acr-password}}
         env:
           GRADLE_USER_HOME: ../git-repo/.gradle
           REPO_MANAGER_SECRET: ${{env.pat-github}}

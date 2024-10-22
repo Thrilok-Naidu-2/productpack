@@ -133,10 +133,10 @@ kafka:
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net
 
-ksqlDB:
-  host: pksqlc-pjrx2.northeurope.azure.confluent.cloud
-  port: 443
-  executeQuery:
-    maxResultRows: 1000000
-  productFullDocumentEventStream: PRODUCTPACK_FULL_DOC_EVENTS_STREAM
+#ksqlDB:
+#  host: pksqlc-pjrx2.northeurope.azure.confluent.cloud
+#  port: 443
+#  executeQuery:
+#    maxResultRows: 1000000
+#  productFullDocumentEventStream: PRODUCTPACK_FULL_DOC_EVENTS_STREAM
 ---

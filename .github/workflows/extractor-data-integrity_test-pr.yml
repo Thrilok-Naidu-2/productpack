@@ -108,8 +108,8 @@ jobs:
         env:
           GRADLE_USER_HOME: ../git-repo/.gradle
           REPO_MANAGER_SECRET: ${{env.pat-github}}
-
-
+          ALTERNATE_DOCKER_HOST: unix:///var/run/docker.sock
+          GRADLE_OPTS: -Dorg.gradle.native=false
       - name: get test reports if the integration test fails
         if: ${{ failure() }}
         run: |

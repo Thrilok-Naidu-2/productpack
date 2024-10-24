@@ -93,8 +93,8 @@ public class DownstreamAcceptanceTest {
     @Autowired
     private EmbeddedKafkaBroker embeddedKafka;
 
-//    @RegisterExtension
-//    public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
+    @RegisterExtension
+    public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
 
 
     @RegisterExtension
@@ -108,7 +108,7 @@ public class DownstreamAcceptanceTest {
 
     @BeforeAll
     public void doFirst() throws ExecutionException, InterruptedException {
-//        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
         setUpKsqlStream();
         setUpStreamData();
     }

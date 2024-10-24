@@ -51,7 +51,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @EmbeddedKafka(topics = {"${kafka.topic}"}, partitions = 1, brokerProperties = { "listeners=PLAINTEXT://localhost:9092", "port=9092" })
 @TestPropertySource(properties = {"spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}"})
 @Import({TestKsqlDbConfig.class})
-public class DownstreamIntegrationTest {
+public class DownstreamAcceptanceTest {
 
     private static final String CREATE_PRODUCTPACK_STREAM = "CREATE STREAM PRODUCTPACK_FULL_DOC_EVENTS_STREAM (ROWKEY STRING KEY, ID STRING , PRODUCTPACKID STRING) WITH (KAFKA_TOPIC='gts-es-ds-a2030-product_pack-full_doc_events', VALUE_FORMAT='JSON', PARTITIONS=2);";
 
@@ -93,8 +93,8 @@ public class DownstreamIntegrationTest {
     @Autowired
     private EmbeddedKafkaBroker embeddedKafka;
 
-//    @RegisterExtension
-//    public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
+    @RegisterExtension
+    public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
 
 
     @RegisterExtension
@@ -108,7 +108,7 @@ public class DownstreamIntegrationTest {
 
     @BeforeAll
     public void doFirst() throws ExecutionException, InterruptedException {
-//        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
         setUpKsqlStream();
         setUpStreamData();
     }

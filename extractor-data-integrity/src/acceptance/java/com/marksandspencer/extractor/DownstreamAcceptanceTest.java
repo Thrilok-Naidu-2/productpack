@@ -10,7 +10,6 @@ import com.marksandspencer.utils.files.FileUtils;
 import io.confluent.ksql.api.client.Client;
 import io.confluent.ksql.api.client.ClientOptions;
 import io.confluent.ksql.api.client.KsqlObject;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -49,7 +48,12 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 @ActiveProfiles("integrationTest")
 @EmbeddedKafka(topics = {"${kafka.topic}"}, partitions = 1, brokerProperties = { "listeners=PLAINTEXT://localhost:9092", "port=9092" })
-@TestPropertySource(properties = {"spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}"})
+@TestPropertySource(properties = {
+        "spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}",
+        "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"
+//        "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.MongoAutoConfiguration",
+//        "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.MongoDataAutoConfiguration"
+})
 @Import({TestKsqlDbConfig.class})
 public class DownstreamAcceptanceTest {
 
@@ -128,8 +132,8 @@ public class DownstreamAcceptanceTest {
     private void setUpKsqlStream() {
         clientOptions = ksqlContainerExtension.getClientOptions();
         client = Client.create(clientOptions);
-        final Map<String, Object> PROPERTIES = Collections.singletonMap("auto.offset.reset", "earliest");
-        client.executeStatement(CREATE_PRODUCTPACK_STREAM, PROPERTIES).join();
+        final Map<String, Object> properties = Collections.singletonMap("auto.offset.reset", "earliest");
+        client.executeStatement(CREATE_PRODUCTPACK_STREAM, properties).join();
     }
 
     @BeforeEach
@@ -173,16 +177,13 @@ public class DownstreamAcceptanceTest {
         listener.resetLatch();
     }
 
-    private void insert(Collection<KsqlObject> rows) {
+    private CompletableFuture<Void> insert(Collection<KsqlObject> rows) {
 
-        CompletableFuture.allOf(
+        return CompletableFuture.allOf(
                 rows.stream()
-                        .map(row -> client.insertInto("PRODUCTPACK_FULL_DOC_EVENTS_STREAM", row)).toArray(CompletableFuture[]::new)
-        ).join();
+                        .map(row -> client.insertInto("PRODUCTPACK_FULL_DOC_EVENTS_STREAM", row))
+                        .toArray(CompletableFuture[]::new)
+        );
     }
 
-    @AfterEach
-    public void tearDownTestData() {
-        dataIntegrityRepository.deleteAll();
-    }
 }

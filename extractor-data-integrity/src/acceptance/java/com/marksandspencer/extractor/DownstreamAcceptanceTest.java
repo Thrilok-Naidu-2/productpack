@@ -30,6 +30,8 @@ import org.springframework.kafka.test.EmbeddedKafkaBroker;
 import org.springframework.kafka.test.context.EmbeddedKafka;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
@@ -116,9 +118,15 @@ public class DownstreamAcceptanceTest {
         return new KafkaTemplate<>(pf);
     }
 
+//    @DynamicPropertySource
+//    static void setMongoDbProperties(DynamicPropertyRegistry registry) {
+//        registry.add("spring.data.mongo.uri", MONGO_CONTAINER_RULE::getConnectionUrl);
+//    }
+
     @BeforeAll
     public void doFirst() throws ExecutionException, InterruptedException {
         Awaitility.await().until(() -> MONGO_CONTAINER_RULE.getConnectionUrl() != null);
+        System.out.println(MONGO_CONTAINER_RULE.getConnectionUrl());
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
 //        System.setProperty("spring.data.mongodb.uri", "mongodb://npipe:////./pipe/docker_engine:27017/regDB?journal=true");
 //        System.setProperty("spring.data.mongodb.uri", ksqlContainerExtension.getConnectionUrl());
@@ -129,14 +137,21 @@ public class DownstreamAcceptanceTest {
     public void setUpStreamData() throws InterruptedException {
 
         List<KsqlObject> rows = Arrays.asList(
-                new KsqlObject().put(ROWKEY, "1").put(ID, "1").put(IDOC, "0000004278072246").put(PRODUCTID, "000000021124272001").put(PACKID, "000000021124272001DIS"),
-                new KsqlObject().put(ROWKEY, "2").put(ID, "2").put(IDOC, "0000004278072379").put(PRODUCTID, "000000021124274001").put(PACKID, "000000021124274001I01"),
-                new KsqlObject().put(ROWKEY, "3").put(ID, "3").put(IDOC, "0000004278072246").put(PRODUCTID, "000000021124272005").put(PACKID, "000000021124272005I01"),
-                new KsqlObject().put(ROWKEY, "4").put(ID, "4").put(IDOC, "0000004291030533").put(PRODUCTID, "000000000060600653").put(PACKID, "000000000060600653DIS"),
-                new KsqlObject().put(ROWKEY, "5").put(ID, "5").put(IDOC, "0000004278072380").put(PRODUCTID, "000000020005656004").put(PACKID, "000000020005656004I01"));
+//                new KsqlObject().put(ROWKEY, "1").put(ID, "1").put(IDOC, "0000004278072246").put(PRODUCTID, "000000021124272001").put(PACKID, "000000021124272001DIS"),
+//                new KsqlObject().put(ROWKEY, "2").put(ID, "2").put(IDOC, "0000004278072379").put(PRODUCTID, "000000021124274001").put(PACKID, "000000021124274001I01"),
+//                new KsqlObject().put(ROWKEY, "3").put(ID, "3").put(IDOC, "0000004278072246").put(PRODUCTID, "000000021124272005").put(PACKID, "000000021124272005I01"),
+//                new KsqlObject().put(ROWKEY, "4").put(ID, "4").put(IDOC, "0000004291030533").put(PRODUCTID, "000000000060600653").put(PACKID, "000000000060600653DIS"),
+//                new KsqlObject().put(ROWKEY, "5").put(ID, "5").put(IDOC, "0000004278072380").put(PRODUCTID, "000000020005656004").put(PACKID, "000000020005656004I01"))
+                new KsqlObject().put(ROWKEY, "1").put(ID, "1").put(IDOC, "0000004278072246").put(PACKID, "000000021124272001DIS"),
+                new KsqlObject().put(ROWKEY, "2").put(ID, "2").put(IDOC, "0000004278072379").put(PACKID, "000000021124274001I01"),
+                new KsqlObject().put(ROWKEY, "3").put(ID, "3").put(IDOC, "0000004278072246").put(PACKID, "000000021124272005I01"),
+                new KsqlObject().put(ROWKEY, "4").put(ID, "4").put(IDOC, "0000004291030533").put(PACKID, "000000000060600653DIS"),
+                new KsqlObject().put(ROWKEY, "5").put(ID, "5").put(IDOC, "0000004278072380").put(PACKID, "000000020005656004I01"));
         insert(rows);
         Thread.sleep(5000);
     }
+
+
 
     private void setUpKsqlStream() {
         clientOptions = ksqlContainerExtension.getClientOptions();

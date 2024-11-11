@@ -117,7 +117,7 @@ public class DownstreamAcceptanceTest {
     @BeforeAll
     public void doFirst() throws ExecutionException, InterruptedException {
         Awaitility.await().until(() -> MONGO_CONTAINER_RULE.getConnectionUrl() != null);
-        System.out.println(MONGO_CONTAINER_RULE.getConnectionUrl());
+        System.out.println("mongo connecton url " + MONGO_CONTAINER_RULE.getConnectionUrl());
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
 //        System.setProperty("spring.data.mongodb.uri", "mongodb://npipe:////./pipe/docker_engine:27017/regDB?journal=true");
         setUpKsqlStream();
@@ -157,7 +157,6 @@ public class DownstreamAcceptanceTest {
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(PRODUCTPACK_EVENTS_MANIFEST);
         dataIntegrityResults = dataIntegrityRepository.findAll();
-        System.out.println(dataIntegrityResults.size());
         assertEquals(0, dataIntegrityResults.get(0).getMissingProductPackEvents().size());
     }
 
@@ -169,7 +168,6 @@ public class DownstreamAcceptanceTest {
         assertEquals(1, dataIntegrityResults.get(0).getMissingProductPackEvents().size());
         List<String> resultArray = new ArrayList<>();
         resultArray.add("000000021124274002");
-        System.out.println(dataIntegrityResults.size());
         assertEquals(resultArray, (dataIntegrityResults.get(0).getMissingProductPackEvents()));
     }
 

@@ -115,8 +115,8 @@ spring:
   data:
     mongodb:
       productPackDataIntegrityResultCollectionName: productpack-data-integrity-test
-      host: localhost
-      port: 27077
+#      host: localhost
+#      port: 27077
   kafka:
     bootstrap-servers: localhost:9092
     consumer:

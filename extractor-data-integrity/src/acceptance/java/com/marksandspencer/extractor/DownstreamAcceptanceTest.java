@@ -1,15 +1,18 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
+import com.marksandspencer.extractor.extensions.services.containers.KsqlContainerExtension;
+import com.marksandspencer.extractor.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
-import com.marksandspencer.test.utils.extensions.services.containers.KsqlContainerExtension;
-import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
+//import com.marksandspencer.test.utils.extensions.services.containers.KsqlContainerExtension;
+//import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.test.utils.extensions.utils.TestKsqlDbConfig;
 import com.marksandspencer.utils.files.FileUtils;
 import io.confluent.ksql.api.client.Client;
 import io.confluent.ksql.api.client.ClientOptions;
 import io.confluent.ksql.api.client.KsqlObject;
+import org.awaitility.Awaitility;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -49,8 +52,8 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @ActiveProfiles("integrationTest")
 @EmbeddedKafka(topics = {"${kafka.topic}"}, partitions = 1, brokerProperties = { "listeners=PLAINTEXT://localhost:9092", "port=9092" })
 @TestPropertySource(properties = {
-        "spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}",
-        "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"
+        "spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}"
+//        "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"
 //        "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.MongoAutoConfiguration",
 //        "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.MongoDataAutoConfiguration"
 })
@@ -100,6 +103,9 @@ public class DownstreamAcceptanceTest {
     @RegisterExtension
     public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
 
+//    static {
+//        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+//    }
 
     @RegisterExtension
     public static final KsqlContainerExtension ksqlContainerExtension = new KsqlContainerExtension();
@@ -112,7 +118,10 @@ public class DownstreamAcceptanceTest {
 
     @BeforeAll
     public void doFirst() throws ExecutionException, InterruptedException {
+        Awaitility.await().until(() -> MONGO_CONTAINER_RULE.getConnectionUrl() != null);
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+//        System.setProperty("spring.data.mongodb.uri", "mongodb://npipe:////./pipe/docker_engine:27017/regDB?journal=true");
+//        System.setProperty("spring.data.mongodb.uri", ksqlContainerExtension.getConnectionUrl());
         setUpKsqlStream();
         setUpStreamData();
     }

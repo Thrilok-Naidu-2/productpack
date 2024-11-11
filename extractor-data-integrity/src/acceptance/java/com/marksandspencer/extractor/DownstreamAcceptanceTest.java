@@ -105,10 +105,6 @@ public class DownstreamAcceptanceTest {
     @RegisterExtension
     public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
 
-//    static {
-//        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
-//    }
-
     @RegisterExtension
     public static final KsqlContainerExtension ksqlContainerExtension = new KsqlContainerExtension();
 
@@ -118,35 +114,23 @@ public class DownstreamAcceptanceTest {
         return new KafkaTemplate<>(pf);
     }
 
-//    @DynamicPropertySource
-//    static void setMongoDbProperties(DynamicPropertyRegistry registry) {
-//        registry.add("spring.data.mongo.uri", MONGO_CONTAINER_RULE::getConnectionUrl);
-//    }
-
     @BeforeAll
     public void doFirst() throws ExecutionException, InterruptedException {
         Awaitility.await().until(() -> MONGO_CONTAINER_RULE.getConnectionUrl() != null);
         System.out.println(MONGO_CONTAINER_RULE.getConnectionUrl());
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
 //        System.setProperty("spring.data.mongodb.uri", "mongodb://npipe:////./pipe/docker_engine:27017/regDB?journal=true");
-//        System.setProperty("spring.data.mongodb.uri", ksqlContainerExtension.getConnectionUrl());
         setUpKsqlStream();
         setUpStreamData();
     }
 
     public void setUpStreamData() throws InterruptedException {
-
         List<KsqlObject> rows = Arrays.asList(
-//                new KsqlObject().put(ROWKEY, "1").put(ID, "1").put(IDOC, "0000004278072246").put(PRODUCTID, "000000021124272001").put(PACKID, "000000021124272001DIS"),
-//                new KsqlObject().put(ROWKEY, "2").put(ID, "2").put(IDOC, "0000004278072379").put(PRODUCTID, "000000021124274001").put(PACKID, "000000021124274001I01"),
-//                new KsqlObject().put(ROWKEY, "3").put(ID, "3").put(IDOC, "0000004278072246").put(PRODUCTID, "000000021124272005").put(PACKID, "000000021124272005I01"),
-//                new KsqlObject().put(ROWKEY, "4").put(ID, "4").put(IDOC, "0000004291030533").put(PRODUCTID, "000000000060600653").put(PACKID, "000000000060600653DIS"),
-//                new KsqlObject().put(ROWKEY, "5").put(ID, "5").put(IDOC, "0000004278072380").put(PRODUCTID, "000000020005656004").put(PACKID, "000000020005656004I01"))
-                new KsqlObject().put(ROWKEY, "1").put(ID, "1").put(IDOC, "0000004278072246").put(PACKID, "000000021124272001DIS"),
-                new KsqlObject().put(ROWKEY, "2").put(ID, "2").put(IDOC, "0000004278072379").put(PACKID, "000000021124274001I01"),
-                new KsqlObject().put(ROWKEY, "3").put(ID, "3").put(IDOC, "0000004278072246").put(PACKID, "000000021124272005I01"),
-                new KsqlObject().put(ROWKEY, "4").put(ID, "4").put(IDOC, "0000004291030533").put(PACKID, "000000000060600653DIS"),
-                new KsqlObject().put(ROWKEY, "5").put(ID, "5").put(IDOC, "0000004278072380").put(PACKID, "000000020005656004I01"));
+                new KsqlObject().put(ROWKEY, "1").put(ID, "1").put(IDOC, "0000004278072246").put(PRODUCTID, "000000021124272001").put(PACKID, "000000021124272001DIS"),
+                new KsqlObject().put(ROWKEY, "2").put(ID, "2").put(IDOC, "0000004278072379").put(PRODUCTID, "000000021124274001").put(PACKID, "000000021124274001I01"),
+                new KsqlObject().put(ROWKEY, "3").put(ID, "3").put(IDOC, "0000004278072246").put(PRODUCTID, "000000021124272005").put(PACKID, "000000021124272005I01"),
+                new KsqlObject().put(ROWKEY, "4").put(ID, "4").put(IDOC, "0000004291030533").put(PRODUCTID, "000000000060600653").put(PACKID, "000000000060600653DIS"),
+                new KsqlObject().put(ROWKEY, "5").put(ID, "5").put(IDOC, "0000004278072380").put(PRODUCTID, "000000020005656004").put(PACKID, "000000020005656004I01"));
         insert(rows);
         Thread.sleep(5000);
     }
@@ -173,6 +157,7 @@ public class DownstreamAcceptanceTest {
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(PRODUCTPACK_EVENTS_MANIFEST);
         dataIntegrityResults = dataIntegrityRepository.findAll();
+        System.out.println(dataIntegrityResults.size());
         assertEquals(0, dataIntegrityResults.get(0).getMissingProductPackEvents().size());
     }
 
@@ -184,6 +169,7 @@ public class DownstreamAcceptanceTest {
         assertEquals(1, dataIntegrityResults.get(0).getMissingProductPackEvents().size());
         List<String> resultArray = new ArrayList<>();
         resultArray.add("000000021124274002");
+        System.out.println(dataIntegrityResults.size());
         assertEquals(resultArray, (dataIntegrityResults.get(0).getMissingProductPackEvents()));
     }
 

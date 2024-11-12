@@ -94,16 +94,29 @@ public class DownstreamAcceptanceTest {
 
     private static final String PRODUCTPACK_EVENTS_MISSING_MANIFEST = "sample-i0882-i16_missing.xml";
 
-    private ClientOptions clientOptions;
+    private static ClientOptions clientOptions;
 
     @Autowired
-    private Client client;
+    private static Client client;
 
     @Autowired
     private EmbeddedKafkaBroker embeddedKafka;
 
     @RegisterExtension
     public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
+
+    static {
+        Awaitility.await().until(() -> MONGO_CONTAINER_RULE.getConnectionUrl() != null);
+        System.out.println("mongo connecton url " + MONGO_CONTAINER_RULE.getConnectionUrl());
+        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
+//        System.setProperty("spring.data.mongodb.uri", "mongodb://npipe:////./pipe/docker_engine:27017/regDB?journal=true");
+        setUpKsqlStream();
+        try {
+            setUpStreamData();
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
     @RegisterExtension
     public static final KsqlContainerExtension ksqlContainerExtension = new KsqlContainerExtension();
@@ -115,7 +128,7 @@ public class DownstreamAcceptanceTest {
     }
 
     @BeforeAll
-    public void doFirst() throws ExecutionException, InterruptedException {
+    public static void doFirst() throws ExecutionException, InterruptedException {
         Awaitility.await().until(() -> MONGO_CONTAINER_RULE.getConnectionUrl() != null);
         System.out.println("mongo connecton url " + MONGO_CONTAINER_RULE.getConnectionUrl());
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
@@ -124,7 +137,7 @@ public class DownstreamAcceptanceTest {
         setUpStreamData();
     }
 
-    public void setUpStreamData() throws InterruptedException {
+    public static void setUpStreamData() throws InterruptedException {
         List<KsqlObject> rows = Arrays.asList(
                 new KsqlObject().put(ROWKEY, "1").put(ID, "1").put(IDOC, "0000004278072246").put(PRODUCTID, "000000021124272001").put(PACKID, "000000021124272001DIS"),
                 new KsqlObject().put(ROWKEY, "2").put(ID, "2").put(IDOC, "0000004278072379").put(PRODUCTID, "000000021124274001").put(PACKID, "000000021124274001I01"),
@@ -137,7 +150,7 @@ public class DownstreamAcceptanceTest {
 
 
 
-    private void setUpKsqlStream() {
+    private static void setUpKsqlStream() {
         clientOptions = ksqlContainerExtension.getClientOptions();
         client = Client.create(clientOptions);
         final Map<String, Object> properties = Collections.singletonMap("auto.offset.reset", "earliest");
@@ -185,7 +198,7 @@ public class DownstreamAcceptanceTest {
         listener.resetLatch();
     }
 
-    private CompletableFuture<Void> insert(Collection<KsqlObject> rows) {
+    private static CompletableFuture<Void> insert(Collection<KsqlObject> rows) {
 
         return CompletableFuture.allOf(
                 rows.stream()

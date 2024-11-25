@@ -2,17 +2,16 @@ package com.marksandspencer.extractor.processor;
 
 import com.marksandspencer.extractor.configuration.ApplicationConfig;
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
-import com.marksandspencer.extractor.domain.persistence.ArticleFromSap;
-import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
-import com.marksandspencer.extractor.domain.persistence.FilteredProductPack;
-import com.marksandspencer.extractor.domain.persistence.ProductPack;
+import com.marksandspencer.extractor.domain.persistence.*;
 import com.marksandspencer.extractor.kafka.ksql.ProductPackKsqlRepo;
 import com.marksandspencer.extractor.repository.FilteredProductPackEventRepository;
 import com.marksandspencer.extractor.repository.ProductPackRepository;
+import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.helper.product.DataReconciliationHelper;
 import com.marksandspencer.helper.product.ParserUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
@@ -36,6 +35,9 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
 
     @Autowired
     ApplicationConfig applicationConfig;
+
+    @Autowired
+    ProductRepository productRepository;
 
     @Autowired
     FilteredProductPackEventRepository filteredProductPackEventRepository;
@@ -136,7 +138,23 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
         }
         logger.debug("filteredProductPackEventsList :: {}", filteredProductPackMap);
 
-        List<String> missingProductPackEvents = retrieveMissingProductPackEventsInEs(fullArticleMap, streamData, productPackMap, filteredProductPackMap);
+
+        Map<String, List<String>> productsWithNoPackIdMap = new HashMap<>();
+        for (ArticleFromSap articleFromSap : fullArticleListFromSap) {
+            Product product = productRepository.findByProductId(articleFromSap.getIdocNumber());
+
+            List<String> productIdWithNoPackIdList = new ArrayList<>();
+            if (product == null || product.getPack() == null) {
+
+                productIdWithNoPackIdList.add(product.getProductId());
+
+                productsWithNoPackIdMap.put(articleFromSap.getIdocNumber(), productIdWithNoPackIdList);
+            }
+
+        }
+        logger.debug("ProductsWithNoPackDetails :: {}", productsWithNoPackIdMap);
+
+        List<String> missingProductPackEvents = retrieveMissingProductPackEventsInEs(fullArticleMap, streamData, productPackMap, filteredProductPackMap,productsWithNoPackIdMap);
 
         dataIntegrityResult.setMissingProductPackEvents(missingProductPackEvents);
         if (!CollectionUtils.isEmpty(missingProductPackEvents)) {
@@ -144,11 +162,12 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
         }
     }
 
-    private List<String> retrieveMissingProductPackEventsInEs(Map<String, List<String>> fullArticleMap, Map<String, List<String>> streamData, Map<String, List<String>> productPackMap, Map<String, List<String>> filteredProductPackMap) {
+    private List<String> retrieveMissingProductPackEventsInEs(Map<String, List<String>> fullArticleMap, Map<String, List<String>> streamData, Map<String, List<String>> productPackMap, Map<String, List<String>> filteredProductPackMap, Map<String, List<String>> productsWithNoPackIdMap){
         List<String> missingProductPackEventsInEs = new ArrayList<>();
 
         extracted(fullArticleMap, streamData);
         extracted1(fullArticleMap, productPackMap);
+        extracted2(fullArticleMap,productsWithNoPackIdMap);
 
         if (!CollectionUtils.isEmpty(filteredProductPackMap)) {
             for (Map.Entry<String, List<String>> entry : fullArticleMap.entrySet()) {
@@ -159,6 +178,8 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
                 }
             }
         }
+
+
 
         for (Map.Entry<String, List<String>> entry : fullArticleMap.entrySet()) {
             List<String> fullArticleMapList = entry.getValue();
@@ -182,6 +203,18 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
         }
     }
 
+    private void extracted2(Map<String, List<String>> fullArticleMap, Map<String, List<String>> productsWithNoPackIdMap) {
+        if (!CollectionUtils.isEmpty(productsWithNoPackIdMap)) {
+            for (Map.Entry<String, List<String>> entry : fullArticleMap.entrySet()) {
+                for (Map.Entry<String, List<String>> entry1 : productsWithNoPackIdMap.entrySet()) {
+                    if (entry.getKey().equals(entry1.getKey())) {
+                        entry.getValue().removeAll(entry1.getValue());
+                    }
+                }
+            }
+        }
+    }
+
     private void extracted(Map<String, List<String>> fullArticleMap, Map<String, List<String>> streamData) {
         if (!CollectionUtils.isEmpty(streamData)) {
             for (Map.Entry<String, List<String>> entry : fullArticleMap.entrySet()) {
@@ -193,6 +226,6 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
             }
         }
     }
-
 }
+
 

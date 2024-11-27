@@ -3,8 +3,10 @@ package com.marksandspencer.extractor;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
+import com.marksandspencer.test.utils.extensions.services.containers.KsqlContainerExtension;
 import com.marksandspencer.utils.files.FileUtils;
 import io.confluent.ksql.api.client.Client;
+import io.confluent.ksql.api.client.ClientOptions;
 import io.confluent.ksql.api.client.KsqlObject;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
@@ -12,6 +14,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -30,11 +33,7 @@ import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 
@@ -48,6 +47,9 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @EmbeddedKafka(topics = {"${kafka.topic}"}, partitions = 1, brokerProperties = { "listeners=PLAINTEXT://localhost:9092", "port=9092" })
 @TestPropertySource(properties = {"spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}"})
 public class DownstreamIntegrationTest {
+
+    private static final String CREATE_PRODUCTPACK_STREAM = "CREATE STREAM PRODUCTPACK_FULL_DOC_EVENTS_STREAM (ROWKEY STRING KEY, ID STRING , PRODUCTID STRING) WITH (KAFKA_TOPIC='gts-es-ds-a2030-product_pack-full_doc_events_dev', VALUE_FORMAT='JSON', PARTITIONS=2);";
+
 
     @Value("${kafka.topic}")
     private String topic;
@@ -64,6 +66,10 @@ public class DownstreamIntegrationTest {
     @Autowired
     Client client;
 
+    @RegisterExtension
+    public static final KsqlContainerExtension ksqlContainerExtension = new KsqlContainerExtension();
+
+
     private KafkaTemplate<DataIntegrityResult, String> template;
 
     private List<DataIntegrityResult> dataIntegrityResults;
@@ -79,6 +85,8 @@ public class DownstreamIntegrationTest {
     private static final String PRODUCTPACK_EVENTS_MANIFEST = "sample-i0882-i16.xml";
 
     private static final String PRODUCTPACK_EVENTS_MISSING_MANIFEST = "sample-i0882-i16_missing.xml";
+
+    private ClientOptions clientOptions;
 
     @Autowired
     private EmbeddedKafkaBroker embeddedKafka;
@@ -108,6 +116,13 @@ public class DownstreamIntegrationTest {
         template.setDefaultTopic(topic);
     }
 
+
+    private void setUpKsqlStream() {
+        clientOptions = ksqlContainerExtension.getClientOptions();
+        client = Client.create(clientOptions);
+        final Map<String, Object> PROPERTIES = Collections.singletonMap("auto.offset.reset", "earliest");
+        client.executeStatement(CREATE_PRODUCTPACK_STREAM, PROPERTIES).join();
+    }
 
     @Test
     public void shouldTestNoMissingProductPackEvents() throws Exception {

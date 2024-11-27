@@ -8,11 +8,10 @@ import org.springframework.stereotype.Repository;
 import java.util.List;
 
 @Repository
-public interface ProductRepository extends MongoRepository<Product,String> {
+public interface ProductRepository extends MongoRepository<Product, String> {
 
-
-    //    @Query(value = "{packId: ?0}")
-   Product findByProductId(String productId);
+    //@Query(value = "{packId: ?0}")
+    Product findByProductId(String productId);
 
 
 }

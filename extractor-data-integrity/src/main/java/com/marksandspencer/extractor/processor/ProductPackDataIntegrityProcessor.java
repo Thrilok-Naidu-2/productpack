@@ -2,7 +2,11 @@ package com.marksandspencer.extractor.processor;
 
 import com.marksandspencer.extractor.configuration.ApplicationConfig;
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
-import com.marksandspencer.extractor.domain.persistence.*;
+import com.marksandspencer.extractor.domain.persistence.ArticleFromSap;
+import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
+import com.marksandspencer.extractor.domain.persistence.FilteredProductPack;
+import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.domain.persistence.ProductPack;
 import com.marksandspencer.extractor.kafka.ksql.ProductPackKsqlRepo;
 import com.marksandspencer.extractor.repository.FilteredProductPackEventRepository;
 import com.marksandspencer.extractor.repository.ProductPackRepository;
@@ -154,7 +158,7 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
         }
         logger.debug("ProductsWithNoPackDetails :: {}", productsWithNoPackIdMap);
 
-        List<String> missingProductPackEvents = retrieveMissingProductPackEventsInEs(fullArticleMap, streamData, productPackMap, filteredProductPackMap,productsWithNoPackIdMap);
+        List<String> missingProductPackEvents = retrieveMissingProductPackEventsInEs(fullArticleMap, streamData, productPackMap, filteredProductPackMap, productsWithNoPackIdMap);
 
         dataIntegrityResult.setMissingProductPackEvents(missingProductPackEvents);
         if (!CollectionUtils.isEmpty(missingProductPackEvents)) {
@@ -162,12 +166,12 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
         }
     }
 
-    private List<String> retrieveMissingProductPackEventsInEs(Map<String, List<String>> fullArticleMap, Map<String, List<String>> streamData, Map<String, List<String>> productPackMap, Map<String, List<String>> filteredProductPackMap, Map<String, List<String>> productsWithNoPackIdMap){
+    private List<String> retrieveMissingProductPackEventsInEs(Map<String, List<String>> fullArticleMap, Map<String, List<String>> streamData, Map<String, List<String>> productPackMap, Map<String, List<String>> filteredProductPackMap, Map<String, List<String>> productsWithNoPackIdMap) {
         List<String> missingProductPackEventsInEs = new ArrayList<>();
 
         extracted(fullArticleMap, streamData);
         extracted1(fullArticleMap, productPackMap);
-        extracted2(fullArticleMap,productsWithNoPackIdMap);
+        extracted2(fullArticleMap, productsWithNoPackIdMap);
 
         if (!CollectionUtils.isEmpty(filteredProductPackMap)) {
             for (Map.Entry<String, List<String>> entry : fullArticleMap.entrySet()) {

@@ -35,6 +35,7 @@ import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -82,6 +83,10 @@ public class DownstreamIntegrationTest {
 
     private static final String PACKID = "PACKID";
 
+    private static final String ROWKEY = "ROWKEY";
+
+    private static final String SUPPLIERIDS = "supplierId";
+
     private static final String PRODUCTPACK_EVENTS_MANIFEST = "sample-i0882-i16.xml";
 
     private static final String PRODUCTPACK_EVENTS_MISSING_MANIFEST = "sample-i0882-i16_missing.xml";
@@ -110,6 +115,27 @@ public class DownstreamIntegrationTest {
         Thread.sleep(5000);
     }
 
+    @BeforeAll
+    public void doFirst() throws ExecutionException, InterruptedException {
+        setUpKsqlStream();
+        setUpStreamData();
+    }
+
+    private void setUpStreamData() throws InterruptedException {
+        List<KsqlObject> rows = Arrays.asList(
+                new KsqlObject().put(ROWKEY, "1").put(SUPPLIERIDS, "T1000012608").put(ID, "1"),
+                new KsqlObject().put(ROWKEY, "2").put(SUPPLIERIDS, "TF04450").put(ID, "2"),
+                new KsqlObject().put(ROWKEY, "3").put(SUPPLIERIDS, "TF04353").put(ID, "3"),
+                new KsqlObject().put(ROWKEY, "4").put(SUPPLIERIDS, "TF04462").put(ID, "4"),
+                new KsqlObject().put(ROWKEY, "5").put(SUPPLIERIDS, "T1000012609").put(ID, "5"),
+                new KsqlObject().put(ROWKEY, "6").put(SUPPLIERIDS, "TF04402").put(ID, "6"),
+                new KsqlObject().put(ROWKEY, "7").put(SUPPLIERIDS, "T1000012610").put(ID, "7"),
+                new KsqlObject().put(ROWKEY, "8").put(SUPPLIERIDS, "T1000012611").put(ID, "8"),
+                new KsqlObject().put(ROWKEY, "9").put(SUPPLIERIDS, "TF04467").put(ID, "9"),
+                new KsqlObject().put(ROWKEY, "10").put(SUPPLIERIDS, "TF04483").put(ID, "10"));
+        insert(rows).join();
+        Thread.sleep(5000);
+    }
     @BeforeEach
     public void setUp() {
         template = buildKafkaTemplate();

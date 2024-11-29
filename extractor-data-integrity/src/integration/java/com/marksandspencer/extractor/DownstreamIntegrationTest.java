@@ -49,7 +49,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @TestPropertySource(properties = {"spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}"})
 public class DownstreamIntegrationTest {
 
-    private static final String CREATE_PRODUCTPACK_STREAM = "CREATE STREAM PRODUCTPACK_FULL_DOC_EVENTS_STREAM (ROWKEY STRING KEY, ID STRING , PRODUCTID STRING) WITH (KAFKA_TOPIC='gts-es-ds-a2030-product_pack-full_doc_events_dev', VALUE_FORMAT='JSON', PARTITIONS=2);";
+    private static final String CREATE_PRODUCTPACK_STREAM = "CREATE STREAM PRODUCTPACK_FULL_DOC_EVENTS_STREAM (ROWKEY STRING KEY, ID STRING , PRODUCPACKID STRING) WITH (KAFKA_TOPIC='gts-es-ds-a2030-product_pack-full_doc_events_dev', VALUE_FORMAT='JSON', PARTITIONS=2);";
 
 
     @Value("${kafka.topic}")
@@ -65,7 +65,7 @@ public class DownstreamIntegrationTest {
     private DataIntegrityRepository dataIntegrityRepository;
 
     @Autowired
-    Client client;
+    private static Client client;
 
     @RegisterExtension
     public static final KsqlContainerExtension ksqlContainerExtension = new KsqlContainerExtension();
@@ -84,8 +84,6 @@ public class DownstreamIntegrationTest {
     private static final String PACKID = "PACKID";
 
     private static final String ROWKEY = "ROWKEY";
-
-    private static final String SUPPLIERIDS = "supplierId";
 
     private static final String PRODUCTPACK_EVENTS_MANIFEST = "sample-i0882-i16.xml";
 
@@ -121,21 +119,17 @@ public class DownstreamIntegrationTest {
         setUpStreamData();
     }
 
-    private void setUpStreamData() throws InterruptedException {
+    public static void setUpStreamData() throws InterruptedException {
         List<KsqlObject> rows = Arrays.asList(
-                new KsqlObject().put(ROWKEY, "1").put(SUPPLIERIDS, "T1000012608").put(ID, "1"),
-                new KsqlObject().put(ROWKEY, "2").put(SUPPLIERIDS, "TF04450").put(ID, "2"),
-                new KsqlObject().put(ROWKEY, "3").put(SUPPLIERIDS, "TF04353").put(ID, "3"),
-                new KsqlObject().put(ROWKEY, "4").put(SUPPLIERIDS, "TF04462").put(ID, "4"),
-                new KsqlObject().put(ROWKEY, "5").put(SUPPLIERIDS, "T1000012609").put(ID, "5"),
-                new KsqlObject().put(ROWKEY, "6").put(SUPPLIERIDS, "TF04402").put(ID, "6"),
-                new KsqlObject().put(ROWKEY, "7").put(SUPPLIERIDS, "T1000012610").put(ID, "7"),
-                new KsqlObject().put(ROWKEY, "8").put(SUPPLIERIDS, "T1000012611").put(ID, "8"),
-                new KsqlObject().put(ROWKEY, "9").put(SUPPLIERIDS, "TF04467").put(ID, "9"),
-                new KsqlObject().put(ROWKEY, "10").put(SUPPLIERIDS, "TF04483").put(ID, "10"));
-        insert(rows).join();
+                new KsqlObject().put(ROWKEY, "1").put(ID, "1").put(IDOC, "0000004278072246").put(PRODUCTID, "000000021124272001").put(PACKID, "000000021124272001DIS"),
+                new KsqlObject().put(ROWKEY, "2").put(ID, "2").put(IDOC, "0000004278072379").put(PRODUCTID, "000000021124274001").put(PACKID, "000000021124274001I01"),
+                new KsqlObject().put(ROWKEY, "3").put(ID, "3").put(IDOC, "0000004278072246").put(PRODUCTID, "000000021124272005").put(PACKID, "000000021124272005I01"),
+                new KsqlObject().put(ROWKEY, "4").put(ID, "4").put(IDOC, "0000004291030533").put(PRODUCTID, "000000000060600653").put(PACKID, "000000000060600653DIS"),
+                new KsqlObject().put(ROWKEY, "5").put(ID, "5").put(IDOC, "0000004278072380").put(PRODUCTID, "000000020005656004").put(PACKID, "000000020005656004I01"));
+        insert(rows);
         Thread.sleep(5000);
     }
+
     @BeforeEach
     public void setUp() {
         template = buildKafkaTemplate();
@@ -183,16 +177,19 @@ public class DownstreamIntegrationTest {
         listener.resetLatch();
     }
 
-    private void insert(Collection<KsqlObject> rows) {
+    private static CompletableFuture<Void> insert(Collection<KsqlObject> rows) {
 
-        CompletableFuture.allOf(
+        return CompletableFuture.allOf(
                 rows.stream()
-                        .map(row -> client.insertInto("PRODUCTPACK_FULL_DOC_EVENTS_STREAM", row)).toArray(CompletableFuture[]::new)
-        ).join();
+                        .map(row -> client.insertInto("PRODUCTPACK_FULL_DOC_EVENTS_STREAM", row))
+                        .toArray(CompletableFuture[]::new)
+        );
     }
 
     @AfterEach
     public void tearDownTestData() {
         dataIntegrityRepository.deleteAll();
     }
+
+
 }

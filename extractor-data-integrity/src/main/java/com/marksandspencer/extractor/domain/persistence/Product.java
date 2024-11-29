@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.marksandspencer.extractor.domain.enums.ProductCategory;
 import com.marksandspencer.extractor.domain.persistence.ProductEnums.TextDescType;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoDeserializer;
 import com.marksandspencer.utils.json.serializer.CustomInstantIsoSerializer;

@@ -4,12 +4,14 @@ import com.marksandspencer.extractor.configuration.ApplicationConfig;
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.persistence.FilteredProductPack;
+import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductPack;
 import com.marksandspencer.extractor.factory.DataIntegrityResultFactory;
 import com.marksandspencer.extractor.kafka.ksql.ProductPackKsqlRepo;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
 import com.marksandspencer.extractor.repository.FilteredProductPackEventRepository;
 import com.marksandspencer.extractor.repository.ProductPackRepository;
+import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.extractor.util.I0882MessageCreator;
 import com.marksandspencer.helper.product.DataReconciliationHelper;
 import org.junit.jupiter.api.BeforeAll;
@@ -41,6 +43,8 @@ public class ProductDataIntegrityProcessorTest {
 
     private final ProductPackKsqlRepo productPackKsqlRepo = mock(ProductPackKsqlRepo.class);
 
+    private final ProductRepository productRepository =mock(ProductRepository.class);
+
     private final FilteredProductPackEventRepository filteredProductPackEventRepository = mock(FilteredProductPackEventRepository.class);
 
     private final DataIntegrityRepository dataIntegrityRepository = mock(DataIntegrityRepository.class);
@@ -52,6 +56,8 @@ public class ProductDataIntegrityProcessorTest {
     final List<DataIntegrityResult> dataIntegrityResultList = DataIntegrityResultFactory.createDataIntegrityResultsList();
 
     final FilteredProductPack filteredProductPack = DataIntegrityResultFactory.createProductPactFilteredData();
+
+    final Product product = DataIntegrityResultFactory.createProductData();
 
     public static I0882Message productMessage;
 
@@ -98,6 +104,8 @@ public class ProductDataIntegrityProcessorTest {
         when(filteredProductPackEventRepository.findByIdocNo(any())).thenReturn(filteredProductPack);
 
         when((applicationConfig.isShouldEnableEventStreamRecon())).thenReturn(true);
+
+        when(productRepository.findByProductId(any())).thenReturn(product);
 
         DataIntegrityResult dataIntegrityResult = productPackDataIntegrityProcessor.getDataIntegrityResult(mdInterface, startTime, endTime);
 

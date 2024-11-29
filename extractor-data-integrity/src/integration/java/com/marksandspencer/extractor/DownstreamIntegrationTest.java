@@ -9,7 +9,6 @@ import com.marksandspencer.utils.files.FileUtils;
 import io.confluent.ksql.api.client.Client;
 import io.confluent.ksql.api.client.ClientOptions;
 import io.confluent.ksql.api.client.KsqlObject;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -189,10 +188,6 @@ public class DownstreamIntegrationTest {
         );
     }
 
-    @AfterEach
-    public void tearDownTestData() {
-        dataIntegrityRepository.deleteAll();
-    }
 
 
 }

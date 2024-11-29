@@ -144,14 +144,11 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
 
 
         Map<String, List<String>> productsWithNoPackIdMap = new HashMap<>();
+        List<String> productIdWithNoPackIdList = new ArrayList<>();
         for (ArticleFromSap articleFromSap : fullArticleListFromSap) {
             Product product = productRepository.findByProductId(articleFromSap.getIdocNumber());
-
-            List<String> productIdWithNoPackIdList = new ArrayList<>();
             if (product == null || product.getPack() == null) {
-
                 productIdWithNoPackIdList.add(product.getProductId());
-
                 productsWithNoPackIdMap.put(articleFromSap.getIdocNumber(), productIdWithNoPackIdList);
             }
 

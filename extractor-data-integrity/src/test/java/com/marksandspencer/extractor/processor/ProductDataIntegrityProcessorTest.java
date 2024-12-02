@@ -43,13 +43,13 @@ public class ProductDataIntegrityProcessorTest {
 
     private final ProductPackKsqlRepo productPackKsqlRepo = mock(ProductPackKsqlRepo.class);
 
-    private final ProductRepository productRepository =mock(ProductRepository.class);
+    private final ProductRepository productRepository = mock(ProductRepository.class);
 
     private final FilteredProductPackEventRepository filteredProductPackEventRepository = mock(FilteredProductPackEventRepository.class);
 
     private final DataIntegrityRepository dataIntegrityRepository = mock(DataIntegrityRepository.class);
 
-    DataIntegrityProcessor productPackDataIntegrityProcessor = new ProductPackDataIntegrityProcessor(productPackRepository, productPackKsqlRepo, filteredProductPackEventRepository, applicationConfig);
+    DataIntegrityProcessor productPackDataIntegrityProcessor = new ProductPackDataIntegrityProcessor(productPackRepository, productPackKsqlRepo, filteredProductPackEventRepository, productRepository, applicationConfig);
 
     final List<ProductPack> productPackList = DataIntegrityResultFactory.createProductPackData();
 
@@ -57,7 +57,7 @@ public class ProductDataIntegrityProcessorTest {
 
     final FilteredProductPack filteredProductPack = DataIntegrityResultFactory.createProductPactFilteredData();
 
-    final Product product = DataIntegrityResultFactory.createProductData();
+    //final Product product = DataIntegrityResultFactory.createProductData();
 
     public static I0882Message productMessage;
 
@@ -104,8 +104,6 @@ public class ProductDataIntegrityProcessorTest {
         when(filteredProductPackEventRepository.findByIdocNo(any())).thenReturn(filteredProductPack);
 
         when((applicationConfig.isShouldEnableEventStreamRecon())).thenReturn(true);
-
-        when(productRepository.findByProductId(any())).thenReturn(product);
 
         DataIntegrityResult dataIntegrityResult = productPackDataIntegrityProcessor.getDataIntegrityResult(mdInterface, startTime, endTime);
 

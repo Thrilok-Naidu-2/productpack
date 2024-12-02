@@ -52,10 +52,11 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
     public static final List<String> STATUS_CODES_AVAILABLE = new ArrayList<>(Arrays.asList("03", "04", "05", "06", "07", "08"));
 
 
-    public ProductPackDataIntegrityProcessor(ProductPackRepository productPackRepository, ProductPackKsqlRepo productPackKsqlRepo, FilteredProductPackEventRepository filteredProductPackEventRepository, ApplicationConfig applicationConfig) {
+    public ProductPackDataIntegrityProcessor(ProductPackRepository productPackRepository, ProductPackKsqlRepo productPackKsqlRepo, FilteredProductPackEventRepository filteredProductPackEventRepository, ProductRepository productRepository, ApplicationConfig applicationConfig) {
         this.productPackRepository = productPackRepository;
         this.productPackKsqlRepo = productPackKsqlRepo;
         this.filteredProductPackEventRepository = filteredProductPackEventRepository;
+        this.productRepository = productRepository;
         this.applicationConfig = applicationConfig;
     }
 
@@ -146,12 +147,11 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
         Map<String, List<String>> productsWithNoPackIdMap = new HashMap<>();
         List<String> productIdWithNoPackIdList = new ArrayList<>();
         for (ArticleFromSap articleFromSap : fullArticleListFromSap) {
-            Product product = productRepository.findByProductId(articleFromSap.getIdocNumber());
+            Product product = productRepository.findByProductId(articleFromSap.getProductId());
             if (product == null || product.getPack() == null) {
                 productIdWithNoPackIdList.add(product.getProductId());
                 productsWithNoPackIdMap.put(articleFromSap.getIdocNumber(), productIdWithNoPackIdList);
             }
-
         }
         logger.debug("ProductsWithNoPackDetails :: {}", productsWithNoPackIdMap);
 
@@ -201,6 +201,7 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
                     }
                 }
             }
+
         }
     }
 

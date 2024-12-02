@@ -34,7 +34,14 @@ import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
-import java.util.*;
+
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.List;
+import java.util.Collections;
+import java.util.Map;
+
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
@@ -102,19 +109,6 @@ public class DownstreamIntegrationTest {
     }
 
     @BeforeAll
-    public void setUpData() throws InterruptedException {
-
-        List<KsqlObject> rows = Arrays.asList(
-                new KsqlObject().put(ID, "1").put(IDOC, "0000004278072246").put(PRODUCTID, "000000021124272001").put(PACKID, "000000021124272001DIS"),
-                new KsqlObject().put(ID, "2").put(IDOC, "0000004278072379").put(PRODUCTID, "000000021124274001").put(PACKID, "000000021124274001I01"),
-                new KsqlObject().put(ID, "3").put(IDOC, "0000004278072246").put(PRODUCTID, "000000021124272005").put(PACKID, "000000021124272005I01"),
-                new KsqlObject().put(ID, "4").put(IDOC, "0000004291030533").put(PRODUCTID, "000000000060600653").put(PACKID, "000000000060600653DIS"),
-                new KsqlObject().put(ID, "5").put(IDOC, "0000004278072380").put(PRODUCTID, "000000020005656004").put(PACKID, "000000020005656004I01"));
-        insert(rows);
-        Thread.sleep(5000);
-    }
-
-    @BeforeAll
     public void doFirst() throws ExecutionException, InterruptedException {
         setUpKsqlStream();
         setUpStreamData();
@@ -140,10 +134,10 @@ public class DownstreamIntegrationTest {
 
 
     private void setUpKsqlStream() {
-        clientOptions = ksqlContainerExtension.getClientOptions();
+        clientOptions  = ksqlContainerExtension.getClientOptions();
         client = Client.create(clientOptions);
-        final Map<String, Object> PROPERTIES = Collections.singletonMap("auto.offset.reset", "earliest");
-        client.executeStatement(CREATE_PRODUCTPACK_STREAM, PROPERTIES).join();
+        final Map<String, Object> properties = Collections.singletonMap("auto.offset.reset", "earliest");
+        client.executeStatement(CREATE_PRODUCTPACK_STREAM, properties).join();
     }
 
     @Test

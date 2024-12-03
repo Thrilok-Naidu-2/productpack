@@ -4,7 +4,6 @@ import com.marksandspencer.extractor.domain.enums.ProductCategory;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.persistence.FilteredProductPack;
 import com.marksandspencer.extractor.domain.persistence.Product;
-import com.marksandspencer.extractor.domain.persistence.ProductEnums;
 import com.marksandspencer.extractor.domain.persistence.ProductPack;
 import com.marksandspencer.helper.product.DataReconciliationHelper;
 
@@ -85,17 +84,6 @@ public class DataIntegrityResultFactory {
         return productPack;
     }
 
-    private static Product createVariantProduct1(String idoc, String productId) {
-        Product product = new Product();
-        product.setProductId(productId);
-        product.setSourceTransactionId(idoc);
-        product.setSourceTransactionId(idoc);
-        product.setStatus("05");
-        product.setProductCategory(ProductEnums.ProductCategory.VARIANT_ART);
-        product.setLastUpdatedSource(retrieveTimeStamp("20180615000000"));
-        return product;
-    }
-
 
     private static ProductPack createSingleOrsSArticle(String idoc, String productId) {
         ProductPack productPack = new ProductPack();
@@ -112,10 +100,10 @@ public class DataIntegrityResultFactory {
         return localDateTime.toInstant(ZoneOffset.UTC);
     }
 
-
     public static Product createProductData() {
-        Product product = createVariantProduct1(SOURCE_TRANSACTION_ID, "000000020031060002");
+        Product product = new Product();
+        product.setProductId("000000021045472021");
+        product.setSourceTransactionId("0000005102755953");
         return product;
     }
-
 }

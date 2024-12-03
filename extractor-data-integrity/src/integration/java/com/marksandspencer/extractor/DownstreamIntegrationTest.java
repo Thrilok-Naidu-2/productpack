@@ -95,6 +95,8 @@ public class DownstreamIntegrationTest {
 
     private static final String PRODUCTPACK_EVENTS_MANIFEST = "sample-i0882-i16.xml";
 
+    private static final String PRODUCTPACK_EVENTS_MISSING_MANIFEST1 = "sample-i0882-i16-packDetailsMissing.xml";
+
     private static final String PRODUCTPACK_EVENTS_MISSING_MANIFEST = "sample-i0882-i16_missing.xml";
 
     private ClientOptions clientOptions;
@@ -111,7 +113,7 @@ public class DownstreamIntegrationTest {
     @BeforeAll
     public void doFirst() throws ExecutionException, InterruptedException {
         setUpKsqlStream();
-        setUpStreamData();
+
     }
 
     public static void setUpStreamData() throws InterruptedException {
@@ -142,6 +144,7 @@ public class DownstreamIntegrationTest {
 
     @Test
     public void shouldTestNoMissingProductPackEvents() throws Exception {
+        setUpStreamData();
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(PRODUCTPACK_EVENTS_MANIFEST);
         dataIntegrityResults = dataIntegrityRepository.findAll();
@@ -150,6 +153,7 @@ public class DownstreamIntegrationTest {
 
     @Test
     public void shouldTestMissingProductPackEvents() throws Exception {
+        setUpStreamData();
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(PRODUCTPACK_EVENTS_MISSING_MANIFEST);
         dataIntegrityResults = dataIntegrityRepository.findAll();
@@ -157,6 +161,25 @@ public class DownstreamIntegrationTest {
         List<String> resultArray = new ArrayList<>();
         resultArray.add("000000021124274002");
         assertEquals(resultArray, (dataIntegrityResults.get(0).getMissingProductPackEvents()));
+    }
+
+    @Test
+    public void shouldTestTrueMissingPackEvents() throws Exception {
+        setUpStreamData1();
+        Thread.sleep(4000);
+        addManifestMessageToKafkaFromFile(PRODUCTPACK_EVENTS_MISSING_MANIFEST1);
+        dataIntegrityResults = dataIntegrityRepository.findAll();
+        assertEquals(2,dataIntegrityResults.get(0).getMissingProductPackEvents().size());
+    }
+
+    public static void setUpStreamData1() throws InterruptedException {
+        List<KsqlObject> rows = Arrays.asList(
+                new KsqlObject().put(ROWKEY, "1").put(ID, "1").put(IDOC, "0000005102755953").put(PRODUCTID, "000000021045472021").put(PACKID, "000000021045472021DIS"),
+                new KsqlObject().put(ROWKEY, "2").put(ID, "2").put(IDOC, "0000005244871032").put(PRODUCTID, "000000020100731002").put(PACKID, "000000020100731002DIS"),
+                new KsqlObject().put(ROWKEY, "3").put(ID, "3").put(IDOC, "0000004297474498").put(PRODUCTID, "000000000060009897"),
+                new KsqlObject().put(ROWKEY, "4").put(ID, "4").put(IDOC, "0000004291030544").put(PRODUCTID, "000000000060600653").put(PACKID, "000000000060600653DIS"));
+        insert(rows);
+        Thread.sleep(4000);
     }
 
     private void addManifestMessageToKafkaFromFile(final String fileName) throws Exception {

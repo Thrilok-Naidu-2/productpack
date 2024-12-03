@@ -57,7 +57,7 @@ public class ProductDataIntegrityProcessorTest {
 
     final FilteredProductPack filteredProductPack = DataIntegrityResultFactory.createProductPactFilteredData();
 
-    //final Product product = DataIntegrityResultFactory.createProductData();
+    final Product product = DataIntegrityResultFactory.createProductData();
 
     public static I0882Message productMessage;
 

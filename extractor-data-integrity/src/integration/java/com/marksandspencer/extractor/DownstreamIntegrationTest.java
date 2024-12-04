@@ -34,14 +34,12 @@ import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
-
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
-import java.util.List;
 import java.util.Collections;
+import java.util.List;
 import java.util.Map;
-
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
@@ -169,7 +167,7 @@ public class DownstreamIntegrationTest {
         Thread.sleep(4000);
         addManifestMessageToKafkaFromFile(PRODUCTPACK_EVENTS_MISSING_MANIFEST1);
         dataIntegrityResults = dataIntegrityRepository.findAll();
-        assertEquals(2,dataIntegrityResults.get(0).getMissingProductPackEvents().size());
+        assertEquals(2, dataIntegrityResults.get(0).getMissingProductPackEvents().size());
     }
 
     public static void setUpStreamData1() throws InterruptedException {

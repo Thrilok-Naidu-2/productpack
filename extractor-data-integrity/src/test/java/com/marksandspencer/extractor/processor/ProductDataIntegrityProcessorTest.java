@@ -105,6 +105,8 @@ public class ProductDataIntegrityProcessorTest {
 
         when((applicationConfig.isShouldEnableEventStreamRecon())).thenReturn(true);
 
+        when(productRepository.findByProductId(any())).thenReturn(product);
+
         DataIntegrityResult dataIntegrityResult = productPackDataIntegrityProcessor.getDataIntegrityResult(mdInterface, startTime, endTime);
 
         assertEquals(50, dataIntegrityResult.getMissingProductPackEventsCount());

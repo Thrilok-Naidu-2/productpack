@@ -56,7 +56,7 @@ import static org.springframework.boot.test.context.SpringBootTest.WebEnvironmen
 @Import({TestKsqlDbConfig.class})
 public class DownstreamIntegrationTest {
 
-    private static final String CREATE_PRODUCTPACK_STREAM = "CREATE STREAM PRODUCTPACK_FULL_DOC_EVENTS_STREAM (ROWKEY STRING KEY, ID STRING , PRODUCPACKID STRING) WITH (KAFKA_TOPIC='gts-es-ds-a2030-product_pack-full_doc_events_dev', VALUE_FORMAT='JSON', PARTITIONS=2);";
+    private static final String CREATE_PRODUCTPACK_STREAM = "CREATE STREAM PRODUCTPACK_FULL_DOC_EVENTS_STREAM (ROWKEY STRING KEY, ID STRING , PRODUCPACKID STRING) WITH (KAFKA_TOPIC='gts-es-ds-a2030-product_pack-full_doc_events', VALUE_FORMAT='JSON', PARTITIONS=2);";
 
 
     @Value("${kafka.topic}")

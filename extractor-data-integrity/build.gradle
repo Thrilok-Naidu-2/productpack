@@ -1,7 +1,6 @@
 plugins {
     id "com.marksandspencer.acceptance-test"
-    id "com.marksandspencer.integration-test"
-//    id "org.sonarqube"
+    id "org.sonarqube"
 }
 
 
@@ -68,7 +67,7 @@ bootJar {
 acceptanceTest {
     systemProperties = System.properties
     useJUnitPlatform()
-//    checkstyleAcceptanceTest.enabled = true
-//    check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
-//    acceptanceTest.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
+    checkstyleAcceptanceTest.enabled = true
+    check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
+    acceptanceTest.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
 }

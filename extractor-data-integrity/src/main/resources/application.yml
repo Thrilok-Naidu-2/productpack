@@ -111,12 +111,10 @@ kafka:
 spring:
   config:
     activate:
-      on-profile: integrationTest
+      on-profile: acceptanceTest
   data:
     mongodb:
       productPackDataIntegrityResultCollectionName: productpack-data-integrity-test
-#      host: localhost
-#      port: 27077
   kafka:
     bootstrap-servers: localhost:9092
     consumer:
@@ -135,11 +133,4 @@ kafka:
   group: gts-es-ds-productpack_data_integrity-consumer
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net
-
-#ksqlDB:
-#  host: pksqlc-pjrx2.northeurope.azure.confluent.cloud
-#  port: 443
-#  executeQuery:
-#    maxResultRows: 1000000
-#  productFullDocumentEventStream: PRODUCTPACK_FULL_DOC_EVENTS_STREAM
 ---

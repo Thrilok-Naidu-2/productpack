@@ -1,22 +1,19 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
-import com.marksandspencer.extractor.extensions.services.containers.KsqlContainerExtension;
-import com.marksandspencer.extractor.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
-//import com.marksandspencer.test.utils.extensions.services.containers.KsqlContainerExtension;
-//import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.KsqlContainerExtension;
+import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.test.utils.extensions.utils.TestKsqlDbConfig;
 import com.marksandspencer.utils.files.FileUtils;
 import io.confluent.ksql.api.client.Client;
 import io.confluent.ksql.api.client.ClientOptions;
 import io.confluent.ksql.api.client.KsqlObject;
-import org.awaitility.Awaitility;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,8 +27,6 @@ import org.springframework.kafka.test.EmbeddedKafkaBroker;
 import org.springframework.kafka.test.context.EmbeddedKafka;
 import org.springframework.kafka.test.utils.KafkaTestUtils;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.DynamicPropertyRegistry;
-import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
@@ -46,23 +41,17 @@ import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.springframework.boot.test.context.SpringBootTest.WebEnvironment.RANDOM_PORT;
 
 @ExtendWith(SpringExtension.class)
-@SpringBootTest(webEnvironment = RANDOM_PORT)
-@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+@SpringBootTest
 @ActiveProfiles("integrationTest")
 @EmbeddedKafka(topics = {"${kafka.topic}"}, partitions = 1, brokerProperties = { "listeners=PLAINTEXT://localhost:9092", "port=9092" })
-@TestPropertySource(properties = {
-        "spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}"
-//        "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.embedded.EmbeddedMongoAutoConfiguration"
-//        "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.MongoAutoConfiguration",
-//        "spring.autoconfigure.exclude=org.springframework.boot.autoconfigure.mongo.MongoDataAutoConfiguration"
-})
+@TestPropertySource(properties = {"spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}"})
 @Import({TestKsqlDbConfig.class})
 public class DownstreamAcceptanceTest {
 
-    private static final String CREATE_PRODUCTPACK_STREAM = "CREATE STREAM PRODUCTPACK_FULL_DOC_EVENTS_STREAM (ROWKEY STRING KEY, ID STRING , PRODUCTPACKID STRING) WITH (KAFKA_TOPIC='gts-es-ds-a2030-product_pack-full_doc_events', VALUE_FORMAT='JSON', PARTITIONS=2);";
+
+    private static final String CREATE_PRODUCT_PACK_STREAM = "CREATE STREAM PRODUCTPACK_FULL_DOC_EVENTS_STREAM (ROWKEY STRING KEY, ID STRING , PRODUCTID STRING, PACKID STRING, IDOC STRING) WITH (KAFKA_TOPIC='gts-es-ds-a2030-product_pack-full_doc_events', VALUE_FORMAT='JSON', PARTITIONS=2);";
 
     @Value("${kafka.topic}")
     private String topic;
@@ -94,9 +83,7 @@ public class DownstreamAcceptanceTest {
 
     private static final String PRODUCTPACK_EVENTS_MISSING_MANIFEST = "sample-i0882-i16_missing.xml";
 
-    private static ClientOptions clientOptions;
 
-    @Autowired
     private static Client client;
 
     @Autowired
@@ -105,18 +92,6 @@ public class DownstreamAcceptanceTest {
     @RegisterExtension
     public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
 
-    static {
-        Awaitility.await().until(() -> MONGO_CONTAINER_RULE.getConnectionUrl() != null);
-        System.out.println("mongo connecton url " + MONGO_CONTAINER_RULE.getConnectionUrl());
-        System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
-//        System.setProperty("spring.data.mongodb.uri", "mongodb://npipe:////./pipe/docker_engine:27017/regDB?journal=true");
-        setUpKsqlStream();
-        try {
-            setUpStreamData();
-        } catch (InterruptedException e) {
-            throw new RuntimeException(e);
-        }
-    }
 
     @RegisterExtension
     public static final KsqlContainerExtension ksqlContainerExtension = new KsqlContainerExtension();
@@ -129,15 +104,13 @@ public class DownstreamAcceptanceTest {
 
     @BeforeAll
     public static void doFirst() throws ExecutionException, InterruptedException {
-        Awaitility.await().until(() -> MONGO_CONTAINER_RULE.getConnectionUrl() != null);
-        System.out.println("mongo connecton url " + MONGO_CONTAINER_RULE.getConnectionUrl());
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
-//        System.setProperty("spring.data.mongodb.uri", "mongodb://npipe:////./pipe/docker_engine:27017/regDB?journal=true");
         setUpKsqlStream();
         setUpStreamData();
     }
 
-    public static void setUpStreamData() throws InterruptedException {
+    private static void setUpStreamData() throws InterruptedException {
+
         List<KsqlObject> rows = Arrays.asList(
                 new KsqlObject().put(ROWKEY, "1").put(ID, "1").put(IDOC, "0000004278072246").put(PRODUCTID, "000000021124272001").put(PACKID, "000000021124272001DIS"),
                 new KsqlObject().put(ROWKEY, "2").put(ID, "2").put(IDOC, "0000004278072379").put(PRODUCTID, "000000021124274001").put(PACKID, "000000021124274001I01"),
@@ -145,16 +118,13 @@ public class DownstreamAcceptanceTest {
                 new KsqlObject().put(ROWKEY, "4").put(ID, "4").put(IDOC, "0000004291030533").put(PRODUCTID, "000000000060600653").put(PACKID, "000000000060600653DIS"),
                 new KsqlObject().put(ROWKEY, "5").put(ID, "5").put(IDOC, "0000004278072380").put(PRODUCTID, "000000020005656004").put(PACKID, "000000020005656004I01"));
         insert(rows);
-        Thread.sleep(5000);
     }
 
-
-
     private static void setUpKsqlStream() {
-        clientOptions = ksqlContainerExtension.getClientOptions();
+        ClientOptions clientOptions = ksqlContainerExtension.getClientOptions();
         client = Client.create(clientOptions);
         final Map<String, Object> properties = Collections.singletonMap("auto.offset.reset", "earliest");
-        client.executeStatement(CREATE_PRODUCTPACK_STREAM, properties).join();
+        client.executeStatement(CREATE_PRODUCT_PACK_STREAM, properties).join();
     }
 
     @BeforeEach
@@ -198,13 +168,16 @@ public class DownstreamAcceptanceTest {
         listener.resetLatch();
     }
 
-    private static CompletableFuture<Void> insert(Collection<KsqlObject> rows) {
+    private static void insert(Collection<KsqlObject> rows) {
 
-        return CompletableFuture.allOf(
+        CompletableFuture.allOf(
                 rows.stream()
-                        .map(row -> client.insertInto("PRODUCTPACK_FULL_DOC_EVENTS_STREAM", row))
-                        .toArray(CompletableFuture[]::new)
-        );
+                        .map(row -> client.insertInto("PRODUCTPACK_FULL_DOC_EVENTS_STREAM", row)).toArray(CompletableFuture[]::new)
+        ).join();
     }
 
+    @AfterEach
+    public void tearDownTestData() {
+        dataIntegrityRepository.deleteAll();
+    }
 }

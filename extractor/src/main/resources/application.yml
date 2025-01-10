@@ -113,9 +113,5 @@ kafka:
   handler:
     baseProductUrl: productpack-service.dev.platform.mnscorp.net
 
-ksqlDB:
-  api-key: QR2HIZAJ6GDCCFA2
-  secret: 5A/ZVslfwQL9IHs62TmV2f1x/LF0QbTMPiqt/mDZHmau+1DBzPGwwhaOs9R0U/0L
-
 ---
 

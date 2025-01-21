@@ -10,13 +10,13 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class KsqlDbConfig {
 
-    @Value("${ksqlDB.host:pksqlc-pjrx2.northeurope.azure.confluent.cloud}")
+    @Value("${ksqlDB.host}")
     public String ksqlDbHost;
 
-    @Value("${ksqlDB.port:443}")
+    @Value("${ksqlDB.port}")
     public Integer ksqlDbPort;
 
-    @Value("${ksqlDB.executeQuery.maxResultRows:1000000}")
+    @Value("${ksqlDB.executeQuery.maxResultRows}")
     public Integer maxResultRows;
 
     @Value("${ksqlDB.api-key}")

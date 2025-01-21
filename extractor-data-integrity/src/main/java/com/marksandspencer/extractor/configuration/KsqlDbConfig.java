@@ -5,20 +5,18 @@ import io.confluent.ksql.api.client.ClientOptions;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Profile;
 
 
 @Configuration
-@Profile({"!acceptanceTest"})
 public class KsqlDbConfig {
 
-    @Value("${ksqlDB.host}")
+    @Value("${ksqlDB.host:pksqlc-pjrx2.northeurope.azure.confluent.cloud}")
     public String ksqlDbHost;
 
-    @Value("${ksqlDB.port}")
+    @Value("${ksqlDB.port:443}")
     public Integer ksqlDbPort;
 
-    @Value("${ksqlDB.executeQuery.maxResultRows}")
+    @Value("${ksqlDB.executeQuery.maxResultRows:1000000}")
     public Integer maxResultRows;
 
     @Value("${ksqlDB.api-key}")

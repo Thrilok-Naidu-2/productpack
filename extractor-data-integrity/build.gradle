@@ -63,7 +63,6 @@ bootJar {
     enabled = false
 }
 
-
 acceptanceTest {
     systemProperties = System.properties
     useJUnitPlatform()

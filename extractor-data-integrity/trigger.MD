@@ -5,4 +5,4 @@
 * Trigger for new build
 * Jib-Plugin version
 * Trigger for test pr
-* 
+* trigger

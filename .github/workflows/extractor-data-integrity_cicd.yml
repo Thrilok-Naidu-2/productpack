@@ -2,7 +2,7 @@ name: productpack-service-extractor-data-integrity-cicd
 on:
   push:
     branches:
-      - main
+      - MFS-SPIKE-SB3
     paths:
       - 'extractor-data-integrity/**'
       - '!extractor-data-integrity/deployed-versions/**'
@@ -44,6 +44,7 @@ jobs:
           echo "::set-output name=current_version::$(cat ./version)"
   unit-test:
     runs-on: es-selfhosted
+    needs: [initialize]
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v4

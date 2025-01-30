@@ -1,5 +1,5 @@
 plugins {
-    id "com.marksandspencer.integration-test"
+    id "com.marksandspencer.acceptance-test"
     id "org.sonarqube"
 }
 
@@ -25,6 +25,7 @@ repositories {
     maven() {
         url "https://packages.confluent.io/maven/"
     }
+
 }
 
 dependencies {
@@ -49,19 +50,21 @@ dependencies {
 
     runtimeOnly "org.springframework.boot:spring-boot-starter-jersey"
 
-    testImplementation "org.springframework.kafka:spring-kafka-test"
-
-    integrationTestImplementation "com.marksandspencer:common-test-utils:3.3.6"
+    acceptanceTestImplementation ("com.marksandspencer:common-test-utils:3.3.6") {
+        exclude group: 'io.confluent.ksql', module: 'ksqldb-udf'
+        exclude group: 'io.confluent.ksql', module: 'ksqldb-api-client'
+    }
+    acceptanceTestImplementation "org.springframework.kafka:spring-kafka-test"
 }
 
 bootJar {
     enabled = false
 }
 
-integrationTest {
-//    systemProperties = System.properties
-//    useJUnitPlatform()
-//    checkstyleIntegrationTest.enabled = true
-//    check.dependsOn checkstyleMain, checkstyleTest, checkstyleIntegrationTest
-//    integrationTest.dependsOn checkstyleMain, checkstyleTest, checkstyleIntegrationTest
+acceptanceTest {
+    systemProperties = System.properties
+    useJUnitPlatform()
+    checkstyleAcceptanceTest.enabled = true
+    check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
+    acceptanceTest.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
 }

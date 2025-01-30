@@ -7,6 +7,8 @@
 /stackTest/src/stackTest/resources/application-credentials.yml
 /extractor/src/main/resources/application-credentials.yml
 /dataextract/src/main/resources/application-credentials.yml
+/extractor-data-integrity/src/main/resources/application-credentials.yml
+/event-generator-all/src/main/resources/application-credentials.yml
 **/build
 **/out
 **/node_modules

@@ -107,11 +107,10 @@ kafka:
     baseProductUrl: productpack-service.dev.platform.mnscorp.net
 
 ---
-
 spring:
   config:
     activate:
-      on-profile: integrationTest
+      on-profile: acceptanceTest
   data:
     mongodb:
       productPackDataIntegrityResultCollectionName: productpack-data-integrity-test
@@ -127,16 +126,11 @@ spring:
       ack-mode: MANUAL_IMMEDIATE
       poll-timeout: 300000
 
+
 kafka:
   topic: gts-es-ds-i0882-pvt
   group: gts-es-ds-productpack_data_integrity-consumer
   handler:
     baseProductUrl: product-service.dev.platform.mnscorp.net
 
-ksqlDB:
-  host: pksqlc-pjrx2.northeurope.azure.confluent.cloud
-  port: 443
-  executeQuery:
-    maxResultRows: 1000000
-  productFullDocumentEventStream: PRODUCTPACK_FULL_DOC_EVENTS_STREAM
 ---

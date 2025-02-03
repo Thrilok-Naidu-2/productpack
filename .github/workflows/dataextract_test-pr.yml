@@ -39,17 +39,6 @@ jobs:
           keyvault: ets-eun-nprod-keyv-0008
           secret_keys: pat-github
 
-#      - name: Cache Dependencies
-#        uses: actions/cache@v4
-#        with:
-#          path: |
-#            ../git-repo/.gradle/caches
-#            ../git-repo/.gradle/wrapper
-#          key: ${{ runner.os }}-gradle-${{ env.APP_NAME }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
-#          restore-keys: |
-#            ${{ runner.os }}-gradle-
-#            ${{ runner.os }}-
-
       - name: run unit test prep
         run: |
           echo "Triggering pr test for ${{env.APP_NAME}} source https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
@@ -59,21 +48,16 @@ jobs:
           cut -c5- /tmp/application-creds.yml > /tmp/application-credentials.yml
           echo "======================="
 
-      - name: ========== Run Unit Test Using Composite workflow ==========
-        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/CI@latest
-        with:
-          build_file_path: ./git-repo/${{env.APP_NAME}}
-          build_file_name: gradlew
-          build_tool: gradle
-          jdk_version: 17
-          settings_file_path: .
-          settings_file_name: settings.gradle
-          build_phases: test
-          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml
+      - name: Run Unit Tests with Gradle
+        run: |
+          echo "Running unit tests for ${{env.APP_NAME}}"
+          ./git-repo/${{env.APP_NAME}}/gradlew test -Dspring.config.import=optional:/tmp/application-credentials.yml
+        working-directory: ./git-repo/${{env.APP_NAME}}
         env:
           GRADLE_USER_HOME: ../git-repo/.gradle
           REPO_MANAGER_SECRET: ${{env.pat-github}}
           GRADLE_OPTS: -Dorg.gradle.native=false
+
 
       #==========================================================================================
   integration-test:
@@ -103,17 +87,6 @@ jobs:
           tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
           keyvault: ets-eun-nprod-keyv-0008
           secret_keys: aks-kubeconfig-dev0001-esi-dev,pat-github
-
-#      - name: Cache Dependencies
-#        uses: actions/cache@v4
-#        with:
-#          path: |
-#            ../git-repo/.gradle/caches
-#            ../git-repo/.gradle/wrapper
-#          key: ${{ runner.os }}-gradle-${{ env.APP_NAME }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
-#          restore-keys: |
-#            ${{ runner.os }}-gradle-
-#            ${{ runner.os }}-
 
       - name: run Integration Test Prep
         run: |

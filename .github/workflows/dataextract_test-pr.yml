@@ -26,6 +26,7 @@ jobs:
           tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
           keyvault: ets-eun-nprod-keyv-0010
           secret_keys: data-extract-credentials
+
       - name: Azure Common Key vault secrets
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
         with:
@@ -55,10 +56,11 @@ jobs:
           sed -i.bak  -e '1,2d;' /tmp/application-creds.yml
           cut -c5- /tmp/application-creds.yml > /tmp/application-credentials.yml
           echo "======================="
+
       - name: ========== Run Unit Test Using Composite workflow ==========
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/CI@latest
         with:
-          build_file_path: ${{env.APP_NAME}}
+          build_file_path: ./git-repo/${{env.APP_NAME}}
           build_file_name: gradlew
           build_tool: gradle
           jdk_version: 17

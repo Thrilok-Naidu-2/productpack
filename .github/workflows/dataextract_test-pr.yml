@@ -16,6 +16,8 @@ jobs:
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v4
+        with:
+          path: git-repo
 
       - name: Azure Key Vault Secrets For ProductPack service
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
@@ -41,8 +43,8 @@ jobs:
         uses: actions/cache@v4
         with:
           path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
+            ../git-repo/.gradle/caches
+            ../git-repo/.gradle/wrapper
           key: ${{ runner.os }}-gradle-${{ env.APP_NAME }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
           restore-keys: |
             ${{ runner.os }}-gradle-
@@ -69,6 +71,7 @@ jobs:
           build_phases: test
           build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml
         env:
+          GRADLE_USER_HOME: ../git-repo/.gradle
           REPO_MANAGER_SECRET: ${{env.pat-github}}
           GRADLE_OPTS: -Dorg.gradle.native=false
 
@@ -78,6 +81,8 @@ jobs:
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v4
+        with:
+          path: git-repo
 
       - name: Azure Key Vault Secrets For ProductPack service
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
@@ -103,8 +108,8 @@ jobs:
         uses: actions/cache@v4
         with:
           path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
+            ../git-repo/.gradle/caches
+            ../git-repo/.gradle/wrapper
           key: ${{ runner.os }}-gradle-${{ env.APP_NAME }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
           restore-keys: |
             ${{ runner.os }}-gradle-
@@ -127,7 +132,7 @@ jobs:
       - name: ========== Run Integration Test Using Composite workflow ==========
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/CI@latest
         with:
-          build_file_path: ${{env.APP_NAME}}
+          build_file_path: ./git-repo/${{env.APP_NAME}}
           build_file_name: gradlew
           build_tool: gradle
           jdk_version: 17
@@ -136,6 +141,7 @@ jobs:
           build_phases: integrationTest
           build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml -Ddataextract.kubernetes.configFileLocation=/tmp/kubeconfig/ -Dprocessing.productpackextract.estimatedTimeToCreateInSec=50
         env:
+          GRADLE_USER_HOME: ../git-repo/.gradle
           REPO_MANAGER_SECRET: ${{env.pat-github}}
 
 

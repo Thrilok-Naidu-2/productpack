@@ -11,6 +11,8 @@ public class ArticleFromSap {
 
     private List<String> articles;
 
+    private String productId;
+
     public String getIdocNumber() {
         return idocNumber;
     }
@@ -42,5 +44,13 @@ public class ArticleFromSap {
                 + ", createdTimeStamp=" + createdTimeStamp
                 + ", articles=" + articles
                 + '}';
+    }
+
+    public String getProductId() {
+        return productId;
+    }
+
+    public void setProductId(String productId) {
+        this.productId = productId;
     }
 }

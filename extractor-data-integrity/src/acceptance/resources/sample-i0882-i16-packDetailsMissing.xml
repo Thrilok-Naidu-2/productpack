@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mns:MnSDocument xmlns:mns="http://www.marksandspencer.com/common/envelope/v2">
+    <mns:Header>
+        <EnvelopeVersion>2.0</EnvelopeVersion>
+        <Language>en-GB</Language>
+        <MessageId>f37a81e6273511edcd9000001a761956</MessageId>
+        <CorrelationId>0000005102755953</CorrelationId>
+        <CreatedTimestamp>2022-08-29T02:00:15</CreatedTimestamp>
+        <SequenceId>0</SequenceId>
+        <SourceApplicationName>SAP</SourceApplicationName>
+        <InterfaceId>I0882</InterfaceId>
+        <InterfaceName>SAP Franchise</InterfaceName>
+        <PayloadName>SAP Franchise</PayloadName>
+        <BatchMessageCount>1</BatchMessageCount>
+        <BatchRecordCount>1</BatchRecordCount>
+        <mns:Filter>
+            <Level1>I0882</Level1>
+            <Level2>/FRANCHISE_MANIFEST/SAP/I0882/ES</Level2>
+        </mns:Filter>
+    </mns:Header>
+    <mns:Payload>
+        <mns:ZSDB_FDS>
+            <IDOC BEGIN="1">
+                <EDI_DC40 SEGMENT="1">
+                    <TABNAM>EDI_DC40</TABNAM>
+                    <MANDT>400</MANDT>
+                    <DOCNUM>0000005102755953</DOCNUM>
+                    <DOCREL>731</DOCREL>
+                    <STATUS>30</STATUS>
+                    <DIRECT>1</DIRECT>
+                    <OUTMOD>4</OUTMOD>
+                    <IDOCTYP>ZSDB_FDS</IDOCTYP>
+                    <MESTYP>ZSD_FDS</MESTYP>
+                    <SNDPOR>SAPFCP</SNDPOR>
+                    <SNDPRT>LS</SNDPRT>
+                    <SNDPRN>FCPCLNT400</SNDPRN>
+                    <RCVPOR>SAPFQP</RCVPOR>
+                    <RCVPRT>LS</RCVPRT>
+                    <RCVPRN>FXPCLNT470</RCVPRN>
+                    <CREDAT>20220829</CREDAT>
+                    <CRETIM>020015</CRETIM>
+                    <SERIAL>20220829020014</SERIAL>
+                </EDI_DC40>
+                <Z1MD_HEADER_FP SEGMENT="1">
+                    <FP_SITE_CAT>ES</FP_SITE_CAT>
+                    <STATIM>29.08.2022 00:00:12</STATIM>
+                    <ENDTIM>29.08.2022 01:00:14</ENDTIM>
+                    <Z1MD_INTERFACE SEGMENT="1">
+                        <INTERFACE>I0016</INTERFACE>
+                        <MESTYP>ARTMAS</MESTYP>
+                        <IDOCTP>ZMDB_ARTMAS05</IDOCTP>
+                        <CIMTYP>ZMDB_ARTMAS05</CIMTYP>
+                        <DIRECT>1</DIRECT>
+                        <IDOC_COUNT>3</IDOC_COUNT>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000004291030533</IDOC_NO>
+                            <CREDAT>20220905</CREDAT>
+                            <CRETIM>001424</CRETIM>
+                            <ARTL_CAT>10-Sales set</ARTL_CAT>
+                            <ARTICLE>000000000060600653</ARTICLE>
+                            <BSTAT>05</BSTAT>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000004278072246</IDOC_NO>
+                            <CREDAT>20220829</CREDAT>
+                            <CRETIM>002930</CRETIM>
+                            <ARTL_CAT>01-Generic article</ARTL_CAT>
+                            <ARTICLE>000000000021124272</ARTICLE>
+                            <Z1MD_ART_VARKEY SEGMENT="1">
+                                <VARIANT>000000021124272001</VARIANT>
+                                <VAR_BSTAT>05</VAR_BSTAT>
+                            </Z1MD_ART_VARKEY>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_INTERFACEITEM SEGMENT="1">
+                            <IDOC_NO>0000004278072379</IDOC_NO>
+                            <CREDAT>20220829</CREDAT>
+                            <CRETIM>002951</CRETIM>
+                            <ARTL_CAT>01-Generic article</ARTL_CAT>
+                            <ARTICLE>000000000021124274</ARTICLE>
+                            <Z1MD_ART_VARKEY SEGMENT="1">
+                                <VARIANT>000000021124274001</VARIANT>
+                                <VAR_BSTAT>05</VAR_BSTAT>
+                            </Z1MD_ART_VARKEY>
+                        </Z1MD_INTERFACEITEM>
+                        <Z1MD_ARTICLE_STATS SEGMENT="1">
+                            <GENERIC_ART_CNT>2</GENERIC_ART_CNT>
+                            <VAR_ARTCNT>2</VAR_ARTCNT>
+                            <SINGLE_SS_ART_COUNT>1</SINGLE_SS_ART_COUNT>
+                        </Z1MD_ARTICLE_STATS>
+                    </Z1MD_INTERFACE>
+                </Z1MD_HEADER_FP>
+            </IDOC>
+        </mns:ZSDB_FDS>
+    </mns:Payload>
+</mns:MnSDocument>

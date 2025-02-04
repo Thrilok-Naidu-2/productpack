@@ -3,7 +3,7 @@ on:
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
-      - 'dataextract/**'
+      - '!dataextract/**'
       - '!dataextract/deployed-versions/**'
 
 env:

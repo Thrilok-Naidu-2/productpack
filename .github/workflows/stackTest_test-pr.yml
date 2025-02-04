@@ -3,7 +3,7 @@ on:
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
-      - 'stackTest/**'
+      - '!stackTest/**'
 
 env:
   SERVICE_NAME: productpack

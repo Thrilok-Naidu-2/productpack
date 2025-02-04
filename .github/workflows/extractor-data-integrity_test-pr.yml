@@ -91,7 +91,7 @@ jobs:
       - name: get test reports if any of the PR unit/acceptance tests fails
         if: ${{ always() }}
         run: |
-          tar -cf ./${{env.SERVICE_NAME}}-${{env.APP_NAME}}-test-pr-reports.tar git-repo/${{env.APP_NAME}}/build/reports
+          tar -cf ./${{env.SERVICE_NAME}}-${{env.APP_NAME}}-test-pr-reports.tar ${{env.APP_NAME}}/build/reports
       - uses: actions/upload-artifact@v4
         if: ${{ always() }}
         with:

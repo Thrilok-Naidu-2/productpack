@@ -138,7 +138,7 @@ jobs:
       - name: get test reports if the integration test fails
         if: ${{ failure() }}
         run: |
-          tar -cf ./${{env.SERVICE_NAME}}-${{env.APP_NAME}}-it-reports.tar git-repo/${{env.APP_NAME}}/build/reports
+          tar -cf ./${{env.SERVICE_NAME}}-${{env.APP_NAME}}-it-reports.tar ${{env.APP_NAME}}/build/reports
       - uses: actions/upload-artifact@v4
         if: ${{ failure() }}
         with:

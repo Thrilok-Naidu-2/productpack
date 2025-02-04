@@ -7,4 +7,3 @@
 * Trigger for test pr
 * trigger
 * trigger
-* trigger

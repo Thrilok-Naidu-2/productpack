@@ -3,7 +3,7 @@ on:
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
-      - 'event-generator-all/**'
+      - '!event-generator-all/**'
       - '!event-generator-all/deployed-versions/**'
 
 env:

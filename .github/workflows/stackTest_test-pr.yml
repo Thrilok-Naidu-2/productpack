@@ -15,8 +15,6 @@ jobs:
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v4
-        with:
-          path: git-repo
       - name: Azure Key Vault Secrets For ProductPack service
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
         with:
@@ -35,6 +33,18 @@ jobs:
           tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
           keyvault: ets-eun-nprod-keyv-0008
           secret_keys: aks-kubeconfig-dev0001-esi-dev,pat-github
+
+      - name: Cache Dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ env.APP_NAME }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+            ${{ runner.os }}-
+
       - name: Stack test prep
         run: |
           echo "${{env.aks-kubeconfig-dev0001-esi-dev}}" > /tmp/devkubeconfig.yaml
@@ -47,7 +57,7 @@ jobs:
       - name: ========== Run stackTest Using Composite workflow ==========
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/CI@latest
         with:
-          build_file_path: ./git-repo
+          build_file_path: /
           build_file_name: gradlew
           build_tool: gradle
           jdk_version: 17
@@ -56,7 +66,6 @@ jobs:
           build_phases: stackTest
           build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml
         env:
-          GRADLE_USER_HOME: ../git-repo/.gradle
           REPO_MANAGER_SECRET: ${{env.pat-github}}
           GRADLE_OPTS: -Dorg.gradle.native=false
           DEV_KUBE_CONFIG_PATH: /tmp/devkubeconfig.yaml

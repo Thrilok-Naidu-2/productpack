@@ -78,7 +78,7 @@ jobs:
         id: acceptanceTest
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/CI@latest
         with:
-          build_file_path: ./git-repo/${{env.APP_NAME}}
+          build_file_path: ${{env.APP_NAME}}
           build_file_name: gradlew
           build_tool: gradle
           jdk_version: 17
@@ -88,7 +88,6 @@ jobs:
           build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml -Dregistry.password=${{env.acr-password}}
         env:
           ALTERNATE_DOCKER_HOST: unix:///var/run/docker.sock
-          GRADLE_USER_HOME: ../git-repo/.gradle
           REPO_MANAGER_SECRET: ${{env.pat-github}}
           GRADLE_OPTS: -Dorg.gradle.native=false
 

@@ -16,8 +16,6 @@ jobs:
     steps:
       - name: ============ Checkout the repository Code ========== same as git-repo (get)
         uses: actions/checkout@v4
-        with:
-          path: git-repo
       - name: Azure Key Vault Secrets For ProductPack service
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/vault/getakvsecrets@latest
         with:
@@ -36,6 +34,18 @@ jobs:
           tenent_id: ${{ secrets.AZ_TENANT_ID_NPSP }}
           keyvault: ets-eun-nprod-keyv-0008
           secret_keys: pat-github,acr-password
+
+      - name: Cache Dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-gradle-${{ env.APP_NAME }}-${{ hashFiles('**/*.gradle*', '**/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-gradle-
+            ${{ runner.os }}-
+
       - name: run unit and acceptance test prep
         run: |
           echo "Triggering pr test for ${{env.APP_NAME}} source https://github.com/DigitalInnovation/${{env.SERVICE_NAME}}-service/commit/${{ github.sha }}"
@@ -47,7 +57,7 @@ jobs:
       - name: ========== Run Unit Test Using Composite workflow ==========
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/CI@latest
         with:
-          build_file_path: ./git-repo/${{env.APP_NAME}}
+          build_file_path: ${{env.APP_NAME}}
           build_file_name: gradlew
           build_tool: gradle
           jdk_version: 17
@@ -56,7 +66,6 @@ jobs:
           build_phases: test
           build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml
         env:
-          GRADLE_USER_HOME: ../git-repo/.gradle
           REPO_MANAGER_SECRET: ${{env.pat-github}}
           GRADLE_OPTS: -Dorg.gradle.native=false
 
@@ -66,7 +75,7 @@ jobs:
         id: acceptanceTest
         uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/CI@latest
         with:
-          build_file_path: ./git-repo/${{env.APP_NAME}}
+          build_file_path: ${{env.APP_NAME}}
           build_file_name: gradlew
           build_tool: gradle
           jdk_version: 17
@@ -76,7 +85,6 @@ jobs:
           build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml -Dregistry.password=${{env.acr-password}}
         env:
           ALTERNATE_DOCKER_HOST: unix:///var/run/docker.sock
-          GRADLE_USER_HOME: ../git-repo/.gradle
           REPO_MANAGER_SECRET: ${{env.pat-github}}
           GRADLE_OPTS: -Dorg.gradle.native=false
 

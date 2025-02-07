@@ -76,7 +76,7 @@ import java.util.Map;
         "hazardousMaterialDescription"
 })
 // This is the annotation for MongoDB
-@Document(collection = "#{@applicationConfig.getCollectionName()}")
+@Document(collection = "#{@applicationConfig.getProductCollectionName()}")
 @CompoundIndexes({
         @CompoundIndex(def = "{'colourCode':1, 'strokeNumber':1}", name = "colourCode_1_strokeNumber_1"),
         @CompoundIndex(def = "{'colourCode':1, 'outletProduct':1, 'strokeNumber':1}", name = "colourCode_1_outletProduct_1_strokeNumber_1"),

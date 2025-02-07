@@ -16,8 +16,8 @@ import org.springframework.context.annotation.FilterType;
 @ComponentScan(value = {"com.marksandspencer.utils", "com.marksandspencer.extractor", "com.marksandspencer.helper.*"}, excludeFilters = @ComponentScan.Filter(type = FilterType.REGEX, pattern = "com.marksandspencer.utils.serverless.*"))
 public class ApplicationConfig {
 
-    @Value("${spring.data.mongodb.collectionName}")
-    private String ProductCollectionName;
+    @Value("${spring.data.mongodb.productCollectionName}")
+    private String productCollectionName;
 
     @Value("${spring.data.mongodb.productPackCollectionName}")
     private String productPackCollectionName;
@@ -73,10 +73,10 @@ public class ApplicationConfig {
     }
 
     public String getProductCollectionName() {
-        return ProductCollectionName;
+        return productCollectionName;
     }
 
     public void setProductCollectionName(String productCollectionName) {
-        ProductCollectionName = productCollectionName;
+        this.productCollectionName = productCollectionName;
     }
 }

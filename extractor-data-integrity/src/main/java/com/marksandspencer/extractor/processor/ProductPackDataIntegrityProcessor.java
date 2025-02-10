@@ -2,11 +2,7 @@ package com.marksandspencer.extractor.processor;
 
 import com.marksandspencer.extractor.configuration.ApplicationConfig;
 import com.marksandspencer.extractor.domain.kafka.I0882Message;
-import com.marksandspencer.extractor.domain.persistence.ArticleFromSap;
-import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
-import com.marksandspencer.extractor.domain.persistence.FilteredProductPack;
-import com.marksandspencer.extractor.domain.persistence.Product;
-import com.marksandspencer.extractor.domain.persistence.ProductPack;
+import com.marksandspencer.extractor.domain.persistence.*;
 import com.marksandspencer.extractor.kafka.ksql.ProductPackKsqlRepo;
 import com.marksandspencer.extractor.repository.FilteredProductPackEventRepository;
 import com.marksandspencer.extractor.repository.ProductPackRepository;
@@ -15,19 +11,13 @@ import com.marksandspencer.helper.product.DataReconciliationHelper;
 import com.marksandspencer.helper.product.ParserUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 import org.springframework.util.CollectionUtils;
 
 import java.time.Instant;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Component
@@ -117,12 +107,16 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
         for (ArticleFromSap articleFromSap : fullArticleListFromSap) {
             fullArticleMap.put(articleFromSap.getIdocNumber(), articleFromSap.getArticles().stream().distinct().collect(Collectors.toList()));
         }
+        logger.debug("fullArticleMap:: {}", fullArticleMap);
 
         Map<String, List<String>> productPackMap = new HashMap<>();
         List<String> productIdList = new ArrayList<>();
         for (ArticleFromSap articleFromSap : fullArticleListFromSap) {
+            logger.debug("Article: {}, Idoc: {}", articleFromSap.getProductId(), articleFromSap.getIdocNumber());
             List<ProductPack> productPackList = productPackRepository.findAllBySourceTransactionId(articleFromSap.getIdocNumber());
+            logger.debug("ProductPackList Size: {}", productPackList.size());
             for (ProductPack productPack : productPackList) {
+                logger.info("Product Pack: {}", productPack.getProductId());
                 productIdList.add(productPack.getProductId());
             }
             productPackMap.put(articleFromSap.getIdocNumber(), productIdList.stream().distinct().collect(Collectors.toList()));

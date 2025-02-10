@@ -116,7 +116,6 @@ public class DownstreamAcceptanceTest {
     public static void doFirst() throws ExecutionException, InterruptedException {
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
         setUpKsqlStream();
-        setUpStreamData();
     }
 
     private static void setUpStreamData() throws InterruptedException {
@@ -147,15 +146,16 @@ public class DownstreamAcceptanceTest {
 
     @Test
     public void shouldTestNoMissingProductPackEvents() throws Exception {
+        setUpStreamData();
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(PRODUCTPACK_EVENTS_MANIFEST);
         dataIntegrityResults = dataIntegrityRepository.findAll();
-        //logger.info("Data integrity results: {}", dataIntegrityResults);
         assertEquals(0, dataIntegrityResults.get(0).getMissingProductPackEvents().size());
     }
 
     @Test
     public void shouldTestMissingProductPackEvents() throws Exception {
+        setUpStreamData();
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(PRODUCTPACK_EVENTS_MISSING_MANIFEST);
         dataIntegrityResults = dataIntegrityRepository.findAll();

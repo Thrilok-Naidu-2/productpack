@@ -10,14 +10,14 @@ import com.marksandspencer.utils.files.FileUtils;
 import io.confluent.ksql.api.client.Client;
 import io.confluent.ksql.api.client.ClientOptions;
 import io.confluent.ksql.api.client.KsqlObject;
-import io.vertx.core.logging.Logger;
-import io.vertx.core.logging.LoggerFactory;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -150,6 +150,9 @@ public class DownstreamAcceptanceTest {
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(PRODUCTPACK_EVENTS_MANIFEST);
         dataIntegrityResults = dataIntegrityRepository.findAll();
+        boolean isEmpty1 = dataIntegrityResults == null;
+        boolean isEmpty2 = dataIntegrityResults.isEmpty();
+        logger.info("shouldTestNoMissingProductPackEvents: 1 {}, 2 {}, Size {}", isEmpty1, isEmpty2, dataIntegrityResults.size());
         assertEquals(0, dataIntegrityResults.get(0).getMissingProductPackEvents().size());
     }
 
@@ -159,6 +162,9 @@ public class DownstreamAcceptanceTest {
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(PRODUCTPACK_EVENTS_MISSING_MANIFEST);
         dataIntegrityResults = dataIntegrityRepository.findAll();
+        boolean isEmpty1 = dataIntegrityResults == null;
+        boolean isEmpty2 = dataIntegrityResults.isEmpty();
+        logger.info("shouldTestMissingProductPackEvents: 1 {}, 2 {}, Size {}", isEmpty1, isEmpty2, dataIntegrityResults.size());
         assertEquals(1, dataIntegrityResults.get(0).getMissingProductPackEvents().size());
         List<String> resultArray = new ArrayList<>();
         resultArray.add("000000021124274002");
@@ -185,6 +191,9 @@ public class DownstreamAcceptanceTest {
         Thread.sleep(4000);
         addManifestMessageToKafkaFromFile(PRODUCTPACK_EVENTS_MISSING_MANIFEST1);
         dataIntegrityResults = dataIntegrityRepository.findAll();
+        boolean isEmpty1 = dataIntegrityResults == null;
+        boolean isEmpty2 = dataIntegrityResults.isEmpty();
+        logger.info("shouldTestTrueMissingPackEvents: 1 {}, 2 {}, Size {}", isEmpty1, isEmpty2, dataIntegrityResults.size());
         assertEquals(2, dataIntegrityResults.get(0).getMissingProductPackEvents().size());
     }
 

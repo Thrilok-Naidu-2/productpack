@@ -150,15 +150,12 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
         Map<String, List<String>> productsWithNoPackIdMap = new HashMap<>();
         List<String> productIdWithNoPackIdList = new ArrayList<>();
         for (ArticleFromSap articleFromSap : fullArticleListFromSap) {
-            Product product = productRepository.findByProductId(articleFromSap.getProductId());
-            if (product == null || product.getPack() == null) {
-                logger.info("product.getProductId() details " + product.getProductId());
+            for (String productId : articleFromSap.getArticles()) {
+                Product product = productRepository.findByProductId(productId);
                 productIdWithNoPackIdList.add(product.getProductId());
-                logger.info("productIdWithNoPackIdList = " + productIdWithNoPackIdList);
                 productsWithNoPackIdMap.put(articleFromSap.getIdocNumber(), productIdWithNoPackIdList);
             }
         }
-
         logger.debug("ProductsWithNoPackDetails :: {}", productsWithNoPackIdMap);
 
         List<String> missingProductPackEvents = retrieveMissingProductPackEventsInEs(fullArticleMap, streamData, productPackMap, filteredProductPackMap, productsWithNoPackIdMap);

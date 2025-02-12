@@ -121,11 +121,8 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
         Map<String, List<String>> productPackMap = new HashMap<>();
         List<String> productIdList = new ArrayList<>();
         for (ArticleFromSap articleFromSap : fullArticleListFromSap) {
-            logger.debug("Article: {}, Idoc: {}", articleFromSap.getProductId(), articleFromSap.getIdocNumber());
             List<ProductPack> productPackList = productPackRepository.findAllBySourceTransactionId(articleFromSap.getIdocNumber());
-            logger.debug("ProductPackList Size: {}", productPackList.size());
             for (ProductPack productPack : productPackList) {
-                logger.info("Product Pack: {}", productPack.getProductId());
                 productIdList.add(productPack.getProductId());
             }
             productPackMap.put(articleFromSap.getIdocNumber(), productIdList.stream().distinct().collect(Collectors.toList()));

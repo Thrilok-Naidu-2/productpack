@@ -150,9 +150,6 @@ public class DownstreamAcceptanceTest {
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(PRODUCTPACK_EVENTS_MANIFEST);
         dataIntegrityResults = dataIntegrityRepository.findAll();
-        boolean isEmpty1 = dataIntegrityResults == null;
-        boolean isEmpty2 = dataIntegrityResults.isEmpty();
-        logger.info("shouldTestNoMissingProductPackEvents: 1 {}, 2 {}, Size {}", isEmpty1, isEmpty2, dataIntegrityResults.size());
         assertEquals(0, dataIntegrityResults.get(0).getMissingProductPackEvents().size());
     }
 
@@ -162,9 +159,6 @@ public class DownstreamAcceptanceTest {
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(PRODUCTPACK_EVENTS_MISSING_MANIFEST);
         dataIntegrityResults = dataIntegrityRepository.findAll();
-        boolean isEmpty1 = dataIntegrityResults == null;
-        boolean isEmpty2 = dataIntegrityResults.isEmpty();
-        logger.info("shouldTestMissingProductPackEvents: 1 {}, 2 {}, Size {}", isEmpty1, isEmpty2, dataIntegrityResults.size());
         assertEquals(1, dataIntegrityResults.get(0).getMissingProductPackEvents().size());
         List<String> resultArray = new ArrayList<>();
         resultArray.add("000000021124274002");
@@ -191,9 +185,6 @@ public class DownstreamAcceptanceTest {
         Thread.sleep(4000);
         addManifestMessageToKafkaFromFile(PRODUCTPACK_EVENTS_MISSING_MANIFEST1);
         dataIntegrityResults = dataIntegrityRepository.findAll();
-        boolean isEmpty1 = dataIntegrityResults == null;
-        boolean isEmpty2 = dataIntegrityResults.isEmpty();
-        logger.info("shouldTestTrueMissingPackEvents: 1 {}, 2 {}, Size {}", isEmpty1, isEmpty2, dataIntegrityResults.size());
         assertEquals(2, dataIntegrityResults.get(0).getMissingProductPackEvents().size());
     }
 

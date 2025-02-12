@@ -145,15 +145,15 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
 
 
         Map<String, List<String>> productsWithNoPackIdMap = new HashMap<>();
-        List<String> productIdWithNoPackIdList = new ArrayList<>();
         for (ArticleFromSap articleFromSap : fullArticleListFromSap) {
-            Product product = productRepository.findByProductId(articleFromSap.getProductId());
-            if (product != null && product.getPack() == null) {
-                logger.info("product.getProductId() details " + product.getProductId());
-                productIdWithNoPackIdList.add(product.getProductId());
-                logger.info("productIdWithNoPackIdList = " + productIdWithNoPackIdList);
-                productsWithNoPackIdMap.put(articleFromSap.getIdocNumber(), productIdWithNoPackIdList);
+            List<String> productIdWithNoPackIdList = new ArrayList<>();
+            for (String productId : articleFromSap.getArticles()) {
+                Product product = productRepository.findByProductId(articleFromSap.getProductId());
+                if (product != null && product.getPack() == null) {
+                    productIdWithNoPackIdList.add(product.getProductId());
+                }
             }
+            productsWithNoPackIdMap.put(articleFromSap.getIdocNumber(), productIdWithNoPackIdList);
         }
         logger.debug("ProductsWithNoPackDetails :: {}", productsWithNoPackIdMap);
 
@@ -181,7 +181,6 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
                 }
             }
         }
-
 
 
         for (Map.Entry<String, List<String>> entry : fullArticleMap.entrySet()) {

@@ -183,7 +183,7 @@ public class DownstreamAcceptanceTest {
     public void shouldTestTrueMissingPackEvents() throws Exception {
         setUpStreamData1();
         Thread.sleep(4000);
-        addManifestMessageToKafkaFromFile(PRODUCTPACK_EVENTS_MISSING_MANIFEST1);
+        addManifestMessageToKafkaFromFile(PRODUCTPACK_EVENTS_MISSING_MANIFEST);
         dataIntegrityResults = dataIntegrityRepository.findAll();
         assertEquals(2, dataIntegrityResults.get(0).getMissingProductPackEvents().size());
     }

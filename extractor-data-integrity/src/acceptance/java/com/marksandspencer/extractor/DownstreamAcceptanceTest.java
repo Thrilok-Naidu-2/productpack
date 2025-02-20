@@ -1,8 +1,10 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
+import com.marksandspencer.extractor.domain.persistence.ProductPack;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
+import com.marksandspencer.extractor.repository.ProductPackRepository;
 import com.marksandspencer.test.utils.extensions.services.containers.KsqlContainerExtension;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.test.utils.extensions.utils.TestKsqlDbConfig;
@@ -52,7 +54,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
 @ActiveProfiles("acceptanceTest")
-@EmbeddedKafka(topics = {"${kafka.topic}"}, partitions = 1, brokerProperties = { "listeners=PLAINTEXT://localhost:9092", "port=9092" })
+@EmbeddedKafka(topics = {"${kafka.topic}"}, partitions = 1, brokerProperties = {"listeners=PLAINTEXT://localhost:9092", "port=9092"})
 @TestPropertySource(properties = {"spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}"})
 @Import({TestKsqlDbConfig.class})
 public class DownstreamAcceptanceTest {
@@ -68,6 +70,9 @@ public class DownstreamAcceptanceTest {
 
     @Autowired
     private Listener listener;
+
+    @Autowired
+    private ProductPackRepository productPackRepository;
 
     @Autowired
     private DataIntegrityRepository dataIntegrityRepository;
@@ -118,6 +123,15 @@ public class DownstreamAcceptanceTest {
         setUpKsqlStream();
     }
 
+    void setUpDb() {
+        ProductPack productPack1 = new ProductPack();
+        productPack1.setPackId("000000021124272001DIS");
+        productPack1.setProductId("000000021124272001");
+        productPack1.setSourceTransactionId("0000004278072246");
+
+        productPackRepository.save(productPack1);
+    }
+
     private static void setUpStreamData() throws InterruptedException {
 
         List<KsqlObject> rows = Arrays.asList(
@@ -146,6 +160,7 @@ public class DownstreamAcceptanceTest {
 
     @Test
     public void shouldTestNoMissingProductPackEvents() throws Exception {
+        setUpDb();
         setUpStreamData();
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(PRODUCTPACK_EVENTS_MANIFEST);

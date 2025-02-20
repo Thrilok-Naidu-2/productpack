@@ -156,11 +156,11 @@ public class DownstreamAcceptanceTest {
         saveProduct("000000000060600653", List.of("000000000060600653DIS"));
     }
 
-    void saveProductPack(String packId, String productId, String iDoc) {
+    void saveProductPack(String packId, String productId, String idoc) {
         ProductPack productPack = new ProductPack();
         productPack.setPackId(packId);
         productPack.setProductId(productId);
-        productPack.setSourceTransactionId(iDoc);
+        productPack.setSourceTransactionId(idoc);
 
         productPackRepository.save(productPack);
     }

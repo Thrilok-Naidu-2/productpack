@@ -1,10 +1,12 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
+import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductPack;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
 import com.marksandspencer.extractor.repository.ProductPackRepository;
+import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.test.utils.extensions.services.containers.KsqlContainerExtension;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.test.utils.extensions.utils.TestKsqlDbConfig;
@@ -72,6 +74,9 @@ public class DownstreamAcceptanceTest {
     private Listener listener;
 
     @Autowired
+    private ProductRepository productRepository;
+
+    @Autowired
     private ProductPackRepository productPackRepository;
 
     @Autowired
@@ -124,12 +129,54 @@ public class DownstreamAcceptanceTest {
     }
 
     void setUpDb() {
-        ProductPack productPack1 = new ProductPack();
-        productPack1.setPackId("000000021124272001DIS");
-        productPack1.setProductId("000000021124272001");
-        productPack1.setSourceTransactionId("0000004278072246");
+        // Stream Data
+        saveProductPack("000000021124272001DIS", "000000021124272001", "0000004278072246");
+        saveProductPack("000000021124274001I01", "000000021124274001", "0000004278072379");
+        saveProductPack("000000021124272005I01", "000000021124272005", "0000004278072246");
+        saveProductPack("000000000060600653DIS", "000000000060600653", "0000004291030533");
+        saveProductPack("000000020005656004I01", "000000020005656004", "0000004278072380");
 
-        productPackRepository.save(productPack1);
+        // Stream Data 1
+        saveProductPack("000000021045472021DIS", "000000021045472021", "0000005102755953");
+        saveProductPack("000000020100731002DIS", "000000020100731002", "0000005244871032");
+        saveProductPack(null, "000000000060009897", "0000004297474498");
+        saveProductPack("000000000060600653DIS", "000000000060600653", "0000004291030544");
+
+        // Stream Data
+        saveProduct("000000021124272001", List.of("000000021124272001DIS"));
+        saveProduct("000000021124274001", List.of("000000021124274001I01"));
+        saveProduct("000000021124272005", List.of("000000021124272005I01"));
+        saveProduct("000000000060600653", List.of("000000000060600653DIS"));
+        saveProduct("000000020005656004", List.of("000000020005656004I01"));
+
+        // Stream Data 1
+        saveProduct("000000021045472021", List.of("000000021045472021DIS"));
+        saveProduct("000000020100731002", List.of("000000020100731002DIS"));
+        saveProduct("000000000060009897", new ArrayList<>());
+        saveProduct("000000000060600653", List.of("000000000060600653DIS"));
+    }
+
+    void saveProductPack(String packId, String productId, String iDoc) {
+        ProductPack productPack = new ProductPack();
+        productPack.setPackId(packId);
+        productPack.setProductId(productId);
+        productPack.setSourceTransactionId(iDoc);
+
+        productPackRepository.save(productPack);
+    }
+
+    void saveProduct(String productId, List<String> packIdList) {
+        Product product = new Product();
+        product.setProductId(productId);
+        List<Product.Pack> packs = new ArrayList<>();
+        for (String packId : packIdList) {
+            Product.Pack pack = new Product.Pack();
+            pack.setPackID(packId);
+            packs.add(pack);
+        }
+        product.setPack(packs);
+
+        productRepository.save(product);
     }
 
     private static void setUpStreamData() throws InterruptedException {
@@ -141,6 +188,16 @@ public class DownstreamAcceptanceTest {
                 new KsqlObject().put(ROWKEY, "4").put(ID, "4").put(IDOC, "0000004291030533").put(PRODUCTID, "000000000060600653").put(PACKID, "000000000060600653DIS"),
                 new KsqlObject().put(ROWKEY, "5").put(ID, "5").put(IDOC, "0000004278072380").put(PRODUCTID, "000000020005656004").put(PACKID, "000000020005656004I01"));
         insert(rows);
+    }
+
+    public static void setUpStreamData1() throws InterruptedException {
+        List<KsqlObject> rows = Arrays.asList(
+                new KsqlObject().put(ROWKEY, "1").put(ID, "1").put(IDOC, "0000005102755953").put(PRODUCTID, "000000021045472021").put(PACKID, "000000021045472021DIS"),
+                new KsqlObject().put(ROWKEY, "2").put(ID, "2").put(IDOC, "0000005244871032").put(PRODUCTID, "000000020100731002").put(PACKID, "000000020100731002DIS"),
+                new KsqlObject().put(ROWKEY, "3").put(ID, "3").put(IDOC, "0000004297474498").put(PRODUCTID, "000000000060009897"),
+                new KsqlObject().put(ROWKEY, "4").put(ID, "4").put(IDOC, "0000004291030544").put(PRODUCTID, "000000000060600653").put(PACKID, "000000000060600653DIS"));
+        insert(rows);
+        Thread.sleep(4000);
     }
 
     private static void setUpKsqlStream() {
@@ -198,19 +255,9 @@ public class DownstreamAcceptanceTest {
     public void shouldTestTrueMissingPackEvents() throws Exception {
         setUpStreamData1();
         Thread.sleep(4000);
-        addManifestMessageToKafkaFromFile(PRODUCTPACK_EVENTS_MISSING_MANIFEST);
+        addManifestMessageToKafkaFromFile(PRODUCTPACK_EVENTS_MISSING_MANIFEST1);
         dataIntegrityResults = dataIntegrityRepository.findAll();
         assertEquals(2, dataIntegrityResults.get(0).getMissingProductPackEvents().size());
-    }
-
-    public static void setUpStreamData1() throws InterruptedException {
-        List<KsqlObject> rows = Arrays.asList(
-                new KsqlObject().put(ROWKEY, "1").put(ID, "1").put(IDOC, "0000005102755953").put(PRODUCTID, "000000021045472021").put(PACKID, "000000021045472021DIS"),
-                new KsqlObject().put(ROWKEY, "2").put(ID, "2").put(IDOC, "0000005244871032").put(PRODUCTID, "000000020100731002").put(PACKID, "000000020100731002DIS"),
-                new KsqlObject().put(ROWKEY, "3").put(ID, "3").put(IDOC, "0000004297474498").put(PRODUCTID, "000000000060009897"),
-                new KsqlObject().put(ROWKEY, "4").put(ID, "4").put(IDOC, "0000004291030544").put(PRODUCTID, "000000000060600653").put(PACKID, "000000000060600653DIS"));
-        insert(rows);
-        Thread.sleep(4000);
     }
 
     private static void insert(Collection<KsqlObject> rows) {

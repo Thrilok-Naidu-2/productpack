@@ -150,6 +150,7 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
             List<String> productIdWithNoPackIdList = new ArrayList<>();
             for (String productId : articleFromSap.getArticles()) {
                 Product product = productRepository.findByProductId(productId);
+                logger.debug("Product: {}", product == null ? "Product is Null" : product.toString());
                 if (product != null && product.getPack() == null) {
                     productIdWithNoPackIdList.add(product.getProductId());
                 }

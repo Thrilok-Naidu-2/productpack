@@ -133,8 +133,10 @@ public class DownstreamAcceptanceTest {
         saveProductPack("000000021124272001DIS", "000000021124272001", "0000004278072246");
         saveProductPack("000000021124274001I01", "000000021124274001", "0000004278072379");
 
-        saveProduct("000000000060600653", List.of("000000000060600653DIS"));
-        saveProduct("000000021124272001", List.of("000000021124272001DIS"));
+        // saveProduct("000000000060600653", List.of("000000000060600653DIS"));
+        // saveProduct("000000021124272001", List.of("000000021124272001DIS"));
+        saveProduct("000000000060600653", Collections.emptyList());
+        saveProduct("000000021124272001", Collections.emptyList());
         saveProduct("000000021124274001", List.of("000000021124274001I01"));
         saveProduct("000000000060009897", Collections.emptyList());
     }

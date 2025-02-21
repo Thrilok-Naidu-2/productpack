@@ -146,13 +146,15 @@ public class DownstreamAcceptanceTest {
     void saveProduct(String productId, List<String> packIdList) {
         Product product = new Product();
         product.setProductId(productId);
-        List<Product.Pack> packs = new ArrayList<>();
-        for (String packId : packIdList) {
-            Product.Pack pack = new Product.Pack();
-            pack.setPackID(packId);
-            packs.add(pack);
+        if (packIdList != null && !packIdList.isEmpty()) {
+            List<Product.Pack> packs = new ArrayList<>();
+            for (String packId : packIdList) {
+                Product.Pack pack = new Product.Pack();
+                pack.setPackID(packId);
+                packs.add(pack);
+            }
+            product.setPack(packs);
         }
-        product.setPack(packs);
 
         productRepository.save(product);
     }

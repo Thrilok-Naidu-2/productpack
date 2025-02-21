@@ -129,31 +129,14 @@ public class DownstreamAcceptanceTest {
     }
 
     void setUpDb() {
-        // Stream Data
+        saveProductPack("000000000060600653DIS", "000000000060600653", "0000004291030533");
         saveProductPack("000000021124272001DIS", "000000021124272001", "0000004278072246");
         saveProductPack("000000021124274001I01", "000000021124274001", "0000004278072379");
-        saveProductPack("000000021124272005I01", "000000021124272005", "0000004278072246");
-        saveProductPack("000000000060600653DIS", "000000000060600653", "0000004291030533");
-        saveProductPack("000000020005656004I01", "000000020005656004", "0000004278072380");
 
-        // Stream Data 1
-        saveProductPack("000000021045472021DIS", "000000021045472021", "0000005102755953");
-        saveProductPack("000000020100731002DIS", "000000020100731002", "0000005244871032");
-        saveProductPack(null, "000000000060009897", "0000004297474498");
-        saveProductPack("000000000060600653DIS", "000000000060600653", "0000004291030544");
-
-        // Stream Data
+        saveProduct("000000000060600653", List.of("000000000060600653DIS"));
         saveProduct("000000021124272001", List.of("000000021124272001DIS"));
         saveProduct("000000021124274001", List.of("000000021124274001I01"));
-        saveProduct("000000021124272005", List.of("000000021124272005I01"));
-        saveProduct("000000000060600653", List.of("000000000060600653DIS"));
-        saveProduct("000000020005656004", List.of("000000020005656004I01"));
-
-        // Stream Data 1
-        saveProduct("000000021045472021", List.of("000000021045472021DIS"));
-        saveProduct("000000020100731002", List.of("000000020100731002DIS"));
-        saveProduct("000000000060009897", new ArrayList<>());
-        saveProduct("000000000060600653", List.of("000000000060600653DIS"));
+        saveProduct("000000000060009897", Collections.emptyList());
     }
 
     void saveProductPack(String packId, String productId, String idoc) {
@@ -217,7 +200,6 @@ public class DownstreamAcceptanceTest {
 
     @Test
     public void shouldTestNoMissingProductPackEvents() throws Exception {
-        setUpDb();
         setUpStreamData();
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(PRODUCTPACK_EVENTS_MANIFEST);
@@ -253,6 +235,7 @@ public class DownstreamAcceptanceTest {
 
     @Test
     public void shouldTestTrueMissingPackEvents() throws Exception {
+        setUpDb();
         setUpStreamData1();
         Thread.sleep(4000);
         addManifestMessageToKafkaFromFile(PRODUCTPACK_EVENTS_MISSING_MANIFEST1);

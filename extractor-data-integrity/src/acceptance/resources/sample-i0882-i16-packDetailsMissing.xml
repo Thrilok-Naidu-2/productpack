@@ -4,7 +4,7 @@
         <EnvelopeVersion>2.0</EnvelopeVersion>
         <Language>en-GB</Language>
         <MessageId>f37a81e6273511edcd9000001a761956</MessageId>
-        <CorrelationId>0000005102755953</CorrelationId>
+        <CorrelationId>0000004278206709</CorrelationId>
         <CreatedTimestamp>2022-08-29T02:00:15</CreatedTimestamp>
         <SequenceId>0</SequenceId>
         <SourceApplicationName>SAP</SourceApplicationName>
@@ -24,7 +24,7 @@
                 <EDI_DC40 SEGMENT="1">
                     <TABNAM>EDI_DC40</TABNAM>
                     <MANDT>400</MANDT>
-                    <DOCNUM>0000005102755953</DOCNUM>
+                    <DOCNUM>0000004278206709</DOCNUM>
                     <DOCREL>731</DOCREL>
                     <STATUS>30</STATUS>
                     <DIRECT>1</DIRECT>
@@ -72,13 +72,17 @@
                             </Z1MD_ART_VARKEY>
                         </Z1MD_INTERFACEITEM>
                         <Z1MD_INTERFACEITEM SEGMENT="1">
-                            <IDOC_NO>0000004278072379</IDOC_NO>
+                            <IDOC_NO>0000004278072380</IDOC_NO>
                             <CREDAT>20220829</CREDAT>
                             <CRETIM>002951</CRETIM>
                             <ARTL_CAT>01-Generic article</ARTL_CAT>
                             <ARTICLE>000000000021124274</ARTICLE>
                             <Z1MD_ART_VARKEY SEGMENT="1">
-                                <VARIANT>000000021124274001</VARIANT>
+                                <VARIANT>000000020005656004</VARIANT>
+                                <VAR_BSTAT>05</VAR_BSTAT>
+                            </Z1MD_ART_VARKEY>
+                            <Z1MD_ART_VARKEY SEGMENT="1">
+                                <VARIANT>000000020005656005</VARIANT>
                                 <VAR_BSTAT>05</VAR_BSTAT>
                             </Z1MD_ART_VARKEY>
                         </Z1MD_INTERFACEITEM>

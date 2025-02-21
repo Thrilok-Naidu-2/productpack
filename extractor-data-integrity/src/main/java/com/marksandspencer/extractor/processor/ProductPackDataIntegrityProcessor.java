@@ -133,6 +133,7 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
         Map<String, List<String>> filteredProductPackMap = new HashMap<>();
         for (ArticleFromSap articleFromSap : fullArticleListFromSap) {
             FilteredProductPack filteredProductPack = filteredProductPackEventRepository.findByIdocNo(articleFromSap.getIdocNumber());
+            // Moved here as list is not cleared after each outer iteration.
             List<String> filteredProductIdList = new ArrayList<>();
             if (null != filteredProductPack && null != filteredProductPack.getFilteredIdWithReason()) {
                 for (FilteredProductPack.FilteredIdWithReason filteredIdWithReason : filteredProductPack.getFilteredIdWithReason()) {
@@ -182,7 +183,6 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
             }
         }
 
-
         for (Map.Entry<String, List<String>> entry : fullArticleMap.entrySet()) {
             List<String> fullArticleMapList = entry.getValue();
             missingProductPackEventsInEs.addAll(fullArticleMapList);
@@ -193,23 +193,22 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
         return missingProductPackEventsInEs;
     }
 
-    private void extracted1(Map<String, List<String>> fullArticleMap, Map<String, List<String>> productPackMap) {
-        if (!CollectionUtils.isEmpty(productPackMap)) {
+    private void extracted2(Map<String, List<String>> fullArticleMap, Map<String, List<String>> productsWithNoPackIdMap) {
+        if (!CollectionUtils.isEmpty(productsWithNoPackIdMap)) {
             for (Map.Entry<String, List<String>> entry : fullArticleMap.entrySet()) {
-                for (Map.Entry<String, List<String>> entry1 : productPackMap.entrySet()) {
+                for (Map.Entry<String, List<String>> entry1 : productsWithNoPackIdMap.entrySet()) {
                     if (entry.getKey().equals(entry1.getKey())) {
                         entry.getValue().removeAll(entry1.getValue());
                     }
                 }
             }
-
         }
     }
 
-    private void extracted2(Map<String, List<String>> fullArticleMap, Map<String, List<String>> productsWithNoPackIdMap) {
-        if (!CollectionUtils.isEmpty(productsWithNoPackIdMap)) {
+    private void extracted1(Map<String, List<String>> fullArticleMap, Map<String, List<String>> productPackMap) {
+        if (!CollectionUtils.isEmpty(productPackMap)) {
             for (Map.Entry<String, List<String>> entry : fullArticleMap.entrySet()) {
-                for (Map.Entry<String, List<String>> entry1 : productsWithNoPackIdMap.entrySet()) {
+                for (Map.Entry<String, List<String>> entry1 : productPackMap.entrySet()) {
                     if (entry.getKey().equals(entry1.getKey())) {
                         entry.getValue().removeAll(entry1.getValue());
                     }
@@ -229,6 +228,6 @@ public class ProductPackDataIntegrityProcessor implements DataIntegrityProcessor
             }
         }
     }
-}
 
+}
 

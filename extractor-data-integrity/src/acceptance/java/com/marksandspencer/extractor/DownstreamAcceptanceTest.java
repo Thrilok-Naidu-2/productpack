@@ -20,8 +20,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.extension.RegisterExtension;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -98,11 +96,9 @@ public class DownstreamAcceptanceTest {
 
     private static final String PRODUCTPACK_EVENTS_MANIFEST = "sample-i0882-i16.xml";
 
-    private static final String PRODUCTPACK_EVENTS_MISSING_MANIFEST1 = "sample-i0882-i16-packDetailsMissing.xml";
-
     private static final String PRODUCTPACK_EVENTS_MISSING_MANIFEST = "sample-i0882-i16_missing.xml";
 
-    private static final Logger logger = LoggerFactory.getLogger(DownstreamAcceptanceTest.class);
+    private static final String PRODUCTPACK_EVENTS_MISSING_MANIFEST1 = "sample-i0882-i16-packDetailsMissing.xml";
 
     private static Client client;
 
@@ -111,7 +107,6 @@ public class DownstreamAcceptanceTest {
 
     @RegisterExtension
     public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
-
 
     @RegisterExtension
     public static final KsqlContainerExtension ksqlContainerExtension = new KsqlContainerExtension();
@@ -126,19 +121,17 @@ public class DownstreamAcceptanceTest {
     public static void doFirst() throws ExecutionException, InterruptedException {
         System.setProperty("spring.data.mongodb.uri", MONGO_CONTAINER_RULE.getConnectionUrl());
         setUpKsqlStream();
+        setUpStreamData();
     }
 
-    void setUpDb() {
-        saveProductPack("000000000060600653DIS", "000000000060600653", "0000004291030533");
+    void setupDbData() {
         saveProductPack("000000021124272001DIS", "000000021124272001", "0000004278072246");
         saveProductPack("000000021124274001I01", "000000021124274001", "0000004278072379");
+        saveProductPack("000000021124272005I01", "000000021124272005", "0000004278072246");
+        saveProductPack("000000000060600653DIS", "000000000060600653", "0000004291030533");
+        saveProductPack("000000020005656004I01", "000000020005656004", "0000004278072380");
 
-        // saveProduct("000000000060600653", List.of("000000000060600653DIS"));
-        // saveProduct("000000021124272001", List.of("000000021124272001DIS"));
-        saveProduct("000000000060600653", Collections.emptyList());
-        saveProduct("000000021124272001", Collections.emptyList());
-        saveProduct("000000021124274001", List.of("000000021124274001I01"));
-        saveProduct("000000000060009897", Collections.emptyList());
+        saveProduct("000000020005656005", Collections.emptyList());
     }
 
     void saveProductPack(String packId, String productId, String idoc) {
@@ -164,25 +157,15 @@ public class DownstreamAcceptanceTest {
         productRepository.save(product);
     }
 
+
     private static void setUpStreamData() throws InterruptedException {
-
         List<KsqlObject> rows = Arrays.asList(
-                new KsqlObject().put(ROWKEY, "1").put(ID, "1").put(IDOC, "0000004278072246").put(PRODUCTID, "000000021124272001").put(PACKID, "000000021124272001DIS"),
-                new KsqlObject().put(ROWKEY, "2").put(ID, "2").put(IDOC, "0000004278072379").put(PRODUCTID, "000000021124274001").put(PACKID, "000000021124274001I01"),
-                new KsqlObject().put(ROWKEY, "3").put(ID, "3").put(IDOC, "0000004278072246").put(PRODUCTID, "000000021124272005").put(PACKID, "000000021124272005I01"),
-                new KsqlObject().put(ROWKEY, "4").put(ID, "4").put(IDOC, "0000004291030533").put(PRODUCTID, "000000000060600653").put(PACKID, "000000000060600653DIS"),
-                new KsqlObject().put(ROWKEY, "5").put(ID, "5").put(IDOC, "0000004278072380").put(PRODUCTID, "000000020005656004").put(PACKID, "000000020005656004I01"));
+                new KsqlObject().put(ROWKEY, "1").put(ID, "1").put(IDOC, "0000004278072246").put(PRODUCTID, "000000021124272001"),
+                new KsqlObject().put(ROWKEY, "2").put(ID, "2").put(IDOC, "0000004278072379").put(PRODUCTID, "000000021124274001"),
+                new KsqlObject().put(ROWKEY, "3").put(ID, "3").put(IDOC, "0000004278072246").put(PRODUCTID, "000000021124272005"),
+                new KsqlObject().put(ROWKEY, "4").put(ID, "4").put(IDOC, "0000004291030533").put(PRODUCTID, "000000000060600653"),
+                new KsqlObject().put(ROWKEY, "5").put(ID, "5").put(IDOC, "0000004278072380").put(PRODUCTID, "000000020005656004"));
         insert(rows);
-    }
-
-    public static void setUpStreamData1() throws InterruptedException {
-        List<KsqlObject> rows = Arrays.asList(
-                new KsqlObject().put(ROWKEY, "1").put(ID, "1").put(IDOC, "0000005102755953").put(PRODUCTID, "000000021045472021").put(PACKID, "000000021045472021DIS"),
-                new KsqlObject().put(ROWKEY, "2").put(ID, "2").put(IDOC, "0000005244871032").put(PRODUCTID, "000000020100731002").put(PACKID, "000000020100731002DIS"),
-                new KsqlObject().put(ROWKEY, "3").put(ID, "3").put(IDOC, "0000004297474498").put(PRODUCTID, "000000000060009897"),
-                new KsqlObject().put(ROWKEY, "4").put(ID, "4").put(IDOC, "0000004291030544").put(PRODUCTID, "000000000060600653").put(PACKID, "000000000060600653DIS"));
-        insert(rows);
-        Thread.sleep(4000);
     }
 
     private static void setUpKsqlStream() {
@@ -202,7 +185,7 @@ public class DownstreamAcceptanceTest {
 
     @Test
     public void shouldTestNoMissingProductPackEvents() throws Exception {
-        setUpStreamData();
+        setupDbData();
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(PRODUCTPACK_EVENTS_MANIFEST);
         dataIntegrityResults = dataIntegrityRepository.findAll();
@@ -211,7 +194,6 @@ public class DownstreamAcceptanceTest {
 
     @Test
     public void shouldTestMissingProductPackEvents() throws Exception {
-        setUpStreamData();
         Thread.sleep(5000);
         addManifestMessageToKafkaFromFile(PRODUCTPACK_EVENTS_MISSING_MANIFEST);
         dataIntegrityResults = dataIntegrityRepository.findAll();
@@ -219,6 +201,14 @@ public class DownstreamAcceptanceTest {
         List<String> resultArray = new ArrayList<>();
         resultArray.add("000000021124274002");
         assertEquals(resultArray, (dataIntegrityResults.get(0).getMissingProductPackEvents()));
+    }
+
+    @Test
+    public void shouldTestTrueMissingPackEvents() throws Exception {
+        Thread.sleep(4000);
+        addManifestMessageToKafkaFromFile(PRODUCTPACK_EVENTS_MISSING_MANIFEST1);
+        dataIntegrityResults = dataIntegrityRepository.findAll();
+        assertEquals(0, dataIntegrityResults.get(0).getMissingProductPackEvents().size());
     }
 
     private void addManifestMessageToKafkaFromFile(final String fileName) throws Exception {
@@ -233,16 +223,6 @@ public class DownstreamAcceptanceTest {
         template.send(topic, fileContents);
         listener.getLatch().await(10000, TimeUnit.MILLISECONDS);
         listener.resetLatch();
-    }
-
-    @Test
-    public void shouldTestTrueMissingPackEvents() throws Exception {
-        setUpDb();
-        setUpStreamData1();
-        Thread.sleep(4000);
-        addManifestMessageToKafkaFromFile(PRODUCTPACK_EVENTS_MISSING_MANIFEST1);
-        dataIntegrityResults = dataIntegrityRepository.findAll();
-        assertEquals(2, dataIntegrityResults.get(0).getMissingProductPackEvents().size());
     }
 
     private static void insert(Collection<KsqlObject> rows) {

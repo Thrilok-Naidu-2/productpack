@@ -63,6 +63,7 @@ public class ProductPack {
     private String partition;
 
     @JsonProperty
+    @Indexed(name = "sourceTransactionId_1", background = true)
     private String sourceTransactionId;
 
     @JsonProperty

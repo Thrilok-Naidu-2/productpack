@@ -162,11 +162,11 @@ public class DownstreamAcceptanceTest {
 
     private static void setUpStreamData() throws InterruptedException {
         List<KsqlObject> rows = Arrays.asList(
-                new KsqlObject().put(ROWKEY, "1").put(ID, "1").put(IDOC, "0000004278072246").put(PRODUCTID, "000000021124272001"),
-                new KsqlObject().put(ROWKEY, "2").put(ID, "2").put(IDOC, "0000004278072379").put(PRODUCTID, "000000021124274001"),
-                new KsqlObject().put(ROWKEY, "3").put(ID, "3").put(IDOC, "0000004278072246").put(PRODUCTID, "000000021124272005"),
-                new KsqlObject().put(ROWKEY, "4").put(ID, "4").put(IDOC, "0000004291030533").put(PRODUCTID, "000000000060600653"),
-                new KsqlObject().put(ROWKEY, "5").put(ID, "5").put(IDOC, "0000004278072380").put(PRODUCTID, "000000020005656004"));
+                new KsqlObject().put(ROWKEY, "1").put(ID, "1").put(IDOC, "0000004278072246").put(PRODUCTID, "000000021124272001").put(PACKID, "000000021124272001DIS"),
+                new KsqlObject().put(ROWKEY, "2").put(ID, "2").put(IDOC, "0000004278072379").put(PRODUCTID, "000000021124274001").put(PACKID, "000000021124274001I01"),
+                new KsqlObject().put(ROWKEY, "3").put(ID, "3").put(IDOC, "0000004278072246").put(PRODUCTID, "000000021124272005").put(PACKID, "000000021124272005I01"),
+                new KsqlObject().put(ROWKEY, "4").put(ID, "4").put(IDOC, "0000004291030533").put(PRODUCTID, "000000000060600653").put(PACKID, "000000000060600653DIS"),
+                new KsqlObject().put(ROWKEY, "5").put(ID, "5").put(IDOC, "0000004278072380").put(PRODUCTID, "000000020005656004").put(PACKID, "000000020005656004I01"));
         insert(rows);
     }
 

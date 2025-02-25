@@ -52,20 +52,20 @@ jobs:
           sed -i.bak  -e '1,2d;' /tmp/application-creds.yml
           cut -c5- /tmp/application-creds.yml > /tmp/application-credentials.yml
           echo "======================="
-#      - name: ========== Run Unit Test Using Composite workflow ==========
-#        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/CI@latest
-#        with:
-#          build_file_path: ${{env.APP_NAME}}
-#          build_file_name: gradlew
-#          build_tool: gradle
-#          jdk_version: 17
-#          settings_file_path: .
-#          settings_file_name: settings.gradle
-#          build_phases: test
-#          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml
-#        env:
-#          REPO_MANAGER_SECRET: ${{env.pat-github}}
-#          GRADLE_OPTS: -Dorg.gradle.native=false
+      - name: ========== Run Unit Test Using Composite workflow ==========
+        uses: DigitalInnovation/cloud-devsecops-pipelineactions/workflows/CI@latest
+        with:
+          build_file_path: ${{env.APP_NAME}}
+          build_file_name: gradlew
+          build_tool: gradle
+          jdk_version: 17
+          settings_file_path: .
+          settings_file_name: settings.gradle
+          build_phases: test
+          build_arguments: -PrepoManagerPassword=$REPO_MANAGER_SECRET -Dspring.config.import=optional:/tmp/application-credentials.yml
+        env:
+          REPO_MANAGER_SECRET: ${{env.pat-github}}
+          GRADLE_OPTS: -Dorg.gradle.native=false
 
       #==========================================================================================
       - name: ========== Run Acceptance Test Using Composite workflow ==========

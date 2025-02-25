@@ -44,7 +44,7 @@ logging:
     dateformat: yyyy-MM-dd HH:mm:ss.SSS
   level:
     root: ERROR
-    com.marksandspencer: DEBUG
+    com.marksandspencer: INFO
     productpack-service-extractor-dataintegrity-aop: OFF
 
 kafka:

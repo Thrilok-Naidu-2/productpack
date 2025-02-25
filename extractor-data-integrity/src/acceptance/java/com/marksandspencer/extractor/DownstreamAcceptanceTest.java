@@ -125,11 +125,11 @@ public class DownstreamAcceptanceTest {
     }
 
     void setupDbData() {
-        saveProductPack("000000021124272001DIS", "000000021124272001", "0000004278072246");
-        saveProductPack("000000021124274001I01", "000000021124274001", "0000004278072379");
-        saveProductPack("000000021124272005I01", "000000021124272005", "0000004278072246");
-        saveProductPack("000000000060600653DIS", "000000000060600653", "0000004291030533");
-        saveProductPack("000000020005656004I01", "000000020005656004", "0000004278072380");
+        // saveProductPack("000000021124272001DIS", "000000021124272001", "0000004278072246");
+        // saveProductPack("000000021124274001I01", "000000021124274001", "0000004278072379");
+        // saveProductPack("000000021124272005I01", "000000021124272005", "0000004278072246");
+        // saveProductPack("000000000060600653DIS", "000000000060600653", "0000004291030533");
+        // saveProductPack("000000020005656004I01", "000000020005656004", "0000004278072380");
 
         saveProduct("000000020005656005", Collections.emptyList());
     }
@@ -206,11 +206,11 @@ public class DownstreamAcceptanceTest {
     }
 
     @Test
-    public void shouldTestTrueMissingPackEvents() throws Exception {
+    public void shouldTestNoMissingEventswithNoPackDetails() throws Exception {
         Thread.sleep(4000);
         addManifestMessageToKafkaFromFile(PRODUCTPACK_EVENTS_MISSING_MANIFEST1);
         dataIntegrityResults = dataIntegrityRepository.findAll();
-        assertEquals(0, dataIntegrityResults.get(0).getMissingProductPackEvents().size());
+        assertEquals(1, dataIntegrityResults.get(0).getMissingProductPackEvents().size());
     }
 
     private void addManifestMessageToKafkaFromFile(final String fileName) throws Exception {

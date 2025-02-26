@@ -1,8 +1,12 @@
 package com.marksandspencer.extractor;
 
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
+import com.marksandspencer.extractor.domain.persistence.Product;
+import com.marksandspencer.extractor.domain.persistence.ProductPack;
 import com.marksandspencer.extractor.kafka.Listener;
 import com.marksandspencer.extractor.repository.DataIntegrityRepository;
+import com.marksandspencer.extractor.repository.ProductPackRepository;
+import com.marksandspencer.extractor.repository.ProductRepository;
 import com.marksandspencer.test.utils.extensions.services.containers.KsqlContainerExtension;
 import com.marksandspencer.test.utils.extensions.services.containers.MongoContainerExtension;
 import com.marksandspencer.test.utils.extensions.utils.TestKsqlDbConfig;
@@ -50,7 +54,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 @ExtendWith(SpringExtension.class)
 @SpringBootTest
 @ActiveProfiles("acceptanceTest")
-@EmbeddedKafka(topics = {"${kafka.topic}"}, partitions = 1, brokerProperties = { "listeners=PLAINTEXT://localhost:9092", "port=9092" })
+@EmbeddedKafka(topics = {"${kafka.topic}"}, partitions = 1, brokerProperties = {"listeners=PLAINTEXT://localhost:9092", "port=9092"})
 @TestPropertySource(properties = {"spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}"})
 @Import({TestKsqlDbConfig.class})
 public class DownstreamAcceptanceTest {
@@ -66,6 +70,12 @@ public class DownstreamAcceptanceTest {
 
     @Autowired
     private Listener listener;
+
+    @Autowired
+    private ProductRepository productRepository;
+
+    @Autowired
+    private ProductPackRepository productPackRepository;
 
     @Autowired
     private DataIntegrityRepository dataIntegrityRepository;
@@ -88,6 +98,7 @@ public class DownstreamAcceptanceTest {
 
     private static final String PRODUCTPACK_EVENTS_MISSING_MANIFEST = "sample-i0882-i16_missing.xml";
 
+    private static final String PRODUCTPACK_EVENTS_MISSING_MANIFEST1 = "sample-i0882-i16-packDetailsMissing.xml";
 
     private static Client client;
 
@@ -96,7 +107,6 @@ public class DownstreamAcceptanceTest {
 
     @RegisterExtension
     public static final MongoContainerExtension MONGO_CONTAINER_RULE = new MongoContainerExtension();
-
 
     @RegisterExtension
     public static final KsqlContainerExtension ksqlContainerExtension = new KsqlContainerExtension();
@@ -114,8 +124,38 @@ public class DownstreamAcceptanceTest {
         setUpStreamData();
     }
 
-    private static void setUpStreamData() throws InterruptedException {
+    void setupProductDb() {
 
+        saveProduct("000000020005656005", Collections.emptyList());
+    }
+
+    void saveProductPack(String packId, String productId, String idoc) {
+        ProductPack productPack = new ProductPack();
+        productPack.setPackId(packId);
+        productPack.setProductId(productId);
+        productPack.setSourceTransactionId(idoc);
+
+        productPackRepository.save(productPack);
+    }
+
+    void saveProduct(String productId, List<String> packIdList) {
+        Product product = new Product();
+        product.setProductId(productId);
+        if (packIdList != null && !packIdList.isEmpty()) {
+            List<Product.Pack> packs = new ArrayList<>();
+            for (String packId : packIdList) {
+                Product.Pack pack = new Product.Pack();
+                pack.setPackID(packId);
+                packs.add(pack);
+            }
+            product.setPack(packs);
+        }
+
+        productRepository.save(product);
+    }
+
+
+    private static void setUpStreamData() throws InterruptedException {
         List<KsqlObject> rows = Arrays.asList(
                 new KsqlObject().put(ROWKEY, "1").put(ID, "1").put(IDOC, "0000004278072246").put(PRODUCTID, "000000021124272001").put(PACKID, "000000021124272001DIS"),
                 new KsqlObject().put(ROWKEY, "2").put(ID, "2").put(IDOC, "0000004278072379").put(PRODUCTID, "000000021124274001").put(PACKID, "000000021124274001I01"),
@@ -137,6 +177,7 @@ public class DownstreamAcceptanceTest {
         template = buildKafkaTemplate();
         template.setDefaultTopic(topic);
         dataIntegrityRepository.deleteAll();
+        
     }
 
 
@@ -157,6 +198,15 @@ public class DownstreamAcceptanceTest {
         List<String> resultArray = new ArrayList<>();
         resultArray.add("000000021124274002");
         assertEquals(resultArray, (dataIntegrityResults.get(0).getMissingProductPackEvents()));
+    }
+
+    @Test
+    public void shouldTestNoMissingEventswithNoPackDetails() throws Exception {
+        setupProductDb();
+        Thread.sleep(4000);
+        addManifestMessageToKafkaFromFile(PRODUCTPACK_EVENTS_MISSING_MANIFEST1);
+        dataIntegrityResults = dataIntegrityRepository.findAll();
+        assertEquals(0, dataIntegrityResults.get(0).getMissingProductPackEvents().size());
     }
 
     private void addManifestMessageToKafkaFromFile(final String fileName) throws Exception {

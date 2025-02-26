@@ -3,6 +3,7 @@ package com.marksandspencer.extractor.factory;
 import com.marksandspencer.extractor.domain.enums.ProductCategory;
 import com.marksandspencer.extractor.domain.persistence.DataIntegrityResult;
 import com.marksandspencer.extractor.domain.persistence.FilteredProductPack;
+import com.marksandspencer.extractor.domain.persistence.Product;
 import com.marksandspencer.extractor.domain.persistence.ProductPack;
 import com.marksandspencer.helper.product.DataReconciliationHelper;
 
@@ -99,4 +100,10 @@ public class DataIntegrityResultFactory {
         return localDateTime.toInstant(ZoneOffset.UTC);
     }
 
+    public static Product createProductData() {
+        Product product = new Product();
+        product.setProductId("000000021045472021");
+        product.setSourceTransactionId("0000005102755953");
+        return product;
+    }
 }

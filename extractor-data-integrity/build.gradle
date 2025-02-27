@@ -35,7 +35,7 @@ dependencies {
     implementation "org.springframework.kafka:spring-kafka"
 
     implementation "com.google.guava:guava:33.4.0-jre"
-    implementation "com.marksandspencer:common-utils:3.3.6"
+    implementation "com.marksandspencer:common-utils:3.3.602"
 
     implementation ("io.confluent.ksql:ksqldb-api-client:7.2.5") {
         exclude group: "org.slf4j", module: "slf4j-api"
@@ -62,9 +62,25 @@ bootJar {
 }
 
 acceptanceTest {
+    onlyIf {
+        gradle.startParameter.taskNames.contains('acceptanceTest')
+    }
     systemProperties = System.properties
     useJUnitPlatform()
     checkstyleAcceptanceTest.enabled = true
     check.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
     acceptanceTest.dependsOn checkstyleMain, checkstyleTest, checkstyleAcceptanceTest
+}
+tasks.named('sonarqube'){
+    configure {
+        dependsOn -= tasks.named('acceptanceTest')
+    }
+}
+
+gradle.taskGraph.whenReady { taskGraph ->
+    if (taskGraph.hasTask(':sonarqube')) {
+        tasks.sonarqube.configure {
+            dependsOn -= tasks.acceptanceTest
+        }
+    }
 }

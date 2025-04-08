@@ -12,7 +12,6 @@ env:
   SERVICE_TYPE: mongowatcher
   APP_NAME: mongowatcher
   APP_TYPE: mongowatcher
-  NEWRELIC_APP_NAME: productpack-service-mongowatcher-n-stage
 
 jobs:
   deploy-to-kube-stage:
